@@ -27,7 +27,7 @@ Der Verein wünscht sich eine Website für Gäste und Mitglieder, auf der alle, 
 
 Die Website soll folgende Gruppen widerspiegeln: Mitarbeiter, Mitglieder und Ehrenamtlichen. Eine Person kann dabei mehrere dieser Rollen haben. Die Geschäftsleitung legt hierbei fest, welche Gruppen mit welchen Berechtigungen auf welche Teile der Website zugreifen können. 
 
-Die Website soll ebenso zur Mitgliederverwaltung genutzt werden. Hierfür sollen neue Personen und Mitglieder angelegt, verwaltet und gelöscht werden können. Dieser Überblick soll klar strukturiert sein und wichtige Informationen bereitgestellt werden. 
+Die Website soll ebenso zur Mitgliederverwaltung genutzt werden. Hierfür sollen neue Personen und Mitglieder angelegt, verwaltet und gelöscht werden können. Dieser Überblick soll klar strukturiert sein und wichtige Informationen bereitgestellen. 
 
 Um sich online zu registrieren, muss jedes Mitglied von einem Mitarbeiter freigeschaltet werden. (Zur Identifikation soll das Identifikationsschema des DAV genutzt werden.) Hierbei müssen die Passwörter der Mitglieder gewisse Passwortstärken aufweisen und in Form von Hashes gespeichert werden.
 
