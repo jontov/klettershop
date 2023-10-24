@@ -75,6 +75,7 @@ Weitere relevante Spalten können bei Bedarf ergänzt werden.
 |===
 |Name |Beschreibung
 |...  |...
+|..   |..
 |===
 
 === Überblick Anwendungsfalldiagramm
