@@ -50,8 +50,11 @@ Die hauptsächlichen Nutzer sind Personen aller Altersgruppen ohne besondere tec
 
 == Interessensgruppen (Stakeholders)
 Welche realen und juristischen Personen(-gruppen) haben Einfluss auf die Anforderungen im Projekt?
+
 Kunde (Kletterverein)
+
 Betreuer der swt- Gruppe
+
 Programmierer (Studenten der swt23w11 Gruppe)
 
 == Systemgrenze und Top-Level-Architektur
