@@ -97,6 +97,13 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 === Muss-Kriterien
 Was das zu erstellende Programm auf alle Fälle leisten muss.
 
+Website soll lokal zumindest abrufbar sein und haben:
+  online-Shop
+  online-Verleih
+  Aktuelles-Historisches- Seite
+  Kursverwaltungssystem
+Es sollen unterschiedliche Rollen existieren, welche unterschiedliche Berechtigungen haben
+Es muss ein Registrierungs- und Loginverfahren existieren
 === Kann-Kriterien
 Anforderungen die das Programm leisten können soll, aber für den korrekten Betrieb entbehrlich sind.
 
