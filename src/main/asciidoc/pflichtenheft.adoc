@@ -1,12 +1,12 @@
 = Pflichtenheft
-:project_name: Projektname
+:project_name: Kletterverein
 == __{project_name}__
 
 [options="header"]
 [cols="1, 1, 1, 1, 4"]
 |===
 |Version | Status      | Bearbeitungsdatum   | Autoren(en) |  Vermerk
-|0.1     | In Arbeit   | 10.10.2021          | Autor       | Initiale Version
+|0.1     | In Arbeit   | 24.10.2021          | Florentin Kochs       | Initiale Version
 |===
 
 == Inhaltsverzeichnis
@@ -14,17 +14,33 @@ Dieses Dokument benötigt ein Inhaltsverzeichnis. Es existieren mehrere Einbindu
 
 == Zusammenfassung
 Eine kurze Beschreibung des Dokuments. Wenige Absätze.
+Dieses Dokument zielt darauf ab, sowohl als Zielsetzung für die Entwickler als auch als Richtlinie für den Kunden und die Entwickler zu dienen. In diesem Dokument, welches beide Parteien validieren müssen, wird dargestellt, wie das angestrebte System auszusehen hat und, wie die Entwickler vorhaben, in Ansätzen dies zu implementieren.
+Das Dokument sollte richtig, vollständig und stimmig sein. Es wird am Ende des Projektes genutzt, um zu überprüfen, ob die vereinbarte Aufgabe erfüllt wurde. Es ist im Sinne des Projektes, dass dieses Dokument einfach und stetig anpassbar sein soll, obwohl die Anpassungen hierbei möglichst minimal gehalten werden sollten, nachdem alle Beteiligten sich über dieses Dokument einig geworden sind.
 
 == Aufgabenstellung und Zielsetzung
 Text aus Aufgabenstellung kopieren und ggfs. präzisieren.
 Insbesondere ergänzen, welche Ziele mit dem Abschluss des Projektes erreicht werden sollen.
+Der Verein wünscht sich eine Website für Gäste und Mitglieder, auf der alle, Neuigkeiten aus dem Vereinsleben einsehen können. Des Weiteren will der Verein sich anhand der Website möglichen Mitgliedern modern und fortschrittlich vorstellen. Hierbei soll der Fokus auf dem Verein (Aktuelles UND Historie) bleiben. 
+Die Website soll folgende Gruppen widerspiegeln: Mitarbeiter, Mitglieder und Ehrenamtlichen. Eine Person kann dabei mehrere dieser Rollen haben. Die Geschäftsleitung legt hierbei fest, welche Gruppen mit welchen Berechtigungen auf welche Teile der Website zugreifen können. 
+Die Website soll ebenso zur Mitgliederverwaltung genutzt werden. Hierfür sollen neue Personen und Mitglieder angelegt, verwaltet und gelöscht werden können. Dieser Überblick soll klar strukturiert sein und wichtige Informationen bereitgestellt werden. 
+Um sich online zu registrieren, muss jedes Mitglied von einem Mitarbeiter freigeschaltet werden. (Zur Identifikation soll das Identifikationsschema des DAV genutzt werden.) Hierbei müssen die Passwörter der Mitglieder gewisse Passwortstärken aufweisen und in Form von Hashes gespeichert werden.
+Die Website soll außerdem den Shop des Vereins beinhalten. (Verkauft wird Merchandise und Kletterequipment für die Halle und draußen.)
+Ebenso soll sie den Verleih an ehrenamtliche Mitarbeiter beinhalten. Hier können diese Equipments für gewisse Zeiträume ausleihen. Für jedes Ausrüstungsstück soll gespeichert werden, wer und wann die Ausleihe stadtfand, sowie wann deren Rückgabe stattfand. Für die Abholung soll nur die Mitgliedsnummer benötigt werden.
+Ein weiterer Teil der Website soll die Erfassung der ehrenamtlich vollbrachten Arbeit tätigen und auswerten (Engagement im Verein soll entschädigt werden). Ebenso soll folgende Funktion implementiert werden:
+Eine zuständige Person der Mitarbeiter kann Klettergruppen anlegen, die Teilnehmer und Trainer beinhaltet. Jeder Trainer einer Gruppe kann, nachdem die Gruppe angelegt wurde Teilnehmer hinzufügen oder als inaktiv setzen. Teilnehmer und Trainer sind dabei ausschließlich Mitglieder des Vereines. Ist eine Trainingsstunde abgehalten worden, kann der Trainer diese in einem Art Trackingsystem eintragen. Erfasst werden soll dabei: Datum, Ort und wer alles anwesend war. Alles soll sehr übersichtlich und strukturiert sein. Alle 6 Monate soll eine Zusammenrechnung und Abrechnung der Unterrichtsstunden stattfinden.
+Die Anwendung soll durch Hilfestellungen und Hinweise zu den Eingaben übersichtlicher gemacht werden
 
 == Produktnutzung
 In welchem Kontext soll das System später genutzt werden? Welche Rahmenbedingungen gelten?
 Zusätzlich kurze Einleitung für fachfremde Personen
+Das System soll eine Website für einen Kletterverein mit einem Shop, einem Verleih, einem Mitgliedermanagementsystem, einem Kursverwaltungs- und Ehrenamtsentlohnungssystem, und einer Seite für Aktuelles und Historisches sein. 
+Die hauptsächlichen Nutzer sind Personen aller Altersgruppen ohne besondere technische Vorkenntnisse. 
 
 == Interessensgruppen (Stakeholders)
 Welche realen und juristischen Personen(-gruppen) haben Einfluss auf die Anforderungen im Projekt?
+Kunde (Kletterverein)
+Betreuer der swt- Gruppe
+Programmierer (Studenten der swt23w11 Gruppe)
 
 == Systemgrenze und Top-Level-Architektur
 
