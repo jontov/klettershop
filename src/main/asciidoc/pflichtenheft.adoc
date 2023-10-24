@@ -104,6 +104,7 @@ Website soll lokal zumindest abrufbar sein und haben:
   Kursverwaltungssystem
 Es sollen unterschiedliche Rollen existieren, welche unterschiedliche Berechtigungen haben
 Es muss ein Registrierungs- und Loginverfahren existieren
+
 === Kann-Kriterien
 Anforderungen die das Programm leisten können soll, aber für den korrekten Betrieb entbehrlich sind.
 
