@@ -33,7 +33,7 @@ Um sich online zu registrieren, muss jedes Mitglied von einem Mitarbeiter freige
 
 Die Website soll außerdem den Shop des Vereins beinhalten. (Verkauft wird Merchandise und Kletterequipment für die Halle und draußen.)
 
-Ebenso soll sie den Verleih an ehrenamtliche Mitarbeiter beinhalten. Hier können diese Equipments für gewisse Zeiträume ausleihen. Für jedes Ausrüstungsstück soll gespeichert werden, wer und wann die Ausleihe stadtfand, sowie wann deren Rückgabe stattfand. Für die Abholung soll nur die Mitgliedsnummer benötigt werden.
+Ebenso soll sie den Verleih an ehrenamtliche Mitarbeiter beinhalten. Hier können diese Equipments für gewisse Zeiträume ausleihen. Für jedes Ausrüstungsstück soll gespeichert werden, wer es ausgeliehen hat und wann die Ausleihe stattfand, sowie wann deren Rückgabe stattfand. Für die Abholung soll nur die Mitgliedsnummer benötigt werden.
 
 Ein weiterer Teil der Website soll die Erfassung der ehrenamtlich vollbrachten Arbeit tätigen und auswerten (Engagement im Verein soll entschädigt werden). Ebenso soll folgende Funktion implementiert werden:
 
