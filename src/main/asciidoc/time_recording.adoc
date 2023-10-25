@@ -6,7 +6,7 @@ Die individuell erfasste Zeit beinhaltet auch das Lesen von Dokumentationen, Bes
 // See http://asciidoctor.org/docs/user-manual/#tables
 [option="headers"]
 |===
-|Woche |Stanislav Stehniy |Benasha |Jona |Florentin |Noah |Lukas Viehweger |Meeting
+|Woche |Stanislav Stehniy |Benasha |Jona |Florentin |Noah |Lukas Viehweger |Orawee |Meeting
 |1  |5h   |8h  |420  |300    | 400    |240   |   
 |2  |…   |…    |…    |…    |…    |…    |…    
 |3  |…   |…    |…    |…    |…    |…    |…    
