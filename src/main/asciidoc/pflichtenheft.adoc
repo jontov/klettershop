@@ -77,13 +77,13 @@ Weitere relevante Spalten können bei Bedarf ergänzt werden.
 [cols="1,4"]
 |===
 |Name |Beschreibung
-|Besucher  |...
-|Mitglieder   |...
-|Ehrenamt |...
-|Trainer |...
-|Mitarbeiter  |...
-|Geschäftsführer |...
-|Admin |...
+|Besucher  |kann die Startseite und News ansehen, sich einlogen und registrieren
+|Mitglieder   |können den Shop benutzen und ihr Profil ansehen
+|Ehrenamt |sind Mitglieder, können Verleih nutzen
+|Trainer |sind Ehrenämter, können ihre Gruppen verwalten, Gruppenstunden abrechnen
+|Mitarbeiter  |sind Mitglieder, jeder hat eine bestimmte Rolle, um ein Teil des Systems zu verwalten
+|Geschäftsführer |ist Mitarbeiter, kann alle Bereiche nutzen, alle Rollen außer Admin vergeben
+|Admin |ist Mitarbeiter, kann alle Bereiche nutzen, alle Rollen vergeben.
 |===
 
 === Überblick Anwendungsfalldiagramm
@@ -100,16 +100,23 @@ Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem ein
 === Muss-Kriterien
 Was das zu erstellende Programm auf alle Fälle leisten muss.
 
-Website soll lokal zumindest abrufbar sein und haben:
-  online-Shop
-  online-Verleih
-  Aktuelles-Historisches- Seite
-  Kursverwaltungssystem
-Es sollen unterschiedliche Rollen existieren, welche unterschiedliche Berechtigungen haben
-Es muss ein Registrierungs- und Loginverfahren existieren
+Website soll lokal abrufbar sein und folgende Teile besitzen:
+  * Startseite
+  * online-Shop
+  * online-Verleih
+  * Seite zu Neuigkeiten und Historie des Vereins
+  * Gruppenverwaltungssystem
+  * Mitgliederverwaltung
+  * Lagerverwaltung
+  * Zeiterfassung
+  * Profilseite
+  * Registrierungs- und Loginverfahren
+Es sollen unterschiedliche Rollen mit individuellen Berechtigungen existieren
 
 === Kann-Kriterien
 Anforderungen die das Programm leisten können soll, aber für den korrekten Betrieb entbehrlich sind.
+* nach 10 Jahren inaktives Mitglied löschen
+* Stornierung einer Bestellung
 
 == Nicht-Funktionale Anforderungen
 
