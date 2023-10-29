@@ -6,7 +6,8 @@
 [cols="1, 1, 1, 1, 4"]
 |===
 |Version | Status      | Bearbeitungsdatum   | Autoren(en) |  Vermerk
-|0.1     | In Arbeit   | 24.10.2021          | Florentin Kochs       | Initiale Version
+|0.1     | In Arbeit   | 24.10.2023          | Florentin Kochs       | Initiale Version
+|1.0     | In Arbeit   | 29.10.2023          | Florentin, Lukas, Orawee, Noah  | geänderte Version
 |===
 
 == Inhaltsverzeichnis
@@ -39,6 +40,9 @@ Ein weiterer Teil der Website soll die Erfassung der ehrenamtlich vollbrachten A
 
 Eine zuständige Person der Mitarbeiter kann Klettergruppen anlegen, die Teilnehmer und Trainer beinhaltet. Jeder Trainer einer Gruppe kann, nachdem die Gruppe angelegt wurde Teilnehmer hinzufügen oder als inaktiv setzen. Teilnehmer und Trainer sind dabei ausschließlich Mitglieder des Vereines. Ist eine Trainingsstunde abgehalten worden, kann der Trainer diese in einem Art Trackingsystem eintragen. Erfasst werden soll dabei: Datum, Ort und wer alles anwesend war. Alles soll sehr übersichtlich und strukturiert sein. Alle 6 Monate soll eine Zusammenrechnung und Abrechnung der Unterrichtsstunden stattfinden.
 
+Ein weiterer zuständiger Mitarbeiter soll mit der Lagerverwaltung betraut sein.
+Auf der Lager-Seite kann er vorhandene Produkte nachbestellen, neue Produkte den Shop- und Verleih-Katalogen hinzufügen, die Produktinformationen verändern und diese gegebenenfalls löschen.
+
 Die Anwendung soll durch Hilfestellungen und Hinweise zu den Eingaben übersichtlicher gemacht werden.
 
 == Produktnutzung
@@ -47,20 +51,58 @@ Zusätzlich kurze Einleitung für fachfremde Personen
 
 Das System soll eine Website für einen Kletterverein mit einem Shop, einem Verleih, einem Mitgliedermanagementsystem, einem Kursverwaltungs- und Ehrenamtsentlohnungssystem, und einer Seite für Aktuelles und Historisches sein. 
 Die hauptsächlichen Nutzer sind Personen aller Altersgruppen ohne besondere technische Vorkenntnisse. 
+Das System soll ohne große technische Wartung funktionieren, damit die Mitarbeiter des Klettervereins sich anderen Aufgaben widmen können und die Kosten möglichst gering bleiben.
 
 == Interessensgruppen (Stakeholders)
 Welche realen und juristischen Personen(-gruppen) haben Einfluss auf die Anforderungen im Projekt?
 
-  Kunde (Kletterverein)
+[options="header", cols="2, ^1, 4, 4"]
+|===
+|Name
+|Priority (1..5)
+|Description
+|Goals
 
-  Betreuer der swt- Gruppe
-  
-  Programmierer (Studenten der swt23w11 Gruppe)
+|Kletterverein
+|5
+|Der primäre Kunde des Projekts
+a|
+- Mitglieder managen
+- neue Mitglieder werben
+- Shop und Verleih digitalisieren
+- Zeiterfassung der Ehrenämter regeln
+
+|Mitglieder
+|3
+|Der Kunde des Klettervereins
+a|
+- einfache Nutzung des Systems
+- Angebot von Hilfestellungen
+- Kauf von Produkten
+
+|Programmierer (Studenten der swt23w11 Gruppe)
+|2
+|Personen, die System implementieren
+a|
+- einfache Erweiterbarkeit des Systems
+- gute Möglichkeiten zum Debuggen
+
+|Herr Wagner
+|2
+|Betreuer der swt- Gruppe
+a|
+- Erfahrungsgewinn der Programmierer maximieren
+- Betreuung der swt-Gruppe
+|===  
+
 
 == Systemgrenze und Top-Level-Architektur
 
 === Kontextdiagramm
 Das Kontextdiagramm zeigt das geplante Software-System in seiner Umgebung. Zur Umgebung gehören alle Nutzergruppen des Systems und Nachbarsysteme. Die Grafik kann auch informell gehalten sein. Überlegen Sie sich dann geeignete Symbole. Die Grafik kann beispielsweise mit Visio erstellt werden. Wenn nötig, erläutern Sie diese Grafik.
+
+[[context_diagram]]
+image::./models/analysis/Kontext-Diagramm.jpg[context diagram, 80%, 80%, pdfwidth=100%, title= "Kontextdiagramm des Klettervereins in UML", align=center]
 
 === Top-Level-Architektur
 Dokumentieren Sie ihre Top-Level-Architektur mit Hilfe eines Komponentendiagramm.
@@ -88,6 +130,9 @@ Weitere relevante Spalten können bei Bedarf ergänzt werden.
 
 === Überblick Anwendungsfalldiagramm
 Anwendungsfall-Diagramm, das alle Anwendungsfälle und alle Akteure darstellt
+
+[[context_diagram]]
+image::./models/analysis/Use-Case-Diagramm.jpg[context diagram, 80%, 80%, pdfwidth=100%, title= "Anwendungsfalldiagramm des Klettervereins in UML", align=center]
 
 === Anwendungsfallbeschreibungen
 Dieser Unterabschnitt beschreibt die Anwendungsfälle. In dieser Beschreibung müssen noch nicht alle Sonderfälle und Varianten berücksichtigt werden. Schwerpunkt ist es, die wichtigsten Anwendungsfälle des Systems zu finden. Wichtig sind solche Anwendungsfälle, die für den Auftraggeber, den Nutzer den größten Nutzen bringen.
@@ -117,6 +162,8 @@ Es sollen unterschiedliche Rollen mit individuellen Berechtigungen existieren
 Anforderungen die das Programm leisten können soll, aber für den korrekten Betrieb entbehrlich sind.
 * nach 10 Jahren inaktives Mitglied löschen
 * Stornierung einer Bestellung
+* E-Mail Benachtichtigungen
+* persönliche Übersicht über Gruppen, in denen Mitglied aktiv ist
 
 == Nicht-Funktionale Anforderungen
 
@@ -151,6 +198,9 @@ Für jeden Dialog:
 
 === Überblick: Klassendiagramm
 UML-Analyseklassendiagramm
+
+[[context_diagram]]
+image::./models/analysis/Analyseiagramm.jpg[context diagram, 80%, 80%, pdfwidth=100%, title= "Klassendiagramm des Klettervereins in UML", align=center]
 
 === Klassen und Enumerationen
 Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Klassen/Enumerationen dar. Jede Klasse und Enumeration wird in Form eines Glossars textuell beschrieben. Zusätzlich werden eventuellen Konsistenz- und Formatierungsregeln aufgeführt.
