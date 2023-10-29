@@ -1,0 +1,56 @@
+= Protokoll Gruppe 11
+
+Treffen am 18.10.2023
+
+Ort:      SLUB 0.66 +
+Beginn:   11:10 Uhr +
+Ende:     12:40 Uhr
+
+__Schriftführer: Noah Göpel__
+
+*Nächstes Treffen:* +
+25.10.2023, 11:10 Uhr, SLUB 0.46
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Wagner, Arndt-Christian (Kunde und Betreuer)
+- Wickramasinghe, Benasha Tharanga
+- Stehniy, Stanislav
+- Göpel, Noah
+- Viehweger, Lukas
+- Kochs, Florentin
+- Kraikruan, Orawee
+- Vorderbrügge, Jona
+
+== Bemerkungen
+* Verteilung Aufgaben für Videoshop
+* Stehniy, Stanislav wurde als Scrum-Master bestätigt
+
+== Retrospektive des letzten Sprints
+*Issue referenziert die Issue ID von GitHub*
+// Wie ist der Status der im letzten Sprint erstellten Issues/veteilten Aufgaben?
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Aufgabe |Status |Bemerkung
+|…     |…       |…      |…
+|===
+
+
+== Aktueller Stand
+Jeder hat sich in das Guestbook eingearbeitet und die Eingabe einer E-Mail-Adresse implementiert.
+Die Eingewöhnung war sehr zeitintensiv.
+
+== Planung des nächsten Sprints
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Titel |Beschreibung |Verantwortlicher |Status
+|#2   |Analysediagramm    |Erstellung eines Klassendiagramms          |Göpel, Noah | Offen
+|#3   |Use-Case-Diagramm  |Erstellung eines Anwendungsfall-Diagramms  |Göpel, Noah | Offen
+|#7   |Sequenzdiagramm    |jeder soll ein Sequenzdiagramm erstellen   |alle        | Offen
+|===
