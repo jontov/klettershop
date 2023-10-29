@@ -102,10 +102,14 @@ a|
 Das Kontextdiagramm zeigt das geplante Software-System in seiner Umgebung. Zur Umgebung gehören alle Nutzergruppen des Systems und Nachbarsysteme. Die Grafik kann auch informell gehalten sein. Überlegen Sie sich dann geeignete Symbole. Die Grafik kann beispielsweise mit Visio erstellt werden. Wenn nötig, erläutern Sie diese Grafik.
 
 [[context_diagram]]
-image::./models/analysis/Kontext-Diagramm.jpg[context diagram, 80%, 80%, pdfwidth=100%, title= "Kontextdiagramm des Klettervereins in UML", align=center]
+image::./models/analysis/Kontext-Diagramm.svg[context diagram, 100%, 100%, pdfwidth=100%, title= "Kontextdiagramm des Klettervereins in UML", align=center]
 
 === Top-Level-Architektur
 Dokumentieren Sie ihre Top-Level-Architektur mit Hilfe eines Komponentendiagramm.
+
+[[context_diagram]]
+image::./models/analysis/Top-Level-Architektur.svg[context diagram, 100%, 100%, pdfwidth=100%, title= "Top-Level-Architektur des Klettervereins in UML", align=center]
+
 
 == Anwendungsfälle
 
@@ -121,9 +125,9 @@ Weitere relevante Spalten können bei Bedarf ergänzt werden.
 |Name |Beschreibung
 |Besucher  |kann die Startseite und News ansehen, sich einlogen und registrieren
 |Mitglieder   |können den Shop benutzen und ihr Profil ansehen
-|Ehrenamt |sind Mitglieder, können Verleih nutzen
-|Trainer |sind Ehrenämter, können ihre Gruppen verwalten, Gruppenstunden abrechnen
-|Mitarbeiter  |sind Mitglieder, jeder hat eine bestimmte Rolle, um ein Teil des Systems zu verwalten
+|Ehrenamt |ist Mitglied, können Verleih nutzen
+|Trainer |ist Ehrenamt, können ihre Gruppen verwalten, Gruppenstunden abrechnen
+|Mitarbeiter  |ist Mitglied, jeder hat eine bestimmte Rolle, um ein Teil des Systems zu verwalten
 |Geschäftsführer |ist Mitarbeiter, kann alle Bereiche nutzen, alle Rollen außer Admin vergeben
 |Admin |ist Mitarbeiter, kann alle Bereiche nutzen, alle Rollen vergeben.
 |===
@@ -132,7 +136,7 @@ Weitere relevante Spalten können bei Bedarf ergänzt werden.
 Anwendungsfall-Diagramm, das alle Anwendungsfälle und alle Akteure darstellt
 
 [[context_diagram]]
-image::./models/analysis/Use-Case-Diagramm.jpg[context diagram, 80%, 80%, pdfwidth=100%, title= "Anwendungsfalldiagramm des Klettervereins in UML", align=center]
+image::./models/analysis/Use-Case-Diagramm.svg[context diagram, 100%, 100%, pdfwidth=100%, title= "Anwendungsfalldiagramm des Klettervereins in UML", align=center]
 
 === Anwendungsfallbeschreibungen
 Dieser Unterabschnitt beschreibt die Anwendungsfälle. In dieser Beschreibung müssen noch nicht alle Sonderfälle und Varianten berücksichtigt werden. Schwerpunkt ist es, die wichtigsten Anwendungsfälle des Systems zu finden. Wichtig sind solche Anwendungsfälle, die für den Auftraggeber, den Nutzer den größten Nutzen bringen.
@@ -200,7 +204,7 @@ Für jeden Dialog:
 UML-Analyseklassendiagramm
 
 [[context_diagram]]
-image::./models/analysis/Analyseiagramm.jpg[context diagram, 80%, 80%, pdfwidth=100%, title= "Klassendiagramm des Klettervereins in UML", align=center]
+image::./models/analysis/Analysediagramm.svg[context diagram, 100%, 100%, pdfwidth=100%, title= "Klassendiagramm des Klettervereins in UML", align=center]
 
 === Klassen und Enumerationen
 Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Klassen/Enumerationen dar. Jede Klasse und Enumeration wird in Form eines Glossars textuell beschrieben. Zusätzlich werden eventuellen Konsistenz- und Formatierungsregeln aufgeführt.
