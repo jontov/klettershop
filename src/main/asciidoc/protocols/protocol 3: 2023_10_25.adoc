@@ -1,0 +1,58 @@
+= Protokoll Gruppe 11
+
+Treffen am 25.10.2023
+
+Ort:      SLUB 0.46 +
+Beginn:   11:10 Uhr +
+Ende:     12:40 Uhr
+
+__Schriftführer: Noah Göpel__
+
+*Nächstes Treffen:* +
+25.10.2023, 11:10 Uhr, SLUB 0.46
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Wagner, Arndt-Christian (Kunde und Betreuer)
+- Wickramasinghe, Benasha Tharanga
+- Stehniy, Stanislav
+- Göpel, Noah
+- Viehweger, Lukas
+- Kochs, Florentin
+- Kraikruan, Orawee
+- Vorderbrügge, Jona
+
+== Bemerkungen
+* keine besonderen Vorkommnisse
+
+== Retrospektive des letzten Sprints
+*Issue referenziert die Issue ID von GitHub*
+// Wie ist der Status der im letzten Sprint erstellten Issues/veteilten Aufgaben?
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Aufgabe |Status |Bemerkung
+|#2    |Analysediagramm      | bearbeitet      |IBAN des Kunden fehlt, Enumeration anstatt Vererbung bei Status von Mitglied
+|#3    |Use-Case-Diagramm    | bearbeitet      |Use-Cases für Lagerverwaltung und Posting von News fehlt
+|#7    |Sequenzdiagramm     | fertig      |jeder hat sein Sequenzdiagramm auf GitHub hochgeladen
+|===
+
+
+== Aktueller Stand
+Jeder hat seine Erweiterung des Videoshops hochgeladen und erste Entwürfe zum Pflichtenheft, zum Anwendungsfall-Diagramm und zum Analysediagramm wurden erzeugt.
+
+== Planung des nächsten Sprints
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Titel |Beschreibung |Verantwortlicher |Status
+|#1   |Pflichtenheft    |Abgabe des Pflichtenhefts für den Meilenstein         |Kochs, Florentin | bearbeitet
+|#2   |Analysediagramm    |Änderungen einarbeiten  |Göpel, Noah | bearbeitet
+|#3   |Use-Case-Diagramm  |Änderungen einarbeiten  |Göpel, Noah | bearbeitet
+|#15   |Anwendungsprototyp| Prototyp erstellen     |...         | offen
+|#16   |Entwickler-Dokumentation| Dokumentation schreiben  |...   | offen
+|===
