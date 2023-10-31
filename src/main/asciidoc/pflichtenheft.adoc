@@ -7,7 +7,9 @@
 |===
 |Version | Status      | Bearbeitungsdatum   | Autoren(en) |  Vermerk
 |0.1     | In Arbeit   | 24.10.2023          | Florentin Kochs       | Initiale Version
-|1.0     | In Arbeit   | 29.10.2023          | Florentin, Lukas, Orawee, Noah  | geänderte Version
+|1.0     | In Arbeit   | 29.10.2023          | Florentin, Lukas, Orawee, Noah  | 
+geänderte Version
+| 1.1   | In Arbeit    | 31.10.2023          |Noah Göpel            | konsolidierte Version
 |===
 
 == Inhaltsverzeichnis
@@ -139,10 +141,28 @@ Anwendungsfall-Diagramm, das alle Anwendungsfälle und alle Akteure darstellt
 image::./models/analysis/Use-Case-Diagramm.svg[context diagram, 100%, 100%, pdfwidth=100%, title= "Anwendungsfalldiagramm des Klettervereins in UML", align=center]
 
 === Anwendungsfallbeschreibungen
-Dieser Unterabschnitt beschreibt die Anwendungsfälle. In dieser Beschreibung müssen noch nicht alle Sonderfälle und Varianten berücksichtigt werden. Schwerpunkt ist es, die wichtigsten Anwendungsfälle des Systems zu finden. Wichtig sind solche Anwendungsfälle, die für den Auftraggeber, den Nutzer den größten Nutzen bringen.
-Für komplexere Anwendungsfälle ein UML-Sequenzdiagramm ergänzen.
-Einfache Anwendungsfälle mit einem Absatz beschreiben.
-Die typischen Anwendungsfälle (Anlegen, Ändern, Löschen) können zu einem einzigen zusammengefasst werden.
+Beim Registrieren muss das Mitglied seine Daten eingeben. Nach der Registrierung bekommt das neue Mitglied seine DAV-Nummer und ein Start-Passwort angezeigt, die Anmeldung ist aber noch nicht möglich, da zuerst der "Member manager" die Daten prüfen und das neue Mitglied bestätigen muss. Nach der Bestätigung kann sich das Mitglied anmelden und nach der ersten Anmeldung das Passwort ändern.
+
+Beim Kauf von Merchandise etc. können Mitglieder den Shop ansehen, Items ihrem Warenkorb hinzufügen oder auch löschen und zum Schluss bezahlen.
+
+Bei dem Verleih von Kletterausrüstung müssen sich Ehrenämter zuerst anmelden, den Verleih öffnen und können dann die Ausrüstung ausleihen.
+Der Status der Ausrüstung ist nun auf "vorgemerkt". Das Ehrenamt kann anschließend mit seiner DAV-Nummer in den Kletterverein gehen und die Ausrüstung ausgehändigt bekommen, worauf der "Rental manager" den Status auf "ausgeliehen" setzt. Falls das Ehrenamt nach einer entsprechenden Zeit die Ausrüstung nicht ausgeliehen hat, kann der Status vom "Rental manager" wieder auf "verfügbar" gesetzt werden.
+Am Ende der Ausleihzeit gibt das Ehrenamt die Ausrüstung wieder ab und der "Rental manager" setzt den Artikel wieder auf verfügbar.
+
+Für die Verwaltung von Übungsgruppen muss die Gruppe zuerst durch den "Group manager" erstellt und ein Trainer hinzugefügt werden.
+Anschließend kann der Trainer der Übungsgruppe Mitglieder zuweisen oder auch vorhandene Mitglieder auf "inaktiv" setzen.
+Nun wird vom Trainer ein Termin, Ort und Dauer festgelegt.
+
+Für die Zeitverwaltung der Übungsstunden kann der Trainer nach der Übungsstunde diese im System eintragen und anwesend gewesene Mitglieder eintragen.
+Am Ende eines Halbjahres wird ein automatischer Prozess initialisiert, bei dem die Ehrenämter entsprechend ihrer geleisteten Arbeit entschädigt werden.
+
+Falls der "Post manager" einen neuen Post erstellen möchte, muss er auf die News-Seite navigieren und anschließend auf "Neu" klicken.
+In dem folgenden Formular gibt er Text und Datum ein und eventuell fügt er ein Bild hinzu. Wenn er auf "Absenden" drückt, wird das Formular an das System übergeben und ein Post im Post-Repository erstellt. Der "Post-Manager" wird auf die News-Seite weitergeleitet, wo nun die Posts mit absteigendem Datum angezeigt werden. Falls der neue Post das neueste Datum besitzt, wird er also ganz oben angezeigt.
+
+Bei der Lagerverwaltung kann der "Storage manager" das Lager ansehen und auch Produkt aus den Verkauf- und Verleih-Katalogen löschen.
+Falls er ein neues Produkt einem der beiden Katalogen zuweisen möchte, drückt er auf "Neues Produkt erfassen" und wählt anschießend aus, ob es sich um ein Verleih- oder Verkauf-Item handelt. Anschließend kann er die entsprechenden Informationen zum Produkt, wie Preis, Beschreibung, verfügbare Menge eintragen und das Formular abschicken. Es wird anschließend ein neuer Eintrag im Katalog hinzugefügt.
+Falls der "Storage manager" ein Produkt aus dem Verkauf nachbestellen möchte, muss er nur der entsprechende Produkt im Lager auswählen und kann dann die gewünschte Menge nachbestellen.
+
 
 == Funktionale Anforderungen
 
@@ -212,8 +232,34 @@ Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Kl
 // See http://asciidoctor.org/docs/user-manual/#tables
 [options="header"]
 |===
-|Klasse/Enumeration |Beschreibung |
-|…                  |…            |
+|Klasse/Enumeration |Beschreibung
+|Member      |Speicherung der Informationen eines Mitgliedes
+|Member status | speichert, ob Member bestätigt/unbestätigt 
+|Volunteer | Rolle eines Mitgliedes, kann auf den Verleih zugreifen und Gruppen trainieren
+|Employee | Rolle eines Mitgliedes, Angestellter, von denen jeder einzelne eine besondere Aufgabe hat, wie "Member manager", "Post manager", etc. 
+| Post manager | kann neue Posts verfassen, alte löschen oder bearbeiten 
+|Member manager| kann Mitglieder bestätigen, löschen und die Rollen "Volunteer"/"Employee" zuweisen 
+|Storage manager | kann das Lager verwalten, e.g. Produkte hinzufügen, nachbestellen
+|Group manager | kann Gruppen eröffnen/schließen 
+|Geschäftsführung | kann Mitgliedern die Rollen der "Employee" und "... manager" zuweisen und auf alle Bereiche zugreifen 
+|Member repository | speichert alle Member 
+|Order | umfasst eine Bestellung, besteht aus mehreren Order positions
+|Order position| eine Bestellposition, umfasst nur ein Produkt und die Anzahl 
+|Product | kann gekauft werden
+|Catalog | umfasst alle Produkte, die gekauft werden können 
+|Group | eine Übungsgruppe, speichert u.a. Trainer und trainierende Mitglieder 
+|Information | speichert Group status
+|Group status | speichert, ob ein Mitglied in der Gruppe aktiv/inaktiv ist 
+|Lesson | Übungsstunde einer Gruppe, eine Gruppe kann z.B. 52 Übungsstunden pro Jahr besitzen, falls wöchentlich trainiert wird 
+|Group repository | speichert alle Gruppen 
+|Time recording | speichert alle Übungsstunden, um halbjährlich die Ehrenämter entsprechend ihrer Arbeit zu entschädigen 
+| Item | kann verliehen werden 
+|Rental history | speichert alle Verleihvorgänge, die zu einem Item gehören 
+|Loan | ein Verleihvorgang, speichert Start und Ende des Verleihs, sowie das Ehrenamt, welches das Item ausleiht 
+|Rental catalog | speichert alle Items, die verliehen werden können 
+|Item status | speichert den Zustand eines einzelnen Items 
+|Post | speichert Informationen zu einem Post
+|Post repository | speichert alle Posts
 |===
 
 == Akzeptanztestfälle
