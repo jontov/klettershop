@@ -335,13 +335,13 @@ Das System kann in der Lage sein, eine Bestellung zu stornieren
 
 |[[K0003]]<<K0003>>
 |v0.1
-|Stornierung
+|E-Mail Benarchrichtigung
 a|
 Das System kann in der Lage sein, Mitglieder des Vereins per E-Mail zu benarichtigen
 
 |[[K0004]]<<K0004>>
 |v0.1
-|Stornierung
+|Gruppen anzeigen
 a|
 Das System kann in der Lage sein, eine persönliche Übersicht über Gruppen anzuzeigen, in denen Mitglied aktiv ist, 
 
