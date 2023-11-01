@@ -1,6 +1,8 @@
 = Pflichtenheft
 :project_name: Kletterverein
-== __{project_name}__
+:toc:
+
+== Beiträge
 
 [options="header"]
 [cols="1, 1, 1, 1, 4"]
@@ -12,8 +14,6 @@ geänderte Version
 | 1.1   | In Arbeit    | 31.10.2023          |Noah Göpel            | konsolidierte Version
 |===
 
-== Inhaltsverzeichnis
-Dieses Dokument benötigt ein Inhaltsverzeichnis. Es existieren mehrere Einbindungsmöglichkeiten.
 
 == Zusammenfassung
 Eine kurze Beschreibung des Dokuments. Wenige Absätze.
@@ -54,6 +54,7 @@ Zusätzlich kurze Einleitung für fachfremde Personen
 Das System soll eine Website für einen Kletterverein mit einem Shop, einem Verleih, einem Mitgliedermanagementsystem, einem Kursverwaltungs- und Ehrenamtsentlohnungssystem, und einer Seite für Aktuelles und Historisches sein. 
 Die hauptsächlichen Nutzer sind Personen aller Altersgruppen ohne besondere technische Vorkenntnisse. 
 Das System soll ohne große technische Wartung funktionieren, damit die Mitarbeiter des Klettervereins sich anderen Aufgaben widmen können und die Kosten möglichst gering bleiben.
+
 
 == Interessensgruppen (Stakeholders)
 Welche realen und juristischen Personen(-gruppen) haben Einfluss auf die Anforderungen im Projekt?
@@ -97,9 +98,7 @@ a|
 - Betreuung der swt-Gruppe
 |===  
 
-
 == Systemgrenze und Top-Level-Architektur
-
 === Kontextdiagramm
 Das Kontextdiagramm zeigt das geplante Software-System in seiner Umgebung. Zur Umgebung gehören alle Nutzergruppen des Systems und Nachbarsysteme. Die Grafik kann auch informell gehalten sein. Überlegen Sie sich dann geeignete Symbole. Die Grafik kann beispielsweise mit Visio erstellt werden. Wenn nötig, erläutern Sie diese Grafik.
 
@@ -113,8 +112,25 @@ Dokumentieren Sie ihre Top-Level-Architektur mit Hilfe eines Komponentendiagramm
 image::./models/analysis/Top-Level-Architektur.svg[context diagram, 100%, 100%, pdfwidth=100%, title= "Top-Level-Architektur des Klettervereins in UML", align=center]
 
 
-== Anwendungsfälle
+== Akteure
+Akteure sind die Benutzer des Software-Systems oder Nachbarsysteme, welche darauf zugreifen. Dokumentieren Sie die Akteure in einer Tabelle. Diese Tabelle gibt einen Überblick über die Akteure und beschreibt sie kurz. Die Tabelle hat also mindestens zwei Spalten (Akteur Name und Kommentar).
+Weitere relevante Spalten können bei Bedarf ergänzt werden.
 
+// See http://asciidoctor.org/docs/user-manual/#tables
+[options="header"]
+[cols="1,4"]
+|===
+|Name |Beschreibung
+|Besucher  |kann die Startseite und News ansehen, sich einlogen und registrieren
+|Mitglieder   |können den Shop benutzen und ihr Profil ansehen
+|Ehrenamt |ist Mitglied, können Verleih nutzen
+|Trainer |ist Ehrenamt, können ihre Gruppen verwalten, Gruppenstunden abrechnen
+|Mitarbeiter  |ist Mitglied, jeder hat eine bestimmte Rolle, um ein Teil des Systems zu verwalten
+|Geschäftsführer |ist Mitarbeiter, kann alle Bereiche nutzen, alle Rollen außer Admin vergeben
+|Admin |ist Mitarbeiter, kann alle Bereiche nutzen, alle Rollen vergeben.
+|===
+
+== Anwendungsfälle
 === Akteure
 
 Akteure sind die Benutzer des Software-Systems oder Nachbarsysteme, welche darauf zugreifen. Dokumentieren Sie die Akteure in einer Tabelle. Diese Tabelle gibt einen Überblick über die Akteure und beschreibt sie kurz. Die Tabelle hat also mindestens zwei Spalten (Akteur Name und Kommentar).
@@ -163,9 +179,7 @@ Bei der Lagerverwaltung kann der "Storage manager" das Lager ansehen und auch Pr
 Falls er ein neues Produkt einem der beiden Katalogen zuweisen möchte, drückt er auf "Neues Produkt erfassen" und wählt anschießend aus, ob es sich um ein Verleih- oder Verkauf-Item handelt. Anschließend kann er die entsprechenden Informationen zum Produkt, wie Preis, Beschreibung, verfügbare Menge eintragen und das Formular abschicken. Es wird anschließend ein neuer Eintrag im Katalog hinzugefügt.
 Falls der "Storage manager" ein Produkt aus dem Verkauf nachbestellen möchte, muss er nur der entsprechende Produkt im Lager auswählen und kann dann die gewünschte Menge nachbestellen.
 
-
 == Funktionale Anforderungen
-
 === Muss-Kriterien
 Was das zu erstellende Programm auf alle Fälle leisten muss.
 
@@ -189,8 +203,9 @@ Anforderungen die das Programm leisten können soll, aber für den korrekten Bet
 * E-Mail Benachtichtigungen
 * persönliche Übersicht über Gruppen, in denen Mitglied aktiv ist
 
-== Nicht-Funktionale Anforderungen
 
+
+== Nicht-Funktionale Anforderungen
 === Qualitätsziele
 
 Dokumentieren Sie in einer Tabelle die Qualitätsziele, welche das System erreichen soll, sowie deren Priorität.
@@ -219,7 +234,6 @@ Für jeden Dialog:
 4. Evtl. Maskendetails, spezielle Widgets
 
 == Datenmodell
-
 === Überblick: Klassendiagramm
 UML-Analyseklassendiagramm
 
@@ -273,3 +287,5 @@ Beispiel: Was bedeutet "Kunde"? Ein Nutzer des Systems? Der Kunde des Projektes 
 
 == Offene Punkte
 Offene Punkte werden entweder direkt in der Spezifikation notiert. Wenn das Pflichtenheft zum finalen Review vorgelegt wird, sollte es keine offenen Punkte mehr geben.
+
+
