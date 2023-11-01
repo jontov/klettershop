@@ -159,21 +159,40 @@ image::./models/analysis/Use-Case-Diagramm.svg[context diagram, 100%, 100%, pdfw
 === Anwendungsfallbeschreibungen
 Beim Registrieren muss das Mitglied seine Daten eingeben. Nach der Registrierung bekommt das neue Mitglied seine DAV-Nummer und ein Start-Passwort angezeigt, die Anmeldung ist aber noch nicht möglich, da zuerst der "Member manager" die Daten prüfen und das neue Mitglied bestätigen muss. Nach der Bestätigung kann sich das Mitglied anmelden und nach der ersten Anmeldung das Passwort ändern.
 
+[[context_diagram]]
+image::./models/analysis/sequenzdiagramme/Authorization Flow.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zur Registrierung", align=center]
+
+[[context_diagram]]
+image::./models/analysis/sequenzdiagramme/member_management.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zur Verwaltung von Mitglieder", align=center]
+
 Beim Kauf von Merchandise etc. können Mitglieder den Shop ansehen, Items ihrem Warenkorb hinzufügen oder auch löschen und zum Schluss bezahlen.
+
+
+[[context_diagram]]
+image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zur Nutzung des Shops", align=center]
 
 Bei dem Verleih von Kletterausrüstung müssen sich Ehrenämter zuerst anmelden, den Verleih öffnen und können dann die Ausrüstung ausleihen.
 Der Status der Ausrüstung ist nun auf "vorgemerkt". Das Ehrenamt kann anschließend mit seiner DAV-Nummer in den Kletterverein gehen und die Ausrüstung ausgehändigt bekommen, worauf der "Rental manager" den Status auf "ausgeliehen" setzt. Falls das Ehrenamt nach einer entsprechenden Zeit die Ausrüstung nicht ausgeliehen hat, kann der Status vom "Rental manager" wieder auf "verfügbar" gesetzt werden.
 Am Ende der Ausleihzeit gibt das Ehrenamt die Ausrüstung wieder ab und der "Rental manager" setzt den Artikel wieder auf verfügbar.
 
+[[context_diagram]]
+image::./models/analysis/sequenzdiagramme/Verleih.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zum Ausleihen von Ausrüstung", align=center]
+
 Für die Verwaltung von Übungsgruppen muss die Gruppe zuerst durch den "Group manager" erstellt und ein Trainer hinzugefügt werden.
 Anschließend kann der Trainer der Übungsgruppe Mitglieder zuweisen oder auch vorhandene Mitglieder auf "inaktiv" setzen.
 Nun wird vom Trainer ein Termin, Ort und Dauer festgelegt.
+
+[[context_diagram]]
+image::./models/analysis/sequenzdiagramme/Übungsgruppenverwaltung.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zur Übungsgruppenverwaltung", align=center]
 
 Für die Zeitverwaltung der Übungsstunden kann der Trainer nach der Übungsstunde diese im System eintragen und anwesend gewesene Mitglieder eintragen.
 Am Ende eines Halbjahres wird ein automatischer Prozess initialisiert, bei dem die Ehrenämter entsprechend ihrer geleisteten Arbeit entschädigt werden.
 
 Falls der "Post manager" einen neuen Post erstellen möchte, muss er auf die News-Seite navigieren und anschließend auf "Neu" klicken.
 In dem folgenden Formular gibt er Text und Datum ein und eventuell fügt er ein Bild hinzu. Wenn er auf "Absenden" drückt, wird das Formular an das System übergeben und ein Post im Post-Repository erstellt. Der "Post-Manager" wird auf die News-Seite weitergeleitet, wo nun die Posts mit absteigendem Datum angezeigt werden. Falls der neue Post das neueste Datum besitzt, wird er also ganz oben angezeigt.
+
+[[context_diagram]]
+image::./models/analysis/sequenzdiagramme/Sequenz_new_post.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zum Erstellen eines Posts", align=center]
 
 Bei der Lagerverwaltung kann der "Storage manager" das Lager ansehen und auch Produkt aus den Verkauf- und Verleih-Katalogen löschen.
 Falls er ein neues Produkt einem der beiden Katalogen zuweisen möchte, drückt er auf "Neues Produkt erfassen" und wählt anschießend aus, ob es sich um ein Verleih- oder Verkauf-Item handelt. Anschließend kann er die entsprechenden Informationen zum Produkt, wie Preis, Beschreibung, verfügbare Menge eintragen und das Formular abschicken. Es wird anschließend ein neuer Eintrag im Katalog hinzugefügt.
