@@ -169,7 +169,7 @@ Beim Kauf von Merchandise etc. können Mitglieder den Shop ansehen, Items ihrem 
 
 
 [[context_diagram]]
-image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zur Nutzung des Shops", align=center]
+image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zur Nutzung des Shops", align=center] +
 
 Bei dem Verleih von Kletterausrüstung müssen sich Ehrenämter zuerst anmelden, den Verleih öffnen und können dann die Ausrüstung ausleihen.
 Der Status der Ausrüstung ist nun auf "vorgemerkt". Das Ehrenamt kann anschließend mit seiner DAV-Nummer in den Kletterverein gehen und die Ausrüstung ausgehändigt bekommen, worauf der "Rental manager" den Status auf "ausgeliehen" setzt. Falls das Ehrenamt nach einer entsprechenden Zeit die Ausrüstung nicht ausgeliehen hat, kann der Status vom "Rental manager" wieder auf "verfügbar" gesetzt werden.
