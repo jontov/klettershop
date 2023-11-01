@@ -153,6 +153,34 @@ Weitere relevante Spalten können bei Bedarf ergänzt werden.
 === Überblick Anwendungsfalldiagramm
 Anwendungsfall-Diagramm, das alle Anwendungsfälle und alle Akteure darstellt
 
+[cols="1h,3"]
+[[UC0101]]
+|===
+|ID                         |**<<UC101>>**
+|Name                       |Sartseite ansehen
+|Beschreibung               |Ein Gast muss in der Lage sein, sich die Startseite mit den Neuigkeiten über den Kletterverein ansehen zu können
+|Akteure                    |Gast
+|Auslöser                   |  
+|Vorbedingung(en)          a|-
+|Wesentliche Schritt       a|-
+|Erweiterungen              |-
+|Funktionale Anforderungen    | <<F0100>>
+|===
+
+[cols="1h,3"]
+[[UC0102]]
+|===
+|ID                         |**<<UC102>>**
+|Name                       |Registrierung
+|Beschreibung               |Ein Gast muss in der Lage sein, sich registrieren zu können
+|Akteure                    |Gast
+|Auslöser                   |  
+|Vorbedingung(en)          a|-
+|Wesentliche Schritt       a|-
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
 [[context_diagram]]
 image::./models/analysis/Use-Case-Diagramm.svg[context diagram, 100%, 100%, pdfwidth=100%, title= "Anwendungsfalldiagramm des Klettervereins in UML", align=center]
 
