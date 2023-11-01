@@ -141,7 +141,7 @@ Weitere relevante Spalten können bei Bedarf ergänzt werden.
 [cols="1,4"]
 |===
 |Name |Beschreibung
-|Besucher  |kann die Startseite und News ansehen, sich einlogen und registrieren
+|Besucher  |kann die Startseite und News ansehen, sich einloggen und registrieren
 |Mitglieder   |können den Shop benutzen und ihr Profil ansehen
 |Ehrenamt |ist Mitglied, können Verleih nutzen
 |Trainer |ist Ehrenamt, können ihre Gruppen verwalten, Gruppenstunden abrechnen
