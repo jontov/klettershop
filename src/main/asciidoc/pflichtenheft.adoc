@@ -184,9 +184,10 @@ Falls der "Storage manager" ein Produkt aus dem Verkauf nachbestellen möchte, m
 Was das zu erstellende Programm auf alle Fälle leisten muss.
 
 Website soll lokal abrufbar sein und folgende Teile besitzen:
+
   * Startseite
-  * online-Shop
-  * online-Verleih
+  * Online-Shop
+  * Online-Verleih
   * Seite zu Neuigkeiten und Historie des Vereins
   * Gruppenverwaltungssystem
   * Mitgliederverwaltung
