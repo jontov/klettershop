@@ -199,6 +199,7 @@ Es sollen unterschiedliche Rollen mit individuellen Berechtigungen existieren
 
 === Kann-Kriterien
 Anforderungen die das Programm leisten können soll, aber für den korrekten Betrieb entbehrlich sind.
+
 * nach 10 Jahren inaktives Mitglied löschen
 * Stornierung einer Bestellung
 * E-Mail Benachtichtigungen
