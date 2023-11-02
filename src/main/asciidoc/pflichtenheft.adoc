@@ -175,16 +175,16 @@ image::./models/analysis/Use-Case-Diagramm.svg[use case diagram, 100%, 100%, pdf
 |===
 |ID                         |**<<UC103>>**
 |Name                       |Login
-|Beschreibung               |Ein Nutzer muss in der Lage sein, sich einzuloggen
-|Akteure                    |Nicht eingeloggter Nutzer
+|Beschreibung               |Ein Gast muss in der Lage sein, sich einzuloggen
+|Akteure                    |Nicht eingeloggter Gast
 |Auslöser                   |Drücken des "Login"-Buttons
 |Vorbedingung(en)          a|Nutzer ist noch nicht eingeloggt
 |Wesentliche Schritte       a|
-1. Nutzer drückt einloggen
-2. Nutzer wird zu Login-Seite weitergeleitet und gibt DAV-ID und Passwort ein
+1. Gast drückt einloggen
+2. Gast wird zu Login-Seite weitergeleitet und gibt DAV-ID und Passwort ein
 3. Überprüfung der angegebenen Daten
 . Überprüfung schlägt fehl: Fehlermeldung ob E-Mail oder Passwort falsch
-. Überprüfung erfolgreich: Nutzer ist eingeloggt und wird auf Startseite geleitet
+. Überprüfung erfolgreich: Gast wird eingeloggt und auf die Startseite geleitet
 
 
 |Erweiterungen              |-
