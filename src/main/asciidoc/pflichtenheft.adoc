@@ -318,13 +318,13 @@ image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 
 |===
 |ID                         |**<<UC301>>**
 |Name                       |Shop ansehen
-|Beschreibung               |Ein Nutzer muss in der lage sein, den Shop an zu sehen
+|Beschreibung               |Ein Mitglied muss in der lage sein, den Shop an zu sehen
 |Akteure                    |Mitglieder
 |Auslöser                   |Drücken des "Shop" Buttons
-|Vorbedingung(en)          a|Nutzer ist eingeloggt
-|Wesentliche Schritt       a| 1. Nutzer drückt "Shop"
-2. Nutzer wird zu shop Seite weitergeleitet.
-3. Nutzer kann die Shop Seite durchsuchen und Artikel ansehen
+|Vorbedingung(en)          a|Mitglied ist eingeloggt
+|Wesentliche Schritt       a| 1. Mitglied drückt "Shop"
+2. Mitglied wird zu shop Seite weitergeleitet.
+3. Mitglied kann die Shop Seite durchsuchen und die Artikel-Webseite anzeigen, indem er auf die Artikel klickt
 
 |Erweiterungen              |-
 |Funktionale Anforderungen    | ???
@@ -335,13 +335,15 @@ image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 
 |===
 |ID                         |**<<UC302>>**
 |Name                       |Artikel zu Warenkorb hinzufügen
-|Beschreibung               |
-|Akteure                    |
-|Auslöser                   |
-|Vorbedingung(en)          a|
-|Wesentliche Schritt       a|
+|Beschreibung               |Ein Mitglied muss in der Lage sein, Artikel in den Warenkorb hinzufügen
+|Akteure                    |Mitglieder
+
+|Auslöser                   |Drücken des "Zum Warenkorb hinzufügen" Buttons
+|Vorbedingung(en)          a|Mitglied befindet sich auf der Artikelseite
+|Wesentliche Schritt       a|1. Mitglied drückt "Zum Warenkorb hinzufügen"
+2. Bestätigung "Artikel wurde zum Warenkorb hinzugefügt"
 |Erweiterungen              |-
-|Funktionale Anforderungen    | 
+|Funktionale Anforderungen    | ??
 |===
 
 [cols="1h,3"]
