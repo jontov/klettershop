@@ -879,3 +879,5 @@ Offene Punkte werden entweder direkt in der Spezifikation notiert. Wenn das Pfli
 - können Ausleihen abgelehnt werden?
 - soll man die Menge im Warenkorb verändern können?
 - können die Mitglieder im Nachhinein ihre Daten und das Passwort ändern?
+- wird die IBAN bei Registrierung abgefragt, oder soll bei jedem Einkauf ein Eingabefeld für die IBAN erscheinen?
+- gibt es Kosten für das Ehrenamt, wenn er die Ausrüstung nicht fristgerecht abgibt?
