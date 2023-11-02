@@ -874,16 +874,6 @@ a|
 |Profilseite
 a|
 
-|[[F0600]]<<F0600>>
-|v0.1
-|Registrierung
-a|
-
-|[[F0700]]<<F0700>>
-|v0.1
-|Login
-a|
-
 |===
 
 
