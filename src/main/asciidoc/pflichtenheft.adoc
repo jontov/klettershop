@@ -144,7 +144,7 @@ image::./models/analysis/Use-Case-Diagramm.svg[use case diagram, 100%, 100%, pdf
 |Akteure                    |Gast
 |Auslöser                   |  
 |Vorbedingung(en)          a|-
-|Wesentliche Schritt       a|-
+|Wesentliche Schritte       a|-
 |Erweiterungen              |-
 |Funktionale Anforderungen    | <<F0100>>
 |===
@@ -155,13 +155,19 @@ image::./models/analysis/Use-Case-Diagramm.svg[use case diagram, 100%, 100%, pdf
 |ID                         |**<<UC102>>**
 |Name                       |Registrierung
 |Beschreibung               |Ein Gast muss in der Lage sein, sich registrieren zu können
-|Akteure                    |Gast
-|Auslöser                   | klicken auf "Registrieren"
-|Vorbedingung(en)          a| Nutzer darf nicht eingeloggt sein
-|Wesentliche Schritt       a|   1. Gast drückt auf Registrieren
-2. Eingabe der Daten (Name, Vorname, Adresse)
+|Akteure                    |Nicht registrierter Gast
+|Auslöser                   |Drücken des "Registrieren"-Buttons
+|Vorbedingung(en)          a|Gast ist noch nicht eingeloggt
+|Wesentliche Schritte       a|
+1. Gast drückt registrieren
+2. Gast wird zu Registrierungs-Seite weitergeleitet und gibt persönliche Information ein
+3. Überprüfung der angegebenen Daten, z.B. ob E-Mail schon mit anderem Account verknüpft
+    . Überprüfung schlägt fehl: Fehlermeldung anzeigen
+    . Überprüfung erfolgreich: Account wird zur Freischaltung markiert und entweder freigeschaltet oder abgelehnt
+
+
 |Erweiterungen              |-
-|Funktionale Anforderungen    | 
+|Funktionale Anforderungen    | ???
 |===
 
 [cols="1h,3"]
@@ -169,13 +175,20 @@ image::./models/analysis/Use-Case-Diagramm.svg[use case diagram, 100%, 100%, pdf
 |===
 |ID                         |**<<UC103>>**
 |Name                       |Login
-|Beschreibung               |
-|Akteure                    |
-|Auslöser                   |
-|Vorbedingung(en)          a|
-|Wesentliche Schritt       a|
+|Beschreibung               |Ein Nutzer muss in der Lage sein, sich einzuloggen
+|Akteure                    |Nicht eingeloggter Nutzer
+|Auslöser                   |Drücken des "Login"-Buttons
+|Vorbedingung(en)          a|Nutzer ist noch nicht eingeloggt
+|Wesentliche Schritte       a|
+1. Nutzer drückt einloggen
+2. Nutzer wird zu Login-Seite weitergeleitet und gibt DAV-ID und Passwort ein
+3. Überprüfung der angegebenen Daten
+. Überprüfung schlägt fehl: Fehlermeldung ob E-Mail oder Passwort falsch
+. Überprüfung erfolgreich: Nutzer ist eingeloggt und wird auf Startseite geleitet
+
+
 |Erweiterungen              |-
-|Funktionale Anforderungen    | 
+|Funktionale Anforderungen    | ???
 |===
 
 [[sequenz_diagram_1]]
@@ -186,13 +199,17 @@ image::./models/analysis/sequenzdiagramme/Authorization Flow.jpg[ sequenz diagra
 |===
 |ID                         |**<<UC104>>**
 |Name                       |Logout
-|Beschreibung               |
-|Akteure                    |
-|Auslöser                   |
-|Vorbedingung(en)          a|
-|Wesentliche Schritt       a|
+|Beschreibung               |Ein Nutzer muss in der Lage sein, sich auszuloggen
+|Akteure                    |Eingeloggter Nutzer
+|Auslöser                   |Drücken des "Ausloggen"-Buttons
+|Vorbedingung(en)          a|Nutzer ist eingeloggt
+|Wesentliche Schritte       a|
+1. Nutzer drückt ausloggen
+2. Nutzer wird ausgeloggt
+
+
 |Erweiterungen              |-
-|Funktionale Anforderungen    | 
+|Funktionale Anforderungen    | ???
 |===
 
 [cols="1h,3"]
@@ -200,14 +217,20 @@ image::./models/analysis/sequenzdiagramme/Authorization Flow.jpg[ sequenz diagra
 |===
 |ID                         |**<<UC105>>**
 |Name                       |Post erstellen
-|Beschreibung               |
-|Akteure                    |
-|Auslöser                   |
-|Vorbedingung(en)          a|
-|Wesentliche Schritt       a|
+|Beschreibung               |Der News-Manager muss in der Lage sein Posts zu erstellen
+|Akteure                    |News-Manager
+|Auslöser                   |Drücken des "Post erstellen"-Buttons
+|Vorbedingung(en)          a|Nutzer hat die Rolle News-Manager und befindet sich im Verwaltungsbereich
+|Wesentliche Schritte       a|
+1. News-Manager drückt "Post erstellen"-Buttons
+2. News-Manager kann Titel, Beschreibung und Bilder einfügen
+3. News-Manager drückt "Bestätigen"-Button und der Post wird zu den News hinzugefügt
+
 |Erweiterungen              |-
-|Funktionale Anforderungen    | 
+|Funktionale Anforderungen    | ???
 |===
+
+
 
 [[sequenz_diagram_6]]
 image::./models/analysis/sequenzdiagramme/Sequenz_new_post.jpg[sequenz diagram 6, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zum Erstellen eines Posts", align=center]
@@ -216,14 +239,19 @@ image::./models/analysis/sequenzdiagramme/Sequenz_new_post.jpg[sequenz diagram 6
 [[UC106]]
 |===
 |ID                         |**<<UC106>>**
-|Name                       |Post löschen
-|Beschreibung               |
-|Akteure                    |
-|Auslöser                   |
-|Vorbedingung(en)          a|
-|Wesentliche Schritt       a|
+|Name                       |Post erstellen
+|Beschreibung               |Der News-Manager muss in der Lage sein Posts zu löschen
+|Akteure                    |News-Manager
+|Auslöser                   |Drücken des "Löschen"-Buttons an ausgewähltem Post
+|Vorbedingung(en)          a|Nutzer hat die Rolle News-Manager und befindet sich im Verwaltungsbereich
+|Wesentliche Schritte       a|
+1. News-Manager drückt "Löschen"-Button am Post
+2. News-Manager wird nach Bestätigung gefragt
+ . Bestätigen: Post wird gelöscht
+ . Abbrechen: Löschen wird abgebrochen
+
 |Erweiterungen              |-
-|Funktionale Anforderungen    | 
+|Funktionale Anforderungen    | ???
 |===
 
 [cols="1h,3"]
