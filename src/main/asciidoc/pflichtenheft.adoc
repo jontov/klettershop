@@ -743,12 +743,35 @@ Das System kann in der Lage sein, eine persönliche Übersicht über Gruppen anz
 == Nicht-Funktionale Anforderungen
 === Qualitätsziele
 
-Dokumentieren Sie in einer Tabelle die Qualitätsziele, welche das System erreichen soll, sowie deren Priorität.
+1 = Nicht sehr wichtig ..
+5 = Sehr wichtig
+[options="header", cols="3h, ^1, ^1, ^1, ^1, ^1"]
+|===
+|Qualitätsziele         | 1 | 2 | 3 | 4 | 5
+|Wartung          |   | x  | |   |
+|Nutzung                |   |   |   | x  | 
+|Sicherheit                |   |   |  x |   |
+|===
 
 === Konkrete Nicht-Funktionale Anforderungen
 
-Beschreiben Sie Nicht-Funktionale Anforderungen, welche dazu dienen, die zuvor definierten Qualitätsziele zu erreichen.
-Achten Sie darauf, dass deren Erfüllung (mindestens theoretisch) messbar sein muss.
+
+
+[options="header", cols="2h, 1, 3, 12"]
+|===
+|ID
+|Version
+|Name
+|Beschreibung
+
+|[[NF0010]]<<NF0010>>
+|v0.1
+|Sicherheit- Speicherung von Passwörter
+a|
+Passwörter dürfen nur als Hash-Values gepspeichert werden um Diebstahl zu vorzubeugen.
+
+|===
+
 
 == GUI Prototyp
 
