@@ -661,7 +661,7 @@ Das System muss Gästen die Möglichkeit zur Registrierung bieten
 |Vergabe DAV-Nummer
 a|
 Das System muss während der Registrierung eine fortlaufende DAV-Nummer generieren nach dem Muster:
-230|00|xxxxxx, wobei xxxxxx für die fortlaufende Nummer steht
+230 00 xxxxxx, wobei xxxxxx für die fortlaufende Nummer steht
 
 |[[F0004]]<<F0004>>
 |v0.1
@@ -674,35 +674,162 @@ Das System muss die Eingabe der Daten überprüfen, insbesondere ob Felder leer 
 |Vergabe Startpasswort
 a|
 Das System soll nach der Registrierung ein Startpasswort nach dem folgenden Muster erstellen:
-VornameNachnameGebdatum, wobei das Gebdatum im folgenden Format ist: yyyyMMdd
+"Start"+Nachname+Vorname+Gebdatum, wobei das Gebdatum im folgenden Format ist: yyyyMMdd
 
 |[[F0100]]<<F0100>>
 |v0.1
 |Startseite anzeigen
 a|
-Das System soll allen Nutzern eine Möglichkeit zur Ansicht der Startseite mit den News bieten
+Das System soll allen Nutzern eine Möglichkeit zur Ansicht der Startseite mit den News bieten.
 
 |[[F0101]]<<F0101>>
 |v0.1
 |Post erstellen
 a|
-Das System muss berechtigten Nutzern die Möglichkeit geben, Posts zu erstellen
+Das System muss berechtigten Nutzern die Möglichkeit geben, Posts zu erstellen.
 
 |[[F0102]]<<F0102>>
 |v0.1
+|Post überprüfen
+a|
+Das System muss vor Speicherung oder Update eines Posts die Gültigkeit der Eingabe überprüfen, e.g. ob alle Felder ausgefüllt wurden.
+
+|[[F0103]]<<F0103>>
+|v0.1
 |Post löschen
 a|
+Das System muss berechtigen Nutzern die Möglichkeit bieten, Posts zu löschen.
 
+|[[F0104]]<<F0104>>
+|v0.1
+|Post
+a|
+Das System muss die Posts persistent speichern.
+
+|[[F0105]]<<F0105>>
+|v0.1
+|Posts auf Startseite
+a|
+Das System muss sicherstellen, dass Posts durch die Startseite nur gelesen werden können.
 
 |[[F0200]]<<F0200>>
 |v0.1
-|Shop
+|Shop ansehen
 a|
+Das System muss Mitgliedern eine Möglichkeit geben, den Shop zu betreten und den Katalog anzusehen.
 
 |[[F0201]]<<F0201>>
 |v0.1
+|Shop-Inventar
+a|
+Das System soll Daten zu Produkten persistent in einem Shop-Inventar speichern.
+
+|[[F0202]]<<F0202>>
+|v0.1
+|Katalog
+a|
+Das System muss sicherstellen, dass der Katalog nur Lese-Zugriff auf Produkte aus dem Shop-Inventar besitzt.
+
+|[[F0203]]<<F0203>>
+|v0.1
 |Lagerverwaltung für Shop
 a|
+Das System soll berechtigten Mitarbeitern eine Möglichkeit geben, auf das Lager des Shops zuzugreifen.
+
+|[[F0204]]<<F0204>>
+|v0.1
+|Neues Produkt erstellen
+a|
+Das System soll für berechtigte Mitarbeiter eine Möglichkeit bieten, ein neues Produkt für das Shop-Lager zu erstellen.
+
+|[[F0205]]<<F0205>>
+|v0.1
+|Produkt bearbeiten
+a|
+Das System soll berechtigten Mitarbeitern ermöglichen, ein Produkt des Shops zu bearbeiten. 
+
+|[[F0206]]<<F0206>>
+|v0.1
+|Produkt löschen
+a|
+Das System soll für berechtigte Mitarbeiter bereitstellen, dass Sie ein Produkt des Shops löschen können.
+
+|[[F0207]]<<F0207>>
+|v0.1
+|Produkt Menge verändern
+a|
+Das System muss die verfügbare Menge eines Produktes aus dem Shop verändern können.
+
+|[[F0208]]<<F0208>>
+|v0.1
+|Produkt-Informationen überprüfen
+a|
+Vor Speicherung eines neuen Produktes/ Update eines bestehenden Produktes soll die Eingabe überprüft werden, e.g. positiver Preis, alle Felder ausgefüllt.
+
+|[[F0209]]<<F0209>>
+|v0.1
+|Produkt nachbestellen
+a|
+Das System muss berechtigten Mitarbeitern eine Möglichkeit geben, ein bestehendes Produkt in der gewünschten Menge nachzubestellen.
+Die verfügbare Menge jenes Produkts soll anschließend um die gewünschte Menge erhöht werden (<<F0207>>).
+
+|[[F0210]]<<F0210>>
+|v0.1
+|Produkt zu Warenkorb hinzufügen
+a|
+Das System soll Mitgliedern ermöglichen ein Produkt in der gewünschten Menge ihrem Warenkorb hinzuzufügen.
+Vorher soll überprüft werden, ob die verfügbare Menge des Produktes ausreicht (<<F0214>>).
+
+|[[F0211]]<<F0211>>
+|v0.1
+|Warenkorb ansehen
+a|
+Das System soll für Mitglieder eine Möglichkeit besitzen, ihren Warenkorb zu sehen.
+Der Warenkorb soll folgende Daten anzeigen:
+      
+   * Titel des Produkte
+   * ausgewählte Menge
+   * Preis des Produktes (Einzelpreis * Menge)
+   * Gesamtwert des Warenkorbs
+
+|[[F0212]]<<F0212>>
+|v0.1
+|Bestellung abschließen / Bezahlen
+a|
+Das System soll einem Mitglied die Möglichkeit bieten, den Inhalt des Warenkorbes zu kaufen.
+Vor dem Erstellen einer Bestellung, muss geprüft werden, ob die Menge der Produkte ausreicht (<<F0214>>).
+Falls dies der Fall ist, soll eine Bestellung erstellt werden (<<F0215>>).
+
+|[[F0213]]<<F0213>>
+|v0.1
+|Warenkorb-Eintrag leeren
+a|
+Das System soll für jeden Eintrag des Warenkorbs eine Möglichkeit zum Entfernen bieten.
+
+|[[F0214]]<<F0214>>
+|v0.1
+|Überprüfung der verfügbaren Menge
+a|
+Das System soll überprüfen können, ob die verfügbare Menge des Produkt größer als die benötigte Menge ist.
+
+|[[F0215]]<<F0215>>
+|v0.1
+|Bestellung erstellen
+a|
+Das System soll aufgrund des Warenkorbes eine Bestellung erstellen.
+Die verfügbare Menge der entsprechenden Produkte soll hierbei um die jeweilige Menge reduziert werden (<<F0207>>).
+
+|[[F0216]]<<F0216>>
+|v0.1
+|Bestellungen
+a|
+Das System soll Bestellungen persistent speichern.
+
+|[[F0217]]<<F0217>>
+|v0.1
+|Warenkorb
+a|
+Das System soll jedem Mitglied einen Warenkorb bereitstellen, in welchem temporär Produkte gespeichert werden sollen.
 
 |[[F0300]]<<F0300>>
 |v0.1
