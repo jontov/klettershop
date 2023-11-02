@@ -853,6 +853,8 @@ Beispiel: Was bedeutet "Kunde"? Ein Nutzer des Systems? Der Kunde des Projektes 
 |===
 |Begriff |Bedeutung
 |Kunde   |Der Kunde des Projektes (der Kletterverein)
+|Produkt |zum Verkauf stehende Sachen
+|Item    |zum Verleih stehende Ausrüstung
 |===
 
 == Offene Punkte
