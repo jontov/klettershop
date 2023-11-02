@@ -220,7 +220,7 @@ image::./models/analysis/sequenzdiagramme/Authorization Flow.jpg[ sequenz diagra
 |Beschreibung               |Der News-Manager muss in der Lage sein Posts zu erstellen
 |Akteure                    |Mitarbeiter
 |Auslöser                   |Drücken des "Post erstellen"-Buttons
-|Vorbedingung(en)          a|Nutzer hat die Rolle News-Manager und befindet sich im Verwaltungsbereich
+|Vorbedingung(en)          a|Nutzer hat die Rolle News-Manager/Admin und befindet sich im Verwaltungsbereich
 |Wesentliche Schritte       a|
 1. News-Manager drückt "Post erstellen"-Buttons
 2. News-Manager kann Titel, Beschreibung und Bilder einfügen
@@ -243,7 +243,7 @@ image::./models/analysis/sequenzdiagramme/Sequenz_new_post.jpg[sequenz diagram 6
 |Beschreibung               |Der News-Manager muss in der Lage sein Posts zu löschen
 |Akteure                    |Mitarbeiter
 |Auslöser                   |Drücken des "Löschen"-Buttons an ausgewähltem Post
-|Vorbedingung(en)          a|Nutzer hat die Rolle News-Manager und befindet sich im Verwaltungsbereich
+|Vorbedingung(en)          a|Nutzer hat die Rolle News-Manager/Admin und befindet sich im Verwaltungsbereich
 |Wesentliche Schritte       a|
 1. News-Manager drückt "Löschen"-Button am Post
 2. News-Manager wird nach Bestätigung gefragt
@@ -421,11 +421,11 @@ image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 10
 |===
 |ID                         |**<<UC307>>**
 |Name                       |Lager anschauen
-|Beschreibung               |
-|Akteure                    |
-|Auslöser                   |
-|Vorbedingung(en)          a|
-|Wesentliche Schritt       a|
+|Beschreibung               |Der Shop-Manager soll Produkte im Lager einsehen können
+|Akteure                    |Shop-Manager
+|Auslöser                   |Schaltfläche "Verkauf" im Verwaltungsbereich
+|Vorbedingung(en)          a|Mitglied muss die Rolle Shop-Manager/Admin haben
+|Wesentliche Schritte       a|
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
 |===
@@ -434,12 +434,12 @@ image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 10
 [[UC308]]
 |===
 |ID                         |**<<UC308>>**
-|Name                       |Produkt nachbestellen
-|Beschreibung               |
-|Akteure                    |
-|Auslöser                   |
+|Name                       |Produkt anlegen
+|Beschreibung               |Der Shop-Manager soll Produkte zum Shop hinzufügen können
+|Akteure                    |Shop-Manager
+|Auslöser                   |Drücken des
 |Vorbedingung(en)          a|
-|Wesentliche Schritt       a|
+|Wesentliche Schritte       a|
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
 |===
@@ -448,9 +448,9 @@ image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 10
 [[UC309]]
 |===
 |ID                         |**<<UC309>>**
-|Name                       |Produkt einstellen, bearbeiten, löschen
-|Beschreibung               |
-|Akteure                    |
+|Name                       |Produkte bearbeiten, löschen
+|Beschreibung               |Der Shop-Manager soll Produkte einstellen, bearbeiten und löschen können
+|Akteure                    |Shop-Manager
 |Auslöser                   |
 |Vorbedingung(en)          a|
 |Wesentliche Schritt       a|
@@ -463,10 +463,10 @@ image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 10
 |===
 |ID                         |**<<UC401>>**
 |Name                       |Ausleih-Katalog ansehen
-|Beschreibung               |
-|Akteure                    |
-|Auslöser                   |
-|Vorbedingung(en)          a|
+|Beschreibung               |Ehrenamtler haben die Möglichkeit den Ausleih-Katalog anzusehen
+|Akteure                    |Ehrenamt
+|Auslöser                   |Klicken der Schaltfläche "Ausleihe" in der Navigation
+|Vorbedingung(en)          a|Mitglied muss Rolle Ehrenamt/Admin haben
 |Wesentliche Schritt       a|
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
@@ -477,11 +477,13 @@ image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 10
 |===
 |ID                         |**<<UC402>>**
 |Name                       |Ausleihen
-|Beschreibung               |
-|Akteure                    |
+|Beschreibung               |Ehrenamtler können auszuleihende Produkte ihrer Bestellliste hinzuzufügen
+|Akteure                    |Ehrenamt
 |Auslöser                   |
 |Vorbedingung(en)          a|
-|Wesentliche Schritt       a|
+|Wesentliche Schritte       a|
+    1. Auswählen durch Klicken des Produkts im Verleih-Bereich
+    2. Hinzufügen des Produkts zur Bestellliste durch Klicken des "Produkt ausleihen"-Buttons auf der Detailseite des Produkts
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
 |===
@@ -490,12 +492,12 @@ image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 10
 [[UC403]]
 |===
 |ID                         |**<<UC403>>**
-|Name                       |ausgeliehenen Artikel zurückgeben
-|Beschreibung               |
+|Name                       |Ausgeliehenen Artikel zurückgeben
+|Beschreibung               |(passiert das nicht eher durch den Verleih-Manager in **<<UC404>>** ? )
 |Akteure                    |
 |Auslöser                   |
 |Vorbedingung(en)          a|
-|Wesentliche Schritt       a|
+|Wesentliche Schritte       a|
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
 |===
@@ -506,13 +508,13 @@ image::./models/analysis/sequenzdiagramme/Verleih.png[sequenz diagram 4, 100%, 1
 [cols="1h,3"]
 [[UC404]]
 |===
-|ID                         |**<<UC404>>**
-|Name                       |vorgemerkten Artikel wieder verfügbar setzen
-|Beschreibung               |
-|Akteure                    |
+|ID                         |**<<UC404>>** (unvollständig)
+|Name                       |Vorgemerkten Artikel wieder verfügbar setzen
+|Beschreibung               |Der Verleih-Manager muss zurückgegebene Artikel wieder im Verleih als verfügbar anzeigen lassen
+|Akteure                    |Verleih-Manager
 |Auslöser                   |
 |Vorbedingung(en)          a|
-|Wesentliche Schritt       a|
+|Wesentliche Schritte       a|
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
 |===
@@ -522,7 +524,7 @@ image::./models/analysis/sequenzdiagramme/Verleih.png[sequenz diagram 4, 100%, 1
 |===
 |ID                         |**<<UC405>>**
 |Name                       |Items einstellen, bearbeiten, entfernen
-|Beschreibung               |
+|Beschreibung               |??
 |Akteure                    |
 |Auslöser                   |
 |Vorbedingung(en)          a|
@@ -594,12 +596,12 @@ image::./models/analysis/sequenzdiagramme/Übungsgruppenverwaltung.jpg[sequenz d
 [cols="1h,3"]
 [[UC505]]
 |===
-|ID                         |**<<UC505>>**
-|Name                       |halbjährliche Abrechnung initialisieren
-|Beschreibung               |
-|Akteure                    |
+|ID                         |**<<UC505>>** (unvollständig)
+|Name                       |Halbjährliche Abrechnung initialisieren
+|Beschreibung               |Der Geschäftsführer hat die Möglichkeit eine halbjährliche Ableitung einzuleiten
+|Akteure                    |Geschäftführer
 |Auslöser                   |
-|Vorbedingung(en)          a|
+|Vorbedingung(en)          a|Mitglied hat die Rolle Geschäftsführer
 |Wesentliche Schritt       a|
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
