@@ -265,9 +265,9 @@ image::./models/analysis/sequenzdiagramme/Sequenz_new_post.jpg[sequenz diagram 6
 |Auslöser                   |Drücken des "Anfrage"-Tab in "Personal verwalten"-Seite
 |Vorbedingung(en)          a|Der Nutzer ist authentifiziert und hat die Rolle „Mitglieder-Manager“
 |Wesentliche Schritt       a|
-1.Mitglieder-Manager drückt "Anfrage"-Tab
-2.Mitglieder-Manager kann die Anfrage-Liste sehen
-3.Mitglider-Manager drückt "Bestätigen"-Button und den neue Mitglieder wird bestätigt.
+    1. Mitglieder-Manager drückt "Anfrage"-Tab
+    2. Mitglieder-Manager kann die Anfrage-Liste sehen
+    3. Mitglider-Manager drückt "Bestätigen"-Button und den neue Mitglieder wird bestätigt.
 |Erweiterungen              |-
 |Funktionale Anforderungen    |
 |===
@@ -282,10 +282,10 @@ image::./models/analysis/sequenzdiagramme/Sequenz_new_post.jpg[sequenz diagram 6
 |Auslöser                   |Drücken des "Mitglieder"-Tab in "Personal verwalten"-Seite
 |Vorbedingung(en)          a|Der Nutzer ist authentifiziert und hat die Rolle „Mitglieder-Manager“
 |Wesentliche Schritt       a|
-1.Mitglieder-Manager drückt "Mitglieder"-Tab
-2.Mitglieder-Manager kann alle Mitglieder sehen und kann entweder bearbeiten oder löschen
-. Bearbeiten: Die Rolle des ausgewählten Mitglieder wird geändert
-. Löschen: Die ausgewählte Mitglieder wird gelöscht
+    1. Mitglieder-Manager drückt "Mitglieder"-Tab
+    2. Mitglieder-Manager kann alle Mitglieder sehen und kann entweder bearbeiten oder löschen
+    . Bearbeiten: Die Rolle des ausgewählten Mitglieder wird geändert
+    . Löschen: Die ausgewählte Mitglieder wird gelöscht
 
 |Erweiterungen              |-
 |Funktionale Anforderungen    |
@@ -315,7 +315,7 @@ image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 
 |Name                       |Löschen beauftragen
 |Beschreibung               |Der Mitglieder kann die Löschung seiner Mitgliedschaft beauftragen
 |Akteure                    |Der Mitglieder
-|Auslöser                   |Drücken der
+|Auslöser                   |
 |Vorbedingung(en)          a|Der Nutzer ist authentifiziert
 |Wesentliche Schritt       a|
 |Erweiterungen              |-
