@@ -239,7 +239,7 @@ image::./models/analysis/sequenzdiagramme/Sequenz_new_post.jpg[sequenz diagram 6
 [[UC106]]
 |===
 |ID                         |**<<UC106>>**
-|Name                       |Post erstellen
+|Name                       |Post löschen
 |Beschreibung               |Der News-Manager muss in der Lage sein Posts zu löschen
 |Akteure                    |News-Manager
 |Auslöser                   |Drücken des "Löschen"-Buttons an ausgewähltem Post
