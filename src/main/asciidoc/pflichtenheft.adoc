@@ -188,7 +188,7 @@ image::./models/analysis/Use-Case-Diagramm.svg[use case diagram, 100%, 100%, pdf
 
 
 |Erweiterungen              |-
-|Funktionale Anforderungen    | ???
+|Funktionale Anforderungen    | <<F0700>>
 |===
 
 [[sequenz_diagram_1]]
@@ -227,7 +227,7 @@ image::./models/analysis/sequenzdiagramme/Authorization Flow.jpg[ sequenz diagra
 3. News-Manager drückt "Bestätigen"-Button und der Post wird zu den News hinzugefügt
 
 |Erweiterungen              |-
-|Funktionale Anforderungen    | ???
+|Funktionale Anforderungen    | <<F0101>>
 |===
 
 
@@ -251,7 +251,7 @@ image::./models/analysis/sequenzdiagramme/Sequenz_new_post.jpg[sequenz diagram 6
  . Abbrechen: Löschen wird abgebrochen
 
 |Erweiterungen              |-
-|Funktionale Anforderungen    | ???
+|Funktionale Anforderungen    | <<F0102>>
 |===
 
 
@@ -264,12 +264,12 @@ image::./models/analysis/sequenzdiagramme/Sequenz_new_post.jpg[sequenz diagram 6
 |Akteure                    |Mitglieder-Manager
 |Auslöser                   |Drücken des "Anfrage"-Tab in "Personal verwalten"-Seite
 |Vorbedingung(en)          a|Der Nutzer ist authentifiziert und hat die Rolle „Mitglieder-Manager“
-|Wesentliche Schritt       a|
+|Wesentliche Schritte      a|
     1. Mitglieder-Manager drückt "Anfrage"-Tab
     2. Mitglieder-Manager kann die Anfrage-Liste sehen
     3. Mitglider-Manager drückt "Bestätigen"-Button und den neue Mitglieder wird bestätigt.
 |Erweiterungen              |-
-|Funktionale Anforderungen    |
+|Funktionale Anforderungen    | <<>>
 |===
 
 [cols="1h,3"]
@@ -299,11 +299,11 @@ image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 
 |===
 |ID                         |**<<UC203>>**
 |Name                       |Rollen vergeben
-|Beschreibung               |
-|Akteure                    |
+|Beschreibung               |Der Mitglieder-Manager muss in der Lage sein, einem Mitglieder eine Rolle zu geben
+|Akteure                    |Der Mitglieder-Manager
 |Auslöser                   |
 |Vorbedingung(en)          a|Der Nutzer ist authentifiziert und hat die Rolle „Mitglieder-Manager“
-|Wesentliche Schritt       a|
+|Wesentliche Schritte       a|
 |Erweiterungen              |-
 |Funktionale Anforderungen    |
 |===
@@ -317,9 +317,9 @@ image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 
 |Akteure                    |Der Mitglieder
 |Auslöser                   |
 |Vorbedingung(en)          a|Der Nutzer ist authentifiziert
-|Wesentliche Schritt       a|
+|Wesentliche Schritte       a|
 |Erweiterungen              |-
-|Funktionale Anforderungen    |
+|Funktionale Anforderungen    | <<K0001>>
 |===
 
 
@@ -332,7 +332,7 @@ image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 
 |Akteure                    |Mitglieder
 |Auslöser                   |Drücken des "Shop" Buttons
 |Vorbedingung(en)          a|Mitglied ist eingeloggt
-|Wesentliche Schritt       a| 1. Mitglied drückt "Shop"
+|Wesentliche Schritte       a| 1. Mitglied drückt "Shop"
 2. Mitglied wird zu shop Seite weitergeleitet.
 3. Mitglied kann die Shop Seite durchsuchen und die Artikel-Webseite anzeigen, indem er auf die Artikel klickt
 
@@ -350,7 +350,7 @@ image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 
 
 |Auslöser                   |Drücken des "Zum Warenkorb hinzufügen" Buttons
 |Vorbedingung(en)          a|Mitglied befindet sich auf der Artikelseite
-|Wesentliche Schritt       a|1. Mitglied drückt "Zum Warenkorb hinzufügen"
+|Wesentliche Schritte       a|1. Mitglied drückt "Zum Warenkorb hinzufügen"
 2. Bestätigung "Artikel wurde zum Warenkorb hinzugefügt"
 |Erweiterungen              |-
 |Funktionale Anforderungen    | ??
@@ -365,7 +365,7 @@ image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 
 |Akteure                    |Mitglieder
 |Auslöser                   |Drücken des "Warenkorb" Buttons
 |Vorbedingung(en)          a|Mitglied befindet sich auf der Artikelseite oder Shop-Webseite
-|Wesentliche Schritt       a|1. Mitglied drückt "Warenkorb"
+|Wesentliche Schritte      a|1. Mitglied drückt "Warenkorb"
 2. Mitglied wird zu Warenkorb seite weitergeleitet, wo es mit der Zahlung fortfahren kann
 |Erweiterungen              |-
 |Funktionale Anforderungen    | ???
@@ -380,7 +380,7 @@ image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 
 |Akteure                    |Mitglied
 |Auslöser                   |drücken des Mülleimer-Buttons neben Eintrag in Warenkorb
 |Vorbedingung(en)          a|ein Produkt im Warenkorb enthalten
-|Wesentliche Schritt       a|1. navigieren zu Warenkorb
+|Wesentliche Schritte       a|1. navigieren zu Warenkorb
 2. Mülleimer drücken
 3. erneutes Laden des Warenkorbs nachdem Eintrag von System entfernt wurde
 |Erweiterungen              |-
@@ -396,7 +396,7 @@ image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 
 |Akteure                    |Mitglied
 |Auslöser                   |drücken auf "Bestellung abschließen"
 |Vorbedingung(en)          a|Produkt in Warenkorb vorhanden,  IBAN und Kontoinhaber eingegeben
-|Wesentliche Schritt       a|1. drücken von "Bestellung abschließen"
+|Wesentliche Schritte       a|1. drücken von "Bestellung abschließen"
 2. Weiterleitung auf Seite mit Text: "Bestellung abgeschlossen"
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
@@ -414,7 +414,7 @@ image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 10
 |Akteure                    |Mitglied
 |Auslöser                   |Eingabe in Felder "Kontoinhaber" und "IBAN"
 |Vorbedingung(en)          a|Mitglied befindet sich im Warenkorb
-|Wesentliche Schritt       a|1. Kontoinhaber und IBAN eingeben
+|Wesentliche Schritte       a|1. Kontoinhaber und IBAN eingeben
 2. auf "Bestellung abschließen" drücken
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
@@ -429,7 +429,7 @@ image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 10
 |Akteure                    |Shop-Manager, Admin
 |Auslöser                   |drücken auf "Verkauf"
 |Vorbedingung(en)          a|Login als berechtigte Person, Navigation zu Dashboard
-|Wesentliche Schritt       a|1. drücken auf "Verkauf"
+|Wesentliche Schritte       a|1. drücken auf "Verkauf"
 2. Weiterleitung zu Lages des Shops
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
@@ -444,7 +444,7 @@ image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 10
 |Akteure                    |Shop-Manager/ Admin/ Geschäftsführer
 |Auslöser                   |drücken auf "Bestellen"
 |Vorbedingung(en)          a|Login als berechtigter Mitarbeiter, Navigation in Shop-Lager
-|Wesentliche Schritt       a|1. drücken auf "Bestellen" bei gewünschtem Produkt
+|Wesentliche Schritte       a|1. drücken auf "Bestellen" bei gewünschtem Produkt
 2. Auswahl Menge
 3. drücken auf "Bestellung abschließen"
 4. Konto des Klettervereins wird belastet
@@ -462,7 +462,7 @@ image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 10
 |Akteure                    |Shop-Manager, Admin, Geschäftsführer
 |Auslöser                   |drücken auf "neues Produkt erstellen", "Bearbeiten" oder "Löschen"
 |Vorbedingung(en)          a|Login als berechtigter Mitarbeiter, Navigation zu Shop-Lager
-|Wesentliche Schritt       a|1. drücken auf gewünschten Button
+|Wesentliche Schritte       a|1. drücken auf gewünschten Button
 2. wenn "neues Produkt erstellen", dann: Eingabe Informationen, drücken auf "Bestätigen"
    wenn "Bearbeiten", dann: Eingabe neuer Informationen, drücken auf "Bestätigen"
    wenn "Produkt löschen", dann: bestätigen/ablehnen Dialogfeld zur Bestätigung der Löschung
@@ -480,7 +480,7 @@ image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 10
 |Akteure                    |Ehrenamt
 |Auslöser                   |Klicken der Schaltfläche "Ausleihe" in der Navigation
 |Vorbedingung(en)          a|Mitglied muss Rolle Ehrenamt/Admin haben
-|Wesentliche Schritt       a|
+|Wesentliche Schritte       a|
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
 |===
@@ -541,7 +541,7 @@ image::./models/analysis/sequenzdiagramme/Verleih.png[sequenz diagram 4, 100%, 1
 |Akteure                    |
 |Auslöser                   |
 |Vorbedingung(en)          a|
-|Wesentliche Schritt       a|
+|Wesentliche Schritte       a|
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
 |===
@@ -555,7 +555,7 @@ image::./models/analysis/sequenzdiagramme/Verleih.png[sequenz diagram 4, 100%, 1
 |Akteure                    |
 |Auslöser                   |
 |Vorbedingung(en)          a|
-|Wesentliche Schritt       a|
+|Wesentliche Schritte       a|
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
 |===
@@ -570,7 +570,7 @@ image::./models/analysis/sequenzdiagramme/Verleih.png[sequenz diagram 4, 100%, 1
 |Akteure                    |
 |Auslöser                   |
 |Vorbedingung(en)          a|
-|Wesentliche Schritt       a|
+|Wesentliche Schritte       a|
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
 |===
@@ -584,7 +584,7 @@ image::./models/analysis/sequenzdiagramme/Verleih.png[sequenz diagram 4, 100%, 1
 |Akteure                    |
 |Auslöser                   |
 |Vorbedingung(en)          a|
-|Wesentliche Schritt       a|
+|Wesentliche Schritte       a|
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
 |===
@@ -598,7 +598,7 @@ image::./models/analysis/sequenzdiagramme/Verleih.png[sequenz diagram 4, 100%, 1
 |Akteure                    |
 |Auslöser                   |
 |Vorbedingung(en)          a|
-|Wesentliche Schritt       a|
+|Wesentliche Schritte       a|
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
 |===
@@ -615,7 +615,7 @@ image::./models/analysis/sequenzdiagramme/Übungsgruppenverwaltung.jpg[sequenz d
 |Akteure                    |Geschäftführer
 |Auslöser                   |
 |Vorbedingung(en)          a|Mitglied hat die Rolle Geschäftsführer
-|Wesentliche Schritt       a|
+|Wesentliche Schritte       a|
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
 |===
