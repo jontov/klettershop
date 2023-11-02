@@ -328,7 +328,7 @@ image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 
 |===
 |ID                         |**<<UC301>>**
 |Name                       |Shop ansehen
-|Beschreibung               |Ein Mitglied muss in der lage sein, den Shop an zu sehen
+|Beschreibung               |Ein Mitglied muss in der Lage sein, den Shop anzusehen
 |Akteure                    |Mitglieder
 |Auslöser                   |Drücken des "Shop" Buttons
 |Vorbedingung(en)          a|Mitglied ist eingeloggt
@@ -364,7 +364,7 @@ image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 
 |Beschreibung               |Ein Mitglied muss sehen können, was es bereits in den Warenkorb hinzufügt hat
 |Akteure                    |Mitglieder
 |Auslöser                   |Drücken des "Warenkorb" Buttons
-|Vorbedingung(en)          a|Mitglied befindet sich auf der Artikelseite oder Shop-webseite
+|Vorbedingung(en)          a|Mitglied befindet sich auf der Artikelseite oder Shop-Webseite
 |Wesentliche Schritt       a|1. Mitglied drückt "Warenkorb"
 2. Mitglied wird zu Warenkorb seite weitergeleitet, wo es mit der Zahlung fortfahren kann
 |Erweiterungen              |-
@@ -376,11 +376,13 @@ image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 
 |===
 |ID                         |**<<UC304>>**
 |Name                       |Warenkorb leeren
-|Beschreibung               |
-|Akteure                    |
-|Auslöser                   |
-|Vorbedingung(en)          a|
-|Wesentliche Schritt       a|
+|Beschreibung               |im Warenkorb können einzelne Positionen entfernt werden
+|Akteure                    |Mitglied
+|Auslöser                   |drücken des Mülleimer-Buttons neben Eintrag in Warenkorb
+|Vorbedingung(en)          a|ein Produkt im Warenkorb enthalten
+|Wesentliche Schritt       a|1. navigieren zu Warenkorb
+2. Mülleimer drücken
+3. erneutes Laden des Warenkorbs nachdem Eintrag von System entfernt wurde
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
 |===
@@ -390,11 +392,12 @@ image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 
 |===
 |ID                         |**<<UC305>>**
 |Name                       |Bestellung abschließen
-|Beschreibung               |
-|Akteure                    |
-|Auslöser                   |
-|Vorbedingung(en)          a|
-|Wesentliche Schritt       a|
+|Beschreibung               |Ein Mitglied kann die Bestellung abschließen
+|Akteure                    |Mitglied
+|Auslöser                   |drücken auf "Bestellung abschließen"
+|Vorbedingung(en)          a|Produkt in Warenkorb vorhanden,  IBAN und Kontoinhaber eingegeben
+|Wesentliche Schritt       a|1. drücken von "Bestellung abschließen"
+2. Weiterleitung auf Seite mit Text: "Bestellung abgeschlossen"
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
 |===
@@ -407,11 +410,12 @@ image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 10
 |===
 |ID                         |**<<UC306>>**
 |Name                       |Bezahlen
-|Beschreibung               |
-|Akteure                    |
-|Auslöser                   |
-|Vorbedingung(en)          a|
-|Wesentliche Schritt       a|
+|Beschreibung               |ein Mitglied muss die IBAN und Kontoinhaber eingeben können
+|Akteure                    |Mitglied
+|Auslöser                   |Eingabe in Felder "Kontoinhaber" und "IBAN"
+|Vorbedingung(en)          a|Mitglied befindet sich im Warenkorb
+|Wesentliche Schritt       a|1. Kontoinhaber und IBAN eingeben
+2. auf "Bestellung abschließen" drücken
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
 |===
@@ -421,11 +425,12 @@ image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 10
 |===
 |ID                         |**<<UC307>>**
 |Name                       |Lager anschauen
-|Beschreibung               |Der Shop-Manager soll Produkte im Lager einsehen können
-|Akteure                    |Shop-Manager
-|Auslöser                   |Schaltfläche "Verkauf" im Verwaltungsbereich
-|Vorbedingung(en)          a|Mitglied muss die Rolle Shop-Manager/Admin haben
-|Wesentliche Schritte       a|
+|Beschreibung               |der Shop-Manager/ Admin muss das Lages des Shops sehen können
+|Akteure                    |Shop-Manager, Admin
+|Auslöser                   |drücken auf "Verkauf"
+|Vorbedingung(en)          a|Login als berechtigte Person, Navigation zu Dashboard
+|Wesentliche Schritt       a|1. drücken auf "Verkauf"
+2. Weiterleitung zu Lages des Shops
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
 |===
@@ -434,12 +439,16 @@ image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 10
 [[UC308]]
 |===
 |ID                         |**<<UC308>>**
-|Name                       |Produkt anlegen
-|Beschreibung               |Der Shop-Manager soll Produkte zum Shop hinzufügen können
-|Akteure                    |Shop-Manager
-|Auslöser                   |Drücken des
-|Vorbedingung(en)          a|
-|Wesentliche Schritte       a|
+|Name                       |Produkt nachbestellen
+|Beschreibung               |ein berechtigter Mitarbeiter kann Produkte nachbestellen
+|Akteure                    |Shop-Manager/ Admin/ Geschäftsführer
+|Auslöser                   |drücken auf "Bestellen"
+|Vorbedingung(en)          a|Login als berechtigter Mitarbeiter, Navigation in Shop-Lager
+|Wesentliche Schritt       a|1. drücken auf "Bestellen" bei gewünschtem Produkt
+2. Auswahl Menge
+3. drücken auf "Bestellung abschließen"
+4. Konto des Klettervereins wird belastet
+5. gewähltes Produkt wird um gewünschte Menge aufgestockt
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
 |===
@@ -448,12 +457,16 @@ image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 10
 [[UC309]]
 |===
 |ID                         |**<<UC309>>**
-|Name                       |Produkte bearbeiten, löschen
-|Beschreibung               |Der Shop-Manager soll Produkte einstellen, bearbeiten und löschen können
-|Akteure                    |Shop-Manager
-|Auslöser                   |
-|Vorbedingung(en)          a|
-|Wesentliche Schritt       a|
+|Name                       |Produkt einstellen, bearbeiten, löschen
+|Beschreibung               |eine berechtigte Person soll Produkte hinzufügen, verändern oder löschen können
+|Akteure                    |Shop-Manager, Admin, Geschäftsführer
+|Auslöser                   |drücken auf "neues Produkt erstellen", "Bearbeiten" oder "Löschen"
+|Vorbedingung(en)          a|Login als berechtigter Mitarbeiter, Navigation zu Shop-Lager
+|Wesentliche Schritt       a|1. drücken auf gewünschten Button
+2. wenn "neues Produkt erstellen", dann: Eingabe Informationen, drücken auf "Bestätigen"
+   wenn "Bearbeiten", dann: Eingabe neuer Informationen, drücken auf "Bestätigen"
+   wenn "Produkt löschen", dann: bestätigen/ablehnen Dialogfeld zur Bestätigung der Löschung
+3. erneutes Laden des Shop-Lagers, nachdem Änderungen durchgeführt wurden
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
 |===
@@ -883,3 +896,4 @@ Offene Punkte werden entweder direkt in der Spezifikation notiert. Wenn das Pfli
 - können die Mitglieder im Nachhinein ihre Daten und das Passwort ändern?
 - wird die IBAN bei Registrierung abgefragt, oder soll bei jedem Einkauf ein Eingabefeld für die IBAN erscheinen?
 - gibt es Kosten für das Ehrenamt, wenn er die Ausrüstung nicht fristgerecht abgibt?
+- was ist mit den Akzeptanztestfällen?
