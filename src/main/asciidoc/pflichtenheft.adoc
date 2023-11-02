@@ -641,24 +641,52 @@ Dieses Kriterium umfasst die Anforderungen, die das System erfüllen muss.
 |Name
 |Beschreibung
 
-|[[F0010]]<<F0010>>
+|[[F0001]]<<F0001>>
 |v0.1
 |Authentifizierung
 a|
 Das System muss in öffentlich zugängliche Teile und in Teile, die für den Zugriff eine Authentifizierung erfordern, unterteilt werden können. Wenn ein Benutzer im System vorhanden ist (<<registrierter_Benutzer, registrierter Benutzer>>), muss er oder sie in der Lage sein, sich zu authentifizieren, indem er oder sie die folgenden Angaben macht folgenden Informationen:
 
-   * Benutzername
+   * Benutzername (DAV-Nummer)
    * Passwort
+
+|[[F0002]]<<F0002>>
+|v0.1
+|Registrierung
+a|
+Das System muss Gästen die Möglichkeit zur Registrierung bieten
+
+|[[F0003]]<<F0003>>
+|v0.1
+|Vergabe DAV-Nummer
+a|
+Das System muss während der Registrierung eine fortlaufende DAV-Nummer generieren nach dem Muster:
+230|00|xxxxxx, wobei xxxxxx für die fortlaufende Nummer steht
+
+|[[F0004]]<<F0004>>
+|v0.1
+|Überprüfung Registrierung
+a|
+Das System muss die Eingabe der Daten überprüfen, insbesondere ob Felder leer gelassen wurden
+
+|[[F0005]]<<F0005>>
+|v0.1
+|Vergabe Startpasswort
+a|
+Das System soll nach der Registrierung ein Startpasswort nach dem folgenden Muster erstellen:
+VornameNachnameGebdatum, wobei das Gebdatum im folgenden Format ist: yyyyMMdd
 
 |[[F0100]]<<F0100>>
 |v0.1
-|Startseite 
+|Startseite anzeigen
 a|
+Das System soll allen Nutzern eine Möglichkeit zur Ansicht der Startseite mit den News bieten
 
 |[[F0101]]<<F0101>>
 |v0.1
 |Post erstellen
 a|
+Das System muss berechtigten Nutzern die Möglichkeit geben, Posts zu erstellen
 
 |[[F0102]]<<F0102>>
 |v0.1
