@@ -267,7 +267,7 @@ image::./models/analysis/sequenzdiagramme/Sequenz_new_post.jpg[sequenz diagram 6
 |Wesentliche Schritte      a|
     1. Mitglieder-Manager drückt "Anfrage"-Tab
     2. Mitglieder-Manager kann die Anfrage-Liste sehen
-    3. Mitglider-Manager drückt "Bestätigen"-Button und den neue Mitglieder wird bestätigt.
+    3. Mitglider-Manager drückt "Bestätigen"-Button und den neue Mitglieder werden bestätigt.
 |Erweiterungen              |-
 |Funktionale Anforderungen    | <<>>
 |===
@@ -277,15 +277,15 @@ image::./models/analysis/sequenzdiagramme/Sequenz_new_post.jpg[sequenz diagram 6
 |===
 |ID                         |**<<UC202>>**
 |Name                       |Mitglieder bearbeiten/ löschen
-|Beschreibung               |Der Mitglieder-Manager muss in der Lage sein, die Rolle des Mitglieder zu bearbeiten oder den Mitglieder zu löschen
-|Akteure                    |Mitglieder-Manager
+|Beschreibung               |Der Mitglieder-Manager muss in der Lage sein, die Rolle eines Mitglieds zu bearbeiten oder Mitglied zu löschen
+|Akteure                    |Der Mitglieder-Manager
 |Auslöser                   |Drücken des "Mitglieder"-Tab in "Personal verwalten"-Seite
 |Vorbedingung(en)          a|Der Nutzer ist authentifiziert und hat die Rolle „Mitglieder-Manager“
 |Wesentliche Schritt       a|
     1. Mitglieder-Manager drückt "Mitglieder"-Tab
     2. Mitglieder-Manager kann alle Mitglieder sehen und kann entweder bearbeiten oder löschen
-    . Bearbeiten: Die Rolle des ausgewählten Mitglieder wird geändert
-    . Löschen: Die ausgewählte Mitglieder wird gelöscht
+    . Bearbeiten: Die Rolle des ausgewählten Mitglieds wird geändert
+    . Löschen: Der ausgewählte Mitglied wird gelöscht
 
 |Erweiterungen              |-
 |Funktionale Anforderungen    |
@@ -299,10 +299,10 @@ image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 
 |===
 |ID                         |**<<UC203>>**
 |Name                       |Rollen vergeben
-|Beschreibung               |Der Mitglieder-Manager muss in der Lage sein, einem Mitglieder eine Rolle zu geben
+|Beschreibung               |Der Mitglieder-Manager muss in der Lage sein, einem Mitglied eine Rolle zu geben
 |Akteure                    |Der Mitglieder-Manager
 |Auslöser                   |
-|Vorbedingung(en)          a|Der Nutzer ist authentifiziert und hat die Rolle „Mitglieder-Manager“
+|Vorbedingung(en)          a|Nutzer ist authentifiziert und hat die Rolle „Mitglieder-Manager“
 |Wesentliche Schritte       a|
 |Erweiterungen              |-
 |Funktionale Anforderungen    |
@@ -313,13 +313,13 @@ image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 
 |===
 |ID                         |**<<UC204>>**
 |Name                       |Löschen beauftragen
-|Beschreibung               |Der Mitglieder kann die Löschung seiner Mitgliedschaft beauftragen
-|Akteure                    |Der Mitglieder
+|Beschreibung               |Ein Mitglied kann die Löschung seiner Mitgliedschaft beauftragen
+|Akteure                    |Mitglied
 |Auslöser                   |
-|Vorbedingung(en)          a|Der Nutzer ist authentifiziert
+|Vorbedingung(en)          a|Nutzer ist authentifiziert
 |Wesentliche Schritte       a|
 |Erweiterungen              |-
-|Funktionale Anforderungen    | <<K0001>>
+|Funktionale Anforderungen    | <<F0500>>
 |===
 
 
