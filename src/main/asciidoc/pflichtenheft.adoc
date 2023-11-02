@@ -115,9 +115,6 @@ image::./models/analysis/Top-Level-Architektur.svg[top level diagram, 100%, 100%
 == Anwendungsfälle
 === Akteure
 
-Akteure sind die Benutzer des Software-Systems oder Nachbarsysteme, welche darauf zugreifen. Dokumentieren Sie die Akteure in einer Tabelle. Diese Tabelle gibt einen Überblick über die Akteure und beschreibt sie kurz. Die Tabelle hat also mindestens zwei Spalten (Akteur Name und Kommentar).
-Weitere relevante Spalten können bei Bedarf ergänzt werden.
-
 // See http://asciidoctor.org/docs/user-manual/#tables
 [options="header"]
 [cols="1,4"]
@@ -137,9 +134,7 @@ Weitere relevante Spalten können bei Bedarf ergänzt werden.
 [[usecase_diagram]]
 image::./models/analysis/Use-Case-Diagramm.svg[use case diagram, 100%, 100%, pdfwidth=100%, title= "Anwendungsfalldiagramm des Klettervereins in UML", align=center]
 
-=== Überblick Anwendungsfalldiagramm
-Anwendungsfall-Diagramm, das alle Anwendungsfälle und alle Akteure darstellt
-
+=== Beschreibung Anwendungsfälle
 [cols="1h,3"]
 [[UC101]]
 |===
@@ -565,11 +560,6 @@ image::./models/analysis/sequenzdiagramme/Übungsgruppenverwaltung.jpg[sequenz d
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
 |===
-
-
-das kann vllt weg
-=== Anwendungsfallbeschreibungen
-Beim Registrieren muss das Mitglied seine Daten eingeben. Nach der Registrierung bekommt das neue Mitglied seine DAV-Nummer und ein Start-Passwort angezeigt, die Anmeldung ist aber noch nicht möglich, da zuerst der "Mitglieder-Manager" die Daten prüfen und das neue Mitglied bestätigen muss. Nach der Bestätigung kann sich das Mitglied anmelden und nach der ersten Anmeldung das Passwort ändern.
 
 == Funktionale Anforderungen
 
