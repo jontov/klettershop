@@ -878,3 +878,4 @@ Offene Punkte werden entweder direkt in der Spezifikation notiert. Wenn das Pfli
 - gibt es einen Warenkorb für den Verleih, oder soll es bei jedem Item sofort einen Button ausleihen geben?
 - können Ausleihen abgelehnt werden?
 - soll man die Menge im Warenkorb verändern können?
+- können die Mitglieder im Nachhinein ihre Daten und das Passwort ändern?
