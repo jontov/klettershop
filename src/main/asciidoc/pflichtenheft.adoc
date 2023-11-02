@@ -218,7 +218,7 @@ image::./models/analysis/sequenzdiagramme/Authorization Flow.jpg[ sequenz diagra
 |ID                         |**<<UC105>>**
 |Name                       |Post erstellen
 |Beschreibung               |Der News-Manager muss in der Lage sein Posts zu erstellen
-|Akteure                    |News-Manager, Admin
+|Akteure                    |News-Manager
 |Auslöser                   |Drücken des "Post erstellen"-Buttons
 |Vorbedingung(en)          a|Nutzer hat die Rolle News-Manager und befindet sich im Verwaltungsbereich
 |Wesentliche Schritte       a|
@@ -241,7 +241,7 @@ image::./models/analysis/sequenzdiagramme/Sequenz_new_post.jpg[sequenz diagram 6
 |ID                         |**<<UC106>>**
 |Name                       |Post löschen
 |Beschreibung               |Der News-Manager muss in der Lage sein Posts zu löschen
-|Akteure                    |News-Manager, Admin
+|Akteure                    |News-Manager
 |Auslöser                   |Drücken des "Löschen"-Buttons an ausgewähltem Post
 |Vorbedingung(en)          a|Nutzer hat die Rolle News-Manager und befindet sich im Verwaltungsbereich
 |Wesentliche Schritte       a|
