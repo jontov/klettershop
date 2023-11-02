@@ -361,13 +361,14 @@ image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 
 |===
 |ID                         |**<<UC303>>**
 |Name                       |Warenkorb ansehen
-|Beschreibung               |
-|Akteure                    |
-|Auslöser                   |
-|Vorbedingung(en)          a|
-|Wesentliche Schritt       a|
+|Beschreibung               |Ein Mitglied muss sehen können, was es bereits in den Warenkorb hinzufügt hat
+|Akteure                    |Mitglieder
+|Auslöser                   |Drücken des "Warenkorb" Buttons
+|Vorbedingung(en)          a|Mitglied befindet sich auf der Artikelseite oder Shop-webseite
+|Wesentliche Schritt       a|1. Mitglied drückt "Warenkorb"
+2. Mitglied wird zu Warenkorb seite weitergeleitet, wo es mit der Zahlung fortfahren kann
 |Erweiterungen              |-
-|Funktionale Anforderungen    | 
+|Funktionale Anforderungen    | ???
 |===
 
 [cols="1h,3"]
