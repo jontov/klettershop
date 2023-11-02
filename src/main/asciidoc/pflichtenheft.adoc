@@ -11,7 +11,7 @@
 |0.1     | In Arbeit   | 24.10.2023          | Florentin Kochs       | Initiale Version
 |1.0     | In Arbeit   | 29.10.2023          | Florentin, Lukas, Orawee, Noah  | 
 geänderte Version
-| 1.1   | In Arbeit    | 31.10.2023          |Noah Göpel            | konsolidierte Version
+| 1.1   | In Arbeit    | 02.11.2023          |Noah Göpel            | geänderte Version
 |===
 
 
@@ -76,8 +76,8 @@ a|
 - Zeiterfassung der Ehrenämter regeln
 
 |Mitglieder
-|3
-|Der Kunde des Klettervereins
+|4
+|Mitglieder des Klettervereins
 a|
 - einfache Nutzung des Systems
 - Angebot von Hilfestellungen
@@ -108,27 +108,9 @@ image::./models/analysis/Kontext-Diagramm.svg[context diagram, 100%, 100%, pdfwi
 === Top-Level-Architektur
 Dokumentieren Sie ihre Top-Level-Architektur mit Hilfe eines Komponentendiagramm.
 
-[[context_diagram]]
-image::./models/analysis/Top-Level-Architektur.svg[context diagram, 100%, 100%, pdfwidth=100%, title= "Top-Level-Architektur des Klettervereins in UML", align=center]
+[[top_level_diagram]]
+image::./models/analysis/Top-Level-Architektur.svg[top level diagram, 100%, 100%, pdfwidth=100%, title= "Top-Level-Architektur des Klettervereins in UML", align=center]
 
-
-== Akteure
-Akteure sind die Benutzer des Software-Systems oder Nachbarsysteme, welche darauf zugreifen. Dokumentieren Sie die Akteure in einer Tabelle. Diese Tabelle gibt einen Überblick über die Akteure und beschreibt sie kurz. Die Tabelle hat also mindestens zwei Spalten (Akteur Name und Kommentar).
-Weitere relevante Spalten können bei Bedarf ergänzt werden.
-
-// See http://asciidoctor.org/docs/user-manual/#tables
-[options="header"]
-[cols="1,4"]
-|===
-|Name |Beschreibung
-|Besucher  |kann die Startseite und News ansehen, sich einlogen und registrieren
-|Mitglieder   |können den Shop benutzen und ihr Profil ansehen
-|Ehrenamt |ist Mitglied, können Verleih nutzen
-|Trainer |ist Ehrenamt, können ihre Gruppen verwalten, Gruppenstunden abrechnen
-|Mitarbeiter  |ist Mitglied, jeder hat eine bestimmte Rolle, um ein Teil des Systems zu verwalten
-|Geschäftsführer |ist Mitarbeiter, kann alle Bereiche nutzen, alle Rollen außer Admin vergeben
-|Admin |ist Mitarbeiter, kann alle Bereiche nutzen, alle Rollen vergeben.
-|===
 
 == Anwendungsfälle
 === Akteure
@@ -141,14 +123,19 @@ Weitere relevante Spalten können bei Bedarf ergänzt werden.
 [cols="1,4"]
 |===
 |Name |Beschreibung
-|Besucher  |kann die Startseite und News ansehen, sich einloggen und registrieren
+|Gast  |kann die Startseite und News ansehen, sich einloggen und registrieren
 |Mitglieder   |können den Shop benutzen und ihr Profil ansehen
 |Ehrenamt |ist Mitglied, können Verleih nutzen
 |Trainer |ist Ehrenamt, können ihre Gruppen verwalten, Gruppenstunden abrechnen
-|Mitarbeiter  |ist Mitglied, jeder hat eine bestimmte Rolle, um ein Teil des Systems zu verwalten
+|Mitarbeiter  |ist Mitglied, jeder hat eine bestimmte Rolle, um ein Teil des Systems zu verwalten, z.B. News-Manager für Startseite mit News
 |Geschäftsführer |ist Mitarbeiter, kann alle Bereiche nutzen, alle Rollen außer Admin vergeben
 |Admin |ist Mitarbeiter, kann alle Bereiche nutzen, alle Rollen vergeben.
 |===
+
+=== Anwendungsfalldiagramm
+
+[[usecase_diagram]]
+image::./models/analysis/Use-Case-Diagramm.svg[use case diagram, 100%, 100%, pdfwidth=100%, title= "Anwendungsfalldiagramm des Klettervereins in UML", align=center]
 
 === Überblick Anwendungsfalldiagramm
 Anwendungsfall-Diagramm, das alle Anwendungsfälle und alle Akteure darstellt
@@ -181,37 +168,35 @@ Anwendungsfall-Diagramm, das alle Anwendungsfälle und alle Akteure darstellt
 |Funktionale Anforderungen    | 
 |===
 
-[[context_diagram]]
-image::./models/analysis/Use-Case-Diagramm.svg[context diagram, 100%, 100%, pdfwidth=100%, title= "Anwendungsfalldiagramm des Klettervereins in UML", align=center]
 
 === Anwendungsfallbeschreibungen
 Beim Registrieren muss das Mitglied seine Daten eingeben. Nach der Registrierung bekommt das neue Mitglied seine DAV-Nummer und ein Start-Passwort angezeigt, die Anmeldung ist aber noch nicht möglich, da zuerst der "Member manager" die Daten prüfen und das neue Mitglied bestätigen muss. Nach der Bestätigung kann sich das Mitglied anmelden und nach der ersten Anmeldung das Passwort ändern.
 
-[[context_diagram]]
-image::./models/analysis/sequenzdiagramme/Authorization Flow.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zur Registrierung", align=center]
+[[sequenz_diagram_1]]
+image::./models/analysis/sequenzdiagramme/Authorization Flow.jpg[ sequenz diagram 1, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zur Registrierung", align=center]
 
-[[context_diagram]]
-image::./models/analysis/sequenzdiagramme/member_management.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zur Verwaltung von Mitglieder", align=center]
+[[sequenz_diagram_2]]
+image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 2, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zur Verwaltung von Mitglieder", align=center]
 
 Beim Kauf von Merchandise etc. können Mitglieder den Shop ansehen, Items ihrem Warenkorb hinzufügen oder auch löschen und zum Schluss bezahlen.
 
 
-[[context_diagram]]
-image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zur Nutzung des Shops", align=center] 
+[[sequenz_diagram_3]]
+image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zur Nutzung des Shops", align=center] 
 
 Bei dem Verleih von Kletterausrüstung müssen sich Ehrenämter zuerst anmelden, den Verleih öffnen und können dann die Ausrüstung ausleihen.
 Der Status der Ausrüstung ist nun auf "vorgemerkt". Das Ehrenamt kann anschließend mit seiner DAV-Nummer in den Kletterverein gehen und die Ausrüstung ausgehändigt bekommen, worauf der "Rental manager" den Status auf "ausgeliehen" setzt. Falls das Ehrenamt nach einer entsprechenden Zeit die Ausrüstung nicht ausgeliehen hat, kann der Status vom "Rental manager" wieder auf "verfügbar" gesetzt werden.
 Am Ende der Ausleihzeit gibt das Ehrenamt die Ausrüstung wieder ab und der "Rental manager" setzt den Artikel wieder auf verfügbar.
 
-[[context_diagram]]
-image::./models/analysis/sequenzdiagramme/Verleih.png[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zum Ausleihen von Ausrüstung", align=center]
+[[sequenz_diagram_4]]
+image::./models/analysis/sequenzdiagramme/Verleih.png[sequenz diagram 4, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zum Ausleihen von Ausrüstung", align=center]
 
 Für die Verwaltung von Übungsgruppen muss die Gruppe zuerst durch den "Group manager" erstellt und ein Trainer hinzugefügt werden.
 Anschließend kann der Trainer der Übungsgruppe Mitglieder zuweisen oder auch vorhandene Mitglieder auf "inaktiv" setzen.
 Nun wird vom Trainer ein Termin, Ort und Dauer festgelegt.
 
-[[context_diagram]]
-image::./models/analysis/sequenzdiagramme/Übungsgruppenverwaltung.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zur Übungsgruppenverwaltung", align=center]
+[[sequenz_diagram_5]]
+image::./models/analysis/sequenzdiagramme/Übungsgruppenverwaltung.jpg[sequenz diagram 5, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zur Übungsgruppenverwaltung", align=center]
 
 Für die Zeitverwaltung der Übungsstunden kann der Trainer nach der Übungsstunde diese im System eintragen und anwesend gewesene Mitglieder eintragen.
 Am Ende eines Halbjahres wird ein automatischer Prozess initialisiert, bei dem die Ehrenämter entsprechend ihrer geleisteten Arbeit entschädigt werden.
@@ -219,8 +204,8 @@ Am Ende eines Halbjahres wird ein automatischer Prozess initialisiert, bei dem d
 Falls der "Post manager" einen neuen Post erstellen möchte, muss er auf die News-Seite navigieren und anschließend auf "Neu" klicken.
 In dem folgenden Formular gibt er Text und Datum ein und eventuell fügt er ein Bild hinzu. Wenn er auf "Absenden" drückt, wird das Formular an das System übergeben und ein Post im Post-Repository erstellt. Der "Post-Manager" wird auf die News-Seite weitergeleitet, wo nun die Posts mit absteigendem Datum angezeigt werden. Falls der neue Post das neueste Datum besitzt, wird er also ganz oben angezeigt.
 
-[[context_diagram]]
-image::./models/analysis/sequenzdiagramme/Sequenz_new_post.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zum Erstellen eines Posts", align=center]
+[[sequenz_diagram_6]]
+image::./models/analysis/sequenzdiagramme/Sequenz_new_post.jpg[sequenz diagram 6, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zum Erstellen eines Posts", align=center]
 
 Bei der Lagerverwaltung kann der "Storage manager" das Lager ansehen und auch Produkt aus den Verkauf- und Verleih-Katalogen löschen.
 Falls er ein neues Produkt einem der beiden Katalogen zuweisen möchte, drückt er auf "Neues Produkt erfassen" und wählt anschießend aus, ob es sich um ein Verleih- oder Verkauf-Item handelt. Anschließend kann er die entsprechenden Informationen zum Produkt, wie Preis, Beschreibung, verfügbare Menge eintragen und das Formular abschicken. Es wird anschließend ein neuer Eintrag im Katalog hinzugefügt.
@@ -409,8 +394,8 @@ Für jeden Dialog:
 === Überblick: Klassendiagramm
 UML-Analyseklassendiagramm
 
-[[context_diagram]]
-image::./models/analysis/Analysediagramm.svg[context diagram, 100%, 100%, pdfwidth=100%, title= "Klassendiagramm des Klettervereins in UML", align=center]
+[[analysis_diagramm]]
+image::./models/analysis/Analysediagramm.svg[analysis diagram, 100%, 100%, pdfwidth=100%, title= "Klassendiagramm des Klettervereins in UML", align=center]
 
 === Klassen und Enumerationen
 Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Klassen/Enumerationen dar. Jede Klasse und Enumeration wird in Form eines Glossars textuell beschrieben. Zusätzlich werden eventuellen Konsistenz- und Formatierungsregeln aufgeführt.
@@ -419,33 +404,34 @@ Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Kl
 [options="header"]
 |===
 |Klasse/Enumeration |Beschreibung
-|Member      |Speicherung der Informationen eines Mitgliedes
-|Member status | speichert, ob Member bestätigt/unbestätigt 
-|Volunteer | Rolle eines Mitgliedes, kann auf den Verleih zugreifen und Gruppen trainieren
-|Employee | Rolle eines Mitgliedes, Angestellter, von denen jeder einzelne eine besondere Aufgabe hat, wie "Member manager", "Post manager", etc. 
-| Post manager | kann neue Posts verfassen, alte löschen oder bearbeiten 
-|Member manager| kann Mitglieder bestätigen, löschen und die Rollen "Volunteer"/"Employee" zuweisen 
-|Storage manager | kann das Lager verwalten, e.g. Produkte hinzufügen, nachbestellen
-|Group manager | kann Gruppen eröffnen/schließen 
-|Geschäftsführung | kann Mitgliedern die Rollen der "Employee" und "... manager" zuweisen und auf alle Bereiche zugreifen 
-|Member repository | speichert alle Member 
-|Order | umfasst eine Bestellung, besteht aus mehreren Order positions
-|Order position| eine Bestellposition, umfasst nur ein Produkt und die Anzahl 
-|Product | kann gekauft werden
-|Catalog | umfasst alle Produkte, die gekauft werden können 
-|Group | eine Übungsgruppe, speichert u.a. Trainer und trainierende Mitglieder 
-|Information | speichert Group status
-|Group status | speichert, ob ein Mitglied in der Gruppe aktiv/inaktiv ist 
-|Lesson | Übungsstunde einer Gruppe, eine Gruppe kann z.B. 52 Übungsstunden pro Jahr besitzen, falls wöchentlich trainiert wird 
-|Group repository | speichert alle Gruppen 
-|Time recording | speichert alle Übungsstunden, um halbjährlich die Ehrenämter entsprechend ihrer Arbeit zu entschädigen 
-| Item | kann verliehen werden 
-|Rental history | speichert alle Verleihvorgänge, die zu einem Item gehören 
-|Loan | ein Verleihvorgang, speichert Start und Ende des Verleihs, sowie das Ehrenamt, welches das Item ausleiht 
-|Rental catalog | speichert alle Items, die verliehen werden können 
-|Item status | speichert den Zustand eines einzelnen Items 
+|Mitglied      |Speicherung der Informationen eines Mitgliedes
+|Mitgliederstatus | speichert, ob Member bestätigt/unbestätigt 
+|Ehrenamt | Rolle eines Mitgliedes, kann auf den Verleih zugreifen und Gruppen trainieren
+|Mitarbeiter | Rolle eines Mitgliedes, Angestellter, von denen jeder einzelne eine besondere Aufgabe hat, wie "Member manager", "Post manager", etc. 
+|News-Manager  | kann neue Posts verfassen, alte löschen oder bearbeiten 
+|Mitglieder-Manager| kann Mitglieder bestätigen, löschen und die Rollen "Ehrenamt"/"Mitarbeiter" zuweisen 
+|Verleih-Manager | kann den Verleih verwalten, e.g. Items hinzufügen, entfernen
+|Admin | kann auf alle Komponenten zugreifen, alle Rollen verteilen
+|Gruppen-Manager | kann Gruppen eröffnen/schließen
+|Shop-Manager | verwaltet den Shop, kann Produkte einstellen, nachbestellen, entfernen
+|Geschäftsführung | kann Mitgliedern die Rollen der "Ehrenamt" und "...-Manager" zuweisen und auf alle Bereiche zugreifen 
+|Bestellung | umfasst eine Bestellung, besteht aus mehreren Order positions
+|Bestellposition| eine Bestellposition, umfasst nur ein Produkt und die Anzahl 
+|Produkt | kann gekauft werden
+|Katalog | umfasst alle Produkte, die gekauft werden können 
+|Warenkorb | speichert Warenkorbeinträge
+| Warenkorbeintrag | speichert Produkt , welches im Warenkorb liegt und dessen Anzahl
+|Gruppe | eine Übungsgruppe, speichert u.a. Trainer und trainierende Mitglieder 
+|Informationen | speichert Group status
+|Gruppenstatus | speichert, ob ein Mitglied in der Gruppe aktiv/inaktiv ist 
+|Stunde | Übungsstunde einer Gruppe speichert Dauer, um die ehrenamtlichen Trainer später zu entschädigen
+|Zeiterfassung | speichert alle Übungsstunden, um halbjährlich die Ehrenämter entsprechend ihrer Arbeit zu entschädigen 
+|Item | kann verliehen werden 
+|Verleihhistorie | speichert alle Verleihvorgänge, die zu einem Item gehören 
+|Ausleihe | ein Verleihvorgang, speichert Start und Ende des Verleihs, sowie das Ehrenamt, welches das Item ausleiht 
+|Verleihkatalog | speichert alle Items, die verliehen werden können 
+|Itemstatus | speichert den Zustand eines einzelnen Items 
 |Post | speichert Informationen zu einem Post
-|Post repository | speichert alle Posts
 |===
 
 == Akzeptanztestfälle
@@ -456,6 +442,12 @@ Jeder Testfall soll mit einer ID versehen werde, um später zwischen den Dokumen
 Sämtliche Begriffe, die innerhalb des Projektes verwendet werden und deren gemeinsames Verständnis aller beteiligten Stakeholder essentiell ist, sollten hier aufgeführt werden.
 Insbesondere Begriffe der zu implementierenden Domäne wurden bereits beschrieben, jedoch gibt es meist mehr Begriffe, die einer Beschreibung bedürfen. +
 Beispiel: Was bedeutet "Kunde"? Ein Nutzer des Systems? Der Kunde des Projektes (Auftraggeber)?
+
+[options="header"]
+|===
+|Begriff |Bedeutung
+|Kunde   |Der Kunde des Projektes (der Kletterverein)
+
 
 == Offene Punkte
 Offene Punkte werden entweder direkt in der Spezifikation notiert. Wenn das Pflichtenheft zum finalen Review vorgelegt wird, sollte es keine offenen Punkte mehr geben.
