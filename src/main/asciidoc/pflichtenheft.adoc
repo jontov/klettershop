@@ -318,13 +318,16 @@ image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 
 |===
 |ID                         |**<<UC301>>**
 |Name                       |Shop ansehen
-|Beschreibung               |
-|Akteure                    |
-|Auslöser                   |
-|Vorbedingung(en)          a|
-|Wesentliche Schritt       a|
+|Beschreibung               |Ein Nutzer muss in der lage sein, den Shop an zu sehen
+|Akteure                    |Mitglieder
+|Auslöser                   |Drücken des "Shop" Buttons
+|Vorbedingung(en)          a|Nutzer ist eingeloggt
+|Wesentliche Schritt       a| 1. Nutzer drückt "Shop"
+2. Nutzer wird zu shop Seite weitergeleitet.
+3. Nutzer kann die Shop Seite durchsuchen und Artikel ansehen
+
 |Erweiterungen              |-
-|Funktionale Anforderungen    | 
+|Funktionale Anforderungen    | ???
 |===
 
 [cols="1h,3"]
