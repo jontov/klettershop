@@ -141,7 +141,7 @@ image::./models/analysis/Use-Case-Diagramm.svg[use case diagram, 100%, 100%, pdf
 Anwendungsfall-Diagramm, das alle Anwendungsfälle und alle Akteure darstellt
 
 [cols="1h,3"]
-[[UC0101]]
+[[UC101]]
 |===
 |ID                         |**<<UC101>>**
 |Name                       |Sartseite ansehen
@@ -155,61 +155,421 @@ Anwendungsfall-Diagramm, das alle Anwendungsfälle und alle Akteure darstellt
 |===
 
 [cols="1h,3"]
-[[UC0102]]
+[[UC102]]
 |===
 |ID                         |**<<UC102>>**
 |Name                       |Registrierung
 |Beschreibung               |Ein Gast muss in der Lage sein, sich registrieren zu können
 |Akteure                    |Gast
-|Auslöser                   |  
-|Vorbedingung(en)          a|-
-|Wesentliche Schritt       a|-
+|Auslöser                   | klicken auf "Registrieren"
+|Vorbedingung(en)          a| Nutzer darf nicht eingeloggt sein
+|Wesentliche Schritt       a|   1. Gast drückt auf Registrieren
+2. Eingabe der Daten (Name, Vorname, Adresse)
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[cols="1h,3"]
+[[UC103]]
+|===
+|ID                         |**<<UC103>>**
+|Name                       |Login
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritt       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[[sequenz_diagram_1]]
+image::./models/analysis/sequenzdiagramme/Authorization Flow.jpg[ sequenz diagram 1, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zur Registrierung", align=center]
+
+[cols="1h,3"]
+[[UC104]]
+|===
+|ID                         |**<<UC104>>**
+|Name                       |Logout
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritt       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[cols="1h,3"]
+[[UC105]]
+|===
+|ID                         |**<<UC105>>**
+|Name                       |Post erstellen
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritt       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[[sequenz_diagram_6]]
+image::./models/analysis/sequenzdiagramme/Sequenz_new_post.jpg[sequenz diagram 6, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zum Erstellen eines Posts", align=center]
+
+[cols="1h,3"]
+[[UC106]]
+|===
+|ID                         |**<<UC106>>**
+|Name                       |Post löschen
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritt       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[cols="1h,3"]
+[[UC201]]
+|===
+|ID                         |**<<UC201>>**
+|Name                       |Mitglieder bestätigen
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritt       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[cols="1h,3"]
+[[UC202]]
+|===
+|ID                         |**<<UC202>>**
+|Name                       |Mitglieder bearbeiten/ löschen
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritt       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[[sequenz_diagram_2]]
+image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 2, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zur Verwaltung von Mitglieder", align=center]
+
+[cols="1h,3"]
+[[UC203]]
+|===
+|ID                         |**<<UC203>>**
+|Name                       |Rollen vergeben
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritt       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[cols="1h,3"]
+[[UC204]]
+|===
+|ID                         |**<<UC204>>**
+|Name                       |Löschen beauftragen
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritt       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[cols="1h,3"]
+[[UC301]]
+|===
+|ID                         |**<<UC301>>**
+|Name                       |Shop ansehen
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritt       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[cols="1h,3"]
+[[UC302]]
+|===
+|ID                         |**<<UC302>>**
+|Name                       |Artikel zu Warenkorb hinzufügen
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritt       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[cols="1h,3"]
+[[UC303]]
+|===
+|ID                         |**<<UC303>>**
+|Name                       |Warenkorb ansehen
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritt       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[cols="1h,3"]
+[[UC304]]
+|===
+|ID                         |**<<UC304>>**
+|Name                       |Warenkorb leeren
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritt       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[cols="1h,3"]
+[[UC305]]
+|===
+|ID                         |**<<UC305>>**
+|Name                       |Bestellung abschließen
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritt       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[[sequenz_diagram_3]]
+image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zur Nutzung des Shops", align=center] 
+
+[cols="1h,3"]
+[[UC306]]
+|===
+|ID                         |**<<UC306>>**
+|Name                       |Bezahlen
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritt       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[cols="1h,3"]
+[[UC307]]
+|===
+|ID                         |**<<UC307>>**
+|Name                       |Lager anschauen
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritt       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[cols="1h,3"]
+[[UC308]]
+|===
+|ID                         |**<<UC308>>**
+|Name                       |Produkt nachbestellen
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritt       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[cols="1h,3"]
+[[UC309]]
+|===
+|ID                         |**<<UC309>>**
+|Name                       |Produkt einstellen, bearbeiten, löschen
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritt       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[cols="1h,3"]
+[[UC401]]
+|===
+|ID                         |**<<UC401>>**
+|Name                       |Ausleih-Katalog ansehen
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritt       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[cols="1h,3"]
+[[UC402]]
+|===
+|ID                         |**<<UC402>>**
+|Name                       |Ausleihen
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritt       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[cols="1h,3"]
+[[UC403]]
+|===
+|ID                         |**<<UC403>>**
+|Name                       |ausgeliehenen Artikel zurückgeben
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritt       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[[sequenz_diagram_4]]
+image::./models/analysis/sequenzdiagramme/Verleih.png[sequenz diagram 4, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zum Ausleihen von Ausrüstung", align=center]
+
+[cols="1h,3"]
+[[UC404]]
+|===
+|ID                         |**<<UC404>>**
+|Name                       |vorgemerkten Artikel wieder verfügbar setzen
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritt       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[cols="1h,3"]
+[[UC405]]
+|===
+|ID                         |**<<UC405>>**
+|Name                       |Items einstellen, bearbeiten, entfernen
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritt       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[cols="1h,3"]
+[[UC501]]
+|===
+|ID                         |**<<UC501>>**
+|Name                       |Gruppe anlegen/ schließen
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritt       a|
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
 |===
 
 
-=== Anwendungsfallbeschreibungen
-Beim Registrieren muss das Mitglied seine Daten eingeben. Nach der Registrierung bekommt das neue Mitglied seine DAV-Nummer und ein Start-Passwort angezeigt, die Anmeldung ist aber noch nicht möglich, da zuerst der "Member manager" die Daten prüfen und das neue Mitglied bestätigen muss. Nach der Bestätigung kann sich das Mitglied anmelden und nach der ersten Anmeldung das Passwort ändern.
+[cols="1h,3"]
+[[UC502]]
+|===
+|ID                         |**<<UC502>>**
+|Name                       |Mitglieder zuweisen
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritt       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
 
-[[sequenz_diagram_1]]
-image::./models/analysis/sequenzdiagramme/Authorization Flow.jpg[ sequenz diagram 1, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zur Registrierung", align=center]
+[cols="1h,3"]
+[[UC503]]
+|===
+|ID                         |**<<UC503>>**
+|Name                       |Übungsstunde abrechnen
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritt       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
 
-[[sequenz_diagram_2]]
-image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 2, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zur Verwaltung von Mitglieder", align=center]
-
-Beim Kauf von Merchandise etc. können Mitglieder den Shop ansehen, Items ihrem Warenkorb hinzufügen oder auch löschen und zum Schluss bezahlen.
-
-
-[[sequenz_diagram_3]]
-image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zur Nutzung des Shops", align=center] 
-
-Bei dem Verleih von Kletterausrüstung müssen sich Ehrenämter zuerst anmelden, den Verleih öffnen und können dann die Ausrüstung ausleihen.
-Der Status der Ausrüstung ist nun auf "vorgemerkt". Das Ehrenamt kann anschließend mit seiner DAV-Nummer in den Kletterverein gehen und die Ausrüstung ausgehändigt bekommen, worauf der "Rental manager" den Status auf "ausgeliehen" setzt. Falls das Ehrenamt nach einer entsprechenden Zeit die Ausrüstung nicht ausgeliehen hat, kann der Status vom "Rental manager" wieder auf "verfügbar" gesetzt werden.
-Am Ende der Ausleihzeit gibt das Ehrenamt die Ausrüstung wieder ab und der "Rental manager" setzt den Artikel wieder auf verfügbar.
-
-[[sequenz_diagram_4]]
-image::./models/analysis/sequenzdiagramme/Verleih.png[sequenz diagram 4, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zum Ausleihen von Ausrüstung", align=center]
-
-Für die Verwaltung von Übungsgruppen muss die Gruppe zuerst durch den "Group manager" erstellt und ein Trainer hinzugefügt werden.
-Anschließend kann der Trainer der Übungsgruppe Mitglieder zuweisen oder auch vorhandene Mitglieder auf "inaktiv" setzen.
-Nun wird vom Trainer ein Termin, Ort und Dauer festgelegt.
+[cols="1h,3"]
+[[UC504]]
+|===
+|ID                         |**<<UC504>>**
+|Name                       |Mitglieder aktiv/ inaktiv setzen
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritt       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
 
 [[sequenz_diagram_5]]
 image::./models/analysis/sequenzdiagramme/Übungsgruppenverwaltung.jpg[sequenz diagram 5, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zur Übungsgruppenverwaltung", align=center]
 
-Für die Zeitverwaltung der Übungsstunden kann der Trainer nach der Übungsstunde diese im System eintragen und anwesend gewesene Mitglieder eintragen.
-Am Ende eines Halbjahres wird ein automatischer Prozess initialisiert, bei dem die Ehrenämter entsprechend ihrer geleisteten Arbeit entschädigt werden.
+[cols="1h,3"]
+[[UC505]]
+|===
+|ID                         |**<<UC505>>**
+|Name                       |halbjährliche Abrechnung initialisieren
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritt       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
 
-Falls der "Post manager" einen neuen Post erstellen möchte, muss er auf die News-Seite navigieren und anschließend auf "Neu" klicken.
-In dem folgenden Formular gibt er Text und Datum ein und eventuell fügt er ein Bild hinzu. Wenn er auf "Absenden" drückt, wird das Formular an das System übergeben und ein Post im Post-Repository erstellt. Der "Post-Manager" wird auf die News-Seite weitergeleitet, wo nun die Posts mit absteigendem Datum angezeigt werden. Falls der neue Post das neueste Datum besitzt, wird er also ganz oben angezeigt.
 
-[[sequenz_diagram_6]]
-image::./models/analysis/sequenzdiagramme/Sequenz_new_post.jpg[sequenz diagram 6, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zum Erstellen eines Posts", align=center]
-
-Bei der Lagerverwaltung kann der "Storage manager" das Lager ansehen und auch Produkt aus den Verkauf- und Verleih-Katalogen löschen.
-Falls er ein neues Produkt einem der beiden Katalogen zuweisen möchte, drückt er auf "Neues Produkt erfassen" und wählt anschießend aus, ob es sich um ein Verleih- oder Verkauf-Item handelt. Anschließend kann er die entsprechenden Informationen zum Produkt, wie Preis, Beschreibung, verfügbare Menge eintragen und das Formular abschicken. Es wird anschließend ein neuer Eintrag im Katalog hinzugefügt.
-Falls der "Storage manager" ein Produkt aus dem Verkauf nachbestellen möchte, muss er nur der entsprechende Produkt im Lager auswählen und kann dann die gewünschte Menge nachbestellen.
+das kann vllt weg
+=== Anwendungsfallbeschreibungen
+Beim Registrieren muss das Mitglied seine Daten eingeben. Nach der Registrierung bekommt das neue Mitglied seine DAV-Nummer und ein Start-Passwort angezeigt, die Anmeldung ist aber noch nicht möglich, da zuerst der "Mitglieder-Manager" die Daten prüfen und das neue Mitglied bestätigen muss. Nach der Bestätigung kann sich das Mitglied anmelden und nach der ersten Anmeldung das Passwort ändern.
 
 == Funktionale Anforderungen
 
