@@ -254,18 +254,22 @@ image::./models/analysis/sequenzdiagramme/Sequenz_new_post.jpg[sequenz diagram 6
 |Funktionale Anforderungen    | ???
 |===
 
+
 [cols="1h,3"]
 [[UC201]]
 |===
 |ID                         |**<<UC201>>**
 |Name                       |Mitglieder bestätigen
-|Beschreibung               |
-|Akteure                    |
-|Auslöser                   |
-|Vorbedingung(en)          a|
+|Beschreibung               |Der Mitglieder-Manager muss in der Lage sein, neue Mitglieder zu bestätigen
+|Akteure                    |Mitglieder-Manager
+|Auslöser                   |Drücken des "Anfrage"-Tab in "Personal verwalten"-Seite
+|Vorbedingung(en)          a|Der Nutzer ist authentifiziert und hat die Rolle „Mitglieder-Manager“
 |Wesentliche Schritt       a|
+1.Mitglieder-Manager drückt "Anfrage"-Tab
+2.Mitglieder-Manager kann die Anfrage-Liste sehen
+3.Mitglider-Manager drückt "Bestätigen"-Button und den neue Mitglieder wird bestätigt.
 |Erweiterungen              |-
-|Funktionale Anforderungen    | 
+|Funktionale Anforderungen    |
 |===
 
 [cols="1h,3"]
@@ -273,13 +277,18 @@ image::./models/analysis/sequenzdiagramme/Sequenz_new_post.jpg[sequenz diagram 6
 |===
 |ID                         |**<<UC202>>**
 |Name                       |Mitglieder bearbeiten/ löschen
-|Beschreibung               |
-|Akteure                    |
-|Auslöser                   |
-|Vorbedingung(en)          a|
+|Beschreibung               |Der Mitglieder-Manager muss in der Lage sein, die Rolle des Mitglieder zu bearbeiten oder den Mitglieder zu löschen
+|Akteure                    |Mitglieder-Manager
+|Auslöser                   |Drücken des "Mitglieder"-Tab in "Personal verwalten"-Seite
+|Vorbedingung(en)          a|Der Nutzer ist authentifiziert und hat die Rolle „Mitglieder-Manager“
 |Wesentliche Schritt       a|
+1.Mitglieder-Manager drückt "Mitglieder"-Tab
+2.Mitglieder-Manager kann alle Mitglieder sehen und kann entweder bearbeiten oder löschen
+. Bearbeiten: Die Rolle des ausgewählten Mitglieder wird geändert
+. Löschen: Die ausgewählte Mitglieder wird gelöscht
+
 |Erweiterungen              |-
-|Funktionale Anforderungen    | 
+|Funktionale Anforderungen    |
 |===
 
 [[sequenz_diagram_2]]
@@ -293,10 +302,10 @@ image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 
 |Beschreibung               |
 |Akteure                    |
 |Auslöser                   |
-|Vorbedingung(en)          a|
+|Vorbedingung(en)          a|Der Nutzer ist authentifiziert und hat die Rolle „Mitglieder-Manager“
 |Wesentliche Schritt       a|
 |Erweiterungen              |-
-|Funktionale Anforderungen    | 
+|Funktionale Anforderungen    |
 |===
 
 [cols="1h,3"]
@@ -304,14 +313,15 @@ image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 
 |===
 |ID                         |**<<UC204>>**
 |Name                       |Löschen beauftragen
-|Beschreibung               |
-|Akteure                    |
-|Auslöser                   |
-|Vorbedingung(en)          a|
+|Beschreibung               |Der Mitglieder kann die Löschung seiner Mitgliedschaft beauftragen
+|Akteure                    |Der Mitglieder
+|Auslöser                   |Drücken der
+|Vorbedingung(en)          a|Der Nutzer ist authentifiziert
 |Wesentliche Schritt       a|
 |Erweiterungen              |-
-|Funktionale Anforderungen    | 
+|Funktionale Anforderungen    |
 |===
+
 
 [cols="1h,3"]
 [[UC301]]
