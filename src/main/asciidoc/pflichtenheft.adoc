@@ -557,10 +557,11 @@ image::./models/analysis/sequenzdiagramme/Verleih.png[sequenz diagram 4, 100%, 1
 |===
 |ID                         |**<<UC501>>**
 |Name                       |Gruppe anlegen/ schließen
-|Beschreibung               |
-|Akteure                    |
-|Auslöser                   |
-|Vorbedingung(en)          a|
+|Beschreibung               |Ermöglicht dem Gruppen-Manager das Anlegen und Schließen von Gruppen.
+|Akteure                    |Gruppenverwalter
+|Auslöser                   |Anlegen: 1. Button "Gruppe erstellen" klicken. 2. Formular ausfühlen. 3. Bestätigen
+Schließen: 1. Auf "Gruppe bearbeiten" klicken. 2. Button "Gruppe löschen" klicken
+|Vorbedingung(en)          a|Angemeldet als Gruppen-Manager, Navigation zur Gruppenverwaltung
 |Wesentliche Schritte       a|
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
@@ -572,10 +573,10 @@ image::./models/analysis/sequenzdiagramme/Verleih.png[sequenz diagram 4, 100%, 1
 |===
 |ID                         |**<<UC502>>**
 |Name                       |Mitglieder zuweisen
-|Beschreibung               |
-|Akteure                    |
-|Auslöser                   |
-|Vorbedingung(en)          a|
+|Beschreibung               |Ermöglicht dem Trainer, Mitglieder einer bestimmten Gruppe zuzuweisen.
+|Akteure                    |Trainer
+|Auslöser                   |Auswahl der Option "Mitglieder zuweisen" im Modal "Gruppe erstellen" oder "Gruppe bearbeiten"
+|Vorbedingung(en)          a|Angemeldet als Trainer, Auswahl einer bestimmten Gruppe oder beim Anlegen
 |Wesentliche Schritte       a|
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
@@ -586,10 +587,10 @@ image::./models/analysis/sequenzdiagramme/Verleih.png[sequenz diagram 4, 100%, 1
 |===
 |ID                         |**<<UC503>>**
 |Name                       |Übungsstunde abrechnen
-|Beschreibung               |
-|Akteure                    |
-|Auslöser                   |
-|Vorbedingung(en)          a|
+|Beschreibung               |Ermöglicht dem Trainer, eine Übungsstunde mit einer Gruppe abzurechnen.
+|Akteure                    |Trainer
+|Auslöser                   |Auf "Zeiterfassung" bei einer Gruppe klicken. Eintrag erstellen und bestätigen.
+|Vorbedingung(en)          a|Angemeldet als Trainer
 |Wesentliche Schritte       a|
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
@@ -600,10 +601,10 @@ image::./models/analysis/sequenzdiagramme/Verleih.png[sequenz diagram 4, 100%, 1
 |===
 |ID                         |**<<UC504>>**
 |Name                       |Mitglieder aktiv/ inaktiv setzen
-|Beschreibung               |
-|Akteure                    |
-|Auslöser                   |
-|Vorbedingung(en)          a|
+|Beschreibung               |Ermöglicht dem Trainer, den Status von Mitgliedern als aktiv oder inaktiv festzulegen.
+|Akteure                    |Trainer
+|Auslöser                   |Auswahl des Mitglieds und dann der Option "aktiv setzen" oder "inaktiv setzen"
+|Vorbedingung(en)          a|Angemeldet als Trainer, Modal "Gruppe bearbeiten" öffnen
 |Wesentliche Schritte       a|
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
@@ -619,7 +620,7 @@ image::./models/analysis/sequenzdiagramme/Übungsgruppenverwaltung.jpg[sequenz d
 |Name                       |Halbjährliche Abrechnung initialisieren
 |Beschreibung               |Der Geschäftsführer hat die Möglichkeit eine halbjährliche Ableitung einzuleiten
 |Akteure                    |Geschäftführer
-|Auslöser                   |
+|Auslöser                   |Im "Gruppen verwalten" Bereich auf "Übungsstunden abrechnen" klicken
 |Vorbedingung(en)          a|Mitglied hat die Rolle Geschäftsführer
 |Wesentliche Schritte       a|
 |Erweiterungen              |-
