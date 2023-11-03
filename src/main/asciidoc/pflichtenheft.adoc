@@ -999,6 +999,92 @@ In diesem Kapitel soll ein Entwurf der Navigationsmöglichkeiten und Dialoge des
 Idealerweise entsteht auch ein grafischer Prototyp, welcher dem Kunden zeigt, wie sein System visuell umgesetzt werden soll.
 Konkrete Absprachen - beispielsweise ob der grafische Prototyp oder die Dialoglandkarte höhere Priorität hat - sind mit dem Kunden zu treffen.
 
+[[home_image]]
+image::./gui/Landing No Login.png[Landing page, 100%, 100%, pdfwidth=100%, title= "Landing page of {project_name} vor dem Login", align=center]
+
+[[home_image_logged_in]]
+image::./gui/Landing Logged in.png[Landing page, 100%, 100%, pdfwidth=100%, title= "Landing page of {project_name} nach dem Login", align=center]
+
+
+[[news_image]]
+image::./gui/News.png[Landing page, 100%, 100%, pdfwidth=100%, title= "News page of {project_name}", align=center]
+
+[[ausleihe_page_image]]
+image::./gui/Ausleihe Page.png[Ausleihe page, 100%, 100%, pdfwidth=100%, title= "Ausleihe page of {project_name}", align=center]
+
+[[dashboard_ausleihe_anfragen_image]]
+image::./gui/Dashboard Ausleihe Anfragen.png[Dashboard Ausleihe Anfragen, 100%, 100%, pdfwidth=100%, title= "Dashboard for Ausleihe Anfragen of {project_name}", align=center]
+
+[[dashboard_ausleihe_produkt_erstellen_image]]
+image::./gui/Dashboard Ausleihe Produkt erstellen.png[Dashboard Ausleihe Produkt erstellen, 100%, 100%, pdfwidth=100%, title= "Dashboard for creating Ausleihe product in {project_name}", align=center]
+
+[[dashboard_ausleihe_produkte_image]]
+image::./gui/Dashboard Ausleihe Produkte.png[Dashboard Ausleihe Produkte, 100%, 100%, pdfwidth=100%, title= "Dashboard for Ausleihe Produkte of {project_name}", align=center]
+
+[[dashboard_gruppen_alle_gruppen_image]]
+image::./gui/Dashboard Gruppen Alle Gruppen.png[Dashboard Gruppen Alle Gruppen, 100%, 100%, pdfwidth=100%, title= "Dashboard showing all groups in {project_name}", align=center]
+
+[[dashboard_gruppen_bearbeiten_image]]
+image::./gui/Dashboard Gruppen Bearbeiten.png[Dashboard Gruppen Bearbeiten, 100%, 100%, pdfwidth=100%, title= "Dashboard for editing groups in {project_name}", align=center]
+
+[[dashboard_gruppen_meine_gruppen_details_modal_image]]
+image::./gui/Dashboard Gruppen Meine Gruppen Details Modal.png[Dashboard Gruppen Meine Gruppen Details Modal, 100%, 100%, pdfwidth=100%, title= "Modal detailing 'Meine Gruppen' in {project_name}", align=center]
+
+[[dashboard_gruppen_meine_gruppen_image]]
+image::./gui/Dashboard Gruppen Meine Gruppen.png[Dashboard Gruppen Meine Gruppen, 100%, 100%, pdfwidth=100%, title= "Dashboard for 'Meine Gruppen' in {project_name}", align=center]
+
+[[dashboard_gruppen_zeiterfassung_modal_image]]
+image::./gui/Dashboard Gruppen Zeiterfassung Modal.png[Dashboard Gruppen Zeiterfassung Modal, 100%, 100%, pdfwidth=100%, title= "Time tracking modal for groups in {project_name}", align=center]
+
+[[dashboard_gruppen_erstellen_image]]
+image::./gui/Dashboard Gruppen erstellen.png[Dashboard Gruppen erstellen, 100%, 100%, pdfwidth=100%, title= "Dashboard for creating groups in {project_name}", align=center]
+
+[[dashboard_news_create_modal_image]]
+image::./gui/Dashboard News Create Modal.png[Dashboard News Create Modal, 100%, 100%, pdfwidth=100%, title= "Modal for creating news in {project_name}", align=center]
+
+[[dashboard_news_image]]
+image::./gui/Dashboard News.png[Dashboard News, 100%, 100%, pdfwidth=100%, title= "News dashboard of {project_name}", align=center]
+
+[[dashboard_overview_image]]
+image::./gui/Dashboard Overview.png[Dashboard Overview, 100%, 100%, pdfwidth=100%, title= "Overview dashboard of {project_name}", align=center]
+
+[[dashboard_profile_image]]
+image::./gui/Dashboard Profile.png[Dashboard Profile, 100%, 100%, pdfwidth=100%, title= "Profile dashboard of {project_name}", align=center]
+
+[[dashboard_verkauf_produkt_erstellen_image]]
+image::./gui/Dashboard Verkauf Produkt erstellen.png[Dashboard Verkauf Produkt erstellen, 100%, 100%, pdfwidth=100%, title= "Dashboard for creating Verkauf product in {project_name}", align=center]
+
+[[dashboard_verkauf_image]]
+image::./gui/Dashboard Verkauf.png[Dashboard Verkauf, 100%, 100%, pdfwidth=100%, title= "Verkauf dashboard of {project_name}", align=center]
+
+[[dashboard_personnel_image]]
+image::./gui/Dashboard personnel.png[Dashboard Personnel, 100%, 100%, pdfwidth=100%, title= "Personnel dashboard of {project_name}", align=center]
+
+[[login_page_image]]
+image::./gui/Login Page.png[Login Page, 100%, 100%, pdfwidth=100%, title= "Login page of {project_name}", align=center]
+
+[[product_details_page_image]]
+image::./gui/Product Details Page.png[Product Details Page, 100%, 100%, pdfwidth=100%, title= "Product details page of {project_name}", align=center]
+
+[[registrierung_erfolgreich_image]]
+image::./gui/Registrierung Erfolgreich.png[Registrierung Erfolgreich, 100%, 100%, pdfwidth=100%, title= "Successful registration page of {project_name}", align=center]
+
+[[registrierung_image]]
+image::./gui/Registrierung.png[Registrierung, 100%, 100%, pdfwidth=100%, title= "Registration page of {project_name}", align=center]
+
+[[rental_cart_image]]
+image::./gui/Rental Cart.png[Rental Cart, 100%, 100%, pdfwidth=100%, title= "Rental cart of {project_name}", align=center]
+
+[[shop_image]]
+image::./gui/Shop.png[Shop, 100%, 100%, pdfwidth=100%, title= "Shop page of {project_name}", align=center]
+
+[[shopping_cart_image]]
+image::./gui/Shopping Cart.png[Shopping Cart, 100%, 100%, pdfwidth=100%, title= "Shopping cart of {project_name}", align=center]
+
+
+
+
+
 === Überblick: Dialoglandkarte
 Erstellen Sie ein Übersichtsdiagramm, das das Zusammenspiel Ihrer Masken zur Laufzeit darstellt. Also mit welchen Aktionen zwischen den Masken navigiert wird.
 //Die nachfolgende Abbildung zeigt eine an die Pinnwand gezeichnete Dialoglandkarte. Ihre Karte sollte zusätzlich die Buttons/Funktionen darstellen, mit deren Hilfe Sie zwischen den Masken navigieren.
