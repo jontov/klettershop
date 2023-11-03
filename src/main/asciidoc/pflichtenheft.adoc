@@ -1174,6 +1174,12 @@ image::./gui/Dashboard Personal.png[Personal Anfragen, 100%, 100%, pdfwidth=100%
 Erstellen Sie ein Übersichtsdiagramm, das das Zusammenspiel Ihrer Masken zur Laufzeit darstellt. Also mit welchen Aktionen zwischen den Masken navigiert wird.
 //Die nachfolgende Abbildung zeigt eine an die Pinnwand gezeichnete Dialoglandkarte. Ihre Karte sollte zusätzlich die Buttons/Funktionen darstellen, mit deren Hilfe Sie zwischen den Masken navigieren.
 
+[[dialog_map_image]]
+image::./Dialoglandkarte.jpg[Dialoglandkarte, 100%, 100%, pdfwidth=100%, title= "Dialoglandkarte of {project_name}", align=center]
+
+
+
+
 === Dialogbeschreibung
 Für jeden Dialog:
 
