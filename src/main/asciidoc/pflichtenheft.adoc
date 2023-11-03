@@ -1,6 +1,8 @@
 = Pflichtenheft
 :project_name: Kletterverein
-== __{project_name}__
+:toc:
+
+== Beiträge
 
 [options="header"]
 [cols="1, 1, 1, 1, 4"]
@@ -9,11 +11,9 @@
 |0.1     | In Arbeit   | 24.10.2023          | Florentin Kochs       | Initiale Version
 |1.0     | In Arbeit   | 29.10.2023          | Florentin, Lukas, Orawee, Noah  | 
 geänderte Version
-| 1.1   | In Arbeit    | 31.10.2023          |Noah Göpel            | konsolidierte Version
+| 1.1   | In Arbeit    | 02.11.2023          |Noah Göpel            | geänderte Version
 |===
 
-== Inhaltsverzeichnis
-Dieses Dokument benötigt ein Inhaltsverzeichnis. Es existieren mehrere Einbindungsmöglichkeiten.
 
 == Zusammenfassung
 Eine kurze Beschreibung des Dokuments. Wenige Absätze.
@@ -55,6 +55,7 @@ Das System soll eine Website für einen Kletterverein mit einem Shop, einem Verl
 Die hauptsächlichen Nutzer sind Personen aller Altersgruppen ohne besondere technische Vorkenntnisse. 
 Das System soll ohne große technische Wartung funktionieren, damit die Mitarbeiter des Klettervereins sich anderen Aufgaben widmen können und die Kosten möglichst gering bleiben.
 
+
 == Interessensgruppen (Stakeholders)
 Welche realen und juristischen Personen(-gruppen) haben Einfluss auf die Anforderungen im Projekt?
 
@@ -75,8 +76,8 @@ a|
 - Zeiterfassung der Ehrenämter regeln
 
 |Mitglieder
-|3
-|Der Kunde des Klettervereins
+|4
+|Mitglieder des Klettervereins
 a|
 - einfache Nutzung des Systems
 - Angebot von Hilfestellungen
@@ -97,9 +98,7 @@ a|
 - Betreuung der swt-Gruppe
 |===  
 
-
 == Systemgrenze und Top-Level-Architektur
-
 === Kontextdiagramm
 Das Kontextdiagramm zeigt das geplante Software-System in seiner Umgebung. Zur Umgebung gehören alle Nutzergruppen des Systems und Nachbarsysteme. Die Grafik kann auch informell gehalten sein. Überlegen Sie sich dann geeignete Symbole. Die Grafik kann beispielsweise mit Visio erstellt werden. Wenn nötig, erläutern Sie diese Grafik.
 
@@ -109,96 +108,890 @@ image::./models/analysis/Kontext-Diagramm.svg[context diagram, 100%, 100%, pdfwi
 === Top-Level-Architektur
 Dokumentieren Sie ihre Top-Level-Architektur mit Hilfe eines Komponentendiagramm.
 
-[[context_diagram]]
-image::./models/analysis/Top-Level-Architektur.svg[context diagram, 100%, 100%, pdfwidth=100%, title= "Top-Level-Architektur des Klettervereins in UML", align=center]
+[[top_level_diagram]]
+image::./models/analysis/Top-Level-Architektur.svg[top level diagram, 100%, 100%, pdfwidth=100%, title= "Top-Level-Architektur des Klettervereins in UML", align=center]
 
 
 == Anwendungsfälle
-
 === Akteure
-
-Akteure sind die Benutzer des Software-Systems oder Nachbarsysteme, welche darauf zugreifen. Dokumentieren Sie die Akteure in einer Tabelle. Diese Tabelle gibt einen Überblick über die Akteure und beschreibt sie kurz. Die Tabelle hat also mindestens zwei Spalten (Akteur Name und Kommentar).
-Weitere relevante Spalten können bei Bedarf ergänzt werden.
 
 // See http://asciidoctor.org/docs/user-manual/#tables
 [options="header"]
 [cols="1,4"]
 |===
 |Name |Beschreibung
-|Besucher  |kann die Startseite und News ansehen, sich einlogen und registrieren
+|Gast  |kann die Startseite und News ansehen, sich einloggen und registrieren
 |Mitglieder   |können den Shop benutzen und ihr Profil ansehen
 |Ehrenamt |ist Mitglied, können Verleih nutzen
 |Trainer |ist Ehrenamt, können ihre Gruppen verwalten, Gruppenstunden abrechnen
-|Mitarbeiter  |ist Mitglied, jeder hat eine bestimmte Rolle, um ein Teil des Systems zu verwalten
+|Mitarbeiter  |ist Mitglied, jeder hat eine bestimmte Rolle, um ein Teil des Systems zu verwalten, z.B. News-Manager für Startseite mit News
 |Geschäftsführer |ist Mitarbeiter, kann alle Bereiche nutzen, alle Rollen außer Admin vergeben
 |Admin |ist Mitarbeiter, kann alle Bereiche nutzen, alle Rollen vergeben.
 |===
 
-=== Überblick Anwendungsfalldiagramm
-Anwendungsfall-Diagramm, das alle Anwendungsfälle und alle Akteure darstellt
+=== Anwendungsfalldiagramm
 
-[[context_diagram]]
-image::./models/analysis/Use-Case-Diagramm.svg[context diagram, 100%, 100%, pdfwidth=100%, title= "Anwendungsfalldiagramm des Klettervereins in UML", align=center]
+[[usecase_diagram]]
+image::./models/analysis/Use-Case-Diagramm.svg[use case diagram, 100%, 100%, pdfwidth=100%, title= "Anwendungsfalldiagramm des Klettervereins in UML", align=center]
 
-=== Anwendungsfallbeschreibungen
-Beim Registrieren muss das Mitglied seine Daten eingeben. Nach der Registrierung bekommt das neue Mitglied seine DAV-Nummer und ein Start-Passwort angezeigt, die Anmeldung ist aber noch nicht möglich, da zuerst der "Member manager" die Daten prüfen und das neue Mitglied bestätigen muss. Nach der Bestätigung kann sich das Mitglied anmelden und nach der ersten Anmeldung das Passwort ändern.
+=== Beschreibung Anwendungsfälle
+[cols="1h,3"]
+[[UC101]]
+|===
+|ID                         |**<<UC101>>**
+|Name                       |Sartseite ansehen
+|Beschreibung               |Ein Gast muss in der Lage sein, sich die Startseite mit den Neuigkeiten über den Kletterverein ansehen zu können
+|Akteure                    |Gast
+|Auslöser                   |  
+|Vorbedingung(en)          a|-
+|Wesentliche Schritte       a|-
+|Erweiterungen              |-
+|Funktionale Anforderungen    | <<F0100>>
+|===
 
-Beim Kauf von Merchandise etc. können Mitglieder den Shop ansehen, Items ihrem Warenkorb hinzufügen oder auch löschen und zum Schluss bezahlen.
+[cols="1h,3"]
+[[UC102]]
+|===
+|ID                         |**<<UC102>>**
+|Name                       |Registrierung
+|Beschreibung               |Ein Gast muss in der Lage sein, sich registrieren zu können
+|Akteure                    |Nicht registrierter Gast
+|Auslöser                   |Drücken des "Registrieren"-Buttons
+|Vorbedingung(en)          a|Gast ist noch nicht eingeloggt
+|Wesentliche Schritte       a|
+1. Gast drückt registrieren
+2. Gast wird zu Registrierungs-Seite weitergeleitet und gibt persönliche Information ein
+3. Überprüfung der angegebenen Daten, z.B. ob E-Mail schon mit anderem Account verknüpft
+    . Überprüfung schlägt fehl: Fehlermeldung anzeigen
+    . Überprüfung erfolgreich: Account wird zur Freischaltung markiert und entweder freigeschaltet oder abgelehnt
 
-Bei dem Verleih von Kletterausrüstung müssen sich Ehrenämter zuerst anmelden, den Verleih öffnen und können dann die Ausrüstung ausleihen.
-Der Status der Ausrüstung ist nun auf "vorgemerkt". Das Ehrenamt kann anschließend mit seiner DAV-Nummer in den Kletterverein gehen und die Ausrüstung ausgehändigt bekommen, worauf der "Rental manager" den Status auf "ausgeliehen" setzt. Falls das Ehrenamt nach einer entsprechenden Zeit die Ausrüstung nicht ausgeliehen hat, kann der Status vom "Rental manager" wieder auf "verfügbar" gesetzt werden.
-Am Ende der Ausleihzeit gibt das Ehrenamt die Ausrüstung wieder ab und der "Rental manager" setzt den Artikel wieder auf verfügbar.
 
-Für die Verwaltung von Übungsgruppen muss die Gruppe zuerst durch den "Group manager" erstellt und ein Trainer hinzugefügt werden.
-Anschließend kann der Trainer der Übungsgruppe Mitglieder zuweisen oder auch vorhandene Mitglieder auf "inaktiv" setzen.
-Nun wird vom Trainer ein Termin, Ort und Dauer festgelegt.
+|Erweiterungen              |-
+|Funktionale Anforderungen    | ???
+|===
 
-Für die Zeitverwaltung der Übungsstunden kann der Trainer nach der Übungsstunde diese im System eintragen und anwesend gewesene Mitglieder eintragen.
-Am Ende eines Halbjahres wird ein automatischer Prozess initialisiert, bei dem die Ehrenämter entsprechend ihrer geleisteten Arbeit entschädigt werden.
+[cols="1h,3"]
+[[UC103]]
+|===
+|ID                         |**<<UC103>>**
+|Name                       |Login
+|Beschreibung               |Ein Gast muss in der Lage sein, sich einzuloggen
+|Akteure                    |Nicht eingeloggter Gast
+|Auslöser                   |Drücken des "Login"-Buttons
+|Vorbedingung(en)          a|Nutzer ist noch nicht eingeloggt
+|Wesentliche Schritte       a|
+1. Gast drückt einloggen
+2. Gast wird zu Login-Seite weitergeleitet und gibt DAV-ID und Passwort ein
+3. Überprüfung der angegebenen Daten
+. Überprüfung schlägt fehl: Fehlermeldung ob E-Mail oder Passwort falsch
+. Überprüfung erfolgreich: Gast wird eingeloggt und auf die Startseite geleitet
 
-Falls der "Post manager" einen neuen Post erstellen möchte, muss er auf die News-Seite navigieren und anschließend auf "Neu" klicken.
-In dem folgenden Formular gibt er Text und Datum ein und eventuell fügt er ein Bild hinzu. Wenn er auf "Absenden" drückt, wird das Formular an das System übergeben und ein Post im Post-Repository erstellt. Der "Post-Manager" wird auf die News-Seite weitergeleitet, wo nun die Posts mit absteigendem Datum angezeigt werden. Falls der neue Post das neueste Datum besitzt, wird er also ganz oben angezeigt.
 
-Bei der Lagerverwaltung kann der "Storage manager" das Lager ansehen und auch Produkt aus den Verkauf- und Verleih-Katalogen löschen.
-Falls er ein neues Produkt einem der beiden Katalogen zuweisen möchte, drückt er auf "Neues Produkt erfassen" und wählt anschießend aus, ob es sich um ein Verleih- oder Verkauf-Item handelt. Anschließend kann er die entsprechenden Informationen zum Produkt, wie Preis, Beschreibung, verfügbare Menge eintragen und das Formular abschicken. Es wird anschließend ein neuer Eintrag im Katalog hinzugefügt.
-Falls der "Storage manager" ein Produkt aus dem Verkauf nachbestellen möchte, muss er nur der entsprechende Produkt im Lager auswählen und kann dann die gewünschte Menge nachbestellen.
+|Erweiterungen              |-
+|Funktionale Anforderungen    | <<F0700>>
+|===
 
+[[sequenz_diagram_1]]
+image::./models/analysis/sequenzdiagramme/Authorization Flow.jpg[ sequenz diagram 1, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zur Registrierung", align=center]
+
+[cols="1h,3"]
+[[UC104]]
+|===
+|ID                         |**<<UC104>>**
+|Name                       |Logout
+|Beschreibung               |Ein Nutzer muss in der Lage sein, sich auszuloggen
+|Akteure                    |Eingeloggter Nutzer
+|Auslöser                   |Drücken des "Ausloggen"-Buttons
+|Vorbedingung(en)          a|Nutzer ist eingeloggt
+|Wesentliche Schritte       a|
+1. Nutzer drückt ausloggen
+2. Nutzer wird ausgeloggt
+
+
+|Erweiterungen              |-
+|Funktionale Anforderungen    | ???
+|===
+
+[cols="1h,3"]
+[[UC105]]
+|===
+|ID                         |**<<UC105>>**
+|Name                       |Post erstellen
+|Beschreibung               |Der News-Manager muss in der Lage sein Posts zu erstellen
+|Akteure                    |Mitarbeiter
+|Auslöser                   |Drücken des "Post erstellen"-Buttons
+|Vorbedingung(en)          a|Nutzer hat die Rolle News-Manager/Admin und befindet sich im Verwaltungsbereich
+|Wesentliche Schritte       a|
+1. News-Manager drückt "Post erstellen"-Buttons
+2. News-Manager kann Titel, Beschreibung und Bilder einfügen
+3. News-Manager drückt "Bestätigen"-Button und der Post wird zu den News hinzugefügt
+
+|Erweiterungen              |-
+|Funktionale Anforderungen    | <<F0101>>
+|===
+
+
+
+[[sequenz_diagram_6]]
+image::./models/analysis/sequenzdiagramme/Sequenz_new_post.jpg[sequenz diagram 6, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zum Erstellen eines Posts", align=center]
+
+[cols="1h,3"]
+[[UC106]]
+|===
+|ID                         |**<<UC106>>**
+|Name                       |Post löschen
+|Beschreibung               |Der News-Manager muss in der Lage sein Posts zu löschen
+|Akteure                    |Mitarbeiter
+|Auslöser                   |Drücken des "Löschen"-Buttons an ausgewähltem Post
+|Vorbedingung(en)          a|Nutzer hat die Rolle News-Manager/Admin und befindet sich im Verwaltungsbereich
+|Wesentliche Schritte       a|
+1. News-Manager drückt "Löschen"-Button am Post
+2. News-Manager wird nach Bestätigung gefragt
+ . Bestätigen: Post wird gelöscht
+ . Abbrechen: Löschen wird abgebrochen
+
+|Erweiterungen              |-
+|Funktionale Anforderungen    | <<F0102>>
+|===
+
+
+[cols="1h,3"]
+[[UC201]]
+|===
+|ID                         |**<<UC201>>**
+|Name                       |Mitglieder bestätigen
+|Beschreibung               |Der Mitglieder-Manager muss in der Lage sein, neue Mitglieder zu bestätigen
+|Akteure                    |Mitglieder-Manager
+|Auslöser                   |Drücken des "Anfrage"-Tab in "Personal verwalten"-Seite
+|Vorbedingung(en)          a|Der Nutzer ist authentifiziert und hat die Rolle „Mitglieder-Manager“
+|Wesentliche Schritte      a|
+    1. Mitglieder-Manager drückt "Anfrage"-Tab
+    2. Mitglieder-Manager kann die Anfrage-Liste sehen
+    3. Mitglider-Manager drückt "Bestätigen"-Button und den neue Mitglieder werden bestätigt.
+|Erweiterungen              |-
+|Funktionale Anforderungen    | <<>>
+|===
+
+[cols="1h,3"]
+[[UC202]]
+|===
+|ID                         |**<<UC202>>**
+|Name                       |Mitglieder bearbeiten/ löschen
+|Beschreibung               |Der Mitglieder-Manager muss in der Lage sein, die Rolle eines Mitglieds zu bearbeiten oder Mitglied zu löschen
+|Akteure                    |Der Mitglieder-Manager
+|Auslöser                   |Drücken des "Mitglieder"-Tab in "Personal verwalten"-Seite
+|Vorbedingung(en)          a|Der Nutzer ist authentifiziert und hat die Rolle „Mitglieder-Manager“
+|Wesentliche Schritt       a|
+    1. Mitglieder-Manager drückt "Mitglieder"-Tab
+    2. Mitglieder-Manager kann alle Mitglieder sehen und kann entweder bearbeiten oder löschen
+    . Bearbeiten: Die Rolle des ausgewählten Mitglieds wird geändert
+    . Löschen: Der ausgewählte Mitglied wird gelöscht
+
+|Erweiterungen              |-
+|Funktionale Anforderungen    |
+|===
+
+[[sequenz_diagram_2]]
+image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 2, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zur Verwaltung von Mitglieder", align=center]
+
+[cols="1h,3"]
+[[UC203]]
+|===
+|ID                         |**<<UC203>>**
+|Name                       |Rollen vergeben
+|Beschreibung               |Der Mitglieder-Manager muss in der Lage sein, einem Mitglied eine Rolle zu geben
+|Akteure                    |Der Mitglieder-Manager
+|Auslöser                   |
+|Vorbedingung(en)          a|Nutzer ist authentifiziert und hat die Rolle „Mitglieder-Manager“
+|Wesentliche Schritte       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    |
+|===
+
+[cols="1h,3"]
+[[UC204]]
+|===
+|ID                         |**<<UC204>>**
+|Name                       |Löschen beauftragen
+|Beschreibung               |Ein Mitglied kann die Löschung seiner Mitgliedschaft beauftragen
+|Akteure                    |Mitglied
+|Auslöser                   |
+|Vorbedingung(en)          a|Nutzer ist authentifiziert
+|Wesentliche Schritte       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | <<F0500>>
+|===
+
+
+[cols="1h,3"]
+[[UC301]]
+|===
+|ID                         |**<<UC301>>**
+|Name                       |Shop ansehen
+|Beschreibung               |Ein Mitglied muss in der Lage sein, den Shop anzusehen
+|Akteure                    |Mitglieder
+|Auslöser                   |Drücken des "Shop" Buttons
+|Vorbedingung(en)          a|Mitglied ist eingeloggt
+|Wesentliche Schritte       a| 1. Mitglied drückt "Shop"
+2. Mitglied wird zu shop Seite weitergeleitet.
+3. Mitglied kann die Shop Seite durchsuchen und die Artikel-Webseite anzeigen, indem er auf die Artikel klickt
+
+|Erweiterungen              |-
+|Funktionale Anforderungen    | <<F0200>>
+|===
+
+[cols="1h,3"]
+[[UC302]]
+|===
+|ID                         |**<<UC302>>**
+|Name                       |Artikel zu Warenkorb hinzufügen
+|Beschreibung               |Ein Mitglied muss in der Lage sein, Artikel in den Warenkorb hinzufügen
+|Akteure                    |Mitglieder
+
+|Auslöser                   |Drücken des "Zum Warenkorb hinzufügen" Buttons
+|Vorbedingung(en)          a|Mitglied befindet sich auf der Artikelseite
+|Wesentliche Schritte       a|1. Mitglied drückt "Zum Warenkorb hinzufügen"
+2. Bestätigung "Artikel wurde zum Warenkorb hinzugefügt"
+|Erweiterungen              |-
+|Funktionale Anforderungen    | <<F0210>>, <<F0217>>
+|===
+
+[cols="1h,3"]
+[[UC303]]
+|===
+|ID                         |**<<UC303>>**
+|Name                       |Warenkorb ansehen
+|Beschreibung               |Ein Mitglied muss sehen können, was es bereits in den Warenkorb hinzufügt hat
+|Akteure                    |Mitglieder
+|Auslöser                   |Drücken des "Warenkorb" Buttons
+|Vorbedingung(en)          a|Mitglied befindet sich auf der Artikelseite oder Shop-Webseite
+|Wesentliche Schritte      a|1. Mitglied drückt "Warenkorb"
+2. Mitglied wird zu Warenkorb seite weitergeleitet, wo es mit der Zahlung fortfahren kann
+|Erweiterungen              |-
+|Funktionale Anforderungen    | <<F0211>>, <<F0217>>
+|===
+
+[cols="1h,3"]
+[[UC304]]
+|===
+|ID                         |**<<UC304>>**
+|Name                       |Warenkorb leeren
+|Beschreibung               |im Warenkorb können einzelne Positionen entfernt werden
+|Akteure                    |Mitglied
+|Auslöser                   |drücken des Mülleimer-Buttons neben Eintrag in Warenkorb
+|Vorbedingung(en)          a|ein Produkt im Warenkorb enthalten
+|Wesentliche Schritte       a|1. navigieren zu Warenkorb
+2. Mülleimer drücken
+3. erneutes Laden des Warenkorbs nachdem Eintrag von System entfernt wurde
+|Erweiterungen              |-
+|Funktionale Anforderungen    | <<F0213>>, <<F0217>>
+|===
+
+[cols="1h,3"]
+[[UC305]]
+|===
+|ID                         |**<<UC305>>**
+|Name                       |Bestellung abschließen
+|Beschreibung               |Ein Mitglied kann die Bestellung abschließen
+|Akteure                    |Mitglied
+|Auslöser                   |drücken auf "Bestellung abschließen"
+|Vorbedingung(en)          a|Produkt in Warenkorb vorhanden,  IBAN und Kontoinhaber eingegeben
+|Wesentliche Schritte       a|1. drücken von "Bestellung abschließen"
+2. Weiterleitung auf Seite mit Text: "Bestellung abgeschlossen"
+|Erweiterungen              |-
+|Funktionale Anforderungen    | <<F0212>>
+|===
+
+[[sequenz_diagram_3]]
+image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zur Nutzung des Shops", align=center] 
+
+[cols="1h,3"]
+[[UC306]]
+|===
+|ID                         |**<<UC306>>**
+|Name                       |Bezahlen
+|Beschreibung               |ein Mitglied muss die IBAN und Kontoinhaber eingeben können
+|Akteure                    |Mitglied
+|Auslöser                   |Eingabe in Felder "Kontoinhaber" und "IBAN"
+|Vorbedingung(en)          a|Mitglied befindet sich im Warenkorb
+|Wesentliche Schritte       a|1. Kontoinhaber und IBAN eingeben
+2. auf "Bestellung abschließen" drücken
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[cols="1h,3"]
+[[UC307]]
+|===
+|ID                         |**<<UC307>>**
+|Name                       |Lager anschauen
+|Beschreibung               |der Shop-Manager/ Admin muss das Lages des Shops sehen können
+|Akteure                    |Shop-Manager, Admin
+|Auslöser                   |drücken auf "Verkauf"
+|Vorbedingung(en)          a|Login als berechtigte Person, Navigation zu Dashboard
+|Wesentliche Schritte       a|1. drücken auf "Verkauf"
+2. Weiterleitung zu Lages des Shops
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[cols="1h,3"]
+[[UC308]]
+|===
+|ID                         |**<<UC308>>**
+|Name                       |Produkt nachbestellen
+|Beschreibung               |ein berechtigter Mitarbeiter kann Produkte nachbestellen
+|Akteure                    |Shop-Manager/ Admin/ Geschäftsführer
+|Auslöser                   |drücken auf "Bestellen"
+|Vorbedingung(en)          a|Login als berechtigter Mitarbeiter, Navigation in Shop-Lager
+|Wesentliche Schritte       a|1. drücken auf "Bestellen" bei gewünschtem Produkt
+2. Auswahl Menge
+3. drücken auf "Bestellung abschließen"
+4. Konto des Klettervereins wird belastet
+5. gewähltes Produkt wird um gewünschte Menge aufgestockt
+|Erweiterungen              |-
+|Funktionale Anforderungen    | <<F0204>>, <<F0205>>, <<F0206>>
+|===
+
+[cols="1h,3"]
+[[UC309]]
+|===
+|ID                         |**<<UC309>>**
+|Name                       |Produkt einstellen, bearbeiten, löschen
+|Beschreibung               |eine berechtigte Person soll Produkte hinzufügen, verändern oder löschen können
+|Akteure                    |Shop-Manager, Admin, Geschäftsführer
+|Auslöser                   |drücken auf "neues Produkt erstellen", "Bearbeiten" oder "Löschen"
+|Vorbedingung(en)          a|Login als berechtigter Mitarbeiter, Navigation zu Shop-Lager
+|Wesentliche Schritte       a|1. drücken auf gewünschten Button
+2. wenn "neues Produkt erstellen", dann: Eingabe Informationen, drücken auf "Bestätigen"
+   wenn "Bearbeiten", dann: Eingabe neuer Informationen, drücken auf "Bestätigen"
+   wenn "Produkt löschen", dann: bestätigen/ablehnen Dialogfeld zur Bestätigung der Löschung
+3. erneutes Laden des Shop-Lagers, nachdem Änderungen durchgeführt wurden
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[cols="1h,3"]
+[[UC401]]
+|===
+|ID                         |**<<UC401>>**
+|Name                       |Ausleih-Katalog ansehen
+|Beschreibung               |Ehrenamtler haben die Möglichkeit den Ausleih-Katalog anzusehen
+|Akteure                    |Ehrenamt
+|Auslöser                   |Klicken der Schaltfläche "Ausleihe" in der Navigation
+|Vorbedingung(en)          a|Mitglied muss Rolle Ehrenamt/Admin haben
+|Wesentliche Schritte       a|1. Ehrenamtlicher Mitarbeiter drückt "Verleih"
+2. Ehrenamtlicher Mitarbeiter wird zu Verleih-Seite weitergeleitet.
+3. Ehrenamtlicher Mitarbeiter kann die Verleih Seite durchsuchen und die Artikel-Webseite anzeigen, indem er auf die Artikel klickt
+|Erweiterungen              |-
+|Funktionale Anforderungen    | <<F0300>>
+|===
+
+[cols="1h,3"]
+[[UC402]]
+|===
+|ID                         |**<<UC402>>**
+|Name                       |Ausleihen
+|Beschreibung               |Ehrenamtler können auszuleihende Produkte ihrer Bestellliste hinzuzufügen
+|Akteure                    |Ehrenamt
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritte       a|
+    1. Auswählen durch Klicken des Produkts im Verleih-Bereich
+    2. Hinzufügen des Produkts zur Bestellliste durch Klicken des "Produkt ausleihen"-Buttons auf der Detailseite des Produkts
+|Erweiterungen              |-
+|Funktionale Anforderungen    | <<F0309>>
+|===
+
+[cols="1h,3"]
+[[UC403]]
+|===
+|ID                         |**<<UC403>>**
+|Name                       |Ausgeliehenen Artikel zurückgeben
+|Beschreibung               |(passiert das nicht eher durch den Verleih-Manager in **<<UC404>>** ? )
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritte       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[[sequenz_diagram_4]]
+image::./models/analysis/sequenzdiagramme/Verleih.png[sequenz diagram 4, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zum Ausleihen von Ausrüstung", align=center]
+
+[cols="1h,3"]
+[[UC404]]
+|===
+|ID                         |**<<UC404>>** (unvollständig)
+|Name                       |Vorgemerkten Artikel wieder verfügbar setzen
+|Beschreibung               |Der Verleih-Manager muss zurückgegebene Artikel wieder im Verleih als verfügbar anzeigen lassen
+|Akteure                    |Verleih-Manager
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritte      a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[cols="1h,3"]
+[[UC405]]
+|===
+|ID                         |**<<UC405>>**
+|Name                       |Items einstellen, bearbeiten, entfernen
+|Beschreibung               |Eine berechtigte Person soll Produkte für den Verleih hinzufügen, verändern oder löschen können
+|Akteure                    |Verleih-Manager, Admin, Geschäftsführer
+|Auslöser                   |Drücken auf "neues Produkt erstellen", "Bearbeiten" oder "Löschen"
+|Vorbedingung(en)          a| Login als berechtigter Mitarbeiter, Navigation zu Shop-Lager
+|Wesentliche Schritte       a|1. drücken auf gewünschten Button
+2. wenn "neues Produkt erstellen", dann: Eingabe Informationen, drücken auf "Bestätigen"
+   wenn "Bearbeiten", dann: Eingabe neuer Informationen, drücken auf "Bestätigen"
+   wenn "Produkt löschen", dann: bestätigen/ablehnen Dialogfeld zur Bestätigung der Löschung
+3. erneutes Laden des Shop-Lagers, nachdem Änderungen durchgeführt wurden
+|Erweiterungen              |-
+|Funktionale Anforderungen    | <<F0304>>, <<F0305>>, <<F0306>>
+|===
+
+[cols="1h,3"]
+[[UC501]]
+|===
+|ID                         |**<<UC501>>**
+|Name                       |Gruppe anlegen/ schließen
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritte       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+
+[cols="1h,3"]
+[[UC502]]
+|===
+|ID                         |**<<UC502>>**
+|Name                       |Mitglieder zuweisen
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritte       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[cols="1h,3"]
+[[UC503]]
+|===
+|ID                         |**<<UC503>>**
+|Name                       |Übungsstunde abrechnen
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritte       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[cols="1h,3"]
+[[UC504]]
+|===
+|ID                         |**<<UC504>>**
+|Name                       |Mitglieder aktiv/ inaktiv setzen
+|Beschreibung               |
+|Akteure                    |
+|Auslöser                   |
+|Vorbedingung(en)          a|
+|Wesentliche Schritte       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
+
+[[sequenz_diagram_5]]
+image::./models/analysis/sequenzdiagramme/Übungsgruppenverwaltung.jpg[sequenz diagram 5, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zur Übungsgruppenverwaltung", align=center]
+
+[cols="1h,3"]
+[[UC505]]
+|===
+|ID                         |**<<UC505>>** (unvollständig)
+|Name                       |Halbjährliche Abrechnung initialisieren
+|Beschreibung               |Der Geschäftsführer hat die Möglichkeit eine halbjährliche Ableitung einzuleiten
+|Akteure                    |Geschäftführer
+|Auslöser                   |
+|Vorbedingung(en)          a|Mitglied hat die Rolle Geschäftsführer
+|Wesentliche Schritte       a|
+|Erweiterungen              |-
+|Funktionale Anforderungen    | 
+|===
 
 == Funktionale Anforderungen
 
-=== Muss-Kriterien
-Was das zu erstellende Programm auf alle Fälle leisten muss.
+Dieser Abschnitt gibt einen Überblick über die funktionalen Anforderungen des Systems. Die Anforderungen sind in Muss-Kriterien und Kann-Kriterien untergliedert.
+Die Tabellen für die beiden Kriterien entalten folgende Informationen:
+    
+    - einen eindeutigen Bezeichner der Anforderung (ID), der für die Referenzierung im gesamten Projekt verwendet werden kann
+    - die aktuelle Version der Anforderung, da Änderungen an einer Anforderung während des Projekts auftreten können
+    - den Kurzname der Anforderung
+    - die Beschreibung der Anforderung
 
-Website soll lokal abrufbar sein und folgende Teile besitzen:
-  * Startseite
-  * online-Shop
-  * online-Verleih
-  * Seite zu Neuigkeiten und Historie des Vereins
-  * Gruppenverwaltungssystem
-  * Mitgliederverwaltung
-  * Lagerverwaltung
-  * Zeiterfassung
-  * Profilseite
-  * Registrierungs- und Loginverfahren
-Es sollen unterschiedliche Rollen mit individuellen Berechtigungen existieren
+=== Muss-Kriterien
+
+Dieses Kriterium umfasst die Anforderungen, die das System erfüllen muss.
+
+[options="header", cols="2h, 1, 3, 12"]
+|===
+|ID
+|Version
+|Name
+|Beschreibung
+
+|[[F0001]]<<F0001>>
+|v0.1
+|Authentifizierung
+a|
+Das System muss in öffentlich zugängliche Teile und in Teile, die für den Zugriff eine Authentifizierung erfordern, unterteilt werden können. Wenn ein Benutzer im System vorhanden ist (<<registrierter_Benutzer, registrierter Benutzer>>), muss er oder sie in der Lage sein, sich zu authentifizieren, indem er oder sie die folgenden Angaben macht folgenden Informationen:
+
+   * Benutzername (DAV-Nummer)
+   * Passwort
+
+|[[F0002]]<<F0002>>
+|v0.1
+|Registrierung
+a|
+Das System muss Gästen die Möglichkeit zur Registrierung bieten
+
+|[[F0003]]<<F0003>>
+|v0.1
+|Vergabe DAV-Nummer
+a|
+Das System muss während der Registrierung eine fortlaufende DAV-Nummer generieren nach dem Muster:
+230 00 xxxxxx, wobei xxxxxx für die fortlaufende Nummer steht
+
+|[[F0004]]<<F0004>>
+|v0.1
+|Überprüfung Registrierung
+a|
+Das System muss die Eingabe der Daten überprüfen, insbesondere ob Felder leer gelassen wurden
+
+|[[F0005]]<<F0005>>
+|v0.1
+|Vergabe Startpasswort
+a|
+Das System soll nach der Registrierung ein Startpasswort nach dem folgenden Muster erstellen:
+"Start"+Nachname+Vorname+Gebdatum, wobei das Gebdatum im folgenden Format ist: yyyyMMdd
+
+|[[F0100]]<<F0100>>
+|v0.1
+|Startseite anzeigen
+a|
+Das System soll allen Nutzern eine Möglichkeit zur Ansicht der Startseite mit den News bieten.
+
+|[[F0101]]<<F0101>>
+|v0.1
+|Post erstellen
+a|
+Das System muss berechtigten Nutzern die Möglichkeit geben, Posts zu erstellen.
+
+|[[F0102]]<<F0102>>
+|v0.1
+|Post überprüfen
+a|
+Das System muss vor Speicherung oder Update eines Posts die Gültigkeit der Eingabe überprüfen, e.g. ob alle Felder ausgefüllt wurden.
+
+|[[F0103]]<<F0103>>
+|v0.1
+|Post löschen
+a|
+Das System muss berechtigen Nutzern die Möglichkeit bieten, Posts zu löschen.
+
+|[[F0104]]<<F0104>>
+|v0.1
+|Post
+a|
+Das System muss die Posts persistent speichern.
+
+|[[F0105]]<<F0105>>
+|v0.1
+|Posts auf Startseite
+a|
+Das System muss sicherstellen, dass Posts durch die Startseite nur gelesen werden können.
+
+|[[F0200]]<<F0200>>
+|v0.1
+|Shop ansehen
+a|
+Das System muss Mitgliedern eine Möglichkeit geben, den Shop zu betreten und den Katalog anzusehen.
+
+|[[F0201]]<<F0201>>
+|v0.1
+|Shop-Inventar
+a|
+Das System soll Daten zu Produkten persistent in einem Shop-Inventar speichern.
+
+|[[F0202]]<<F0202>>
+|v0.1
+|Katalog
+a|
+Das System muss sicherstellen, dass der Katalog nur Lese-Zugriff auf Produkte aus dem Shop-Inventar besitzt.
+
+|[[F0203]]<<F0203>>
+|v0.1
+|Lagerverwaltung für Shop
+a|
+Das System soll berechtigten Mitarbeitern eine Möglichkeit geben, auf das Lager des Shops zuzugreifen.
+
+|[[F0204]]<<F0204>>
+|v0.1
+|Neues Produkt erstellen
+a|
+Das System soll für berechtigte Mitarbeiter eine Möglichkeit bieten, ein neues Produkt für das Shop-Lager zu erstellen.
+
+|[[F0205]]<<F0205>>
+|v0.1
+|Produkt bearbeiten
+a|
+Das System soll berechtigten Mitarbeitern ermöglichen, ein Produkt des Shops zu bearbeiten. 
+
+|[[F0206]]<<F0206>>
+|v0.1
+|Produkt löschen
+a|
+Das System soll für berechtigte Mitarbeiter bereitstellen, dass Sie ein Produkt des Shops löschen können.
+
+|[[F0207]]<<F0207>>
+|v0.1
+|Produkt Menge verändern
+a|
+Das System muss die verfügbare Menge eines Produktes aus dem Shop verändern können.
+
+|[[F0208]]<<F0208>>
+|v0.1
+|Produkt-Informationen überprüfen
+a|
+Vor Speicherung eines neuen Produktes/ Update eines bestehenden Produktes soll die Eingabe überprüft werden, e.g. positiver Preis, alle Felder ausgefüllt.
+
+|[[F0209]]<<F0209>>
+|v0.1
+|Produkt nachbestellen
+a|
+Das System muss berechtigten Mitarbeitern eine Möglichkeit geben, ein bestehendes Produkt in der gewünschten Menge nachzubestellen.
+Die verfügbare Menge jenes Produkts soll anschließend um die gewünschte Menge erhöht werden (<<F0207>>).
+
+|[[F0210]]<<F0210>>
+|v0.1
+|Produkt zu Warenkorb hinzufügen
+a|
+Das System soll Mitgliedern ermöglichen ein Produkt in der gewünschten Menge ihrem Warenkorb hinzuzufügen.
+Vorher soll überprüft werden, ob die verfügbare Menge des Produktes ausreicht (<<F0214>>).
+
+|[[F0211]]<<F0211>>
+|v0.1
+|Warenkorb ansehen
+a|
+Das System soll für Mitglieder eine Möglichkeit besitzen, ihren Warenkorb zu sehen.
+Der Warenkorb soll folgende Daten anzeigen:
+      
+   * Titel des Produkte
+   * ausgewählte Menge
+   * Preis des Produktes (Einzelpreis * Menge)
+   * Gesamtwert des Warenkorbs
+
+|[[F0212]]<<F0212>>
+|v0.1
+|Bestellung abschließen / Bezahlen
+a|
+Das System soll einem Mitglied die Möglichkeit bieten, den Inhalt des Warenkorbes zu kaufen.
+Vor dem Erstellen einer Bestellung, muss geprüft werden, ob die Menge der Produkte ausreicht (<<F0214>>).
+Falls dies der Fall ist, soll eine Bestellung erstellt werden (<<F0215>>).
+
+|[[F0213]]<<F0213>>
+|v0.1
+|Warenkorb-Eintrag leeren
+a|
+Das System soll für jeden Eintrag des Warenkorbs eine Möglichkeit zum Entfernen bieten.
+
+|[[F0214]]<<F0214>>
+|v0.1
+|Überprüfung der verfügbaren Menge
+a|
+Das System soll überprüfen können, ob die verfügbare Menge des Produkt größer als die benötigte Menge ist.
+
+|[[F0215]]<<F0215>>
+|v0.1
+|Bestellung erstellen
+a|
+Das System soll aufgrund des Warenkorbes eine Bestellung erstellen.
+Die verfügbare Menge der entsprechenden Produkte soll hierbei um die jeweilige Menge reduziert werden (<<F0207>>).
+
+|[[F0216]]<<F0216>>
+|v0.1
+|Bestellungen
+a|
+Das System soll Bestellungen persistent speichern.
+
+|[[F0217]]<<F0217>>
+|v0.1
+|Warenkorb
+a|
+Das System soll jedem Mitglied einen Warenkorb bereitstellen, in welchem temporär Produkte gespeichert werden sollen.
+
+|[[F0300]]<<F0300>>
+|v0.1
+|Verleih ansehen
+a|
+Das System muss Ehrenamtlichen Mitarbeitern eine Möglichkeit geben, den Verleih zu betreten und den Katalog anzusehen.
+
+|[[F0301]]<<F0301>>
+|v0.1
+|Lagerverwaltung für Verleih
+a|
+Das System muss Daten zu Produkten persistent in einem Verleih-Inventar speichern.
+
+|[[F0302]]<<F0302>>
+|v0.1
+|Verleihhistorie
+a|
+Das System muss die Verleihhistorie zu Produkten speichern und anzeigen.
+
+|[[F0303]]<<F0303>>
+|v0.1
+|Anzeige von Produktdetails
+a|
+Das System muss Produkdetails anzeigen
+
+|[[F0304]]<<F0304>>
+|v0.1
+|Neues Produkt erstellen
+a|
+Das System soll für berechtigte Mitarbeiter eine Möglichkeit bieten, ein neues Produkt für den Verleih zu erstellen.
+
+|[[F0305]]<<F0305>>
+|v0.1
+|Produkt bearbeiten
+a|
+Das System soll berechtigten Mitarbeitern ermöglichen, ein Produkt des Verleihs zu bearbeiten. 
+
+|[[F0306]]<<F0306>>
+|v0.1
+|Produkt löschen
+a|
+Das System soll für berechtigte Mitarbeiter bereitstellen, dass Sie ein Produkt des Verleihs löschen können.
+
+|[[F0307]]<<F0307>>
+|v0.1
+|Produkt Menge verändern
+a|
+Das System muss die verfügbare Menge eines Produktes aus dem Verleih verändern können.
+
+|[[F0308]]<<F0308>>
+|v0.1
+|Produkt-Informationen überprüfen
+a|
+Vor Speicherung eines neuen Produktes/ Update eines bestehenden Produktes für den Verleih soll die Eingabe überprüft werden, z.B. alle Felder ausgefüllt.
+
+|[[F0309]]<<F0309>>
+|v0.1
+|Produkt ausleihen
+a|
+
+
+
+|[[F0400]]<<F0400>>
+|v0.1
+|Gruppenverwaltungssystem
+a|
+
+|[[F0401]]<<F0401>>
+|v0.1
+|Gruppe erstellen
+a|
+
+|[[F0402]]<<F0402>>
+|v0.1
+|Zeiterfassung
+a|
+
+|[[F0500]]<<F0500>>
+|v0.1
+|Profilseite
+a|
+
+|===
+
 
 === Kann-Kriterien
-Anforderungen die das Programm leisten können soll, aber für den korrekten Betrieb entbehrlich sind.
-* nach 10 Jahren inaktives Mitglied löschen
-* Stornierung einer Bestellung
-* E-Mail Benachtichtigungen
-* persönliche Übersicht über Gruppen, in denen Mitglied aktiv ist
+
+Dieses Kriterium umfasst die Anforderungen, die das System erfüllen kann.
+
+[options="header", cols="2h, 1, 3, 12"]
+|===
+|ID
+|Version
+|Name
+|Beschreibung
+
+|[[K0001]]<<K0001>>
+|v0.1
+|Mitglied löschen
+a|
+Das System kann in der Lage sein, inaktive Mitglieder nach 10 Jahren zu löschen 
+
+|[[K0002]]<<K0002>>
+|v0.1
+|Stornierung
+a|
+Das System kann in der Lage sein, eine Bestellung zu stornieren
+
+|[[K0003]]<<K0003>>
+|v0.1
+|E-Mail Benarchrichtigung
+a|
+Das System kann in der Lage sein, Mitglieder des Vereins per E-Mail zu benarichtigen
+
+|[[K0004]]<<K0004>>
+|v0.1
+|Gruppen anzeigen
+a|
+Das System kann in der Lage sein, eine persönliche Übersicht über Gruppen anzuzeigen, in denen Mitglied aktiv ist, 
+
+|===
+
+
 
 == Nicht-Funktionale Anforderungen
-
 === Qualitätsziele
 
-Dokumentieren Sie in einer Tabelle die Qualitätsziele, welche das System erreichen soll, sowie deren Priorität.
+1 = Nicht sehr wichtig ..
+5 = Sehr wichtig
+[options="header", cols="3h, ^1, ^1, ^1, ^1, ^1"]
+|===
+|Qualitätsziele         | 1 | 2 | 3 | 4 | 5
+|Wartung          |   | x  | |   |
+|Nutzung                |   |   |   | x  | 
+|Sicherheit                |   |   |  x |   |
+|===
 
 === Konkrete Nicht-Funktionale Anforderungen
 
-Beschreiben Sie Nicht-Funktionale Anforderungen, welche dazu dienen, die zuvor definierten Qualitätsziele zu erreichen.
-Achten Sie darauf, dass deren Erfüllung (mindestens theoretisch) messbar sein muss.
+
+
+[options="header", cols="2h, 1, 3, 12"]
+|===
+|ID
+|Version
+|Name
+|Beschreibung
+
+|[[NF0010]]<<NF0010>>
+|v0.1
+|Sicherheit- Speicherung von Passwörter
+a|
+Passwörter dürfen nur als Hash-Values gepspeichert werden um Diebstahl zu vorzubeugen.
+
+|===
+
 
 == GUI Prototyp
 
@@ -219,12 +1012,11 @@ Für jeden Dialog:
 4. Evtl. Maskendetails, spezielle Widgets
 
 == Datenmodell
-
 === Überblick: Klassendiagramm
 UML-Analyseklassendiagramm
 
-[[context_diagram]]
-image::./models/analysis/Analysediagramm.svg[context diagram, 100%, 100%, pdfwidth=100%, title= "Klassendiagramm des Klettervereins in UML", align=center]
+[[analysis_diagramm]]
+image::./models/analysis/Analysediagramm.svg[analysis diagram, 100%, 100%, pdfwidth=100%, title= "Klassendiagramm des Klettervereins in UML", align=center]
 
 === Klassen und Enumerationen
 Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Klassen/Enumerationen dar. Jede Klasse und Enumeration wird in Form eines Glossars textuell beschrieben. Zusätzlich werden eventuellen Konsistenz- und Formatierungsregeln aufgeführt.
@@ -233,33 +1025,34 @@ Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Kl
 [options="header"]
 |===
 |Klasse/Enumeration |Beschreibung
-|Member      |Speicherung der Informationen eines Mitgliedes
-|Member status | speichert, ob Member bestätigt/unbestätigt 
-|Volunteer | Rolle eines Mitgliedes, kann auf den Verleih zugreifen und Gruppen trainieren
-|Employee | Rolle eines Mitgliedes, Angestellter, von denen jeder einzelne eine besondere Aufgabe hat, wie "Member manager", "Post manager", etc. 
-| Post manager | kann neue Posts verfassen, alte löschen oder bearbeiten 
-|Member manager| kann Mitglieder bestätigen, löschen und die Rollen "Volunteer"/"Employee" zuweisen 
-|Storage manager | kann das Lager verwalten, e.g. Produkte hinzufügen, nachbestellen
-|Group manager | kann Gruppen eröffnen/schließen 
-|Geschäftsführung | kann Mitgliedern die Rollen der "Employee" und "... manager" zuweisen und auf alle Bereiche zugreifen 
-|Member repository | speichert alle Member 
-|Order | umfasst eine Bestellung, besteht aus mehreren Order positions
-|Order position| eine Bestellposition, umfasst nur ein Produkt und die Anzahl 
-|Product | kann gekauft werden
-|Catalog | umfasst alle Produkte, die gekauft werden können 
-|Group | eine Übungsgruppe, speichert u.a. Trainer und trainierende Mitglieder 
-|Information | speichert Group status
-|Group status | speichert, ob ein Mitglied in der Gruppe aktiv/inaktiv ist 
-|Lesson | Übungsstunde einer Gruppe, eine Gruppe kann z.B. 52 Übungsstunden pro Jahr besitzen, falls wöchentlich trainiert wird 
-|Group repository | speichert alle Gruppen 
-|Time recording | speichert alle Übungsstunden, um halbjährlich die Ehrenämter entsprechend ihrer Arbeit zu entschädigen 
-| Item | kann verliehen werden 
-|Rental history | speichert alle Verleihvorgänge, die zu einem Item gehören 
-|Loan | ein Verleihvorgang, speichert Start und Ende des Verleihs, sowie das Ehrenamt, welches das Item ausleiht 
-|Rental catalog | speichert alle Items, die verliehen werden können 
-|Item status | speichert den Zustand eines einzelnen Items 
+|Mitglied      |Speicherung der Informationen eines Mitgliedes
+|Mitgliederstatus | speichert, ob Member bestätigt/unbestätigt 
+|Ehrenamt | Rolle eines Mitgliedes, kann auf den Verleih zugreifen und Gruppen trainieren
+|Mitarbeiter | Rolle eines Mitgliedes, Angestellter, von denen jeder einzelne eine besondere Aufgabe hat, wie "Member manager", "Post manager", etc. 
+|News-Manager  | kann neue Posts verfassen, alte löschen oder bearbeiten 
+|Mitglieder-Manager| kann Mitglieder bestätigen, löschen und die Rollen "Ehrenamt"/"Mitarbeiter" zuweisen 
+|Verleih-Manager | kann den Verleih verwalten, e.g. Items hinzufügen, entfernen
+|Admin | kann auf alle Komponenten zugreifen, alle Rollen verteilen
+|Gruppen-Manager | kann Gruppen eröffnen/schließen
+|Shop-Manager | verwaltet den Shop, kann Produkte einstellen, nachbestellen, entfernen
+|Geschäftsführung | kann Mitgliedern die Rollen der "Ehrenamt" und "...-Manager" zuweisen und auf alle Bereiche zugreifen 
+|Bestellung | umfasst eine Bestellung, besteht aus mehreren Order positions
+|Bestellposition| eine Bestellposition, umfasst nur ein Produkt und die Anzahl 
+|Produkt | kann gekauft werden
+|Katalog | umfasst alle Produkte, die gekauft werden können 
+|Warenkorb | speichert Warenkorbeinträge
+| Warenkorbeintrag | speichert Produkt , welches im Warenkorb liegt und dessen Anzahl
+|Gruppe | eine Übungsgruppe, speichert u.a. Trainer und trainierende Mitglieder 
+|Informationen | speichert Group status
+|Gruppenstatus | speichert, ob ein Mitglied in der Gruppe aktiv/inaktiv ist 
+|Stunde | Übungsstunde einer Gruppe speichert Dauer, um die ehrenamtlichen Trainer später zu entschädigen
+|Zeiterfassung | speichert alle Übungsstunden, um halbjährlich die Ehrenämter entsprechend ihrer Arbeit zu entschädigen 
+|Item | kann verliehen werden 
+|Verleihhistorie | speichert alle Verleihvorgänge, die zu einem Item gehören 
+|Ausleihe | ein Verleihvorgang, speichert Start und Ende des Verleihs, sowie das Ehrenamt, welches das Item ausleiht 
+|Verleihkatalog | speichert alle Items, die verliehen werden können 
+|Itemstatus | speichert den Zustand eines einzelnen Items 
 |Post | speichert Informationen zu einem Post
-|Post repository | speichert alle Posts
 |===
 
 == Akzeptanztestfälle
@@ -271,5 +1064,26 @@ Sämtliche Begriffe, die innerhalb des Projektes verwendet werden und deren geme
 Insbesondere Begriffe der zu implementierenden Domäne wurden bereits beschrieben, jedoch gibt es meist mehr Begriffe, die einer Beschreibung bedürfen. +
 Beispiel: Was bedeutet "Kunde"? Ein Nutzer des Systems? Der Kunde des Projektes (Auftraggeber)?
 
+[options="header"]
+|===
+|Begriff |Bedeutung
+|Kunde   |Der Kunde des Projektes (der Kletterverein)
+|Produkt |zum Verkauf stehende Sachen
+|Item    |zum Verleih stehende Ausrüstung
+|===
+
 == Offene Punkte
 Offene Punkte werden entweder direkt in der Spezifikation notiert. Wenn das Pflichtenheft zum finalen Review vorgelegt wird, sollte es keine offenen Punkte mehr geben.
+
+- soll der Shop/ Verleih eine Suche haben?
+- soll es eine Seite mit Produktinformationen für Produkte des Shops und Items des Verleihs geben?
+- sollen die Produkte/ Items Kunden-Bewertungen zulassen?
+- gibt es Produkte im Shop-Lager, die nicht im Shop-Katalog sichtbar sein sollen?
+- gibt es einen Warenkorb für den Verleih, oder soll es bei jedem Item sofort einen Button ausleihen geben?
+- können Ausleihen abgelehnt werden?
+- soll man die Menge im Warenkorb verändern können?
+- können die Mitglieder im Nachhinein ihre Daten und das Passwort ändern?
+- wird die IBAN bei Registrierung abgefragt, oder soll bei jedem Einkauf ein Eingabefeld für die IBAN erscheinen?
+- gibt es Kosten für das Ehrenamt, wenn er die Ausrüstung nicht fristgerecht abgibt?
+- was ist mit den Akzeptanztestfällen?
+- sollen Bestellungen einen Status haben, wie Offen oder Abgeschlossen, die der Shop-Verwalter verändern muss?
