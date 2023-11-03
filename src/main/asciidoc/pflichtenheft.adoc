@@ -337,7 +337,7 @@ image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 
 3. Mitglied kann die Shop Seite durchsuchen und die Artikel-Webseite anzeigen, indem er auf die Artikel klickt
 
 |Erweiterungen              |-
-|Funktionale Anforderungen    | ???
+|Funktionale Anforderungen    | <<F0200>>
 |===
 
 [cols="1h,3"]
@@ -353,7 +353,7 @@ image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 
 |Wesentliche Schritte       a|1. Mitglied drückt "Zum Warenkorb hinzufügen"
 2. Bestätigung "Artikel wurde zum Warenkorb hinzugefügt"
 |Erweiterungen              |-
-|Funktionale Anforderungen    | ??
+|Funktionale Anforderungen    | <<F0210>>, <<F0217>>
 |===
 
 [cols="1h,3"]
@@ -368,7 +368,7 @@ image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 
 |Wesentliche Schritte      a|1. Mitglied drückt "Warenkorb"
 2. Mitglied wird zu Warenkorb seite weitergeleitet, wo es mit der Zahlung fortfahren kann
 |Erweiterungen              |-
-|Funktionale Anforderungen    | ???
+|Funktionale Anforderungen    | <<F0211>>, <<F0217>>
 |===
 
 [cols="1h,3"]
@@ -384,7 +384,7 @@ image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 
 2. Mülleimer drücken
 3. erneutes Laden des Warenkorbs nachdem Eintrag von System entfernt wurde
 |Erweiterungen              |-
-|Funktionale Anforderungen    | 
+|Funktionale Anforderungen    | <<F0213>>, <<F0217>>
 |===
 
 [cols="1h,3"]
@@ -399,7 +399,7 @@ image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 
 |Wesentliche Schritte       a|1. drücken von "Bestellung abschließen"
 2. Weiterleitung auf Seite mit Text: "Bestellung abgeschlossen"
 |Erweiterungen              |-
-|Funktionale Anforderungen    | 
+|Funktionale Anforderungen    | <<F0212>>
 |===
 
 [[sequenz_diagram_3]]
@@ -450,7 +450,7 @@ image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 10
 4. Konto des Klettervereins wird belastet
 5. gewähltes Produkt wird um gewünschte Menge aufgestockt
 |Erweiterungen              |-
-|Funktionale Anforderungen    | 
+|Funktionale Anforderungen    | <<F0204>>, <<F0205>>, <<F0206>>
 |===
 
 [cols="1h,3"]
@@ -480,9 +480,11 @@ image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 10
 |Akteure                    |Ehrenamt
 |Auslöser                   |Klicken der Schaltfläche "Ausleihe" in der Navigation
 |Vorbedingung(en)          a|Mitglied muss Rolle Ehrenamt/Admin haben
-|Wesentliche Schritte       a|
+|Wesentliche Schritte       a|1. Ehrenamtlicher Mitarbeiter drückt "Verleih"
+2. Ehrenamtlicher Mitarbeiter wird zu Verleih-Seite weitergeleitet.
+3. Ehrenamtlicher Mitarbeiter kann die Verleih Seite durchsuchen und die Artikel-Webseite anzeigen, indem er auf die Artikel klickt
 |Erweiterungen              |-
-|Funktionale Anforderungen    | 
+|Funktionale Anforderungen    | <<F0300>>
 |===
 
 [cols="1h,3"]
@@ -498,7 +500,7 @@ image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 10
     1. Auswählen durch Klicken des Produkts im Verleih-Bereich
     2. Hinzufügen des Produkts zur Bestellliste durch Klicken des "Produkt ausleihen"-Buttons auf der Detailseite des Produkts
 |Erweiterungen              |-
-|Funktionale Anforderungen    | 
+|Funktionale Anforderungen    | <<F0309>>
 |===
 
 [cols="1h,3"]
@@ -527,7 +529,7 @@ image::./models/analysis/sequenzdiagramme/Verleih.png[sequenz diagram 4, 100%, 1
 |Akteure                    |Verleih-Manager
 |Auslöser                   |
 |Vorbedingung(en)          a|
-|Wesentliche Schritte       a|
+|Wesentliche Schritte      a|
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
 |===
@@ -537,13 +539,17 @@ image::./models/analysis/sequenzdiagramme/Verleih.png[sequenz diagram 4, 100%, 1
 |===
 |ID                         |**<<UC405>>**
 |Name                       |Items einstellen, bearbeiten, entfernen
-|Beschreibung               |??
-|Akteure                    |
-|Auslöser                   |
-|Vorbedingung(en)          a|
-|Wesentliche Schritte       a|
+|Beschreibung               |Eine berechtigte Person soll Produkte für den Verleih hinzufügen, verändern oder löschen können
+|Akteure                    |Verleih-Manager, Admin, Geschäftsführer
+|Auslöser                   |Drücken auf "neues Produkt erstellen", "Bearbeiten" oder "Löschen"
+|Vorbedingung(en)          a| Login als berechtigter Mitarbeiter, Navigation zu Shop-Lager
+|Wesentliche Schritte       a|1. drücken auf gewünschten Button
+2. wenn "neues Produkt erstellen", dann: Eingabe Informationen, drücken auf "Bestätigen"
+   wenn "Bearbeiten", dann: Eingabe neuer Informationen, drücken auf "Bestätigen"
+   wenn "Produkt löschen", dann: bestätigen/ablehnen Dialogfeld zur Bestätigung der Löschung
+3. erneutes Laden des Shop-Lagers, nachdem Änderungen durchgeführt wurden
 |Erweiterungen              |-
-|Funktionale Anforderungen    | 
+|Funktionale Anforderungen    | <<F0304>>, <<F0305>>, <<F0306>>
 |===
 
 [cols="1h,3"]
@@ -833,23 +839,61 @@ Das System soll jedem Mitglied einen Warenkorb bereitstellen, in welchem tempor�
 
 |[[F0300]]<<F0300>>
 |v0.1
-|Verleih
+|Verleih ansehen
 a|
+Das System muss Ehrenamtlichen Mitarbeitern eine Möglichkeit geben, den Verleih zu betreten und den Katalog anzusehen.
 
 |[[F0301]]<<F0301>>
 |v0.1
 |Lagerverwaltung für Verleih
 a|
-
+Das System muss Daten zu Produkten persistent in einem Verleih-Inventar speichern.
 
 |[[F0302]]<<F0302>>
 |v0.1
 |Verleihhistorie
 a|
+Das System muss die Verleihhistorie zu Produkten speichern und anzeigen.
 
 |[[F0303]]<<F0303>>
 |v0.1
 |Anzeige von Produktdetails
+a|
+Das System muss Produkdetails anzeigen
+
+|[[F0304]]<<F0304>>
+|v0.1
+|Neues Produkt erstellen
+a|
+Das System soll für berechtigte Mitarbeiter eine Möglichkeit bieten, ein neues Produkt für den Verleih zu erstellen.
+
+|[[F0305]]<<F0305>>
+|v0.1
+|Produkt bearbeiten
+a|
+Das System soll berechtigten Mitarbeitern ermöglichen, ein Produkt des Verleihs zu bearbeiten. 
+
+|[[F0306]]<<F0306>>
+|v0.1
+|Produkt löschen
+a|
+Das System soll für berechtigte Mitarbeiter bereitstellen, dass Sie ein Produkt des Verleihs löschen können.
+
+|[[F0307]]<<F0307>>
+|v0.1
+|Produkt Menge verändern
+a|
+Das System muss die verfügbare Menge eines Produktes aus dem Verleih verändern können.
+
+|[[F0308]]<<F0308>>
+|v0.1
+|Produkt-Informationen überprüfen
+a|
+Vor Speicherung eines neuen Produktes/ Update eines bestehenden Produktes für den Verleih soll die Eingabe überprüft werden, z.B. alle Felder ausgefüllt.
+
+|[[F0309]]<<F0309>>
+|v0.1
+|Produkt ausleihen
 a|
 
 
