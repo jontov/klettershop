@@ -155,7 +155,7 @@ image::./models/analysis/Use-Case-Diagramm.svg[use case diagram, 100%, 100%, pdf
 |ID                         |**<<UC102>>**
 |Name                       |Registrierung
 |Beschreibung               |Ein Gast muss in der Lage sein, sich registrieren zu können
-|Akteure                    |Nicht registrierter Gast
+|Akteure                    |Gast
 |Auslöser                   |Drücken des "Registrieren"-Buttons
 |Vorbedingung(en)          a|Gast ist noch nicht eingeloggt
 |Wesentliche Schritte       a|
@@ -176,19 +176,19 @@ image::./models/analysis/Use-Case-Diagramm.svg[use case diagram, 100%, 100%, pdf
 |ID                         |**<<UC103>>**
 |Name                       |Login
 |Beschreibung               |Ein Gast muss in der Lage sein, sich einzuloggen
-|Akteure                    |Nicht eingeloggter Gast
+|Akteure                    |Gast
 |Auslöser                   |Drücken des "Login"-Buttons
 |Vorbedingung(en)          a|Nutzer ist noch nicht eingeloggt
 |Wesentliche Schritte       a|
 1. Gast drückt einloggen
 2. Gast wird zu Login-Seite weitergeleitet und gibt DAV-ID und Passwort ein
 3. Überprüfung der angegebenen Daten
-. Überprüfung schlägt fehl: Fehlermeldung ob E-Mail oder Passwort falsch
+. Überprüfung schlägt fehl: Fehlermeldung ob DAV-ID oder Passwort falsch
 . Überprüfung erfolgreich: Gast wird eingeloggt und auf die Startseite geleitet
 
 
 |Erweiterungen              |-
-|Funktionale Anforderungen    | <<F0700>>
+|Funktionale Anforderungen    |
 |===
 
 [[sequenz_diagram_1]]
@@ -200,7 +200,7 @@ image::./models/analysis/sequenzdiagramme/Authorization Flow.jpg[ sequenz diagra
 |ID                         |**<<UC104>>**
 |Name                       |Logout
 |Beschreibung               |Ein Nutzer muss in der Lage sein, sich auszuloggen
-|Akteure                    |Eingeloggter Nutzer
+|Akteure                    |Mitglied
 |Auslöser                   |Drücken des "Ausloggen"-Buttons
 |Vorbedingung(en)          a|Nutzer ist eingeloggt
 |Wesentliche Schritte       a|
@@ -220,7 +220,7 @@ image::./models/analysis/sequenzdiagramme/Authorization Flow.jpg[ sequenz diagra
 |Beschreibung               |Der News-Manager muss in der Lage sein Posts zu erstellen
 |Akteure                    |Mitarbeiter
 |Auslöser                   |Drücken des "Post erstellen"-Buttons
-|Vorbedingung(en)          a|Nutzer hat die Rolle News-Manager/Admin und befindet sich im Verwaltungsbereich
+|Vorbedingung(en)          a|Nutzer hat die Rolle News-Manager/Admin und befindet sich im Dashboard
 |Wesentliche Schritte       a|
 1. News-Manager drückt "Post erstellen"-Buttons
 2. News-Manager kann Titel, Beschreibung und Bilder einfügen
@@ -243,7 +243,7 @@ image::./models/analysis/sequenzdiagramme/Sequenz_new_post.jpg[sequenz diagram 6
 |Beschreibung               |Der News-Manager muss in der Lage sein Posts zu löschen
 |Akteure                    |Mitarbeiter
 |Auslöser                   |Drücken des "Löschen"-Buttons an ausgewähltem Post
-|Vorbedingung(en)          a|Nutzer hat die Rolle News-Manager/Admin und befindet sich im Verwaltungsbereich
+|Vorbedingung(en)          a|Nutzer hat die Rolle News-Manager/Admin und befindet sich im Dashboard
 |Wesentliche Schritte       a|
 1. News-Manager drückt "Löschen"-Button am Post
 2. News-Manager wird nach Bestätigung gefragt
@@ -251,7 +251,7 @@ image::./models/analysis/sequenzdiagramme/Sequenz_new_post.jpg[sequenz diagram 6
  . Abbrechen: Löschen wird abgebrochen
 
 |Erweiterungen              |-
-|Funktionale Anforderungen    | <<F0102>>
+|Funktionale Anforderungen    | <<F0103>>
 |===
 
 
@@ -301,9 +301,10 @@ image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 
 |Name                       |Rollen vergeben
 |Beschreibung               |Der Mitglieder-Manager muss in der Lage sein, einem Mitglied eine Rolle zu geben
 |Akteure                    |Der Mitglieder-Manager
-|Auslöser                   |
+|Auslöser                   |drücken auf "Rolle ändern"-Button
 |Vorbedingung(en)          a|Nutzer ist authentifiziert und hat die Rolle „Mitglieder-Manager“
-|Wesentliche Schritte       a|
+|Wesentliche Schritte       a|1. gewünschte Rolle hinzufügen
+2. drücken auf "Absenden"
 |Erweiterungen              |-
 |Funktionale Anforderungen    |
 |===
@@ -315,11 +316,12 @@ image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 
 |Name                       |Löschen beauftragen
 |Beschreibung               |Ein Mitglied kann die Löschung seiner Mitgliedschaft beauftragen
 |Akteure                    |Mitglied
-|Auslöser                   |
-|Vorbedingung(en)          a|Nutzer ist authentifiziert
-|Wesentliche Schritte       a|
+|Auslöser                   |drücken auf "Anfrage zur Kontoauflösung"
+|Vorbedingung(en)          a|Nutzer ist authentifiziert, ist auf Profil
+|Wesentliche Schritte       a|1. Anfrage wird an Mitglieder-Manager weitergeleitet
+2. Mitglieder-Manager löscht Account
 |Erweiterungen              |-
-|Funktionale Anforderungen    | <<F0500>>
+|Funktionale Anforderungen    |
 |===
 
 
@@ -462,11 +464,16 @@ image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 10
 |Akteure                    |Shop-Manager, Admin, Geschäftsführer
 |Auslöser                   |drücken auf "neues Produkt erstellen", "Bearbeiten" oder "Löschen"
 |Vorbedingung(en)          a|Login als berechtigter Mitarbeiter, Navigation zu Shop-Lager
-|Wesentliche Schritte       a|1. drücken auf gewünschten Button
-2. wenn "neues Produkt erstellen", dann: Eingabe Informationen, drücken auf "Bestätigen"
-   wenn "Bearbeiten", dann: Eingabe neuer Informationen, drücken auf "Bestätigen"
-   wenn "Produkt löschen", dann: bestätigen/ablehnen Dialogfeld zur Bestätigung der Löschung
-3. erneutes Laden des Shop-Lagers, nachdem Änderungen durchgeführt wurden
+|Wesentliche Schritte       a|
+1. wenn "neues Produkt erstellen":
+. Eingabe Informationen
+. drücken auf "Bestätigen"
+2. wenn "Bearbeiten":
+. Eingabe neuer Informationen
+. drücken auf "Bestätigen"
+3. wenn "Produkt löschen":
+. in Dialogfeld erneut "Bestätigen" drücken
+4. erneutes Laden des Shop-Lagers, nachdem Änderungen durchgeführt wurden
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
 |===
@@ -494,8 +501,8 @@ image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 10
 |Name                       |Ausleihen
 |Beschreibung               |Ehrenamtler können auszuleihende Produkte ihrer Bestellliste hinzuzufügen
 |Akteure                    |Ehrenamt
-|Auslöser                   |
-|Vorbedingung(en)          a|
+|Auslöser                   |"Ausleihen" drücken
+|Vorbedingung(en)          a|als Ehrenamt angemeldet
 |Wesentliche Schritte       a|
     1. Auswählen durch Klicken des Produkts im Verleih-Bereich
     2. Hinzufügen des Produkts zur Bestellliste durch Klicken des "Produkt ausleihen"-Buttons auf der Detailseite des Produkts
@@ -503,46 +510,32 @@ image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 10
 |Funktionale Anforderungen    | <<F0309>>
 |===
 
-[cols="1h,3"]
-[[UC403]]
-|===
-|ID                         |**<<UC403>>**
-|Name                       |Ausgeliehenen Artikel zurückgeben
-|Beschreibung               |(passiert das nicht eher durch den Verleih-Manager in **<<UC404>>** ? )
-|Akteure                    |
-|Auslöser                   |
-|Vorbedingung(en)          a|
-|Wesentliche Schritte       a|
-|Erweiterungen              |-
-|Funktionale Anforderungen    | 
-|===
-
 [[sequenz_diagram_4]]
 image::./models/analysis/sequenzdiagramme/Verleih.png[sequenz diagram 4, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zum Ausleihen von Ausrüstung", align=center]
 
 [cols="1h,3"]
-[[UC404]]
+[[UC403]]
 |===
-|ID                         |**<<UC404>>** (unvollständig)
+|ID                         |**<<UC403>>** (unvollständig)
 |Name                       |Vorgemerkten Artikel wieder verfügbar setzen
 |Beschreibung               |Der Verleih-Manager muss zurückgegebene Artikel wieder im Verleih als verfügbar anzeigen lassen
 |Akteure                    |Verleih-Manager
-|Auslöser                   |
-|Vorbedingung(en)          a|
+|Auslöser                   |"Bearbeiten" drücken
+|Vorbedingung(en)          a|berechtigte Person befindet sich im Dashboard-Verleih
 |Wesentliche Schritte      a|
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
 |===
 
 [cols="1h,3"]
-[[UC405]]
+[[UC404]]
 |===
-|ID                         |**<<UC405>>**
+|ID                         |**<<UC404>>**
 |Name                       |Items einstellen, bearbeiten, entfernen
 |Beschreibung               |Eine berechtigte Person soll Produkte für den Verleih hinzufügen, verändern oder löschen können
 |Akteure                    |Verleih-Manager, Admin, Geschäftsführer
 |Auslöser                   |Drücken auf "neues Produkt erstellen", "Bearbeiten" oder "Löschen"
-|Vorbedingung(en)          a| Login als berechtigter Mitarbeiter, Navigation zu Shop-Lager
+|Vorbedingung(en)          a| Login als berechtigter Mitarbeiter, Navigation zu Verleih-Lager
 |Wesentliche Schritte       a|1. drücken auf gewünschten Button
 2. wenn "neues Produkt erstellen", dann: Eingabe Informationen, drücken auf "Bestätigen"
    wenn "Bearbeiten", dann: Eingabe neuer Informationen, drücken auf "Bestätigen"
@@ -558,11 +551,16 @@ image::./models/analysis/sequenzdiagramme/Verleih.png[sequenz diagram 4, 100%, 1
 |ID                         |**<<UC501>>**
 |Name                       |Gruppe anlegen/ schließen
 |Beschreibung               |Ermöglicht dem Gruppen-Manager das Anlegen und Schließen von Gruppen.
-|Akteure                    |Gruppenverwalter
-|Auslöser                   |Anlegen: 1. Button "Gruppe erstellen" klicken. 2. Formular ausfühlen. 3. Bestätigen
-Schließen: 1. Auf "Gruppe bearbeiten" klicken. 2. Button "Gruppe löschen" klicken
+|Akteure                    |Gruppen-Manager
+|Auslöser                   |Gruppen-Manager will neue Gruppe anlegen/ Gruppe löschen
 |Vorbedingung(en)          a|Angemeldet als Gruppen-Manager, Navigation zur Gruppenverwaltung
-|Wesentliche Schritte       a|
+|Wesentliche Schritte       a|1. bei Anlegen von Gruppe
+. drücken auf "Gruppe erstellen"
+. Formular ausfühlen
+. Bestätigen
+2. bei Löschen von Gruppe:
+. "Gruppe bearbeiten" klicken
+. "Gruppe löschen" klicken
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
 |===
@@ -575,9 +573,13 @@ Schließen: 1. Auf "Gruppe bearbeiten" klicken. 2. Button "Gruppe löschen" klic
 |Name                       |Mitglieder zuweisen
 |Beschreibung               |Ermöglicht dem Trainer, Mitglieder einer bestimmten Gruppe zuzuweisen.
 |Akteure                    |Trainer
-|Auslöser                   |Auswahl der Option "Mitglieder zuweisen" im Modal "Gruppe erstellen" oder "Gruppe bearbeiten"
+|Auslöser                   |Trainer will der bestehenden Gruppe neue Miglieder zuweisen
 |Vorbedingung(en)          a|Angemeldet als Trainer, Auswahl einer bestimmten Gruppe oder beim Anlegen
 |Wesentliche Schritte       a|
+1. "Gruppe bearbeiten" drücken
+2. "Mitglied hinzufügen" drücken
+3. gewünschtes Mitglied auswählen
+4. "Bestätigen" drücken
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
 |===
@@ -589,9 +591,11 @@ Schließen: 1. Auf "Gruppe bearbeiten" klicken. 2. Button "Gruppe löschen" klic
 |Name                       |Übungsstunde abrechnen
 |Beschreibung               |Ermöglicht dem Trainer, eine Übungsstunde mit einer Gruppe abzurechnen.
 |Akteure                    |Trainer
-|Auslöser                   |Auf "Zeiterfassung" bei einer Gruppe klicken. Eintrag erstellen und bestätigen.
-|Vorbedingung(en)          a|Angemeldet als Trainer
-|Wesentliche Schritte       a|
+|Auslöser                   |Trainer will Übungsstunde abrechnen
+|Vorbedingung(en)          a|Trainer befindet sich auf Dashboard- "Gruppen verwalten"
+|Wesentliche Schritte       a|1. "Zeiterfassung" bei gewünschter Gruppe klicken
+2. Eintrag erstellen
+3. Bestätigen
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
 |===
@@ -603,9 +607,11 @@ Schließen: 1. Auf "Gruppe bearbeiten" klicken. 2. Button "Gruppe löschen" klic
 |Name                       |Mitglieder aktiv/ inaktiv setzen
 |Beschreibung               |Ermöglicht dem Trainer, den Status von Mitgliedern als aktiv oder inaktiv festzulegen.
 |Akteure                    |Trainer
-|Auslöser                   |Auswahl des Mitglieds und dann der Option "aktiv setzen" oder "inaktiv setzen"
-|Vorbedingung(en)          a|Angemeldet als Trainer, Modal "Gruppe bearbeiten" öffnen
-|Wesentliche Schritte       a|
+|Auslöser                   |Trainer will Status eines Mitgliedes verändern
+|Vorbedingung(en)          a|Trainer befindet sich in Dashboard-"Gruppe bearbeiten"
+|Wesentliche Schritte       a|1. Auswahl des Mitglieds
+2. "aktiv setzen"/ "inaktiv setzen" klicken
+3. bestätigen
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
 |===
@@ -848,77 +854,146 @@ Das System muss Ehrenamtlichen Mitarbeitern eine Möglichkeit geben, den Verleih
 |v0.1
 |Lagerverwaltung für Verleih
 a|
-Das System muss Daten zu Produkten persistent in einem Verleih-Inventar speichern.
+Das System muss Daten zu Items persistent in einem Verleih-Inventar speichern.
 
 |[[F0302]]<<F0302>>
 |v0.1
 |Verleihhistorie
 a|
-Das System muss die Verleihhistorie zu Produkten speichern und anzeigen.
+Das System muss die Verleihhistorie zu Items speichern und anzeigen.
 
 |[[F0303]]<<F0303>>
 |v0.1
-|Anzeige von Produktdetails
+|Anzeige von Itemdetails
 a|
-Das System muss Produkdetails anzeigen
+Das System muss Itemdetails anzeigen
 
 |[[F0304]]<<F0304>>
 |v0.1
-|Neues Produkt erstellen
+|Neues Item erstellen
 a|
-Das System soll für berechtigte Mitarbeiter eine Möglichkeit bieten, ein neues Produkt für den Verleih zu erstellen.
+Das System soll für berechtigte Mitarbeiter eine Möglichkeit bieten, ein neues Item für den Verleih zu erstellen.
 
 |[[F0305]]<<F0305>>
 |v0.1
-|Produkt bearbeiten
+|Item bearbeiten
 a|
-Das System soll berechtigten Mitarbeitern ermöglichen, ein Produkt des Verleihs zu bearbeiten. 
+Das System soll berechtigten Mitarbeitern ermöglichen, ein Item des Verleihs zu bearbeiten. 
 
 |[[F0306]]<<F0306>>
 |v0.1
-|Produkt löschen
+|Item löschen
 a|
-Das System soll für berechtigte Mitarbeiter bereitstellen, dass Sie ein Produkt des Verleihs löschen können.
+Das System soll für berechtigte Mitarbeiter bereitstellen, dass Sie ein Item des Verleihs löschen können.
 
 |[[F0307]]<<F0307>>
 |v0.1
-|Produkt Menge verändern
+|Item Menge verändern
 a|
-Das System muss die verfügbare Menge eines Produktes aus dem Verleih verändern können.
+Das System muss die verfügbare Menge eines Items aus dem Verleih verändern können.
 
 |[[F0308]]<<F0308>>
 |v0.1
-|Produkt-Informationen überprüfen
+|Item-Informationen überprüfen
 a|
-Vor Speicherung eines neuen Produktes/ Update eines bestehenden Produktes für den Verleih soll die Eingabe überprüft werden, z.B. alle Felder ausgefüllt.
+Vor Speicherung eines neuen Items/ Update eines bestehenden Items für den Verleih soll die Eingabe überprüft werden, z.B. alle Felder ausgefüllt.
 
 |[[F0309]]<<F0309>>
 |v0.1
-|Produkt ausleihen
+|Item ausleihen
 a|
+Das System muss Ehrenämtern die Möglichkeit bieten, ein Item auszuleihen.
+Vorher soll überprüft werden, ob das Item verfügbar ist (<<F0310>>).
+
+|[[F0310]]<<F0310>>
+|v0.1
+|Item-Status überprüfen
+a|
+Das System muss überprüfen können, ob ein Item verfügbar ist.
+
+|[[F0311]]<<F0311>>
+|v0.1
+|Item-Status ändern
+a|
+Das System muss berechtigten Mitarbeitern eine Möglichkeit bieten, den Status eines Items zu verändern.
 
 
+|[[F0312]]<<F0312>>
+|v0.1
+|Verleih-Katalog
+a|
+Das System muss sicherstellen, dass der Verleih-Katalog nur Leserechte auf das Verleih-Inventar besitzt.
 
 |[[F0400]]<<F0400>>
 |v0.1
-|Gruppenverwaltungssystem
+|Gruppenverwaltung ansehen
 a|
+Das System soll berechtigten Mitarbeitern die Möglichkeit bieten, auf die Gruppenverwaltung zuzugreifen und alle Gruppen anzusehen.
 
 |[[F0401]]<<F0401>>
 |v0.1
 |Gruppe erstellen
 a|
+Das System soll berechtigten Mitarbeitern eine Möglichkeit bieten, eine Gruppe zu erstellen.
 
 |[[F0402]]<<F0402>>
 |v0.1
+|Gruppe bearbeiten
+a|
+Das System soll berechtigten Mitarbeitern eine Möglichkeit bieten, eine Gruppe zu bearbeiten.
+Vor Speicherung der Änderungen sollen die Eingaben überprüft werden (<<F0403>>).
+
+|[[F0403]]<<F0403>>
+|v0.1
+|Gruppe überprüfen
+a|
+Das System soll die Möglichkeit besitzen, die Eingaben für die Erstellung und Bearbeitung von Gruppen zu überprüfen.
+
+|[[F0404]]<<F0404>>
+|v0.1
+|Mitglieder hinzufügen
+a|
+Das System soll Ehrenämtern die Möglichkeit bieten, ihren Gruppen Mitglieder zuzuweisen.
+
+|[[F0405]]<<F0405>>
+|v0.1
+|Status des Mitgliedes in Gruppe verändern
+a|
+Das System soll Ehrenämter befähigen, den Status der Mitglieder ihrer Gruppen zu verändern
+
+|[[F0406]]<<F0406>>
+|v0.1
 |Zeiterfassung
 a|
+Das System soll die Übungsstunden persistent in einer Zeiterfassung speichern.
+
+|[[F0407]]<<F0407>>
+|v0.1
+|Übungsstunde erfassen
+a|
+Das System soll Trainern die Möglichkeit bieten, eine abgehaltene Übungsstunde zu erfassen.
+Vor Speicherung der Übungsstunde soll die Eingabe überprüft werden (<<F0408>>).
+
+|[[F0408]]<<F0408>>
+|v0.1
+|Stundenerfassung überprüfen
+a|
+Das System soll die Eingabe einer Übungsstunde überprüfen können, e.g. Datum liegt in Vergangenheit
+
+|[[F0409]]<<F0409>>
+|v0.1
+|Gruppenverwaltung
+a|
+Das System soll die Gruppen persistent in einem Gruppen-Repository speichern.
 
 |[[F0500]]<<F0500>>
 |v0.1
-|Profilseite
+|Profilseite ansehen
 a|
-
+Das System soll Mitgliedern eine Möglichkeit bieten ihr Profil anzuschauen. Auf dem Profil soll folgendes vorhanden sein:
+    
+    * ihre Daten
+    * Löschung beantragen
 |===
 
 
@@ -970,7 +1045,7 @@ Das System kann in der Lage sein, eine persönliche Übersicht über Gruppen anz
 |===
 |Qualitätsziele         | 1 | 2 | 3 | 4 | 5
 |Wartung          |   | x  | |   |
-|Nutzung                |   |   |   | x  | 
+|Nutzung/ Benutzerfreundlichkeit                |   |   |   | x  | 
 |Sicherheit                |   |   |  x |   |
 |===
 
@@ -991,6 +1066,11 @@ Das System kann in der Lage sein, eine persönliche Übersicht über Gruppen anz
 a|
 Passwörter dürfen nur als Hash-Values gepspeichert werden um Diebstahl zu vorzubeugen.
 
+|[[NF0020]]<<NF0020>>
+|v0.1
+|Verfügbarkeit
+a|
+Das System soll eine Verfügbarkeit von mindestens 99% aufweisen.
 |===
 
 
