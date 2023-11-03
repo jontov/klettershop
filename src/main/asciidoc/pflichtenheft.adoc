@@ -1082,6 +1082,10 @@ image::./gui/Shop.png[Shop, 100%, 100%, pdfwidth=100%, title= "Shop page of {pro
 [[shopping_cart_image]]
 image::./gui/Shopping Cart.png[Shopping Cart, 100%, 100%, pdfwidth=100%, title= "Shopping cart of {project_name}", align=center]
 
+[[personnel_requests_image]]
+image::./gui/Dashboard Personal.png[Personal Anfragen, 100%, 100%, pdfwidth=100%, title= "Personal Anfragen of {project_name}", align=center]
+
+
 
 
 
