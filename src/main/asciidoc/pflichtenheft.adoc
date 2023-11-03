@@ -1258,3 +1258,4 @@ Offene Punkte werden entweder direkt in der Spezifikation notiert. Wenn das Pfli
 - gibt es Kosten für das Ehrenamt, wenn er die Ausrüstung nicht fristgerecht abgibt?
 - was ist mit den Akzeptanztestfällen?
 - sollen Bestellungen einen Status haben, wie Offen oder Abgeschlossen, die der Shop-Verwalter verändern muss?
+- vielleicht könnten Sie (Herr Wagner) uns Ihren Matrix-Nutzernamen mitzuteilen um eine flüssige Kommunikation zu gewährleisten
