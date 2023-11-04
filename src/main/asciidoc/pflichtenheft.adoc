@@ -1077,6 +1077,18 @@ Das System soll eine Verfügbarkeit von mindestens 99% aufweisen.
 |Benutzerfreundlichkeit
 a|
 Das System soll Nutzern bei komplexeren Prozessen Hilfestellungen zur Bedienung geben.
+
+|[[NF0040]]<<NF0040>>
+|v0.1
+|Aussehen
+a|
+Das System soll dem GUI Prototypen so ähnlich, wie möglich aussehen.
+
+|[[NF0050]]<<NF0050>>
+|v0.1
+|Datenschutz
+a|
+Die Daten der Nutzer werden nicht an Dritte weitergegeben und dürfen nur von befugten Personen eingesehen werden.
 |===
 
 
