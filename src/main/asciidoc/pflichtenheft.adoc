@@ -1071,9 +1071,8 @@ Passwörter dürfen nur als Hash-Values gepspeichert werden um Diebstahl zu vorz
 |Verfügbarkeit
 a|
 Das System soll eine Verfügbarkeit von mindestens 99% aufweisen.
-|===
 
-[[NF0030]]<<NF0030>>
+|[[NF0030]]<<NF0030>>
 |v0.1
 |Benutzerfreundlichkeit
 a|
