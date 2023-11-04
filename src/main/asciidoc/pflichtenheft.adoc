@@ -1064,7 +1064,10 @@ Das System kann in der Lage sein, eine persönliche Übersicht über Gruppen anz
 |v0.1
 |Sicherheit- Speicherung von Passwörter
 a|
-Passwörter dürfen nur als Hash-Values gepspeichert werden um Diebstahl zu vorzubeugen.
+Passwörter dürfen nur als Hash-Values gepspeichert werden um Diebstahl vorzubeugen.
+
+    * Passwörter müssen bestimmte sicherheitskriterien erfüllen
+    * Passwörter werden bei der Eingabe als eine Folge von "*" dargestellt
 
 |[[NF0020]]<<NF0020>>
 |v0.1
