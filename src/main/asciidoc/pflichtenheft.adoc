@@ -1073,6 +1073,13 @@ a|
 Das System soll eine Verfügbarkeit von mindestens 99% aufweisen.
 |===
 
+[[NF0030]]<<NF0030>>
+|v0.1
+|Benutzerfreundlichkeit
+a|
+Das System soll Nutzern bei komplexeren Prozessen Hilfestellungen zur Bedienung geben.
+|===
+
 
 == GUI Prototyp
 
