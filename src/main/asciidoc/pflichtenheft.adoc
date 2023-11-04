@@ -715,7 +715,7 @@ Das System muss berechtigen Nutzern die Möglichkeit bieten, Posts zu löschen.
 
 |[[F0104]]<<F0104>>
 |v0.1
-|Post
+|Post speichern
 a|
 Das System muss die Posts persistent speichern.
 
@@ -765,7 +765,7 @@ Das System soll berechtigten Mitarbeitern ermöglichen, ein Produkt des Shops zu
 |v0.1
 |Produkt löschen
 a|
-Das System soll für berechtigte Mitarbeiter bereitstellen, dass Sie ein Produkt des Shops löschen können.
+Das System soll für berechtigte Mitarbeiter bereitstellen, dass sie ein Produkt des Shops löschen können.
 
 |[[F0207]]<<F0207>>
 |v0.1
