@@ -1326,6 +1326,53 @@ Jeder Testfall soll mit einer ID versehen werde, um später zwischen den Dokumen
 * Manager bestätigt vorgang nicht: Post wird nicht gelöscht und Manager wird auf Startseite zurückgeführt
 |===
 
+[cols="1h,3"]
+[[AF201]]
+|===
+|ID                         |**<<AF201>>**
+|Anwendungsfall             | <<UC201>>
+|Beschreibung               | Mitglied bestätigen 
+|Vorbedingung(en)           | Mitglieder-Manager hat Berechtigung, Mitglieder zu bestätigen und neues Mitglied hat Anfrage zur Bestätigung gestellt
+|Ablauf                     | siehe Anwendungsfall
+|Erwartetes Resultat        a| 
+* Manager bestätigt Mitglied: Mitglied wird bestätigt
+* Manager verweigert Mitglied: Anfrage des Mitglied wird abgelehnt
+|===
+[cols="1h,3"]
+[[AF202]]
+|===
+|ID                         |**<<AF202>>**
+|Anwendungsfall             | <<UC202>>
+|Beschreibung               | Mitglied bearbeiten/löschen
+|Vorbedingung(en)           | Mitglieder-Manager hat benötigte berechtigung und Mitglied existiert
+|Ablauf                     | siehe Anwendungsfall
+|Erwartetes Resultat        a| 
+* Manager bearbeitet Mitglied: Änderungen werden gespeichert
+* Manager löscht Mitgleid: Mitglied wird gelöscht
+|===
+[cols="1h,3"]
+[[AF203]]
+|===
+|ID                         |**<<AF203>>**
+|Anwendungsfall             | <<UC203>>
+|Beschreibung               | Mitglieder-Manager ändert Rolle eines Mitgliedes 
+|Vorbedingung(en)           | Manager hat benötigte Berechtigung und Mitglied und gewünschte Rolle existieren bereits 
+|Ablauf                     | siehe Anwendungsfall
+|Erwartetes Resultat        a| 
+* Manager bestätigt Änderung: Änderungen werden gespeichert
+* Manager bestätigt Änderung nicht: Änderungen werden nicht gespeichert
+|===
+[cols="1h,3"]
+[[AF204]]
+|===
+|ID                         |**<<AF204>>**
+|Anwendungsfall             | <<UC204>>
+|Beschreibung               | Mitglied will Konto löschen lassen
+|Vorbedingung(en)           | Mitglied ist eingelogt
+|Ablauf                     | siehe Anwendungsfall
+|Erwartetes Resultat        | Mitgliedmanager löscht Konto und Mitglied wird beim nächsten refresh auf Startseite zurückgeleitet und automatisch ausgelogt
+|===
+
 == Glossar
 Sämtliche Begriffe, die innerhalb des Projektes verwendet werden und deren gemeinsames Verständnis aller beteiligten Stakeholder essentiell ist, sollten hier aufgeführt werden.
 Insbesondere Begriffe der zu implementierenden Domäne wurden bereits beschrieben, jedoch gibt es meist mehr Begriffe, die einer Beschreibung bedürfen. +
