@@ -1326,7 +1326,7 @@ Für jeden Dialog:
 UML-Analyseklassendiagramm
 
 [[analysis_diagramm]]
-image::./models/analysis/Analysediagramm.svg[analysis diagram, 100%, 100%, pdfwidth=100%, title= "Klassendiagramm des Klettervereins in UML", align=center]
+image::./models/analysis/Analysediagramm.jpg[analysis diagram, 100%, 100%, pdfwidth=100%, title= "Klassendiagramm des Klettervereins in UML", align=center]
 
 === Klassen und Enumerationen
 Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Klassen/Enumerationen dar. Jede Klasse und Enumeration wird in Form eines Glossars textuell beschrieben. Zusätzlich werden eventuellen Konsistenz- und Formatierungsregeln aufgeführt.
