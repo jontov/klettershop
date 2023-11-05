@@ -1262,10 +1262,34 @@ Jeder Testfall soll mit einer ID versehen werde, um später zwischen den Dokumen
 |===
 |ID                         |**<<AF001>>**
 |Anwendungsfall             | <<UC101>>
-|Beschreibung               | ...
+|Beschreibung               | Ein Gast will die Startseite einsehen 
 |Vorbedingung(en)           | ...
-|Ablauf                     | ...
-|Erwartetes Resultat        | ...
+|Ablauf                     | Gast klickt auf die Startseite
+|Erwartetes Resultat        | Gast wird auf die Startseite weitergleitet und kann Neuigkeiten einsehen
+|===
+[cols="1h,3"]
+[[AF002]]
+|===
+|ID                         |**<<AF002>>**
+|Anwendungsfall             | <<UC102>>
+|Beschreibung               | Ein Gast registriert sich
+|Vorbedingung(en)           | Gast ist noch nicht registriert
+|Ablauf                     | siehe Anwendungsfall
+|Erwartetes Resultat        a| 
+* Eingabedaten fehlerhaft: Fehlermeldung wird angezeigt  
+* Eingabedaten korrekt: Gast wird zur Freischaltung markiert
+|===
+[cols="1h,3"]
+[[AF003]]
+|===
+|ID                         |**<<AF003>>**
+|Anwendungsfall             | <<UC103>>
+|Beschreibung               | Ein Gast logt sich ein 
+|Vorbedingung(en)           | Gast hat bereits ein Account
+|Ablauf                     | siehe Anwendungsfall
+|Erwartetes Resultat        a| 
+* Logindaten korrekt: Gast wird eingelogt und zur Startseite weitergeleitet
+* Logindaten fehlerhaft: Gast wird nicht eingelogt und bekommt eine Fehlermeldung
 |===
 
 == Glossar
