@@ -146,7 +146,7 @@ image::./models/analysis/Use-Case-Diagramm.svg[use case diagram, 100%, 100%, pdf
 |Vorbedingung(en)          a|-
 |Wesentliche Schritte       a|-
 |Erweiterungen              |-
-|Funktionale Anforderungen    | <<F0100>>
+|Funktionale Anforderungen    | <<F0100>>, <<F0105>>
 |===
 
 [cols="1h,3"]
@@ -167,7 +167,7 @@ image::./models/analysis/Use-Case-Diagramm.svg[use case diagram, 100%, 100%, pdf
 
 
 |Erweiterungen              |-
-|Funktionale Anforderungen    | ???
+|Funktionale Anforderungen    | <<F0002>>, <<F0004>>, <<F0005>>
 |===
 
 [cols="1h,3"]
@@ -188,7 +188,7 @@ image::./models/analysis/Use-Case-Diagramm.svg[use case diagram, 100%, 100%, pdf
 
 
 |Erweiterungen              |-
-|Funktionale Anforderungen    |
+|Funktionale Anforderungen    |<<F0001>>
 |===
 
 [[sequenz_diagram_1]]
@@ -227,10 +227,8 @@ image::./models/analysis/sequenzdiagramme/Authorization Flow.jpg[ sequenz diagra
 3. News-Manager drückt "Bestätigen"-Button und der Post wird zu den News hinzugefügt
 
 |Erweiterungen              |-
-|Funktionale Anforderungen    | <<F0101>>
+|Funktionale Anforderungen    | <<F0101>>, <<F0102>>
 |===
-
-
 
 [[sequenz_diagram_6]]
 image::./models/analysis/sequenzdiagramme/Sequenz_new_post.jpg[sequenz diagram 6, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zum Erstellen eines Posts", align=center]
@@ -267,9 +265,9 @@ image::./models/analysis/sequenzdiagramme/Sequenz_new_post.jpg[sequenz diagram 6
 |Wesentliche Schritte      a|
     1. Mitglieder-Manager drückt "Anfrage"-Tab
     2. Mitglieder-Manager kann die Anfrage-Liste sehen
-    3. Mitglider-Manager drückt "Bestätigen"-Button und die neue Mitglieder werden bestätigt.
+    3. Mitglieder-Manager drückt "Bestätigen"-Button und die neue Mitglieder werden bestätigt.
 |Erweiterungen              |-
-|Funktionale Anforderungen    | <<>>
+|Funktionale Anforderungen    | <<F0502>>
 |===
 
 [cols="1h,3"]
@@ -284,7 +282,7 @@ image::./models/analysis/sequenzdiagramme/Sequenz_new_post.jpg[sequenz diagram 6
 |Wesentliche Schritt       a|
     1. Mitglieder-Manager drückt "Mitglieder"-Tab
     2. Mitglieder-Manager kann alle Mitglieder sehen und kann entweder bearbeiten oder löschen
-    . Bearbeiten: Die Rolle des ausgewählten Mitglieds wird geändert
+    . Bearbeiten: Die Rolle und Informationen des ausgewählten Mitglieds können geändert werden, anschließend "Speichern" klicken
     . Löschen: Der ausgewählte Mitglied wird gelöscht
 
 |Erweiterungen              |-
@@ -298,32 +296,46 @@ image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 
 [[UC203]]
 |===
 |ID                         |**<<UC203>>**
-|Name                       |Rollen vergeben
-|Beschreibung               |Der Mitglieder-Manager muss in der Lage sein, einem Mitglied eine Rolle zu geben
-|Akteure                    |Der Mitglieder-Manager
+|Name                       |Rollen bearbeiten
+|Beschreibung               |Ein berechtigter Mitarbeiter muss in der Lage sein, einem Mitglied eine Rolle zu geben/ wegzunehmen
+|Akteure                    |Mitglieder-Manager, Admin, Geschäftsführer
 |Auslöser                   |drücken auf "Rolle ändern"-Button
 |Vorbedingung(en)          a|Nutzer ist authentifiziert und hat die Rolle „Mitglieder-Manager“
 |Wesentliche Schritte       a|1. gewünschte Rolle hinzufügen
 2. drücken auf "Absenden"
 |Erweiterungen              |-
-|Funktionale Anforderungen    |
+|Funktionale Anforderungen    | <<F0506>>
 |===
 
 [cols="1h,3"]
 [[UC204]]
 |===
 |ID                         |**<<UC204>>**
+|Name                       |Profil ansehen
+|Beschreibung               |Ein Mitglied kann sein Profil ansehen
+|Akteure                    |Mitglied
+|Auslöser                   |Mitglied will sein Profil ansehen
+|Vorbedingung(en)          a|Nutzer ist authentifiziert
+|Wesentliche Schritte       a|1. auf "Profil" klicken
+|Erweiterungen              |-
+|Funktionale Anforderungen    | <<F0500>>
+|===
+
+[cols="1h,3"]
+[[UC205]]
+|===
+|ID                         |**<<UC205>>**
 |Name                       |Löschen beauftragen
 |Beschreibung               |Ein Mitglied kann die Löschung seiner Mitgliedschaft beauftragen
 |Akteure                    |Mitglied
-|Auslöser                   |drücken auf "Anfrage zur Kontoauflösung"
-|Vorbedingung(en)          a|Nutzer ist authentifiziert, ist auf Profil
-|Wesentliche Schritte       a|1. Anfrage wird an Mitglieder-Manager weitergeleitet
-2. Mitglieder-Manager löscht Account
+|Auslöser                   |Mitglied will seine Mitgliedschaft auflösen
+|Vorbedingung(en)          a|Nutzer ist authentifiziert, <<UC204>>
+|Wesentliche Schritte       a|1. drücken auf "Anfrage zur Kontoauflösung"
+2. Anfrage wird an Mitglieder-Manager weitergeleitet
+3. Mitglieder-Manager löscht Account
 |Erweiterungen              |-
-|Funktionale Anforderungen    |
+|Funktionale Anforderungen    | <<F0503>>
 |===
-
 
 [cols="1h,3"]
 [[UC301]]
@@ -339,7 +351,7 @@ image::./models/analysis/sequenzdiagramme/member_management.jpg[sequenz diagram 
 3. Mitglied kann die Shop Seite durchsuchen und die Artikel-Webseite anzeigen, indem er auf die Artikel klickt
 
 |Erweiterungen              |-
-|Funktionale Anforderungen    | <<F0200>>
+|Funktionale Anforderungen    | <<F0200>>, <<F0202>>
 |===
 
 [cols="1h,3"]
@@ -419,7 +431,7 @@ image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 10
 |Wesentliche Schritte       a|1. Kontoinhaber und IBAN eingeben
 2. auf "Bestellung abschließen" drücken
 |Erweiterungen              |-
-|Funktionale Anforderungen    | 
+|Funktionale Anforderungen    | <<F0212>>
 |===
 
 [cols="1h,3"]
@@ -434,7 +446,7 @@ image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 10
 |Wesentliche Schritte       a|1. drücken auf "Verkauf"
 2. Weiterleitung zu Lages des Shops
 |Erweiterungen              |-
-|Funktionale Anforderungen    | 
+|Funktionale Anforderungen    | <<F0203>>
 |===
 
 [cols="1h,3"]
@@ -452,7 +464,7 @@ image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 10
 4. Konto des Klettervereins wird belastet
 5. gewähltes Produkt wird um gewünschte Menge aufgestockt
 |Erweiterungen              |-
-|Funktionale Anforderungen    | <<F0204>>, <<F0205>>, <<F0206>>
+|Funktionale Anforderungen    | 
 |===
 
 [cols="1h,3"]
@@ -463,6 +475,20 @@ image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 10
 |Beschreibung               |eine berechtigte Person soll Produkte hinzufügen, verändern oder löschen können
 |Akteure                    |Shop-Manager, Admin, Geschäftsführer
 |Auslöser                   |drücken auf "neues Produkt erstellen", "Bearbeiten" oder "Löschen"
+|Vorbedingung(en)          a|Login als berechtigter Mitarbeiter, Navigation zu "Verkauf"
+|Wesentliche Schritte       a| "alle Bestellungen" anklicken
+|Erweiterungen              |-
+|Funktionale Anforderungen    | <<F0204>>, <<F0205>>, <<F0206>>
+|===
+
+[cols="1h,3"]
+[[UC310]]
+|===
+|ID                         |**<<UC310>>**
+|Name                       |Bestellungen ansehen
+|Beschreibung               |eine berechtigte Person alle Bestellungen einsehen können
+|Akteure                    |Shop-Manager, Admin, Geschäftsführer
+|Auslöser                   |berechtigte Person will alle Bestellungen einsehen
 |Vorbedingung(en)          a|Login als berechtigter Mitarbeiter, Navigation zu Shop-Lager
 |Wesentliche Schritte       a|
 1. wenn "neues Produkt erstellen":
@@ -475,7 +501,7 @@ image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 10
 . in Dialogfeld erneut "Bestätigen" drücken
 4. erneutes Laden des Shop-Lagers, nachdem Änderungen durchgeführt wurden
 |Erweiterungen              |-
-|Funktionale Anforderungen    | 
+|Funktionale Anforderungen    | <<F0204>>, <<F0205>>, <<F0206>>
 |===
 
 [cols="1h,3"]
@@ -516,15 +542,18 @@ image::./models/analysis/sequenzdiagramme/Verleih.jpg[sequenz diagram 4, 100%, 1
 [cols="1h,3"]
 [[UC403]]
 |===
-|ID                         |**<<UC403>>** (unvollständig)
-|Name                       |Vorgemerkten Artikel wieder verfügbar setzen
-|Beschreibung               |Der Verleih-Manager muss zurückgegebene Artikel wieder im Verleih als verfügbar anzeigen lassen
-|Akteure                    |Verleih-Manager
-|Auslöser                   |"Bearbeiten" drücken
+|ID                         |**<<UC403>>** 
+|Name                       |Item-Status verändern
+|Beschreibung               |Der Verleih-Manager muss den Status von Items verändern können
+|Akteure                    |Verleih-Manager, Admin, Geschäftsführer
+|Auslöser                   |vorgemerktes Item wurde nicht abgeholt, Rückgabe von ausgeliehenem Item
 |Vorbedingung(en)          a|berechtigte Person befindet sich im Dashboard-Verleih
-|Wesentliche Schritte      a|
+|Wesentliche Schritte      a|1. "Bearbeiten" drücken
+2. "Status verändern" klicken
+3. gewünschten Status auswählen
+4. "Speichern" klicken
 |Erweiterungen              |-
-|Funktionale Anforderungen    | 
+|Funktionale Anforderungen    | <<F0311>>
 |===
 
 [cols="1h,3"]
@@ -549,20 +578,17 @@ image::./models/analysis/sequenzdiagramme/Verleih.jpg[sequenz diagram 4, 100%, 1
 [[UC501]]
 |===
 |ID                         |**<<UC501>>**
-|Name                       |Gruppe anlegen/ schließen
-|Beschreibung               |Ermöglicht dem Gruppen-Manager das Anlegen und Schließen von Gruppen.
+|Name                       |Gruppe anlegen
+|Beschreibung               |Ermöglicht dem Gruppen-Manager das Anlegen von Gruppen.
 |Akteure                    |Gruppen-Manager
-|Auslöser                   |Gruppen-Manager will neue Gruppe anlegen/ Gruppe löschen
+|Auslöser                   |Gruppen-Manager will neue Gruppe anlegen
 |Vorbedingung(en)          a|Angemeldet als Gruppen-Manager, Navigation zur Gruppenverwaltung
-|Wesentliche Schritte       a|1. bei Anlegen von Gruppe
-. drücken auf "Gruppe erstellen"
-. Formular ausfühlen
-. Bestätigen
-2. bei Löschen von Gruppe:
-. "Gruppe bearbeiten" klicken
-. "Gruppe löschen" klicken
+|Wesentliche Schritte       a|
+1. drücken auf "Gruppe erstellen"
+2. Formular ausfühlen
+3. Bestätigen
 |Erweiterungen              |-
-|Funktionale Anforderungen    | 
+|Funktionale Anforderungen    | <<F0401>>
 |===
 
 
@@ -581,7 +607,7 @@ image::./models/analysis/sequenzdiagramme/Verleih.jpg[sequenz diagram 4, 100%, 1
 3. gewünschtes Mitglied auswählen
 4. "Bestätigen" drücken
 |Erweiterungen              |-
-|Funktionale Anforderungen    | 
+|Funktionale Anforderungen    | <<F0404>>
 |===
 
 [cols="1h,3"]
@@ -594,10 +620,10 @@ image::./models/analysis/sequenzdiagramme/Verleih.jpg[sequenz diagram 4, 100%, 1
 |Auslöser                   |Trainer will Übungsstunde abrechnen
 |Vorbedingung(en)          a|Trainer befindet sich auf Dashboard- "Gruppen verwalten"
 |Wesentliche Schritte       a|1. "Zeiterfassung" bei gewünschter Gruppe klicken
-2. Eintrag erstellen
+2. Eintrag erstellen, ausfüllen
 3. Bestätigen
 |Erweiterungen              |-
-|Funktionale Anforderungen    | 
+|Funktionale Anforderungen    | <<F0406>>, <<F0407>>
 |===
 
 [cols="1h,3"]
@@ -613,7 +639,7 @@ image::./models/analysis/sequenzdiagramme/Verleih.jpg[sequenz diagram 4, 100%, 1
 2. "aktiv setzen"/ "inaktiv setzen" klicken
 3. bestätigen
 |Erweiterungen              |-
-|Funktionale Anforderungen    | 
+|Funktionale Anforderungen    | <<F0405>>
 |===
 
 [[sequenz_diagram_5]]
@@ -622,13 +648,13 @@ image::./models/analysis/sequenzdiagramme/Übungsgruppenverwaltung.jpg[sequenz d
 [cols="1h,3"]
 [[UC505]]
 |===
-|ID                         |**<<UC505>>** (unvollständig)
+|ID                         |**<<UC505>>**
 |Name                       |Halbjährliche Abrechnung initialisieren
 |Beschreibung               |Der Geschäftsführer hat die Möglichkeit eine halbjährliche Ableitung einzuleiten
 |Akteure                    |Geschäftführer
-|Auslöser                   |Im "Gruppen verwalten" Bereich auf "Übungsstunden abrechnen" klicken
-|Vorbedingung(en)          a|Mitglied hat die Rolle Geschäftsführer
-|Wesentliche Schritte       a|
+|Auslöser                   |Geschäftsführer will halbjährlich die Ehrenämter entschädigen
+|Vorbedingung(en)          a|Login als Geschäftsführer, Navigation zu Dashboard-"Gruppen verwalten"
+|Wesentliche Schritte       a|"Übungsstunden abrechnen" klicken
 |Erweiterungen              |-
 |Funktionale Anforderungen    | 
 |===
@@ -688,6 +714,12 @@ Das System muss die Eingabe der Daten überprüfen, insbesondere ob Felder leer 
 a|
 Das System soll nach der Registrierung ein Startpasswort nach dem folgenden Muster erstellen:
 "Start"+Nachname+Vorname+Gebdatum, wobei das Gebdatum im folgenden Format ist: yyyyMMdd
+
+|[[F0006]]<<F0006>>
+|v0.1
+|Logout
+a|
+Das System soll angemeldeten Mitgliedern eine Möglichkeit bieten sich auszuloggen.
 
 |[[F0100]]<<F0100>>
 |v0.1
@@ -834,15 +866,28 @@ Die verfügbare Menge der entsprechenden Produkte soll hierbei um die jeweilige 
 
 |[[F0216]]<<F0216>>
 |v0.1
-|Bestellungen
+|Produkt nachbestellen
 a|
-Das System soll Bestellungen persistent speichern.
+Das System soll berechtigen Mitarbeitern die Möglichkeit geben, ein Produkt in der gewünschten Menge nachzubestellen.
+Hierbei soll die verfügbare Menge des ausgewählten Produkts um die gewünschte Menge erhöht werden (<<F0207>>).
 
 |[[F0217]]<<F0217>>
 |v0.1
 |Warenkorb
 a|
 Das System soll jedem Mitglied einen Warenkorb bereitstellen, in welchem temporär Produkte gespeichert werden sollen.
+
+|[[F0218]]<<F0218>>
+|v0.1
+|Bestellungen
+a|
+Das System soll Bestellungen persistent speichern.
+
+|[[F0219]]<<F0219>>
+|v0.1
+|Bestellungen ansehen
+a|
+Das System soll berechtigten Mitarbeitern eine Möglichkeit bieten, alle Bestellungen einzusehen.
 
 |[[F0300]]<<F0300>>
 |v0.1
@@ -959,7 +1004,7 @@ Das System soll Ehrenämtern die Möglichkeit bieten, ihren Gruppen Mitglieder z
 |v0.1
 |Status des Mitgliedes in Gruppe verändern
 a|
-Das System soll Ehrenämter befähigen, den Status der Mitglieder ihrer Gruppen zu verändern
+Das System soll Ehrenämter befähigen, den Status der Mitglieder ihrer Gruppen zu verändern.
 
 |[[F0406]]<<F0406>>
 |v0.1
@@ -986,14 +1031,65 @@ Das System soll die Eingabe einer Übungsstunde überprüfen können, e.g. Datum
 a|
 Das System soll die Gruppen persistent in einem Gruppen-Repository speichern.
 
+|[[F0410]]<<F0410>>
+|v0.1
+|Schutz der Gruppen vor Veränderung
+a|
+Das System soll sicherstellen, das nur berechtigte Mitarbeiter, also keine Ehrenämter die Informationen der Gruppen bearbeiten können.
+
 |[[F0500]]<<F0500>>
 |v0.1
 |Profilseite ansehen
 a|
 Das System soll Mitgliedern eine Möglichkeit bieten ihr Profil anzuschauen. Auf dem Profil soll folgendes vorhanden sein:
     
-    * ihre Daten
+    * Ansicht ihrer Daten
     * Löschung beantragen
+
+|[[F0501]]<<F0501>>
+|v0.1
+|Mitglieder
+a|
+Das System soll die Mitglieder persistent in einem Mitglieder-Repository speichern.
+
+|[[F0502]]<<F0502>>
+|v0.1
+|Mitglieder bestätigen
+a|
+Das System soll berechtigten Mitarbeitern eine Möglichkeit bieten, neue Mitglieder zu bestätigen.
+
+|[[F0503]]<<F0503>>
+|v0.1
+|Löschung beantragen
+a|
+Das System soll Mitgliedern auf der Profilseite (<<F0500>>) eine Mögichkeit bieten, die Löschung ihre Accounts zu beantragen.
+
+|[[F0504]]<<F0504>>
+|v0.1
+|Mitglieder bearbeiten/ löschen
+a|
+Das System soll berechtigten Mitarbeitern anbieten, die Informationen der Mitglieder zu bearbeiten und zu löschen. Hierbei soll <<F0507>> beachtet werden.
+
+|[[F0505]]<<F0505>>
+|v0.1
+|Mitglieder Eingabe überprüfen
+a|
+Das System soll vor der Speicherung der neuen Mitglieds-Informationen (<<F0504>>) die Eingabe überprüfen, e.g. alle Felder ausgefüllt.
+
+|[[F0506]]<<F0506>>
+|v0.1
+|Rollen bearbeiten
+a|
+Das System soll berechtigten Mitarbeitern ermöglichen, Rollen an Mitglieder zu vergeben/ zu entfernen.
+Dabei soll sichergestellt werden, dass nur Admins die Admin-Rolle vergeben können und nur der Geschäftsführer und die Admins die Manager-Rollen vergeben können.
+Der Mitglieder-Manager soll Mitgliedern die Rollen "Mitarbeiter" und "Ehrenamt" geben/ aberkennen können.
+
+|[[F0507]]<<F0507>>
+|v0.1
+|Wahrung Hierarchie
+a|
+Das System soll sicherstellen, dass nur Admins und Geschäftsführer Zugriff auf Accounts von Admins und Geschäftsführern besitzen, damit z.B. der Mitglieder-Manager nicht alle Admins löschen kann.
+
 |===
 
 
@@ -1012,25 +1108,25 @@ Dieses Kriterium umfasst die Anforderungen, die das System erfüllen kann.
 |v0.1
 |Mitglied löschen
 a|
-Das System kann in der Lage sein, inaktive Mitglieder nach 10 Jahren zu löschen 
+Das System kann in der Lage sein, inaktive Mitglieder nach 10 Jahren zu löschen.
 
 |[[K0002]]<<K0002>>
 |v0.1
 |Stornierung
 a|
-Das System kann in der Lage sein, eine Bestellung zu stornieren
+Das System kann in der Lage sein, eine Bestellung zu stornieren.
 
 |[[K0003]]<<K0003>>
 |v0.1
 |E-Mail Benarchrichtigung
 a|
-Das System kann in der Lage sein, Mitglieder des Vereins per E-Mail zu benarichtigen
+Das System kann in der Lage sein, Mitglieder des Vereins per E-Mail zu benarichtigen.
 
 |[[K0004]]<<K0004>>
 |v0.1
 |Gruppen anzeigen
 a|
-Das System kann in der Lage sein, eine persönliche Übersicht über Gruppen anzuzeigen, in denen Mitglied aktiv ist, 
+Das System kann in der Lage sein, eine persönliche Übersicht über Gruppen anzuzeigen, in denen das Mitglied aktiv ist.
 
 |===
 
@@ -1366,7 +1462,7 @@ Jeder Testfall soll mit einer ID versehen werde, um später zwischen den Dokumen
 [[AF204]]
 |===
 |ID                         |**<<AF204>>**
-|Anwendungsfall             | <<UC204>>
+|Anwendungsfall             | <<UC205>>
 |Beschreibung               | Mitglied will Konto löschen lassen
 |Vorbedingung(en)           | Mitglied ist eingelogt
 |Ablauf                     | siehe Anwendungsfall
