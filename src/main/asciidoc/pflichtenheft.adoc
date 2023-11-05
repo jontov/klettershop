@@ -511,7 +511,7 @@ image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 10
 |===
 
 [[sequenz_diagram_4]]
-image::./models/analysis/sequenzdiagramme/Verleih.png[sequenz diagram 4, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zum Ausleihen von Ausrüstung", align=center]
+image::./models/analysis/sequenzdiagramme/Verleih.jpg[sequenz diagram 4, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm zum Ausleihen von Ausrüstung", align=center]
 
 [cols="1h,3"]
 [[UC403]]
