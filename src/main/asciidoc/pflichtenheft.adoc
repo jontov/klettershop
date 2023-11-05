@@ -267,7 +267,7 @@ image::./models/analysis/sequenzdiagramme/Sequenz_new_post.jpg[sequenz diagram 6
 |Wesentliche Schritte      a|
     1. Mitglieder-Manager drückt "Anfrage"-Tab
     2. Mitglieder-Manager kann die Anfrage-Liste sehen
-    3. Mitglider-Manager drückt "Bestätigen"-Button und den neue Mitglieder werden bestätigt.
+    3. Mitglider-Manager drückt "Bestätigen"-Button und die neue Mitglieder werden bestätigt.
 |Erweiterungen              |-
 |Funktionale Anforderungen    | <<>>
 |===
