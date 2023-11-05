@@ -108,7 +108,7 @@ image::./models/analysis/Kontext-Diagramm.svg[context diagram, 100%, 100%, pdfwi
 Dokumentieren Sie ihre Top-Level-Architektur mit Hilfe eines Komponentendiagramm.
 
 [[top_level_diagram]]
-image::./models/analysis/Top-Level-Architektur.svg[top level diagram, 100%, 100%, pdfwidth=100%, title= "Top-Level-Architektur des Klettervereins in UML", align=center]
+image::./models/analysis/Top-Level-Architektur.jpg[top level diagram, 100%, 100%, pdfwidth=100%, title= "Top-Level-Architektur des Klettervereins in UML", align=center]
 
 
 == Anwendungsfälle
