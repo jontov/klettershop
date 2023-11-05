@@ -131,7 +131,7 @@ image::./models/analysis/Top-Level-Architektur.jpg[top level diagram, 100%, 100%
 === Anwendungsfalldiagramm
 
 [[usecase_diagram]]
-image::./models/analysis/Use-Case-Diagramm.svg[use case diagram, 100%, 100%, pdfwidth=100%, title= "Anwendungsfalldiagramm des Klettervereins in UML", align=center]
+image::./models/analysis/Use-Case-Diagramm.jpg[use case diagram, 100%, 100%, pdfwidth=100%, title= "Anwendungsfalldiagramm des Klettervereins in UML", align=center]
 
 === Beschreibung Anwendungsfälle
 [cols="1h,3"]
