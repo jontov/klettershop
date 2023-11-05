@@ -9,9 +9,8 @@
 |===
 |Version | Status      | Bearbeitungsdatum   | Autoren(en) |  Vermerk
 |0.1     | In Arbeit   | 24.10.2023          | Florentin Kochs       | Initiale Version
-|1.0     | In Arbeit   | 29.10.2023          | Florentin, Lukas, Orawee, Noah  | 
-geänderte Version
-| 1.1   | In Arbeit    | 02.11.2023          |Noah Göpel            | geänderte Version
+|1.0     | In Arbeit   | 29.10.2023          | Florentin, Lukas, Orawee, Noah  | geänderte Version
+| 2.0   | In Arbeit    | 03.11.2023          | Lukas, Jona, Bena, Noah          | geänderte Version
 |===
 
 
@@ -1468,6 +1467,17 @@ Jeder Testfall soll mit einer ID versehen werde, um später zwischen den Dokumen
 |Ablauf                     | siehe Anwendungsfall
 |Erwartetes Resultat        | Mitgliedmanager löscht Konto und Mitglied wird beim nächsten refresh auf Startseite zurückgeleitet und automatisch ausgelogt
 |===
+[cols="1h,3"]
+[[AF20]]
+|===
+|ID                         |**<<AF>>**
+|Anwendungsfall             | <<UC>>
+|Beschreibung               | 
+|Vorbedingung(en)           | 
+|Ablauf                     | 
+|Erwartetes Resultat        | 
+|===
+
 
 == Glossar
 Sämtliche Begriffe, die innerhalb des Projektes verwendet werden und deren gemeinsames Verständnis aller beteiligten Stakeholder essentiell ist, sollten hier aufgeführt werden.
@@ -1480,21 +1490,17 @@ Beispiel: Was bedeutet "Kunde"? Ein Nutzer des Systems? Der Kunde des Projektes 
 |Kunde   |Der Kunde des Projektes (der Kletterverein)
 |Produkt |zum Verkauf stehende Sachen
 |Item    |zum Verleih stehende Ausrüstung
+|berechtigte Mitarbeiter  | Mitarbeiter, der für den Teil des Systems verantwortlich ist (im Verleih: Verleih-Manager, ...) und Admin und Geschäftsführer
 |===
 
 == Offene Punkte
 Offene Punkte werden entweder direkt in der Spezifikation notiert. Wenn das Pflichtenheft zum finalen Review vorgelegt wird, sollte es keine offenen Punkte mehr geben.
 
-- soll der Shop/ Verleih eine Suche haben?
-- soll es eine Seite mit Produktinformationen für Produkte des Shops und Items des Verleihs geben?
+- soll es eine Seite mit Produktinformationen für Produkte des Shops geben?
 - sollen die Produkte/ Items Kunden-Bewertungen zulassen?
-- gibt es Produkte im Shop-Lager, die nicht im Shop-Katalog sichtbar sein sollen?
 - gibt es einen Warenkorb für den Verleih, oder soll es bei jedem Item sofort einen Button ausleihen geben?
 - können Ausleihen abgelehnt werden?
-- soll man die Menge im Warenkorb verändern können?
 - können die Mitglieder im Nachhinein ihre Daten und das Passwort ändern?
 - wird die IBAN bei Registrierung abgefragt, oder soll bei jedem Einkauf ein Eingabefeld für die IBAN erscheinen?
 - gibt es Kosten für das Ehrenamt, wenn er die Ausrüstung nicht fristgerecht abgibt?
-- was ist mit den Akzeptanztestfällen?
-- sollen Bestellungen einen Status haben, wie Offen oder Abgeschlossen, die der Shop-Verwalter verändern muss?
 - vielleicht könnten Sie (Herr Wagner) uns Ihren Matrix-Nutzernamen mitzuteilen um eine flüssige Kommunikation zu gewährleisten
