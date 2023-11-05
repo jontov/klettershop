@@ -1258,9 +1258,9 @@ Mithilfe von Akzeptanztests wird geprüft, ob die Software die funktionalen Erwa
 Jeder Testfall soll mit einer ID versehen werde, um später zwischen den Dokumenten (z.B. im Test-Plan) referenzieren zu können.
 
 [cols="1h,3"]
-[[AF001]]
+[[AF101]]
 |===
-|ID                         |**<<AF001>>**
+|ID                         |**<<AF101>>**
 |Anwendungsfall             | <<UC101>>
 |Beschreibung               | Ein Gast will die Startseite einsehen 
 |Vorbedingung(en)           | ...
@@ -1268,9 +1268,9 @@ Jeder Testfall soll mit einer ID versehen werde, um später zwischen den Dokumen
 |Erwartetes Resultat        | Gast wird auf die Startseite weitergleitet und kann Neuigkeiten einsehen
 |===
 [cols="1h,3"]
-[[AF002]]
+[[AF102]]
 |===
-|ID                         |**<<AF002>>**
+|ID                         |**<<AF102>>**
 |Anwendungsfall             | <<UC102>>
 |Beschreibung               | Ein Gast registriert sich
 |Vorbedingung(en)           | Gast ist noch nicht registriert
@@ -1280,9 +1280,9 @@ Jeder Testfall soll mit einer ID versehen werde, um später zwischen den Dokumen
 * Eingabedaten korrekt: Gast wird zur Freischaltung markiert
 |===
 [cols="1h,3"]
-[[AF003]]
+[[AF103]]
 |===
-|ID                         |**<<AF003>>**
+|ID                         |**<<AF103>>**
 |Anwendungsfall             | <<UC103>>
 |Beschreibung               | Ein Gast logt sich ein 
 |Vorbedingung(en)           | Gast hat bereits ein Account
@@ -1290,6 +1290,40 @@ Jeder Testfall soll mit einer ID versehen werde, um später zwischen den Dokumen
 |Erwartetes Resultat        a| 
 * Logindaten korrekt: Gast wird eingelogt und zur Startseite weitergeleitet
 * Logindaten fehlerhaft: Gast wird nicht eingelogt und bekommt eine Fehlermeldung
+|===
+[cols="1h,3"]
+[[AF104]]
+|===
+|ID                         |**<<AF104>>**
+|Anwendungsfall             | <<UC104>>
+|Beschreibung               | Ein Nutzer logt sich aus 
+|Vorbedingung(en)           | Nutzer ist eingelogt
+|Ablauf                     | Nutzer drückt auf Auslogknopf
+|Erwartetes Resultat        | Nutzer wird ausgelogt und auf Startseite weitergeleitet
+|===
+[cols="1h,3"]
+[[AF105]]
+|===
+|ID                         |**<<AF105>>**
+|Anwendungsfall             | <<UC105>>
+|Beschreibung               | News-Manager erstellt einen Post 
+|Vorbedingung(en)           | Newsmanager hat die Berechtigung, Post hinzuzufügen
+|Ablauf                     | siehe Anwendungsfall
+|Erwartetes Resultat        a| 
+* Inhalt nicht leer: Post wird erstellt und auf Startseite angezeigt
+* Inhalt leer: Fehlermeldung wird angezeit
+|===
+[cols="1h,3"]
+[[AF106]]
+|===
+|ID                         |**<<AF106>>**
+|Anwendungsfall             | <<UC106>>
+|Beschreibung               | News-Manager löscht einen Post
+|Vorbedingung(en)           | Newsmanager hat die Berechtigung, Posts zu löschen und Post existiert bereits
+|Ablauf                     | siehe Anwendungsfall
+|Erwartetes Resultat        a| 
+* Manager bestätigt Löschvorgang: Post wird gelöscht
+* Manager bestätigt vorgang nicht: Post wird nicht gelöscht und Manager wird auf Startseite zurückgeführt
 |===
 
 == Glossar
