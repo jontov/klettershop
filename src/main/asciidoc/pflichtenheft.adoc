@@ -1694,7 +1694,7 @@ Beispiel: Was bedeutet "Kunde"? Ein Nutzer des Systems? Der Kunde des Projektes 
 |===
 |Begriff |Bedeutung
 |Kunde   |Der Kunde des Projektes (der Kletterverein)
-|Produkt |zum Verkauf stehende Sachen
+|Produkt |zum Verkauf stehende Sachen/ Merchandise
 |Item    |zum Verleih stehende Ausrüstung
 |berechtigte Mitarbeiter  | Mitarbeiter, der für den Teil des Systems verantwortlich ist (im Verleih: Verleih-Manager, ...) und Admin und Geschäftsführer
 |===
