@@ -1396,27 +1396,39 @@ Jeder Testfall soll mit einer ID versehen werde, um später zwischen den Dokumen
 |===
 |ID                         |**<<AF103>>**
 |Anwendungsfall             | <<UC103>>
-|Beschreibung               | Ein Gast logt sich ein 
+|Beschreibung               | Ein Gast loggt sich ein 
 |Vorbedingung(en)           | Gast hat bereits ein Account
 |Ablauf                     | siehe Anwendungsfall
 |Erwartetes Resultat        a| 
-* Logindaten korrekt: Gast wird eingelogt und zur Startseite weitergeleitet
-* Logindaten fehlerhaft: Gast wird nicht eingelogt und bekommt eine Fehlermeldung
+* Logindaten korrekt: Gast wird eingeloggt und zur Startseite weitergeleitet
+* Logindaten fehlerhaft: Gast wird nicht eingeloggt und bekommt eine Fehlermeldung
 |===
 [cols="1h,3"]
 [[AF104]]
 |===
 |ID                         |**<<AF104>>**
 |Anwendungsfall             | <<UC104>>
-|Beschreibung               | Ein Nutzer logt sich aus 
-|Vorbedingung(en)           | Nutzer ist eingelogt
-|Ablauf                     | Nutzer drückt auf Auslogknopf
-|Erwartetes Resultat        | Nutzer wird ausgelogt und auf Startseite weitergeleitet
+|Beschreibung               | Ein Nutzer loggt sich aus 
+|Vorbedingung(en)           | Nutzer ist eingeloggt
+|Ablauf                     | Nutzer drückt auf "Logout"
+|Erwartetes Resultat        | Nutzer wird ausgeloggt und auf Startseite weitergeleitet
 |===
+
 [cols="1h,3"]
 [[AF105]]
 |===
 |ID                         |**<<AF105>>**
+|Anwendungsfall             | <<UC102>>
+|Beschreibung               | Passwort-Änderung bei erster Anmeldung
+|Vorbedingung(en)           | Nutzer ist eingeloggt, Status des Mitgliedes ist auf "Startpasswort"
+|Ablauf                     | gibt zuerst "123" ein, dann gibt er "123456?Hu" ein
+|Erwartetes Resultat        | zuerst: Anzeige: "Passwort muss mindestens 8 Zeichen, eine Zahl, ein Sonderzeichen, einen Groß- und einen Kleinbuchstaben enthalten", dann: Passwort wird geändert, neues Passwort: "123456?Hu", Status des Mitgliedes: bestätigt
+|===
+
+[cols="1h,3"]
+[[AF106]]
+|===
+|ID                         |**<<AF106>>**
 |Anwendungsfall             | <<UC105>>
 |Beschreibung               | News-Manager erstellt einen Post 
 |Vorbedingung(en)           | Newsmanager hat die Berechtigung, Post hinzuzufügen
@@ -1426,9 +1438,9 @@ Jeder Testfall soll mit einer ID versehen werde, um später zwischen den Dokumen
 * Inhalt leer: Fehlermeldung wird angezeit
 |===
 [cols="1h,3"]
-[[AF106]]
+[[AF107]]
 |===
-|ID                         |**<<AF106>>**
+|ID                         |**<<AF107>>**
 |Anwendungsfall             | <<UC106>>
 |Beschreibung               | News-Manager löscht einen Post
 |Vorbedingung(en)           | Newsmanager hat die Berechtigung, Posts zu löschen und Post existiert bereits
@@ -1447,7 +1459,7 @@ Jeder Testfall soll mit einer ID versehen werde, um später zwischen den Dokumen
 |Vorbedingung(en)           | Mitglieder-Manager hat Berechtigung, Mitglieder zu bestätigen und neues Mitglied hat Anfrage zur Bestätigung gestellt
 |Ablauf                     | siehe Anwendungsfall
 |Erwartetes Resultat        a| 
-* Manager bestätigt Mitglied: Mitglied wird bestätigt
+* Manager bestätigt Mitglied: Mitglied wird bestätigt, Status des Mitgliedes: "Startpasswort"
 * Manager verweigert Mitglied: Anfrage des Mitglied wird abgelehnt
 |===
 [cols="1h,3"]
@@ -1480,9 +1492,9 @@ Jeder Testfall soll mit einer ID versehen werde, um später zwischen den Dokumen
 |ID                         |**<<AF204>>**
 |Anwendungsfall             | <<UC205>>
 |Beschreibung               | Mitglied will Konto löschen lassen
-|Vorbedingung(en)           | Mitglied ist eingelogt
+|Vorbedingung(en)           | Mitglied ist eingeloggt
 |Ablauf                     | siehe Anwendungsfall
-|Erwartetes Resultat        | Mitgliedmanager löscht Konto und Mitglied wird beim nächsten refresh auf Startseite zurückgeleitet und automatisch ausgelogt
+|Erwartetes Resultat        | Mitgliedmanager löscht Konto und Mitglied wird beim nächsten refresh auf Startseite zurückgeleitet und automatisch ausgeloggt
 |===
 [cols="1h,3"]
 [[AF301]]
@@ -1559,51 +1571,119 @@ Jeder Testfall soll mit einer ID versehen werde, um später zwischen den Dokumen
 |===
 |ID                         |**<<AF401>>**
 |Anwendungsfall             | <<UC402>>
-|Beschreibung               | 
-|Vorbedingung(en)           | 
-|Ablauf                     | 
-|Erwartetes Resultat        | 
+|Beschreibung               | Item wird ausgeliehen
+|Vorbedingung(en)           | Item verfügbar, angemeldeter Nutzer ist Ehrenamt
+|Ablauf                     | Drücken auf "Ausleihen"-Button
+|Erwartetes Resultat        | Status des Items wird auf "vorgemerkt" gesetzt.
 |===
 [cols="1h,3"]
 [[AF402]]
 |===
 |ID                         |**<<AF402>>**
 |Anwendungsfall             | <<UC403>>
-|Beschreibung               | 
-|Vorbedingung(en)           | 
-|Ablauf                     | 
-|Erwartetes Resultat        | 
+|Beschreibung               | Veränderung des Item-Status
+|Vorbedingung(en)           | ein Item in Verleih-Lager vorhanden
+|Ablauf                     | siehe Anwendungsfall
+|Erwartetes Resultat        | neuer Status stimmt mit gesetztem Status überein
 |===
 [cols="1h,3"]
 [[AF403]]
 |===
 |ID                         |**<<AF403>>**
 |Anwendungsfall             | <<UC404>>
-|Beschreibung               | 
-|Vorbedingung(en)           | 
-|Ablauf                     | 
-|Erwartetes Resultat        | 
+|Beschreibung               | Item hinzufügen
+|Vorbedingung(en)           | kein Item im Verleih-Lager vorhanden
+|Ablauf                     | siehe Anwendungsfall
+|Erwartetes Resultat        | Item im Verleih-Lager vorhanden, gespeicherte Informationen stimmen mit Eingabe überein
 |===
 [cols="1h,3"]
 [[AF404]]
 |===
 |ID                         |**<<AF404>>**
 |Anwendungsfall             | <<UC404>>
-|Beschreibung               | 
-|Vorbedingung(en)           | 
-|Ablauf                     | 
-|Erwartetes Resultat        | 
+|Beschreibung               | Item bearbeiten 
+|Vorbedingung(en)           | Item in Verleih-Lager vorhanden
+|Ablauf                     | siehe Anwendungsfall
+|Erwartetes Resultat        | neue gespeicherte Informationen stimmen mit Eingabe überein
 |===
 [cols="1h,3"]
 [[AF405]]
 |===
 |ID                         |**<<AF405>>**
 |Anwendungsfall             | <<UC404>>
-|Beschreibung               | 
-|Vorbedingung(en)           | 
-|Ablauf                     | 
-|Erwartetes Resultat        | 
+|Beschreibung               | Item entfernen
+|Vorbedingung(en)           | ein Item in Verleih-Lager vorhanden
+|Ablauf                     | siehe Anwendungsfall
+|Erwartetes Resultat        | Verleih-Lager leer
 |===
+
+[cols="1h,3"]
+[[AF501]]
+|===
+|ID                         |**<<AF501>>**
+|Anwendungsfall             | <<UC501>>
+|Beschreibung               | neue Gruppe anlegen
+|Vorbedingung(en)           | keine Gruppen im Gruppen-Repository vorhanden
+|Ablauf                     | siehe Anwendungsfall
+|Erwartetes Resultat        | eine Gruppe im Repository vorhanden, gespeicherte Informationen stimmen mit Eingabe überein
+|===
+
+[cols="1h,3"]
+[[AF502]]
+|===
+|ID                         |**<<AF502>>**
+|Anwendungsfall             | <<UC502>>
+|Beschreibung               | Mitglied einer Gruppe zuweisen
+|Vorbedingung(en)           | Gruppe hat keine Mitglieder
+|Ablauf                     | Trainer weist ein Mitglied der Gruppe zu
+|Erwartetes Resultat        | Gruppe besitzt ein Mitglied, das gerade ausgewählte
+|===
+
+[cols="1h,3"]
+[[AF503]]
+|===
+|ID                         |**<<AF503>>**
+|Anwendungsfall             | <<UC503>>
+|Beschreibung               | Übungsstunde in Zeiterfassung eintragen
+|Vorbedingung(en)           | Trainer besitzt eine Gruppe mit einem aktiven Mitglied, Zeiterfassung leer
+|Ablauf                     | siehe Anwendungsfall
+|Erwartetes Resultat        | Zeiterfassung hält einen Eintrag, gespeicherte Informationen wie Eingabe, zugewiesene Gruppe ist die Gruppe des Trainers
+|===
+
+[cols="1h,3"]
+[[AF504]]
+|===
+|ID                         |**<<AF504>>**
+|Anwendungsfall             | <<UC504>>
+|Beschreibung               | Mitglied inaktiv setzen
+|Vorbedingung(en)           | Gruppe mit einem Mitglied, Status des Mitgliedes ist "aktiv"
+|Ablauf                     | siehe Anwendungsfall
+|Erwartetes Resultat        | Status des Mitgliedes nun inaktiv
+|===
+
+[cols="1h,3"]
+[[AF505]]
+|===
+|ID                         |**<<AF505>>**
+|Anwendungsfall             | <<UC504>>
+|Beschreibung               | Mitglied aktiv setzen
+|Vorbedingung(en)           | Gruppe mit einem Mitglied, Status des Mitgliedes ist "inaktiv"
+|Ablauf                     | siehe Anwendungsfall
+|Erwartetes Resultat        | Status des Mitgliedes nun aktiv
+|===
+
+[cols="1h,3"]
+[[AF506]]
+|===
+|ID                         |**<<AF506>>**
+|Anwendungsfall             | <<UC505>>
+|Beschreibung               | halbjährliche Abrechnung
+|Vorbedingung(en)           | Zeiterfassung hält einen Eintrag, halbes Jahr vorüber
+|Ablauf                     | Geschäftsführer drückt auf "Übungsstunden abrechnen"
+|Erwartetes Resultat        | Bescheid wird für Ehrenamt erstellt, Eintrag wird aus Zeiterfassung gelöscht
+|===
+
+
 
 == Glossar
 Sämtliche Begriffe, die innerhalb des Projektes verwendet werden und deren gemeinsames Verständnis aller beteiligten Stakeholder essentiell ist, sollten hier aufgeführt werden.
