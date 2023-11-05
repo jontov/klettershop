@@ -205,10 +205,8 @@ image::./models/analysis/sequenzdiagramme/Authorization Flow.jpg[ sequenz diagra
 |Wesentliche Schritte       a|
 1. Nutzer drückt ausloggen
 2. Nutzer wird ausgeloggt
-
-
 |Erweiterungen              |-
-|Funktionale Anforderungen    | ???
+|Funktionale Anforderungen    | <<F0006>>
 |===
 
 [cols="1h,3"]
@@ -471,25 +469,11 @@ image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 10
 |===
 |ID                         |**<<UC309>>**
 |Name                       |Produkt einstellen, bearbeiten, löschen
-|Beschreibung               |eine berechtigte Person soll Produkte hinzufügen, verändern oder löschen können
+|Beschreibung               |eine berechtigte Person kann Produkte hinzufügen, verändern oder löschen
 |Akteure                    |Shop-Manager, Admin, Geschäftsführer
 |Auslöser                   |drücken auf "neues Produkt erstellen", "Bearbeiten" oder "Löschen"
 |Vorbedingung(en)          a|Login als berechtigter Mitarbeiter, Navigation zu "Verkauf"
-|Wesentliche Schritte       a| "alle Bestellungen" anklicken
-|Erweiterungen              |-
-|Funktionale Anforderungen    | <<F0204>>, <<F0205>>, <<F0206>>
-|===
-
-[cols="1h,3"]
-[[UC310]]
-|===
-|ID                         |**<<UC310>>**
-|Name                       |Bestellungen ansehen
-|Beschreibung               |eine berechtigte Person alle Bestellungen einsehen können
-|Akteure                    |Shop-Manager, Admin, Geschäftsführer
-|Auslöser                   |berechtigte Person will alle Bestellungen einsehen
-|Vorbedingung(en)          a|Login als berechtigter Mitarbeiter, Navigation zu Shop-Lager
-|Wesentliche Schritte       a|
+|Wesentliche Schritte       a| 
 1. wenn "neues Produkt erstellen":
 . Eingabe Informationen
 . drücken auf "Bestätigen"
@@ -501,6 +485,20 @@ image::./models/analysis/sequenzdiagramme/Shop_Sequenz.jpg[sequenz diagram 3, 10
 4. erneutes Laden des Shop-Lagers, nachdem Änderungen durchgeführt wurden
 |Erweiterungen              |-
 |Funktionale Anforderungen    | <<F0204>>, <<F0205>>, <<F0206>>
+|===
+
+[cols="1h,3"]
+[[UC310]]
+|===
+|ID                         |**<<UC310>>**
+|Name                       |Bestellungen ansehen
+|Beschreibung               |eine berechtigte Person kann alle Bestellungen einsehen
+|Akteure                    |Shop-Manager, Admin, Geschäftsführer
+|Auslöser                   |berechtigte Person will alle Bestellungen einsehen
+|Vorbedingung(en)          a|Login als berechtigter Mitarbeiter, Navigation zu Shop-Lager
+|Wesentliche Schritte       a| "alle Bestellungen" anklicken
+|Erweiterungen              |-
+|Funktionale Anforderungen    | <<F0219>>
 |===
 
 [cols="1h,3"]
@@ -560,7 +558,7 @@ image::./models/analysis/sequenzdiagramme/Verleih.jpg[sequenz diagram 4, 100%, 1
 |===
 |ID                         |**<<UC404>>**
 |Name                       |Items einstellen, bearbeiten, entfernen
-|Beschreibung               |Eine berechtigte Person soll Produkte für den Verleih hinzufügen, verändern oder löschen können
+|Beschreibung               |Eine berechtigte Person kann Produkte für den Verleih hinzufügen, verändern oder löschen
 |Akteure                    |Verleih-Manager, Admin, Geschäftsführer
 |Auslöser                   |Drücken auf "neues Produkt erstellen", "Bearbeiten" oder "Löschen"
 |Vorbedingung(en)          a| Login als berechtigter Mitarbeiter, Navigation zu Verleih-Lager
@@ -571,6 +569,20 @@ image::./models/analysis/sequenzdiagramme/Verleih.jpg[sequenz diagram 4, 100%, 1
 3. erneutes Laden des Shop-Lagers, nachdem Änderungen durchgeführt wurden
 |Erweiterungen              |-
 |Funktionale Anforderungen    | <<F0304>>, <<F0305>>, <<F0306>>
+|===
+
+[cols="1h,3"]
+[[UC405]]
+|===
+|ID                         |**<<UC405>>**
+|Name                       |Verleih-Lager anschauen
+|Beschreibung               |Eine berechtigte Person kann das Lager des Verleihs anschauen
+|Akteure                    |Verleih-Manager, Admin, Geschäftsführer
+|Auslöser                   |berechtigte Person will Verleih-Lager sehen
+|Vorbedingung(en)          a| Login als berechtigter Mitarbeiter, Navigation zu Dashboard
+|Wesentliche Schritte      a| drücken auf "Ausleihe"
+|Erweiterungen              |-
+|Funktionale Anforderungen    | <<F0313>>
 |===
 
 [cols="1h,3"]
@@ -961,12 +973,17 @@ Das System muss überprüfen können, ob ein Item verfügbar ist.
 a|
 Das System muss berechtigten Mitarbeitern eine Möglichkeit bieten, den Status eines Items zu verändern.
 
-
 |[[F0312]]<<F0312>>
 |v0.1
 |Verleih-Katalog
 a|
 Das System muss sicherstellen, dass der Verleih-Katalog nur Leserechte auf das Verleih-Inventar besitzt.
+
+|[[F0313]]<<F0313>>
+|v0.1
+|Verleih-Lager ansehen
+a|
+Das System muss sicherstellen, dass berechtigte Mitarbeiter das Verleih-Lager anschauen können.
 
 |[[F0400]]<<F0400>>
 |v0.1
@@ -1468,16 +1485,125 @@ Jeder Testfall soll mit einer ID versehen werde, um später zwischen den Dokumen
 |Erwartetes Resultat        | Mitgliedmanager löscht Konto und Mitglied wird beim nächsten refresh auf Startseite zurückgeleitet und automatisch ausgelogt
 |===
 [cols="1h,3"]
-[[AF20]]
+[[AF301]]
 |===
-|ID                         |**<<AF>>**
-|Anwendungsfall             | <<UC>>
+|ID                         |**<<AF301>>**
+|Anwendungsfall             | <<UC302>>
+|Beschreibung               | Mitglied fügt Artikel dem Warenkorb hinzu
+|Vorbedingung(en)           | Warenkorb leer
+|Ablauf                     | siehe Anwendungsfall
+|Erwartetes Resultat        | Warenkorb des Mitglieds enthält einen Eintrag
+|===
+[cols="1h,3"]
+[[AF302]]
+|===
+|ID                         |**<<AF302>>**
+|Anwendungsfall             | <<UC304>>
+|Beschreibung               | Mitglied löscht einzigen Eintrag aus Warenkorb
+|Vorbedingung(en)           | ein Eintrag im Warenkorb enthalten
+|Ablauf                     | Mitglied drückt auf Lösch-Symbol
+|Erwartetes Resultat        | Warenkorb leer
+|===
+[cols="1h,3"]
+[[AF303]]
+|===
+|ID                         |**<<AF303>>**
+|Anwendungsfall             | <<UC305>>
+|Beschreibung               | Mitglied schließt Bestellung ab
+|Vorbedingung(en)           | ein Produkt liegt mit Menge 1 im Warenkorb, zugehöriges Produkt besitzt verfügbare Menge 1 im Shop-Lager, Bestell-Repository leer
+|Ablauf                     | Mitglied drückt auf "Bestellung abschließen"
+|Erwartetes Resultat        | Mitglied wird auf "Bestellung abgeschlossen"-Seite weitergeleitet, eine Bestellung im Bestell-Repository vorhanden, verfügbare Menge ist 0
+|===
+[cols="1h,3"]
+[[AF304]]
+|===
+|ID                         |**<<AF304>>**
+|Anwendungsfall             | <<UC308>>
+|Beschreibung               | Shop-Manager bestellt Produkt nach
+|Vorbedingung(en)           | verfügbare Menge des Produktes ist 0
+|Ablauf                     | Shop-Manager wählt Menge 1 aus, drückt auf "Nachbestellen"
+|Erwartetes Resultat        | verfügbare Menge des Produktes nun 1
+|===
+[cols="1h,3"]
+[[AF305]]
+|===
+|ID                         |**<<AF305>>**
+|Anwendungsfall             | <<UC309>>
+|Beschreibung               | neues Produkt einstellen
+|Vorbedingung(en)           | kein Produkt im Shop-Lager vorhanden
+|Ablauf                     | siehe Anwendungsfall
+|Erwartetes Resultat        | Shop-Lager hält ein Produkt, gespeicherte Informationen stimmen mit Eingaben überein
+|===
+[cols="1h,3"]
+[[AF306]]
+|===
+|ID                         |**<<AF306>>**
+|Anwendungsfall             | <<UC309>>
+|Beschreibung               | Produkt bearbeiten
+|Vorbedingung(en)           | ein Produkt im Shop-Lager vorhanden
+|Ablauf                     | siehe Anwendungsfall
+|Erwartetes Resultat        | Shop-Lager hält ein Produkt, gespeicherte Informationen stimmen mit Eingaben überein
+|===
+[cols="1h,3"]
+[[AF307]]
+|===
+|ID                         |**<<AF307>>**
+|Anwendungsfall             | <<UC309>>
+|Beschreibung               | neues Produkt einstellen
+|Vorbedingung(en)           | ein Produkt im Shop-Lager vorhanden
+|Ablauf                     | siehe Anwendungsfall
+|Erwartetes Resultat        | Shop-Lager hält kein Produkt
+|===
+[cols="1h,3"]
+[[AF401]]
+|===
+|ID                         |**<<AF401>>**
+|Anwendungsfall             | <<UC402>>
 |Beschreibung               | 
 |Vorbedingung(en)           | 
 |Ablauf                     | 
 |Erwartetes Resultat        | 
 |===
-
+[cols="1h,3"]
+[[AF402]]
+|===
+|ID                         |**<<AF402>>**
+|Anwendungsfall             | <<UC403>>
+|Beschreibung               | 
+|Vorbedingung(en)           | 
+|Ablauf                     | 
+|Erwartetes Resultat        | 
+|===
+[cols="1h,3"]
+[[AF403]]
+|===
+|ID                         |**<<AF403>>**
+|Anwendungsfall             | <<UC404>>
+|Beschreibung               | 
+|Vorbedingung(en)           | 
+|Ablauf                     | 
+|Erwartetes Resultat        | 
+|===
+[cols="1h,3"]
+[[AF404]]
+|===
+|ID                         |**<<AF404>>**
+|Anwendungsfall             | <<UC404>>
+|Beschreibung               | 
+|Vorbedingung(en)           | 
+|Ablauf                     | 
+|Erwartetes Resultat        | 
+|===
+[cols="1h,3"]
+[[AF405]]
+|===
+|ID                         |**<<AF405>>**
+|Anwendungsfall             | <<UC404>>
+|Beschreibung               | 
+|Vorbedingung(en)           | 
+|Ablauf                     | 
+|Erwartetes Resultat        | 
+|===
 
 == Glossar
 Sämtliche Begriffe, die innerhalb des Projektes verwendet werden und deren gemeinsames Verständnis aller beteiligten Stakeholder essentiell ist, sollten hier aufgeführt werden.
