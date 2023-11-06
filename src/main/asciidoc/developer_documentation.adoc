@@ -1,3 +1,5 @@
+= Entwicklerdokumentation
+
 [options="header"]
 [cols="1, 3, 3"]
 |===
@@ -5,19 +7,79 @@
 |...	| ... | ...
 |===
 
-= Entwicklerdokumentation
-
 == Einführung und Ziele
-* Aufgabenstellung
-* Qualitätsziele
+=== Aufgabenstellung
+Unser Shop (_Shop_) kann eine beliebig große Anzahl von Nutzern (_Mitglied_) haben. Jeder Besucher des Shops besucht den Katalog (_ShopKatalog_) und kann diesen komplett nutzen. Der Katalog enthält alle Artikel (_Produkt_), die wir anbieten. Die Artikel sind in einem Inventar (_Inventory_) gespeichert, wo sie durch ein Item (_InventoryItem_) repräsentiert werden. Ein Item speichert die verfügbare Menge (_quantity_) eines Produktes. 
+
+Jedes Mitglied kann nun die Detailseite eines Produktes abrufen und dort Informationen über den Preis (_preis_), eine Beschreibung (_beschreibung_) und ein Bild (_bild_) ansehen.
+Wenn das Mitglied dieses Produkt kaufen will, kann er das Produkt in der gewünschten Menge in seinen Warenkorb (_cart_) legen (_addProdukt_). Er kann dann in selbigen Warenkorb navigieren und findet dort Informationen zu seinen im Warenkorb liegenden Items (_CartItem_), deren Menge (_quantity_) und den gesamten Preis seines Warenkorbes (_getPrice_). 
+Da wir an möglichst einfachen Bedienung des Shops interessiert sind, kann das Mitglied auch Produkte aus dem Warenkorb entfernen (_entferneProdukt_), aber es kann auch seinen Warenkorb direkt kaufen (_kaufen_).
+
+Da während das Kaufprozesses bereits die IBAN eingegeben wurde, wird nach dem Abschluss eines Kaufvorgangs eine Bestellung (_order_) erzeugt und der Bestellstatus (_OrderStatus_) sofort auf "gezahlt" (_PAID_) gestellt. Natürlich wird bei der Erzeugung einer neuen Bestellung die verfügbare Menge der Produkte aus den Bestellpositionen (_OrderLine_) um die entsprechende Anzahl reduziert (_decreaseQuantity_).
+
+Berechtigte Mitarbeiter, wie der Shop-Manager können ferner auf das Shop-Lager zugreifen und dort die Informationen zu den Produkten anpassen, aber auch Produkte nachbestellen, wodurch sich die verfügbare Menge jener Produkte erhöhen würde (_increaseQuantity_).
+
+=== Qualitätsziele
+
+Wartung::
+Diese Qualität bezeichnet das Fähigkeit, Verbesserungen und Erweiterungen des Systems effizienz und effektiv zu implementieren und sich an andere Umstände anzupassen und eventuell für andere Anwendungen wiederverwendet zu werden.
+
+Nutzung/ Benutzerfreundlichkeit::
+Anteil, zu welchem ein System genutzt werden kann, um für bestimmte Nutzer ein bestimmtes Ziel mit Effektivität, Effizienz, Zufriedenheit und ohne Verwirrung zu erreichen.
+
+Sicherheit::
+Grad, zu welchem ein System die internen Daten derart schützen kann, sodass Personen und andere Systeme nur Zugriff auf jene Daten haben, der für ihre Stellung angemessen ist.
+
+1 = Nicht sehr wichtig ..
+5 = Sehr wichtig
+[options="header", cols="3h, ^1, ^1, ^1, ^1, ^1"]
+|===
+|Qualitätsziele         | 1 | 2 | 3 | 4 | 5
+|Wartung          |   | x  | |   |
+|Nutzung/ Benutzerfreundlichkeit                |   |   |   | x  | 
+|Sicherheit                |   |   |  x |   |
+|===
 
 == Randbedingungen
-* Hardware-Vorgaben
-* Software-Vorgaben
-* Vorgaben zum Betrieb des Software
+=== Hardware-Vorgaben
+Liste an benötigten Geräten/ Hardware, um diese Anwendung zu betreiben
+
+* Server
+* Computer
+* Tastatur
+* Maus
+
+=== Software-Vorgaben
+
+Folgende Java-Version ist mindestens nötig, um die Anwendung zu betreiben:
+
+* Java 19
+
+Folgende (oder höhere) Browser-Versionen sind für die Nutzung der Anwendung notwendig:
+
+* Internet Explorer / Edge 10.0
+* Firefox 4.0
+* Google Chrome 4.0
+* Opera 9.6
+
+=== Vorgaben zum Betrieb des Software
+
+Das System soll als Verwaltungs-, Verkaufs- und Verleihsystem des Klettervereins genutzt werden.
+Während Mitglieder und Ehrenämter den Verkauf und Ehrenämter zusätzlich den und Verleih nutzen können, ist das System für Mitarbeiter hauptsächlich ein System, um die Mitglieder, den Verkauf, den Verleih und die Übungsgruppen zu verwalten.
+
+Ein weiterer Aspekt des Systems ist die Zeitverwaltung für ehrenamtliche Trainer, um diese in einem 6-Monate-Rythmus zu entschädigen.
+
+Das System soll auf einem Server das Klettervereins laufen und sollte möglichst 24/7 durch das Internet erreichbar sein.
+
+Der primäre Nutzer des Systems sind Mitglieder, die aber eine Vielzahl von Nutzungsmöglichkeiten (je nach Freigabestufe) zur Auswahl haben.
+
+Das System soll ohne Wartung auskommen, da die Mitarbeiter schon mit der Verwaltung der einzelnen Aspekte ausgelastet sind.
+Jegliche Daten sollen in einer Datenbank persistent gespeichert werden und das System soll Zugriff auf jene Daten ermöglichen, um die Verwaltung so einfach wie möglich zu gestalten.
 
 == Kontextabgrenzung
-* Kontextdiagramm
+
+[[context_diagram]]
+image::./models/analysis/Kontext-Diagramm.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Kontextdiagramm des Klettervereins in UML", align=center]
 
 == Lösungsstrategie
 === Erfüllung der Qualitätsziele
@@ -43,13 +105,33 @@
 |===
 
 == Bausteinsicht
-* Package-Diagramm
-* Entwurfsklassendiagramme der einzelnen Packages
+
+=== ein Package
+
+Bild einfügen
 
 [options="header"]
 |=== 
 |Klasse/Enumeration |Description
 |... |...
+|===
+
+=== Shop
+[[design_shop]]
+image::./models/design/Design_Shop.svg[Design diagram, 100%, 100%, pdfwidth=100%, title= "Designdiagramm des Kletterverein-Shops in UML", align=center]
+* Package-Diagramm
+* Entwurfsklassendiagramme der einzelnen Packages
+
+[options="header"]
+|=== 
+|Klasse/Enumeration |Beschreibung
+|Produkt | beschreibt ein Produkt des Shops
+|KatalogController | Spring MVC Controller, der Anfragen für den Katalog und die Detailseite von Produkten bearbeitet
+|ShopKatalog |eine Erweiterung des Salespoint.Catalog, um Kletterverein-spezifische Anfragen zu verarbeiten
+|BestellungsController |Spring MVC Controller, der Anfragen für den Warenkorb und Bestellungen bearbeitet
+|KatalogInitialisierer |eine Implementierung des Salespoint.DataInitializer, um den Katalog beim Start des Systems mit Einträgen zu bestücken
+|InventarInitialisierer |eine Implementierung des Salespoint.DataInitializer, um das Inventar des Shops beim Start mit Produkten und einer zugehörigen Menge zu befüllen
+|InventarController |Spring MVC Controller, der Anfragen für das Shop-Inventar bearbeitet
 |===
 
 === Rückverfolgbarkeit zwischen Analyse- und Entwurfsmodell
@@ -58,6 +140,14 @@ _Die folgende Tabelle zeigt die Rückverfolgbarkeit zwischen Entwurfs- und Analy
 [options="header"]
 |===
 |Klasse/Enumeration (Analysemodell) |Klasse/Enumeration (Entwurfsmodell)
+|... |...
+|... |...
+|Warenkorb |org.salespointframework.order.Cart
+|Warenkorbeintrag |org.salespointframework.order.CartItem
+|Bestellung |org.salespointframework.order.Order
+|Bestellposition |org.salespointframework.order.OrderLine
+|Produkt |Kletterverein.shop.produkt
+|Shop-Katalog |Kletterverein.shop.ShopKatalog
 |... |...
 |===
 
