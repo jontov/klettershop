@@ -15,15 +15,12 @@
 
 
 == Zusammenfassung
-Eine kurze Beschreibung des Dokuments. Wenige Absätze.
 
 Dieses Dokument zielt darauf ab, sowohl als Zielsetzung für die Entwickler als auch als Richtlinie für den Kunden und die Entwickler zu dienen. In diesem Dokument, welches beide Parteien validieren müssen, wird dargestellt, wie das angestrebte System auszusehen hat und, wie die Entwickler vorhaben, in Ansätzen dies zu implementieren.
 
 Das Dokument sollte richtig, vollständig und stimmig sein. Es wird am Ende des Projektes genutzt, um zu überprüfen, ob die vereinbarte Aufgabe erfüllt wurde. Es ist im Sinne des Projektes, dass dieses Dokument einfach und stetig anpassbar sein soll, obwohl die Anpassungen hierbei möglichst minimal gehalten werden sollten, nachdem alle Beteiligten sich über dieses Dokument einig geworden sind.
 
 == Aufgabenstellung und Zielsetzung
-Text aus Aufgabenstellung kopieren und ggfs. präzisieren.
-Insbesondere ergänzen, welche Ziele mit dem Abschluss des Projektes erreicht werden sollen.
 
 Der Verein wünscht sich eine Website für Gäste und Mitglieder, auf der alle, Neuigkeiten aus dem Vereinsleben einsehen können. Des Weiteren will der Verein sich anhand der Website möglichen Mitgliedern modern und fortschrittlich vorstellen. Hierbei soll der Fokus auf dem Verein (Aktuelles UND Historie) bleiben. 
 
@@ -47,8 +44,6 @@ Auf der Lager-Seite kann er vorhandene Produkte nachbestellen, neue Produkte den
 Die Anwendung soll durch Hilfestellungen und Hinweise zu den Eingaben übersichtlicher gemacht werden.
 
 == Produktnutzung
-In welchem Kontext soll das System später genutzt werden? Welche Rahmenbedingungen gelten?
-Zusätzlich kurze Einleitung für fachfremde Personen
 
 Das System soll eine Website für einen Kletterverein mit einem Shop, einem Verleih, einem Mitgliedermanagementsystem, einem Kursverwaltungs- und Ehrenamtsentlohnungssystem, und einer Seite für Aktuelles und Historisches sein. 
 Die hauptsächlichen Nutzer sind Personen aller Altersgruppen ohne besondere technische Vorkenntnisse. 
@@ -56,14 +51,13 @@ Das System soll ohne große technische Wartung funktionieren, damit die Mitarbei
 
 
 == Interessensgruppen (Stakeholders)
-Welche realen und juristischen Personen(-gruppen) haben Einfluss auf die Anforderungen im Projekt?
 
 [options="header", cols="2, ^1, 4, 4"]
 |===
 |Name
-|Priority (1..5)
-|Description
-|Goals
+|Priorität (1..5)
+|Beschreibung
+|Ziele
 
 |Kletterverein
 |5
@@ -99,7 +93,7 @@ a|
 
 == Systemgrenze und Top-Level-Architektur
 === Kontextdiagramm
-Das Kontextdiagramm zeigt das geplante Software-System in seiner Umgebung. Zur Umgebung gehören alle Nutzergruppen des Systems und Nachbarsysteme. Die Grafik kann auch informell gehalten sein. Überlegen Sie sich dann geeignete Symbole. Die Grafik kann beispielsweise mit Visio erstellt werden. Wenn nötig, erläutern Sie diese Grafik.
+
 
 [[context_diagram]]
 image::./models/analysis/Kontext-Diagramm.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Kontextdiagramm des Klettervereins in UML", align=center]
@@ -156,7 +150,7 @@ image::./models/analysis/Use-Case-Diagramm.jpg[use case diagram, 100%, 100%, pdf
 |Beschreibung               |Ein Gast muss in der Lage sein, sich registrieren zu können
 |Akteure                    |Gast
 |Auslöser                   |Drücken des "Registrieren"-Buttons
-|Vorbedingung(en)          a|Gast ist noch nicht eingeloggt
+|Vorbedingung(en)          a|Gast ist noch kein Mitglied
 |Wesentliche Schritte       a|
 1. Gast drückt registrieren
 2. Gast wird zu Registrierungs-Seite weitergeleitet und gibt persönliche Information ein
@@ -1209,10 +1203,6 @@ Die Daten der Nutzer werden nicht an Dritte weitergegeben und dürfen nur von be
 
 == GUI Prototyp
 
-In diesem Kapitel soll ein Entwurf der Navigationsmöglichkeiten und Dialoge des Systems erstellt werden.
-Idealerweise entsteht auch ein grafischer Prototyp, welcher dem Kunden zeigt, wie sein System visuell umgesetzt werden soll.
-Konkrete Absprachen - beispielsweise ob der grafische Prototyp oder die Dialoglandkarte höhere Priorität hat - sind mit dem Kunden zu treffen.
-
 [[home_image]]
 image::./gui/Landing No Login.png[Landing page, 100%, 100%, pdfwidth=100%, title= "Landing page of {project_name} vor dem Login", align=center]
 
@@ -1323,7 +1313,6 @@ Für jeden Dialog:
 
 == Datenmodell
 === Überblick: Klassendiagramm
-UML-Analyseklassendiagramm
 
 [[analysis_diagramm]]
 image::./models/analysis/Analysediagramm.jpg[analysis diagram, 100%, 100%, pdfwidth=100%, title= "Klassendiagramm des Klettervereins in UML", align=center]
@@ -1366,8 +1355,6 @@ Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Kl
 |===
 
 == Akzeptanztestfälle
-Mithilfe von Akzeptanztests wird geprüft, ob die Software die funktionalen Erwartungen und Anforderungen im Gebrauch erfüllt. Diese sollen und können aus den Anwendungsfallbeschreibungen und den UML-Sequenzdiagrammen abgeleitet werden. D.h., pro (komplexen) Anwendungsfall gibt es typischerweise mindestens ein Sequenzdiagramm (welches ein Szenarium beschreibt). Für jedes Szenarium sollte es einen Akzeptanztestfall geben. Listen Sie alle Akzeptanztestfälle in tabellarischer Form auf.
-Jeder Testfall soll mit einer ID versehen werde, um später zwischen den Dokumenten (z.B. im Test-Plan) referenzieren zu können.
 
 [cols="1h,3"]
 [[AF101]]
@@ -1684,11 +1671,7 @@ Jeder Testfall soll mit einer ID versehen werde, um später zwischen den Dokumen
 |===
 
 
-
 == Glossar
-Sämtliche Begriffe, die innerhalb des Projektes verwendet werden und deren gemeinsames Verständnis aller beteiligten Stakeholder essentiell ist, sollten hier aufgeführt werden.
-Insbesondere Begriffe der zu implementierenden Domäne wurden bereits beschrieben, jedoch gibt es meist mehr Begriffe, die einer Beschreibung bedürfen. +
-Beispiel: Was bedeutet "Kunde"? Ein Nutzer des Systems? Der Kunde des Projektes (Auftraggeber)?
 
 [options="header"]
 |===
@@ -1700,7 +1683,6 @@ Beispiel: Was bedeutet "Kunde"? Ein Nutzer des Systems? Der Kunde des Projektes 
 |===
 
 == Offene Punkte
-Offene Punkte werden entweder direkt in der Spezifikation notiert. Wenn das Pflichtenheft zum finalen Review vorgelegt wird, sollte es keine offenen Punkte mehr geben.
 
 - soll es eine Seite mit Produktinformationen für Produkte des Shops geben?
 - sollen die Produkte/ Items Kunden-Bewertungen zulassen?
