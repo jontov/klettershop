@@ -132,6 +132,7 @@ image::./models/design/Design_Shop.svg[Design diagram, 100%, 100%, pdfwidth=100%
 |KatalogInitialisierer |eine Implementierung des Salespoint.DataInitializer, um den Katalog beim Start des Systems mit Einträgen zu bestücken
 |InventarInitialisierer |eine Implementierung des Salespoint.DataInitializer, um das Inventar des Shops beim Start mit Produkten und einer zugehörigen Menge zu befüllen
 |InventarController |Spring MVC Controller, der Anfragen für das Shop-Inventar bearbeitet
+|ShopFormular | speichert die Eingaben für neue und bearbeitete Produkte
 |===
 
 === Rückverfolgbarkeit zwischen Analyse- und Entwurfsmodell
