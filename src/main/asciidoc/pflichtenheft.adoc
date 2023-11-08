@@ -1683,12 +1683,3 @@ Dieser Abschnitt stellt eine Vereinigung von Glossar und der Beschreibung von Kl
 |===
 
 == Offene Punkte
-
-- soll es eine Seite mit Produktinformationen für Produkte des Shops geben?
-- sollen die Produkte/ Items Kunden-Bewertungen zulassen?
-- gibt es einen Warenkorb für den Verleih, oder soll es bei jedem Item sofort einen Button ausleihen geben?
-- können Ausleihen abgelehnt werden?
-- können die Mitglieder im Nachhinein ihre Daten und das Passwort ändern?
-- wird die IBAN bei Registrierung abgefragt, oder soll bei jedem Einkauf ein Eingabefeld für die IBAN erscheinen?
-- gibt es Kosten für das Ehrenamt, wenn er die Ausrüstung nicht fristgerecht abgibt?
-- vielleicht könnten Sie (Herr Wagner) uns Ihren Matrix-Nutzernamen mitzuteilen um eine flüssige Kommunikation zu gewährleisten
