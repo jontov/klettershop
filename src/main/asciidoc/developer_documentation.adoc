@@ -9,6 +9,10 @@
 
 == Einführung und Ziele
 === Aufgabenstellung
+Jeder Gast kann auf die Startseite navigieren und dort den Post-Katalog(_PostKatalog_) ansehen. Der Post-Katalog speichert die Posts(_Post_), welche aus einem Titel(_name_), einem Inhalt(_inhalt_), einem Bild(_bild_) und einem Datum(_datum_) bestehen. Die Posts werden dem Datum entsprechend angeordnet.
+
+Berechtigte Mitarbeiter (Post-Manager, Admin, Geschäftsführer) kann außerdem neue Posts erstellen(_neuerPost_), bestehende Posts bearbeiten(_aenderePost_) und Posts löschen(loeschePost).
+
 Unser Shop (_Shop_) kann eine beliebig große Anzahl von Nutzern (_Mitglied_) haben. Jeder Besucher des Shops besucht den Katalog (_ShopKatalog_) und kann diesen komplett nutzen. Der Katalog enthält alle Artikel (_Produkt_), die wir anbieten. Die Artikel sind in einem Inventar (_Inventory_) gespeichert, wo sie durch ein Item (_InventoryItem_) repräsentiert werden. Ein Item speichert die verfügbare Menge (_quantity_) eines Produktes. 
 
 Jedes Mitglied kann nun die Detailseite eines Produktes abrufen und dort Informationen über den Preis (_preis_), eine Beschreibung (_beschreibung_) und ein Bild (_bild_) ansehen.
@@ -106,21 +110,34 @@ image::./models/analysis/Kontext-Diagramm.jpg[context diagram, 100%, 100%, pdfwi
 
 == Bausteinsicht
 
+=== Post
+
+[[design_post]]
+image::./models/design/Design_Post.svg[Design diagram, 100%, 100%, pdfwidth=100%, title= "Designdiagramm der Startseite mit den Posts in UML", align=center]
+
+[options="header"]
+|=== 
+|Klasse/Enumeration |Beschreibung
+|PostInitialisierer | eine Implementierung des Salespoint.DataInitializer, um den Post-Katalog beim Start mit Posts zu befüllen
+|Post| eine Entität, die einen Post der Startseite beschreibt
+|PostKatalog | eine Erweiterung des Salespoint.Catalog, um Startseiten- und Post-spezifische Anforderungen zu erfüllen
+|PostController | Spring MVC Controller, um Anfragen der Startseite und der Verwaltung der Posts zu bearbeiten
+|PostFormular | speichert die Eingabe für neue und bearbeitete Posts
+|===
+
 === ein Package
 
 Bild einfügen
 
 [options="header"]
 |=== 
-|Klasse/Enumeration |Description
-|... |...
+|Klasse/Enumeration |Beschreibung
+| |
 |===
 
 === Shop
 [[design_shop]]
 image::./models/design/Design_Shop.svg[Design diagram, 100%, 100%, pdfwidth=100%, title= "Designdiagramm des Kletterverein-Shops in UML", align=center]
-* Package-Diagramm
-* Entwurfsklassendiagramme der einzelnen Packages
 
 [options="header"]
 |=== 
@@ -149,6 +166,7 @@ _Die folgende Tabelle zeigt die Rückverfolgbarkeit zwischen Entwurfs- und Analy
 |Bestellposition |org.salespointframework.order.OrderLine
 |Produkt |Kletterverein.shop.produkt
 |Shop-Katalog |Kletterverein.shop.ShopKatalog
+|Post |Kletterverein.post.Post
 |... |...
 |===
 
