@@ -168,7 +168,6 @@ image::./models/design/VerleihDiagramm.jpg[Design diagram, 100%, 100%, pdfwidth=
 |VerleihFormular|speichert die Eingaben für neue und bearbeitete Items
 |InventarController|Spring MVC Controller, um Anfragen zum Anzeigen des verleih-Inventars zu bearbeiten
 |VerleihInventarInitialisierer|eine Implementierung des Salespoint.Datainitializer, um das Inventar des Verleih-Shop beim Systemstart mit Items zu befüllen
-
 |===
 
 
