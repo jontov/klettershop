@@ -153,7 +153,7 @@ image::./models/design/Design_Shop.svg[Design diagram, 100%, 100%, pdfwidth=100%
 |===
 
 === Verleih
-image::./models/design/VerleihDiagramm.svg[Design diagram, 100%, 100%, pdfwidth=100%, title= "Designdiagramm des Kletterverein-Verleih in UML", align=center]]
+image::./models/design/VerleihDiagramm.jpg[Design diagram, 100%, 100%, pdfwidth=100%, title= "Designdiagramm des Kletterverein-Verleih in UML", align=center]]
 
 [options="header"]
 |===
