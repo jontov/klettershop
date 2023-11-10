@@ -192,4 +192,10 @@ _Die folgende Tabelle zeigt die Rückverfolgbarkeit zwischen Entwurfs- und Analy
 == Laufzeitsicht
 * Darstellung der Komponenteninteraktion anhand eines Sequenzdiagramms, welches die relevantesten Interaktionen darstellt.
 
+=== Post
+[[sequence_post]]
+image::./models/design/Sequenz Post.svg[Sequence diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm der Startseite mit den Posts in UML", align=center]
 
+=== Shop
+[[sequence_shop]]
+image::./models/design/Sequenz Shop.svg[Sequence diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm des Kletterverein-Shops in UML", align=center]
