@@ -57,7 +57,7 @@ Liste an benötigten Geräten/ Hardware, um diese Anwendung zu betreiben
 
 Folgende Java-Version ist mindestens nötig, um die Anwendung zu betreiben:
 
-* Java 19
+* Java 17
 
 Folgende (oder höhere) Browser-Versionen sind für die Nutzung der Anwendung notwendig:
 
@@ -120,7 +120,6 @@ image::./models/design/Design_Post.svg[Design diagram, 100%, 100%, pdfwidth=100%
 |Klasse/Enumeration |Beschreibung
 |PostInitialisierer | eine Implementierung des Salespoint.DataInitializer, um den Post-Katalog beim Start mit Posts zu befüllen
 |Post| eine Entität, die einen Post der Startseite beschreibt
-|PostKatalog | eine Erweiterung des Salespoint.Catalog, um Startseiten- und Post-spezifische Anforderungen zu erfüllen
 |PostController | Spring MVC Controller, um Anfragen der Startseite und der Verwaltung der Posts zu bearbeiten
 |PostFormular | speichert die Eingabe für neue und bearbeitete Posts
 |===
