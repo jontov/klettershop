@@ -4,6 +4,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+
 import org.salespointframework.catalog.Product;
 
 @Entity
@@ -18,7 +19,9 @@ public class Item extends Product {
 
     protected Item() {}
 
-    public Item(String name, String description, String image, int availableQuantity) {
+    public Item( String name,ProductIdentifier id, String description, String image, int availableQuantity) {
+		//super();
+		this.id = id;
         this.name = name;
         this.description = description;
         this.image = image;
