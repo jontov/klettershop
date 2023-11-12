@@ -4,12 +4,13 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import org.salespointframework.catalog.Product;
 
 @Entity
-public class Item {
+public class Item extends Product {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private Long id;
+    private ProductIdentifier id;
     private String name;
     private String description;
     private String image; 
@@ -24,7 +25,7 @@ public class Item {
         this.availableQuantity = availableQuantity;
     }
 
-    public Long getId() {
+    public ProductIdentifier getId() {
         return id;
     }
 
