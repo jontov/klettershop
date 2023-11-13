@@ -1,42 +1,42 @@
 package kickstart.verleih;
 
-import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 
 public class VerleihFormular {
-	@NotEmpty
+
 	@NotNull
 	private final String name;
-	private final String beschreibung;
-	private final int itemId;
-	private int anzahl;
-	private final String bild;
+	private final String description;
+	@NotNull
+	private final int id;
+	private int availableQuantity;
+	private final String image;
 
-	public VerleihFormular(String name, String beschreibung, int itemId, String bild) {
+	public VerleihFormular(String name, String description, int id, String image) {
 		this.name = name;
-		this.beschreibung = beschreibung;
-		this.itemId = itemId;
-		this.bild = bild;
+		this.description = description;
+		this.id = id;
+		this.image = image;
 	}
 
 	public String getName() {
 		return name;
 	}
 
-	public String getBeschreibung() {
-		return beschreibung;
+	public String getDescription() {
+		return description;
 	}
 
-	public int getItemId() {
-		return itemId;
+	public int getId() {
+		return id;
 	}
 
-	public int getAnzahl() {
-		return anzahl;
+	public int getAvailableQuantity() {
+		return availableQuantity;
 	}
 
-	public String getBild() {
-		return bild;
+	public String getImage() {
+		return image;
 	}
 }

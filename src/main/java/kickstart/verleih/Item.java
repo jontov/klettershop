@@ -5,35 +5,29 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
+import org.javamoney.moneta.Money;
+
 import org.salespointframework.catalog.Product;
 
 @Entity
 public class Item extends Product {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private ProductIdentifier id;
+
     private String name;
     private String description;
     private String image; 
-    private int availableQuantity; 
+    private int availableQuantity;
 
-    protected Item() {}
+	@SuppressWarnings({ "unused", "deprecation" })
+	public Item() {}
 
-    public Item( String name,ProductIdentifier id, String description, String image, int availableQuantity) {
-		//super();
-		this.id = id;
-        this.name = name;
+    public Item( String name, Money price, String description, String image, int availableQuantity) {
+		super(name,price);
         this.description = description;
         this.image = image;
         this.availableQuantity = availableQuantity;
-    }
 
-    public ProductIdentifier getId() {
-        return id;
-    }
-
-    public String getName() {
-        return name;
     }
 
     public String getDescription() {

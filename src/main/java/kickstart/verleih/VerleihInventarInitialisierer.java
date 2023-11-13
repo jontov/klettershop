@@ -10,7 +10,7 @@ import org.springframework.util.Assert;
 
 import kickstart.verleih.Item;
 
-
+/*
 @Component
 @Order(20)
 public class VerleihInventarInitialisierer implements DataInitializer {
@@ -31,3 +31,4 @@ public class VerleihInventarInitialisierer implements DataInitializer {
 		});
 	}
 }
+*/
