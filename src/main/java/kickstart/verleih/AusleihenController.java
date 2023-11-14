@@ -1,14 +1,17 @@
-package kickstart.verleih;
 /*
+package kickstart.verleih;
+
 import java.util.Optional;
 import kickstart.verleih.Item;
 
+import org.apache.catalina.User;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.core.AbstractEntity;
 import org.salespointframework.order.Cart;
 import org.salespointframework.order.Order;
 import org.salespointframework.order.OrderManagement;
 import org.salespointframework.order.OrderStatus;
+import org.salespointframework.payment.PaymentMethod;
 import org.salespointframework.quantity.Quantity;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
@@ -39,20 +42,22 @@ public class AusleihenController {
 	public String addItem(@RequestParam("pid")Item item, @RequestParam("number") int numberOfItem, @ModelAttribute Cart cart) {
 		int amount = numberOfItem <= 0 || numberOfItem > 5 ? 1 : numberOfItem;
 
-
 		cart.addOrUpdateItem(item, Quantity.of(amount));
 
+		return "redirect:/verleih";
+		//maybe this should redirect to another page
 	}
 	@GetMapping("/verleihCart")
 	public String verleihWarenkorb() {
 		return "cart";
 	}
 
+
 	@PostMapping("/verleihCheckout")
-	public String ausleihen(@ModelAttribute Cart cart, @LoggedIn Optional<UserAccount> userAccount) {
+	String ausleihen(@ModelAttribute Cart cart, @LoggedIn Optional<UserAccount> userAccount) {
 		return userAccount.map(account -> {
 
-			var order = new Order();
+			var order = new Order(account);
 
 			cart.addItemsTo(order);
 
@@ -72,8 +77,6 @@ public class AusleihenController {
 
 		return "orders";
 	}
+}*/
 
-    
-}
- */
 

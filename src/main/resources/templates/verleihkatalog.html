@@ -28,7 +28,7 @@
 
         th, td {
             padding: 12px 15px;
-            text-align: left;
+            text-align: center;
             border-bottom: 1px solid #ddd;
         }
 
@@ -129,7 +129,11 @@
                 <td th:text="${item.description}"></td>
                 <td th:text="${item.availableQuantity}"></td>
                 <td><img th:src="${item.image}" alt="Bild des Artikels" /></td>
-                <td><button class="ausleih-button" th:text="'Ausleihen'" th:attr="data-item-id=${item.id}">Ausleihen</button></td>
+                <td>
+                <button onclick="decreaseQuantity('quantity-${item.id}')">-</button>
+                <span id="quantity-${item.id}" th:text="1">1</span> <!-- still fiding the way to run the quantity up and down -->
+                <button onclick="increaseQuantity('quantity-${item.id}')">+</button>
+                <button class="ausleih-button" th:text="'Ausleihen'" th:attr="data-item-id=${item.id}">Ausleihen</button></td>
             </tr>
         </tbody>
     </table>
