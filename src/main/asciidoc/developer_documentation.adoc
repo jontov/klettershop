@@ -90,7 +90,17 @@ image::./models/analysis/Kontext-Diagramm.jpg[context diagram, 100%, 100%, pdfwi
 [options="header"]
 |=== 
 |Qualitätsziel |Lösungsansatz
-|... |...
+|Wartbarkeit a|* *Modularität* Die Anwendung wird aus einzelnen Komponenten zusammengesetzt, so dass Änderungen an einer Komponente weniger Auswirkungen auf andere Komponenten haben.
+* *Wiederverwendbarkeit* Sicherstellen, dass Komponenten des Systems von anderen Komponenten oder Systemen wiederverwendet werden können.
+* *Modifizierbarkeit* Es muss sichergestellt sein, dass die Anwendung geändert oder erweitert werden kann, ohne dass Fehler auftreten oder die Produktqualität beeinträchtigt wird.
+|Benutzbarkeit a|
+* * Lernfähigkeit* Gewährleisten, dass das System von seinen Nutzern leicht verwendet und verstanden werden kann. Dies kann z.B. dadurch erreicht werden, dass der Inhalt von Eingaben durch Labels oder Tooltips eindeutig beschrieben wird. 
+* *Benutzerfehlerschutz / Fehlerbehandlung* Schützen Sie die Benutzer vor Fehlern. Ungültige Eingaben dürfen nicht zu ungültigen Systemzuständen führen. 
+* *Ästhetik der Benutzeroberfläche* Gewährleistung einer ansprechenden und zufriedenstellenden Interaktion für den Benutzer.
+* *Zugänglichkeit* Gewährleistung, dass Menschen mit den unterschiedlichsten Eigenschaften das System vollständig nutzen können. Dies kann z. B. durch die Verwendung geeigneter Schriftgrößen und Farbkontraste erreicht werden.
+|Sicherheit a|
+* *Vertraulichkeit* Gewährleisten, dass nur Personen auf Daten zugreifen können, die dazu berechtigt sind. Dies kann mit _Spring Security_ und _Thymeleaf_ (`sec:authorize` - Tag) realisiert werden.
+* *Integrität* Verhinderung der unbefugten Änderung von Daten. Dies kann mit _Spring Security_ (`@PreAuthorize` - annotation) realisiert werden. 
 |===
 
 === Softwarearchitektur
