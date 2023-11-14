@@ -201,3 +201,4 @@ image::./models/design/Sequenz Shop.svg[Sequence diagram, 100%, 100%, pdfwidth=1
 
 === Gruppen und Zeiterfassung
 [[sequence_groups]]
+image::./models/design/Sequenz Gruppen&Zeiterfassung.png[Sequence diagram, 100%, 100%, pdfwidth=100%, title= "Sequenzdiagramm des Bereichs "Gruppen und Zeiterfassung" in UML", align=center]
