@@ -85,6 +85,7 @@ Jegliche Daten sollen in einer Datenbank persistent gespeichert werden und das S
 [[context_diagram]]
 image::./models/analysis/Kontext-Diagramm.jpg[context diagram, 100%, 100%, pdfwidth=100%, title= "Kontextdiagramm des Klettervereins in UML", align=center]
 
+
 == Lösungsstrategie
 === Erfüllung der Qualitätsziele
 [options="header"]
@@ -104,12 +105,27 @@ image::./models/analysis/Kontext-Diagramm.jpg[context diagram, 100%, 100%, pdfwi
 |===
 
 === Softwarearchitektur
-* Beschreibung der Architektur anhand der Top-Level-Architektur oder eines Client-Server-Diagramms
+* Beschreibung der Architektur anhand der Top-Level-Architektur
+
+[[top_level_diagram]]
+image::./models/analysis/Top-Level-Architektur.jpg[top level diagram, 100%, 100%, pdfwidth=100%, title= "Top-Level-Architektur des Klettervereins in UML", align=center]
+
 
 === Entwurfsentscheidungen
 * Verwendete Muster
+- Spring MVC
 * Persistenz
+Die Anwendung verwendet *Hibernate annotation based mapping*, um Java-Klassen auf Datenbanktabellen abzubilden. Als Datenbank wird *H2* verwendet.
+Die Persistenz ist standardmäßig ausgeschaltet. Um die Persistenzspeicherung zu aktivieren, müssen die folgenden zwei Zeilen in der Datei _application.properties_ auskommentiert werden:
+....
+# spring.datasource.url=jdbc:h2:./db/kletterverein
+# spring.jpa.hibernate.ddl-auto=update
+....
 * Benutzeroberfläche
+
+[[dialog_map_image]]
+image::./Dialoglandkarte.jpg[Dialoglandkarte, 100%, 100%, pdfwidth=100%, title= "Dialoglandkarte des Klettervereins", align=center]
+
 * Verwendung externer Frameworks
 
 [options="header", cols="1,2,3"]
