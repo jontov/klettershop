@@ -28,9 +28,9 @@ public class VerleihKatalogInitialisierer implements CommandLineRunner {
     private void initialisiere() {
         // Prüfen Sie, ob die Datenbank leer ist, bevor Sie sie initialisieren
         if (!repository.findAll().iterator().hasNext()) {
-			repository.save(new Item("Kletterseil 40m", Money.of(0,EURO),"123", null, 10));
-			repository.save(new Item("Kletterausrüstung", Money.of(0,EURO),"1234", null, 1));
-			repository.save(new Item("Kletterseil 30m", Money.of(0,EURO),"1233", null, 10));
+			repository.save(new Item("Kletterseil 40m", Money.of(0,EURO),"123", null, 0));
+			repository.save(new Item("Kletterausrüstung", Money.of(0,EURO),"1234", null, 0));
+			repository.save(new Item("Kletterseil 30m", Money.of(0,EURO),"1233", null, 0));
         }
     }
 }
