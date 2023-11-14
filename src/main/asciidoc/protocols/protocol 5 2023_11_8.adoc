@@ -1,0 +1,58 @@
+= Protokoll Gruppe 11
+
+Treffen am 08.11.2023
+
+Ort:      SLUB 0.47 + 
+Beginn:   11:10 Uhr +
+Ende:     12:40 Uhr
+
+__Schriftführer:__ Lukas Viehweger
+
+*Nächstes Treffen:* +
+15.11.2023, 11:10 Uhr, SLUB 0.66
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Wagner, Arndt-Christian (Kunde und Betreuer)
+- Wickramasinghe, Benasha Tharanga
+- Stehniy, Stanislav
+- Göpel, Noah
+- Viehweger, Lukas
+- Kochs, Florentin
+- Kraikruan, Orawee
+- Vorderbrügge, Jona
+
+== Bemerkungen
+* keine besonderen Vorkommnisse
+
+== Retrospektive des letzten Sprints
+*Issue referenziert die Issue ID von GitHub*
+// Wie ist der Status der im letzten Sprint erstellten Issues/veteilten Aufgaben?
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Aufgabe |Status |Bemerkung
+|#1     |Pflichtenheft      |fertig      |Pflichtenheft wurde zur Bewertung abgegeben
+|===
+
+
+== Aktueller Stand
+Anmerkungen und Kritik zum aktuellen Stand der Software, den Diagrammen und den
+Dokumenten.
+
+* Beginn mit der Erstellung des Anwendungsprototypen
+* Erstellung der Entwickler Dokumentation
+* Pflichtenheft fertiggestellt
+
+== Planung des nächsten Sprints
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Titel |Beschreibung |Verantwortlicher |Status
+|#16     |Entwickler Dokumentation    | Ausarbeitung und Fertigstellung der Entwickler Dokumentation           |alle                |in Bearbeitung
+|#15     |Anwendungsprototyp      | Erstellung von Prototypen           |alle                |in Bearbeitung
+|===
