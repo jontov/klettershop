@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventory Stock</title>
+    <!-- Include your CSS and other necessary headers -->
+</head>
+<body>
+    <h1>Inventory Stock</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Product Name</th>
+                <th>Quantity</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Iterate over the stock items -->
+            <tr th:each="item : ${items}">
+                <td th:text="${item.product.name}"></td>
+                <td th:text="${item.quantity}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Back to home or other relevant page -->
+    <a href="/verleih" class="details-button">Verleih anzeigen</a>
+    <a href="/" class="details-button">Back to Home</a>
+
+    <!-- Footer -->
+    <footer style="text-align: center; margin-top: 20px;">
+        <p>&copy; 2023 Kletterverein</p>
+    </footer>
+</body>
+</html>

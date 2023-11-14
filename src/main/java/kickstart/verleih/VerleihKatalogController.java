@@ -18,9 +18,11 @@ package kickstart.verleih;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import kickstart.verleih.VerleihKatalog;
 
 import java.util.List;
 
@@ -48,5 +50,22 @@ public String searchItems(@RequestParam(name = "query") String query, Model mode
     model.addAttribute("items", items);
     return "verleihkatalog";
 }
+
+@GetMapping("/verleih/{itemId}")
+    String artikelDetail(@PathVariable Long itemId, Model model) {
+        // Hier sollten Sie den Artikel mit der itemId aus Ihrer Datenbank laden
+        // und als "item" im Model setzen, damit er in der Detailansicht angezeigt werden kann.
+       // schreibe code
+        Item item = repository.findById(itemId).get();
+        model.addAttribute("item", item);
+        return "verleihdetail";
+    }
+
+
+
+
+
+
+
 
 }

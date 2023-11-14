@@ -112,6 +112,7 @@
         <input type="text" name="query" placeholder="Suche nach Artikeln" class="search-input">
         <button type="submit" class="search-button">Suchen</button>
     </form>
+     <a href="/stock" class="details-button">Stock anzeigen</a>
 
     <table>
         <thead>
@@ -125,7 +126,7 @@
         </thead>
         <tbody>
             <tr th:each="item : ${items}">
-                <td><a th:href="@{'/items/detail/' + ${item.id}}" th:text="${item.name}"></a></td>
+                <td><a th:href="@{'/verleih/' + ${item.id}}" th:text="${item.name}"></a></td>
                 <td th:text="${item.description}"></td>
                 <td th:text="${item.availableQuantity}"></td>
                 <td><img th:src="${item.image}" alt="Bild des Artikels" /></td>
@@ -133,6 +134,8 @@
             </tr>
         </tbody>
     </table>
+
+   
 
     <!-- Footer -->
     <footer style="text-align: center; margin-top: 20px;">

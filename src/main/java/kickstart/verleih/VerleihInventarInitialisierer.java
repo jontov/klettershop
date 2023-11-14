@@ -7,10 +7,13 @@ import org.salespointframework.quantity.Quantity;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.util.Assert;
+import kickstart.verleih.VerleihKatalog;
 
 import kickstart.verleih.Item;
+import kickstart.verleih.VerleihKatalog;
 
-/*
+
+
 @Component
 @Order(20)
 public class VerleihInventarInitialisierer implements DataInitializer {
@@ -18,6 +21,8 @@ public class VerleihInventarInitialisierer implements DataInitializer {
 	private final VerleihKatalog verleihKatalog;
 
 	VerleihInventarInitialisierer(UniqueInventory<UniqueInventoryItem> inventory, VerleihKatalog verleihkatalog) {
+		Assert.notNull(inventory, "Inventory must not be null!");
+		Assert.notNull(verleihkatalog, "VerleihKatalog must not be null!");
 		this.inventory = inventory;
 		this.verleihKatalog = verleihkatalog;
 	}
@@ -31,4 +36,4 @@ public class VerleihInventarInitialisierer implements DataInitializer {
 		});
 	}
 }
-*/
+
