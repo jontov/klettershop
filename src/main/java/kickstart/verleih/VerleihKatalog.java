@@ -1,12 +1,16 @@
 package kickstart.verleih;
 
-import org.springframework.data.repository.CrudRepository;
+
+import org.springframework.data.util.Streamable;
+import org.salespointframework.catalog.Catalog;
+
+
 
 import java.util.List;
 
-public interface VerleihKatalog extends CrudRepository<Item, Long> {
+public interface VerleihKatalog extends Catalog<Item> {
 
-    List<Item> findByName(String name);
+    Streamable<Item> findByName(String name);
     List<Item> findByDescription(String description);
     List<Item> findByNameContainingIgnoreCase(String query);
 

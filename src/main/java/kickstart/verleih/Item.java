@@ -11,10 +11,9 @@ import org.salespointframework.catalog.Product;
 
 @Entity
 public class Item extends Product {
-    @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+   
 
-    private String name;
+  
     private String description;
     private String image; 
     private int availableQuantity;

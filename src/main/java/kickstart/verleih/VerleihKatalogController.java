@@ -20,11 +20,13 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.salespointframework.catalog.Product.ProductIdentifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import kickstart.verleih.VerleihKatalog;
 
 import java.util.List;
+import java.util.Optional;
 
 @Controller
 public class VerleihKatalogController {
@@ -37,10 +39,8 @@ public class VerleihKatalogController {
     }
 
     @GetMapping("/verleih")
-    public String getAllItems(Model model) {
-        List<Item> items = (List<Item>) repository.findAll();
-        log.info("Found {} items in the database.", items.size()); // Protokolliert die Anzahl der gefundenen Elemente
-        model.addAttribute("items", items);
+    public String showCatalog(Model model) {
+        model.addAttribute("items", repository.findAll().toList());
         return "verleihkatalog";
     }
 
@@ -52,13 +52,14 @@ public String searchItems(@RequestParam(name = "query") String query, Model mode
 }
 
 @GetMapping("/verleih/{itemId}")
-    String artikelDetail(@PathVariable Long itemId, Model model) {
-        // Hier sollten Sie den Artikel mit der itemId aus Ihrer Datenbank laden
-        // und als "item" im Model setzen, damit er in der Detailansicht angezeigt werden kann.
-       // schreibe code
-        Item item = repository.findById(itemId).get();
-        model.addAttribute("item", item);
-        return "verleihdetail";
+String artikelDetail(@PathVariable ProductIdentifier itemId, Model model) {
+    Optional<Item> item = repository.findById(itemId);
+        if(item.isPresent()){
+            model.addAttribute("item", item.get());
+            return "itemdetail";
+      }
+      return "redirect:/verleihkatalog";
+        
     }
 
 
