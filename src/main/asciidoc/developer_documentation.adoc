@@ -186,6 +186,25 @@ image::./models/design/Design_Shop.svg[Design diagram, 100%, 100%, pdfwidth=100%
 |===
 
 === Verleih
+image::./models/design/VerleihDiagramm.jpg[Design diagram, 100%, 100%, pdfwidth=100%, title= "Designdiagramm des Kletterverein-Verleih in UML", align=center]]
+
+[options="header"]
+|===
+|Klasse/Enumeration |Beschreibung
+|Item|eine Klasse, um Items als Produkte im Vereih-Shop zu beschreiben
+|Verleihhistorie|eine Klasse, um die Verleihhistorie jedes Items zu beschreiben
+|AusleihenController|Spring MVC Controller, um Anfragen zum Anzeigen eines Warenkorbs und der Item-Leihfrist zu bearbeiten
+|ItemStatus|Enumeration zum Definieren eines Itemstatus als verfügbar, verleihen, reserviert oder überfällig
+|VerleihKatalog|eine Erweiterung von salespoint.Catalog, um klettenVerein-spezifische Abfragen hinzuzufügen
+|VerleihKatalogController|Spring MVC Controller, um Anfragen zum Anzeigen von Items zu bearbeiten
+|VerleihKatalogInitialisierer|eine Implementierung des Salespoint.DataInitializer, um den Katalog beim Systemstart mit Items zu befüllen.
+|VerleihFormular|speichert die Eingaben für neue und bearbeitete Items
+|InventarController|Spring MVC Controller, um Anfragen zum Anzeigen des verleih-Inventars zu bearbeiten
+|VerleihInventarInitialisierer|eine Implementierung des Salespoint.Datainitializer, um das Inventar des Verleih-Shop beim Systemstart mit Items zu befüllen
+|===
+
+=== Gruppen und Zeiterfasung
+[[design_groups]]
 image::./models/design/Gruppen&Zeiterfassung.png[Design diagram, 100%, 100%, pdfwidth=100%, title= "Designdiagramm des Kletterverein-Verleih in UML", align=center]]
 
 [options="header"]
