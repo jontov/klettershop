@@ -21,9 +21,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.salespointframework.catalog.Product.ProductIdentifier;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import kickstart.verleih.VerleihKatalog;
+import org.salespointframework.inventory.UniqueInventory;
+import org.salespointframework.time.BusinessTime;
+import org.salespointframework.inventory.UniqueInventoryItem;
 
 import java.util.List;
 import java.util.Optional;
@@ -31,42 +31,37 @@ import java.util.Optional;
 @Controller
 public class VerleihKatalogController {
 
-    private final VerleihKatalog repository;
-    private static final Logger log = LoggerFactory.getLogger(VerleihKatalogController.class);
+    private final VerleihKatalog katalog;
+    private final UniqueInventory<UniqueInventoryItem> inventory;
+    private final BusinessTime businessTime;
 
-    public VerleihKatalogController(VerleihKatalog repository) {
-        this.repository = repository;
+    public VerleihKatalogController(VerleihKatalog katalog, UniqueInventory<UniqueInventoryItem> inventory, BusinessTime businessTime) {
+        this.katalog = katalog;
+        this.inventory = inventory;
+        this.businessTime = businessTime;
     }
 
     @GetMapping("/verleih")
     public String showCatalog(Model model) {
-        model.addAttribute("items", repository.findAll().toList());
+        model.addAttribute("items", katalog.findAll().toList());
         return "verleihkatalog";
     }
 
     @GetMapping("/search")
-public String searchItems(@RequestParam(name = "query") String query, Model model) {
-    List<Item> items = repository.findByNameContainingIgnoreCase(query);
+    public String searchItems(@RequestParam(name = "query") String query, Model model) {
+    List<Item> items = katalog.findByNameContainingIgnoreCase(query);
     model.addAttribute("items", items);
     return "verleihkatalog";
 }
 
 @GetMapping("/verleih/{itemId}")
 String artikelDetail(@PathVariable ProductIdentifier itemId, Model model) {
-    Optional<Item> item = repository.findById(itemId);
+    Optional<Item> item = katalog.findById(itemId);
         if(item.isPresent()){
             model.addAttribute("item", item.get());
             return "itemdetail";
       }
       return "redirect:/verleihkatalog";
-        
+
     }
-
-
-
-
-
-
-
-
 }

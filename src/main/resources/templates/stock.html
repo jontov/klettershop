@@ -1,36 +1,29 @@
 <!DOCTYPE html>
-<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Inventory Stock</title>
-    <!-- Include your CSS and other necessary headers -->
+    <title>Artikelbestand</title>
 </head>
 <body>
-    <h1>Inventory Stock</h1>
-
+    <h1>Artikel im Bestand</h1>
     <table>
         <thead>
             <tr>
-                <th>Product Name</th>
-                <th>Quantity</th>
+                <th>Name</th>
+                <th>Beschreibung</th>
+                <th>Verfügbarkeit</th>
             </tr>
         </thead>
         <tbody>
-            <!-- Iterate over the stock items -->
-            <tr th:each="item : ${items}">
-                <td th:text="${item.product.name}"></td>
-                <td th:text="${item.quantity}"></td>
+            <tr th:each="item : ${stock}">
+                <td th:text="${item.product.name}">Artikelname</td>
+                <td th:text="${item.product.description}">Beschreibung</td>
+                <td th:text="${item.quantity}">Verfügbarkeit</td>
+                
             </tr>
         </tbody>
     </table>
+    <button onclick="location.href='/add-item-form'">Artikel hinzufügen</button>
 
-    <!-- Back to home or other relevant page -->
-    <a href="/verleih" class="details-button">Verleih anzeigen</a>
-    <a href="/" class="details-button">Back to Home</a>
-
-    <!-- Footer -->
-    <footer style="text-align: center; margin-top: 20px;">
-        <p>&copy; 2023 Kletterverein</p>
-    </footer>
 </body>
 </html>

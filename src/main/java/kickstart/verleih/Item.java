@@ -1,12 +1,7 @@
 package kickstart.verleih;
 
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-
 import org.javamoney.moneta.Money;
-
 import org.salespointframework.catalog.Product;
 
 @Entity
@@ -21,8 +16,8 @@ public class Item extends Product {
 	@SuppressWarnings({ "unused", "deprecation" })
 	public Item() {}
 
-    public Item( String name, Money price, String description, String image, int availableQuantity) {
-		super(name,price);
+    public Item( String name, String description, String image, int availableQuantity) {
+		super(name, Money.of(0, "EUR"));
         this.description = description;
         this.image = image;
         this.availableQuantity = availableQuantity;
