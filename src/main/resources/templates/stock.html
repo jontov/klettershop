@@ -3,27 +3,89 @@
 <head>
     <meta charset="UTF-8">
     <title>Artikelbestand</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    
+    <!-- Semantic UI CSS -->
+    <link th:href="@{/webjars/Semantic-UI/semantic.min.css}" rel="stylesheet"
+          href="http://cdn.jsdelivr.net/semantic-ui/2.2.10/semantic.min.css" type="text/css" />
+    
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        th, td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        th {
+            background-color: #232f3e;
+            color: white;
+        }
+
+        td:last-child {
+            text-align: center;
+        }
+        
+        /* Stil für den Button Artikel hinzufügen */
+        .add-button {
+            float: right;
+            margin-right: 20px;
+            margin-top: -30px;
+        }
+    </style>
 </head>
 <body>
-    <h1>Artikel im Bestand</h1>
-    <table>
+    <!-- Header-Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand" href="/">Home</a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/stock">Stock</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header-Titel -->
+    <h1 class="mt-4">Verleihinventar</h1>
+    
+    <!-- Button zum Hinzufügen von Artikeln -->
+    <button class="btn btn-primary add-button" onclick="location.href='/add-item-form'">Artikel hinzufügen</button>
+    
+    <!-- Tabelle -->
+    <table class="table table-striped">
         <thead>
             <tr>
                 <th>Name</th>
                 <th>Beschreibung</th>
                 <th>Verfügbarkeit</th>
+                <th>Aktionen</th>
             </tr>
         </thead>
         <tbody>
             <tr th:each="item : ${stock}">
-                <td th:text="${item.product.name}">Artikelname</td>
-                <td th:text="${item.product.description}">Beschreibung</td>
-                <td th:text="${item.quantity}">Verfügbarkeit</td>
-                
+                <td th:text="${item.product.name}"></td>
+                <td th:text="${item.product.description}"></td>
+                <td th:text="${item.quantity}"></td>
+                <td>
+                    <button class="btn btn-danger" onclick="deleteItem('${item.product.id}')">Löschen</button>
+                </td> 
             </tr>
         </tbody>
     </table>
-    <button onclick="location.href='/add-item-form'">Artikel hinzufügen</button>
-
+    
 </body>
 </html>

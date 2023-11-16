@@ -1,6 +1,7 @@
 package kickstart.verleih;
 
 
+import org.salespointframework.catalog.Product.ProductIdentifier;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -47,6 +48,6 @@ class InventarController {
         itemManagement.addItem(new Item(name, description, image, availableQuantity));
         return "redirect:/stock"; 
     }
-}
+}    
 
 

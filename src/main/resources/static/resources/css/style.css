@@ -3,17 +3,50 @@
 * {
 	margin: 0;
 	padding: 0;
+	box-sizing: border-box;
 }
 
 body {
-	margin: 0 auto;
-	width: 940px;
-	font: 13px/22px Helvetica, Arial, sans-serif;
-	background: #f0f0f0;
+	background-color: #FFFBFE !important;
+	height: 100vh;
+	overflow: hidden;
 }
 
-h1 {
-	font-size: 3em;
-	line-height: 3.2em;
-	text-align:center;
+html {
+	overflow: hidden;
+}
+
+nav.admin-nav {
+	background: var(--theme-dark, #212529);
+	display: flex;
+	padding: 8px 12px;
+	align-items: center;
+	color: #fff;
+}
+
+section.admin-content-wrapper {
+	height: calc(100vh - 47px);
+	width: 100vw;
+}
+
+
+
+.btn-primary {
+	background: var(--theme-primary, #5D5FEF) !important;
+	border-color: var(--theme-primary, #5D5FEF) !important;
+}
+
+.btn-outline-primary {
+	color: var(--theme-primary, #5D5FEF) !important;
+	border-color: var(--theme-primary, #5D5FEF) !important;
+}
+
+.btn-outline-primary:hover {
+	background: var(--theme-primary, #5D5FEF) !important;
+	color: #fff !important;
+}
+
+
+.bg-primary {
+	background-color: var(--theme-primary, #5D5FEF) !important;
 }

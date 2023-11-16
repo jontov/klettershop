@@ -31,9 +31,9 @@ public class VerleihInventarInitialisierer implements DataInitializer {
 	public void initialize() {
 		verleihKatalog.findAll().forEach(item -> {
 			if (inventory.findByProduct(item).isEmpty()) {
-            inventory.save(new UniqueInventoryItem(item, Quantity.of(10)));
-		}
-	});
-}
+				inventory.save(new UniqueInventoryItem(item, Quantity.of(10)));
+			}
+		});
+	}
 }
 

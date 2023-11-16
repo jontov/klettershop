@@ -10,8 +10,8 @@ public class ItemManagement {
 
     private final VerleihKatalog verleihKatalog;
     private final UniqueInventory<UniqueInventoryItem> inventory;
-
     
+
     public ItemManagement(VerleihKatalog verleihKatalog, UniqueInventory<UniqueInventoryItem> inventory) {
         this.verleihKatalog = verleihKatalog;
         this.inventory = inventory;
@@ -26,5 +26,5 @@ public class ItemManagement {
         inventory.save(inventoryItem);
     }
 
-    
+     
 }

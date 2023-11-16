@@ -49,19 +49,19 @@ public class VerleihKatalogController {
 
     @GetMapping("/search")
     public String searchItems(@RequestParam(name = "query") String query, Model model) {
-    List<Item> items = katalog.findByNameContainingIgnoreCase(query);
-    model.addAttribute("items", items);
-    return "verleihkatalog";
-}
-
-@GetMapping("/verleih/{itemId}")
-String artikelDetail(@PathVariable ProductIdentifier itemId, Model model) {
+        List<Item> items = katalog.findByNameContainingIgnoreCase(query);
+        model.addAttribute("items", items);
+        return "verleihkatalog";
+    }
+    
+    @GetMapping("/verleih/{itemId}")
+    String artikelDetail(@PathVariable ProductIdentifier itemId, Model model) {
     Optional<Item> item = katalog.findById(itemId);
         if(item.isPresent()){
             model.addAttribute("item", item.get());
             return "itemdetail";
       }
       return "redirect:/verleihkatalog";
-
+      
     }
 }
