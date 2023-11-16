@@ -16,7 +16,8 @@ import org.springframework.ui.Model;
 @Controller
 class InventarController {
     private final UniqueInventory<UniqueInventoryItem> inventory;
-    private final VerleihKatalog verleihKatalog;
+    private final VerleihKatalog verleihKatalog;  // Inject VerleihKatalog here
+    @Autowired
     private ItemManagement itemManagement;
 
  
@@ -29,7 +30,6 @@ class InventarController {
     @GetMapping("/stock")
     String stock(Model model) {
     
-      
         model.addAttribute("stock", inventory.findAll());
         model.addAttribute("verleihKatalog", verleihKatalog.findAll());  // Add the VerleihKatalog to the model
         return "stock";
@@ -37,16 +37,16 @@ class InventarController {
 
     @GetMapping("/add-item-form")
     public String showAddItemForm() {
-    return "verleihformular"; 
-}
+        
+        return "verleihformular"; 
+    }
     
     @PostMapping("/additem")
     public String addItem(@RequestParam String name, @RequestParam String description, @RequestParam String image,
                       @RequestParam int availableQuantity) {
-    
-    itemManagement.addItem(new Item(name, description, image, availableQuantity));
-    return "redirect:/stock"; 
-}
+        itemManagement.addItem(new Item(name, description, image, availableQuantity));
+        return "redirect:/stock"; 
+    }
 }
 
 
