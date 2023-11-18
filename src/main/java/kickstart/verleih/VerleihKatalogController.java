@@ -1,18 +1,3 @@
-/*
- * Copyright 2014-2023 the original author or authors.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package kickstart.verleih;
 
 import org.springframework.stereotype.Controller;
@@ -31,22 +16,26 @@ import java.util.Optional;
 @Controller
 public class VerleihKatalogController {
 
+    
     private final VerleihKatalog katalog;
     private final UniqueInventory<UniqueInventoryItem> inventory;
     private final BusinessTime businessTime;
 
+    // Constructor to initialize the controller with the catalog, inventory, and business time.
     public VerleihKatalogController(VerleihKatalog katalog, UniqueInventory<UniqueInventoryItem> inventory, BusinessTime businessTime) {
         this.katalog = katalog;
         this.inventory = inventory;
         this.businessTime = businessTime;
     }
 
+    // Mapping for the main catalog page, adds all items to the model.
     @GetMapping("/verleih")
     public String showCatalog(Model model) {
         model.addAttribute("items", katalog.findAll().toList());
         return "verleihkatalog";
     }
 
+    // Mapping for searching items in the catalog based on a query string.
     @GetMapping("/search")
     public String searchItems(@RequestParam(name = "query") String query, Model model) {
         List<Item> items = katalog.findByNameContainingIgnoreCase(query);
@@ -54,14 +43,16 @@ public class VerleihKatalogController {
         return "verleihkatalog";
     }
     
+    // Mapping for displaying details of a specific item identified by itemId.
     @GetMapping("/verleih/{itemId}")
     String artikelDetail(@PathVariable ProductIdentifier itemId, Model model) {
-    Optional<Item> item = katalog.findById(itemId);
+        Optional<Item> item = katalog.findById(itemId);
         if(item.isPresent()){
             model.addAttribute("item", item.get());
             return "itemdetail";
-      }
-      return "redirect:/verleihkatalog";
-      
+        }
+        // Redirects to the main catalog if the item is not found.
+        return "redirect:/verleihkatalog"; 
     }
+    
 }

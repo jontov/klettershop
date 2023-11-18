@@ -1,16 +1,12 @@
 package kickstart.verleih;
 
-import jakarta.annotation.Generated;
 import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
 import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
 
 @Entity
 public class Item extends Product {
  
-
-
     private String description;
     private String image; 
     private int availableQuantity;
@@ -23,7 +19,6 @@ public class Item extends Product {
         this.description = description;
         this.image = image;
         this.availableQuantity = availableQuantity;
-
     }
 
     public String getDescription() {
@@ -50,6 +45,5 @@ public class Item extends Product {
         this.image = image;
     }
 
-    
 }
 

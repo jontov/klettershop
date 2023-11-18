@@ -3,9 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <title>Artikeldetails</title>
+    <!-- Link to custom CSS file -->
     <link rel="stylesheet" type="text/css" href="/css/styles.css">
+    <!-- Bootstrap CSS for styling -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- Font Awesome icons -->
+    <link th:href="@{/webjars/font-awesome/css/all.css}" rel="stylesheet" type="text/css" />
+    <!-- Semantic UI CSS for additional styling -->
+    <link th:href="@{/webjars/Semantic-UI/semantic.min.css}" rel="stylesheet"
+          href="http://cdn.jsdelivr.net/semantic-ui/2.2.10/semantic.min.css" type="text/css" />
+    <!-- Internal CSS for specific styling of elements -->
     <style>
-        /* Ändern Sie hier die Stile nach Bedarf */
+        /* Styles for the details container */
         .details-container {
             padding: 20px;
             background-color: #fff;
@@ -14,16 +24,19 @@
             margin-top: 20px;
         }
     
+        /* Styles for headings inside the container */
         .details-container h2 {
             font-size: 24px;
             color: #333;
         }
     
+        /* Styles for paragraphs inside the container */
         .details-container p {
             font-size: 18px;
             color: #555;
         }
     
+        /* Styles for the button */
         .details-button {
             background-color: #007BFF;
             color: white;
@@ -38,25 +51,32 @@
             border-radius: 4px;
         }
     </style>
-    
-    <body>
-        <h1>Artikeldetails</h1>
-    
-        <div class="details-container">
-            <h2 th:text="${item.name}"></h2>
-            <p><strong>Beschreibung:</strong> <span th:text="${item.description}"></span></p>
-            <p><strong>Verfügbarkeit:</strong> <span th:text="${item.availableQuantity}"></span></p>
-            <p><strong>Bild:</strong> <img th:src="${item.image}" alt="Bild des Artikels" /></p>
-            <!-- Weitere Details zum Artikel hier hinzufügen, je nach Bedarf -->
-        </div>
-    
-        <!-- Zurück zur Katalogseite -->
-        <a href="/verleih" class="details-button">Zurück zum Katalog</a>
-    
-        <!-- Footer -->
-        <footer style="text-align: center; margin-top: 20px;">
-            <p>&copy; 2023 Kletterverein</p>
-        </footer>
-    </body>
-    </html>
+</head>
+<body>
+    <!-- Main title of the page -->
+    <h1>Artikeldetails</h1>
+
+    <!-- Container for displaying item details -->
+    <div class="details-container">
+        <!-- Display item name using Thymeleaf expression -->
+        <h2 th:text="${item.name}">Item Name</h2>
+        <!-- Display item description -->
+        <p><strong>Beschreibung:</strong> <span th:text="${item.description}">Item Description</span></p>
+        <!-- Display item availability -->
+        <p><strong>Verfügbarkeit:</strong> <span th:text="${item.availableQuantity}">Available Quantity</span></p>
+        <!-- Display item image -->
+        <p><img th:src="${item.image}" alt="Bild des Artikels" /></p>
+        <!-- Placeholder for additional item details if needed -->
+    </div>
+
+    <!-- Link to go back to the catalog -->
+    <a href="/verleih" class="details-button">Zurück zum Katalog</a>
+
+    <!-- Footer with copyright notice -->
+    <footer style="text-align: center; margin-top: 20px;">
+        <p>&copy; 2023 Kletterverein</p>
+    </footer>
+</body>
+</html>
+
 

@@ -1,53 +1,82 @@
 package kickstart.verleih;
 
-
+import java.util.Optional;
 import org.salespointframework.catalog.Product.ProductIdentifier;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.ui.Model;
 
-
-
-
 @Controller
 class InventarController {
     private final UniqueInventory<UniqueInventoryItem> inventory;
-    private final VerleihKatalog verleihKatalog;  // Inject VerleihKatalog here
+    private final VerleihKatalog verleihKatalog;  // Dependency injection for VerleihKatalog
     @Autowired
-    private ItemManagement itemManagement;
+    private ItemManagement itemManagement;  // Autowired ItemManagement service
 
- 
-
+    // Constructor for controller, initializes inventory and VerleihKatalog
     InventarController(UniqueInventory<UniqueInventoryItem> inventory, VerleihKatalog verleihKatalog) {
         this.inventory = inventory;
-        this.verleihKatalog = verleihKatalog;  // Initialize the injected VerleihKatalog
+        this.verleihKatalog = verleihKatalog;
     }
 
+    // Mapping for the stock page, displays inventory and catalog items
     @GetMapping("/stock")
     String stock(Model model) {
-    
         model.addAttribute("stock", inventory.findAll());
-        model.addAttribute("verleihKatalog", verleihKatalog.findAll());  // Add the VerleihKatalog to the model
+        model.addAttribute("verleihKatalog", verleihKatalog.findAll());
         return "stock";
     }
 
+    // Mapping for displaying the add item form
     @GetMapping("/add-item-form")
     public String showAddItemForm() {
-        
-        return "verleihformular"; 
+        return "verleihformular";
     }
     
+    // Mapping for adding a new item, redirects to stock page after addition
     @PostMapping("/additem")
     public String addItem(@RequestParam String name, @RequestParam String description, @RequestParam String image,
-                      @RequestParam int availableQuantity) {
+                          @RequestParam int availableQuantity) {
         itemManagement.addItem(new Item(name, description, image, availableQuantity));
-        return "redirect:/stock"; 
+        return "redirect:/stock";
+    }
+
+    // Mapping for deleting an item, redirects to stock page after deletion
+    @PostMapping("/deleteitem")
+    public String deleteItem(@RequestParam("productId") ProductIdentifier productId) {
+        itemManagement.deleteItem(productId);
+        return "redirect:/stock";
+    }
+
+    // Mapping for editing an existing item, redirects to stock page after updating
+    @PostMapping("/edititem")
+    public String editItem(@RequestParam("productId") ProductIdentifier productId, 
+                           @RequestParam String name, 
+                           @RequestParam String description, 
+                           @RequestParam String image,
+                           @RequestParam int availableQuantity) {
+        itemManagement.updateItem(productId, name, description, image, availableQuantity);
+        return "redirect:/stock";
+    }
+
+    // Mapping for displaying the edit item form with pre-filled item details
+    @GetMapping("/edit-item-form/{productId}")
+    public String showEditItemForm(@PathVariable ProductIdentifier productId, Model model) {
+        Optional<Item> item = verleihKatalog.findById(productId);
+        if (item.isPresent()) {
+            model.addAttribute("item", item.get());
+            return "verleihformular";
+        } else {
+            return "redirect:/stock";
+        }
     }
 }    
+
 
 
