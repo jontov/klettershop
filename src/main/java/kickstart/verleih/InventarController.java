@@ -25,12 +25,12 @@ class InventarController {
         this.verleihKatalog = verleihKatalog;
     }
 
-    // Mapping for the stock page, displays inventory and catalog items
-    @GetMapping("/stock")
+    // Mapping for the verleihstock page, displays inventory and catalog items
+    @GetMapping("/verleihstock")
     String stock(Model model) {
-        model.addAttribute("stock", inventory.findAll());
+        model.addAttribute("verleihstock", inventory.findAll());
         model.addAttribute("verleihKatalog", verleihKatalog.findAll());
-        return "stock";
+        return "verleihstock";
     }
 
     // Mapping for displaying the add item form
@@ -39,22 +39,22 @@ class InventarController {
         return "verleihformular";
     }
     
-    // Mapping for adding a new item, redirects to stock page after addition
+    // Mapping for adding a new item, redirects to verleihstock page after addition
     @PostMapping("/additem")
     public String addItem(@RequestParam String name, @RequestParam String description, @RequestParam String image,
                           @RequestParam int availableQuantity) {
         itemManagement.addItem(new Item(name, description, image, availableQuantity));
-        return "redirect:/stock";
+        return "redirect:/verleihstock";
     }
 
-    // Mapping for deleting an item, redirects to stock page after deletion
+    // Mapping for deleting an item, redirects to verleihstock page after deletion
     @PostMapping("/deleteitem")
     public String deleteItem(@RequestParam("productId") ProductIdentifier productId) {
         itemManagement.deleteItem(productId);
-        return "redirect:/stock";
+        return "redirect:/verleihstock";
     }
 
-    // Mapping for editing an existing item, redirects to stock page after updating
+    // Mapping for editing an existing item, redirects to verleihstock page after updating
     @PostMapping("/edititem")
     public String editItem(@RequestParam("productId") ProductIdentifier productId, 
                            @RequestParam String name, 
@@ -62,7 +62,7 @@ class InventarController {
                            @RequestParam String image,
                            @RequestParam int availableQuantity) {
         itemManagement.updateItem(productId, name, description, image, availableQuantity);
-        return "redirect:/stock";
+        return "redirect:/verleihstock";
     }
 
     // Mapping for displaying the edit item form with pre-filled item details
@@ -73,7 +73,7 @@ class InventarController {
             model.addAttribute("item", item.get());
             return "verleihformular";
         } else {
-            return "redirect:/stock";
+            return "redirect:/verleihstock";
         }
     }
 }    
