@@ -22,6 +22,7 @@ public class CatalogControllerIntegrationTests extends AbstractIntegrationTests{
 		String returnedView = controller.showCatalog(model);
 		assertThat(returnedView).isEqualTo("verleihkatalog");
 		Iterable<Object> object = (Iterable<Object>) model.asMap().get("catalog");
+		assertThat(object).isNotNull();
 		assertThat(object).hasSize(1);
 	}
 }
