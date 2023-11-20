@@ -16,7 +16,7 @@ public class VerleihKatalogIntegrationTests extends AbstractIntegrationTests {
 	@Test
 	void findAllItems() {
 		Iterable<Item> result = catalog.findAll();
-		assertThat(result).hasSize(9);
+		assertThat(result).hasSize(1);
 	}
 
 }

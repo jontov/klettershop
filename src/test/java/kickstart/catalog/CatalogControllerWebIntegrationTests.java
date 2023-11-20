@@ -21,7 +21,7 @@ public class CatalogControllerWebIntegrationTests {
 
 	@Test
 	public void MvcIntegrationTests() throws Exception {
-		mvc.perform(get("/catalog"))
+		mvc.perform(get("/verleih"))
 			.andExpect(status().isOk()) //
 			.andExpect(model().attributeExists("catalog")) //
 			.andExpect(model().attribute("catalog", is(not(emptyIterable()))));
