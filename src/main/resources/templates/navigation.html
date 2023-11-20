@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+    </head>
+    <body>
+        <nav th:fragment="navigation">
+            <div class="ui menu">
+                <a class="item" href="shopInventar.html" th:href="@{/shopInventar}" sec:authorize="hasAnyRole('ADMIN', 'SHOPMANAGER')">Lager</a>
+                <a class="item" href="shopKatalog.html" th:href="@{/shopKatalog}" sec:authorize="hasRole('MITGLIED')">Shop Katalog</a>
+                <a class="item" href="warenkorb.html" th:href="@{/warenkorb}" sec:authorize="hasRole('MITGLIED')">Warenkorb</a>
+
+                <div class="right menu">
+                    <a class="item" th:href="@{/login}" sec:authorize="!isAuthenticated()">Login</a>
+                    <form class="item" sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+                        <button type="submit" class="ui button">Logout</button>
+                    </form>
+                </div>
+            </div>
+            <br/>
+        </nav>
+    </body>
+</html>
