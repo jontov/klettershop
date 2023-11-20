@@ -1,5 +1,4 @@
-<<<<<<< HEAD
-=======
+
 /*
  * Copyright 2014-2023 the original author or authors.
  *
@@ -15,24 +14,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
->>>>>>> origin/Verleih_POC
-package kickstart.welcome;
+package kickstart;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
 public class WelcomeController {
-<<<<<<< HEAD
-=======
-
->>>>>>> origin/Verleih_POC
 	@GetMapping("/")
 	public String index() {
 		return "welcome";
 	}
-<<<<<<< HEAD
+
 }
-=======
-}
->>>>>>> origin/Verleih_POC
+
