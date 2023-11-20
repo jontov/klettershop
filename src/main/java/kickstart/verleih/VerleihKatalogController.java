@@ -49,7 +49,7 @@ public class VerleihKatalogController {
         Optional<Item> item = katalog.findById(itemId);
         if(item.isPresent()){
             model.addAttribute("item", item.get());
-            return "itemdetail";
+            return "verleihitemdetail";
         }
         // Redirects to the main catalog if the item is not found.
         return "redirect:/verleihkatalog"; 

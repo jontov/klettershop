@@ -62,7 +62,7 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ml-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="/stock">Stock</a>
+                        <a class="nav-link" href="/verleihstock">Stock</a>
                     </li>
                 </ul>
             </div>
@@ -87,7 +87,7 @@
         </thead>
         <tbody>
             <!-- Loop over each item in the stock and display -->
-            <tr th:each="item : ${stock}">
+            <tr th:each="item : ${verleihstock}">
                 <td th:text="${item.product.name}">Product Name</td>
                 <td th:text="${item.product.description}">Product Description</td>
                 <td th:text="${item.quantity}">Quantity</td>
