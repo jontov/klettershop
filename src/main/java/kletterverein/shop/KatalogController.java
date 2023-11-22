@@ -22,7 +22,7 @@ public class KatalogController {
 		this.catalog = catalog;
 	}
 
-	@GetMapping("/catalog")
+	@GetMapping("/shopKatalog")
 	public String showCatalog(Model model){
 		model.addAttribute("catalog", catalog.findAll());
 
@@ -34,16 +34,16 @@ public class KatalogController {
 
 		model.addAttribute("reihenListe", produktListeZerhackt);
 
-		return "catalog";
+		return "shop_catalog";
 	}
+
 	@GetMapping("/produktseite/{produktId}")
 	public String showDetail(@PathVariable ProductIdentifier produktId, Model model){
 		Optional<Produkt> produkt = catalog.findById(produktId);
             if(produkt.isPresent()){
                   model.addAttribute("produkt", produkt.get());
-                  return "detail_shop";
+                  return "shop_detail";
             }
-            return "redirect:/catalog";
+            return "redirect:/shopKatalog";
 	}
-
 }
