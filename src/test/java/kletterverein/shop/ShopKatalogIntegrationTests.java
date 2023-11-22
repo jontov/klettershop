@@ -33,14 +33,14 @@ class ShopKatalogIntegrationTests extends AbstractIntegrationTests {
 	@Autowired ShopKatalog catalog;
 
 	@Test
-	void findAllPosts() {
+	void findAllProducts() {
 
 		Iterable<Produkt> result = catalog.findAll();
 		assertThat(result).hasSize(13);
 	}
 
 	@Test
-	void produktsDontHaveAnyCategoriesAssigned() {
+	void productsDontHaveAnyCategoriesAssigned() {
 
 		for (Produkt produkt : catalog.findAll()) {
 			assertThat(produkt.getCategories()).isEmpty();
