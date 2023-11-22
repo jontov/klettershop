@@ -27,4 +27,8 @@ public class Produkt extends org.salespointframework.catalog.Product {
       public String getTitel(){
             return this.getName();
       }
+
+      public String getPreis(){
+            return this.getPrice().toString();
+      }
 }
