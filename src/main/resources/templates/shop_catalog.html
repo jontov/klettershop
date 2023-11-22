@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+
+<meta charset="UTF-8">
+<title>Kletterverein Verleihshop</title>
+<link rel="stylesheet" type="text/css" href="/css/style.css">
+<style>
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 0;
+    }
+
+    .produkt-karten {
+        margin: auto;
+    }
+
+
+    .produkt-karte {
+        margin: 20px;
+        border: 2px solid darkgray;
+        background-color: lightgray;
+        padding: 10px;
+        border-radius: 4px;
+
+    }
+
+    .produkt-karte:hover {
+        opacity: 80%;
+    }
+
+    .nav-div {
+        background-color: #232f3e;
+        height: 60px;
+    }
+
+    .nav-option {
+        font-family: Arial, Helvetica, sans-serif;
+        color: white;
+        margin-left: 10px;
+        display: inline-block;
+        text-align: left;
+        text-decoration: none;
+        line-height: 60px;
+        font-size: 22px;
+
+    }
+    .titel {
+        font-size: 30px;
+        color: black;
+        text-decoration: none;
+    }
+
+
+
+</style>
+</head>
+<body>
+<header>
+    <h1>Katalog</h1>
+</header>
+
+<nav th:fragment="navigation">
+    <div class="nav-div">
+        <a class="nav-option" href="catalog.html" th:href="@{/catalog}" >Lager</a>
+        <a class="nav-option" href="catalog.html" th:href="@{/catalog}" >Zeug</a>
+        <a class="nav-option" href="cart.html" th:href="@{/cart}" >Cart</a>
+    </div>
+</nav>
+<div th:remove="all-but-first">
+
+
+            <table class="produkt-karten">
+                <tr th:each="reihe : ${reihenListe}">
+                    <td th:each="produkt : ${reihe}">
+                        <div class="produkt-karte">
+                            <div class="bild">
+                                <img  src="https://gidsha.com/assets/uploads/product2.png" th:hreflang="@{/produktseite/{id}(id=${produkt.id})}" alt="Produktbild" >
+                            </div>
+                            <div class="produktname" >
+                                <a class="titel"  th:href="@{/produktseite/{id}(id=${produkt.id})}" th:text="${produkt.name}">Produktname</a>
+                            </div>
+
+                            <div class="produktpreis">
+                                <div class="description" th:text="${{produkt.price}}"Produktpreis</div>
+                            </div>
+
+
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
+</div>
+
+</body>
+</html>

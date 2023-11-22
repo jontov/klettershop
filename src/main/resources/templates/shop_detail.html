@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+
+        .nav-div {
+            background-color: #232f3e;
+            height: 60px;
+        }
+
+        .nav-option {
+            font-family: Arial, Helvetica, sans-serif;
+            color: white;
+            margin-left: 10px;
+            display: inline-block;
+            text-align: left;
+            text-decoration: none;
+            line-height: 60px;
+            font-size: 22px;
+
+        }
+
+        .detailkarte {
+            width: 90%;
+            display: flex;
+            background-color: lightgray;
+            border: 1px solid darkgray;
+            border-radius: 4px;
+            margin: auto;
+            margin-top: 50px;
+        }
+
+        .bilder {
+            margin-right: 0px;
+            margin-left: auto;
+            width: 100%;
+
+
+        }
+        .bildertable {
+            margin-right: 0px;
+            margin-left: auto;
+        }
+
+        .inhalt {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            margin-left: 20px;
+        }
+
+
+    </style>
+    <meta charset="UTF-8">
+    <title th:text="${produkt.name}">etwas</title>
+
+</head>
+<body>
+    <header>
+        <h1>Detailseite</h1>
+    </header>
+
+    <nav th:fragment="navigation">
+        <div class="nav-div">
+            <a class="nav-option" href="catalog.html" th:href="@{/catalog}" >Lager</a>
+            <a class="nav-option" href="catalog.html" th:href="@{/catalog}" >Zeug</a>
+            <a class="nav-option" href="cart.html" th:href="@{/cart}" >Cart</a>
+        </div>
+    </nav>
+
+    <div class="detailkarte">
+
+        <div class="inhalt">
+            <h1 th:text="${produkt.name}">Produkt</h1>
+            <h2 th:text="${produkt.getBeschreibung()}">Beschreibung</h2>
+
+        </div>
+
+        <div class="bilder">
+            <table class="bildertable">
+                <tr>
+                    <td>
+                        <img  src="https://gidsha.com/assets/uploads/product2.png" alt="Produktbild">
+                    </td>
+                    <td>
+                        <img  src="https://gidsha.com/assets/uploads/product2.png" alt="Produktbild">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <img  src="https://gidsha.com/assets/uploads/product2.png" alt="Produktbild">
+                    </td>
+                    <td>
+                        <img  src="https://gidsha.com/assets/uploads/product2.png" alt="Produktbild">
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+    </div>
+</body>
+</html>
