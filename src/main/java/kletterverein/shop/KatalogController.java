@@ -1,9 +1,9 @@
 package kletterverein.shop;
 
-
 import java.util.Optional;
 
 import org.salespointframework.catalog.Product.ProductIdentifier;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,6 +22,7 @@ public class KatalogController {
 		this.catalog = catalog;
 	}
 
+      @PreAuthorize("hasRole('MITGLIED')")
 	@GetMapping("/shopKatalog")
 	public String showCatalog(Model model){
 		model.addAttribute("catalog", catalog.findAll());
@@ -37,6 +38,7 @@ public class KatalogController {
 		return "shop_catalog";
 	}
 
+      @PreAuthorize("hasRole('MITGLIED')")
 	@GetMapping("/produktseite/{produktId}")
 	public String showDetail(@PathVariable ProductIdentifier produktId, Model model){
 		Optional<Produkt> produkt = catalog.findById(produktId);
