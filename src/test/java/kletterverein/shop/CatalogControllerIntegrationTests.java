@@ -1,0 +1,30 @@
+package kletterverein.shop;
+
+import static org.assertj.core.api.Assertions.*;
+
+import kickstart.AbstractIntegrationTests;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.ui.ExtendedModelMap;
+import org.springframework.ui.Model;
+import org.junit.jupiter.api.Test;
+
+
+class CatalogControllerIntegrationTests extends AbstractIntegrationTests{
+      @Autowired CatalogController controller;
+
+      @Test
+      void ControllerIntegrationTest(){
+            Model model = new ExtendedModelMap();
+
+            String returnedView = controller.showCatalog(model);
+
+            assertThat(returnedView).isEqualTo("catalog");
+
+            Iterable<Object> object = (Iterable<Object>) model.asMap().get("catalog");
+
+            assertThat(object).hasSize(13);
+      }
+
+      
+      
+}
