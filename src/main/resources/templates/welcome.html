@@ -6,7 +6,7 @@
 		<title th:text="#{welcome.title}">Welcome!</title>
 	</head>
 	<body>
-            <nav th:include="navigation :: navigation"></nav>
+            <nav th:insert="~{navigation :: navigation}"></nav>
 
 		<h1 th:text="#{welcome.title}">Welcome!</h1>
 		<p th:text="#{welcome.text}"></p>
