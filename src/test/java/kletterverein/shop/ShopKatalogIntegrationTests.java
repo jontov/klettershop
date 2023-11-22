@@ -17,7 +17,7 @@ package kletterverein.shop;
 
 import static org.assertj.core.api.Assertions.*;
 
-import kickstart.AbstractIntegrationTests;
+import kletterverein.AbstractIntegrationTests;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

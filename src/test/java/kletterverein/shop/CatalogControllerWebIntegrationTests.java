@@ -16,7 +16,7 @@ import org.springframework.test.web.servlet.MockMvc;
 class CatalogControllerWebIntegrationTests {
 
 	@Autowired MockMvc mvc;
-	@Autowired CatalogController controller;
+	@Autowired KatalogController controller;
 
 	@Test
 	void sampleMvcIntegrationTest() throws Exception {

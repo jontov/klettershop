@@ -2,7 +2,7 @@ package kletterverein.shop;
 
 import static org.assertj.core.api.Assertions.*;
 
-import kickstart.AbstractIntegrationTests;
+import kletterverein.AbstractIntegrationTests;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.ui.ExtendedModelMap;
 import org.springframework.ui.Model;
@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 
 
 class CatalogControllerIntegrationTests extends AbstractIntegrationTests{
-      @Autowired CatalogController controller;
+      @Autowired KatalogController controller;
 
       @Test
       void ControllerIntegrationTest(){

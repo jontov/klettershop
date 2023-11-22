@@ -8,20 +8,17 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.thymeleaf.util.ListUtils;
 
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
-
-import static org.salespointframework.core.Currencies.EURO;
 
 @Controller
 
 public class KatalogController {
 	private final ShopKatalog catalog;
 
-	public CatalogController(ShopKatalog catalog) {
+	public KatalogController(ShopKatalog catalog) {
 		this.catalog = catalog;
 	}
 
