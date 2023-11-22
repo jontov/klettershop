@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+    <head>
+    </head>
+    <body>
+      <nav th:insert="~{navigation :: navigation}"></nav>
+
+        <section layout:fragment="content">
+            <table class="ui celled table">
+                <thead>
+                <tr>
+                    <th>Titel</th>
+                    <th>ID</th>
+                    <th>Anzahl</th>
+                </tr>
+                </thead>
+                <tbody th:remove="all-but-first">
+                <tr th:each=" item : ${inventar}">
+                    <td th:text="${item.product.name}">Item-Name</td>
+                    <td th:text="${item.product.id}">Item-ID</td>
+                    <td th:text="${{item.quantity}}">Item-Anzahl</td>
+                </tr>
+                <tr>
+                    <td>Last Action Hero</td>
+                    <td>9000</td>
+                </tr>
+                <tr>
+                    <td>Last Action Hero</td>
+                    <td>9000</td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+    </body>
+</html>
