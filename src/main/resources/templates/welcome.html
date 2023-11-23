@@ -10,5 +10,28 @@
 
 		<h1 th:text="#{welcome.title}">Welcome!</h1>
 		<p th:text="#{welcome.text}"></p>
+
+            <div id="entries" class="mx-auto">			
+			<div th:each="post : ${posts}" th:fragment="posts">
+				<div class="card" th:fragment="post" th:id="post+${post.id}">
+					<div class="card-header">
+						<form th:method="delete" th:action="@{/deletePost/{id}(id=${post.id})}" th:attr="data-entry-id=${post.id}" sec:authorize="hasAnyRole('ADMIN', 'POSTMANAGER')">
+							<button th:title="#{post.delete}" class="btn btn-sm float-right"
+							        hx:delete="@{/deletePost/{id}(id=${post.id})}"
+							        hx:target="'#entries'">
+								<span class="fas fa-times"></span>
+							</button>
+						</form>
+						<h4 th:text="${post.Titel}" class="card-title">1. Posting</h4>
+					</div>
+					<div class="card-body">
+						<blockquote class="entrytext" th:text="${post.Inhalt}"></blockquote>
+					</div>
+					<div class="card-footer">
+						<footer class="date" th:text="${post.getDatumAsString}">Datum</footer>
+					</div>
+				</div>
+			</div>
+		</div>
 	</body>
 </html>
