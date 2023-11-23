@@ -7,6 +7,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.hamcrest.CoreMatchers.*;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Disabled;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.test.context.support.WithMockUser;
@@ -21,6 +22,8 @@ class CatalogModuleTest {
       @Autowired MockMvc mvc;
 
       
+      @Test
+      @Disabled
       void preventsPublicDeletionOfPosts() throws Exception{
             mvc.perform(post("/deletePost/id"))//
                   .andExpect(status().isFound())
