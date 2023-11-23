@@ -7,13 +7,17 @@
     <body>
       <nav th:insert="~{navigation :: navigation}"></nav>
 
-        <section layout:fragment="content">
+      <a href="/shopNewProdukt">neues Produkt erstellen</a>
+      <br>
+
+      <section layout:fragment="content">
             <table class="ui celled table">
                 <thead>
                 <tr>
                     <th>Titel</th>
                     <th>ID</th>
                     <th>Anzahl</th>
+                    <th th:text="löschen">loeschen</th>
                 </tr>
                 </thead>
                 <tbody th:remove="all-but-first">
@@ -21,6 +25,10 @@
                     <td th:text="${item.product.name}">Item-Name</td>
                     <td th:text="${item.product.id}">Item-ID</td>
                     <td th:text="${item.quantity}">Item-Anzahl</td>
+                    <td> <form th:method="delete" th:action="@{/deleteProdukt/{id}(id=${item.product.id})}">
+                        <button th:text="löschen"><span class="fas fa-times"></span></button>
+                    </form>
+                  </td>
                 </tr>
                 <tr>
                     <td>Last Action Hero</td>
@@ -32,6 +40,6 @@
                 </tr>
                 </tbody>
             </table>
-        </section>
+      </section>
     </body>
 </html>
