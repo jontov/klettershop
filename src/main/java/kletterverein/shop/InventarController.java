@@ -34,6 +34,7 @@ public class InventarController {
       @GetMapping("/shopNewProdukt")
       @PreAuthorize("hasAnyRole('ADMIN', 'SHOPMANAGER')")
       String neuesProdukt(Model model, ShopFormular formular){
+            model.addAttribute("formular", formular);
             // formular ist schon in model unter dem Namen "formular"
             return "shop_neu";
       }

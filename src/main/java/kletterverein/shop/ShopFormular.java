@@ -10,25 +10,26 @@ import org.salespointframework.quantity.Quantity;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
 
 class ShopFormular {
-      @NotEmpty @NotNull
+      @NotEmpty
       private final String titel;
-      @NotEmpty @NotNull
+      @NotEmpty
       private final String beschreibung;
-      @NotEmpty @NotNull
+      @NotEmpty
       private final String bild;
-      @NotEmpty @Positive
-      private final Money preis;
-      @NotEmpty @Positive
-      private final Quantity quantity;
+      @NotNull @Positive
+      private final Number preis;
+      @NotNull @PositiveOrZero
+      private final Integer quantity;
 
-      public ShopFormular(String titel, String beschreibung, String bild, BigDecimal euroPreis, double menge) {
+      public ShopFormular(String titel, String beschreibung, String bild, Number preis, Integer quantity) {
             this.titel = titel;
             this.beschreibung = beschreibung;
             this.bild = bild;
-            this.preis = Money.of(euroPreis, EURO);
-            this.quantity = Quantity.of(menge);
+            this.preis = preis;
+            this.quantity = quantity;
       }
 
       public String getTitel() {
@@ -43,13 +44,11 @@ class ShopFormular {
             return bild;
       }
 
-      public Money getPreis() {
+      public Number getPreis() {
             return preis;
       }
 
-      public Quantity getQuantity() {
+      public Integer getQuantity() {
             return quantity;
-      }
-
-      
+      }      
 }
