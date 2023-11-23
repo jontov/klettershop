@@ -27,7 +27,6 @@ class CatalogControllerIntegrationTests{
       @Autowired MockMvc mvc;
 
       @Test
-      @Disabled
       void preventsPublicAccessForCatalog() throws Exception{
             mvc.perform(get("/shopKatalog"))//
                   .andExpect(status().isFound())//
