@@ -35,7 +35,7 @@ public class KatalogController {
 
 		model.addAttribute("reihenListe", produktListeZerhackt);
 
-		return "shop_catalog";
+		return "shop_katalog";
 	}
 
       @PreAuthorize("hasRole('MITGLIED')")
