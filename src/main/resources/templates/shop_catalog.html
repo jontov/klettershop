@@ -74,8 +74,6 @@
     </div>
 </nav> -->
 <div th:remove="all-but-first">
-
-
             <table class="produkt-karten">
                 <tr th:each="reihe : ${reihenListe}">
                     <td th:each="produkt : ${reihe}">
@@ -90,8 +88,6 @@
                             <div class="produktpreis">
                                 <div class="description" th:text="${{produkt.Preis}}">Produktpreis</div>
                             </div>
-
-
                         </div>
                     </td>
                 </tr>
