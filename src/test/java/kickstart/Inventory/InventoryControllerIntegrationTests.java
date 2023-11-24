@@ -18,7 +18,7 @@ public class InventoryControllerIntegrationTests {
 
 	@Test
 	void preventsPublicAccessForStockOverview() throws Exception {
-		mvc.perform(get("/stock"))
+		mvc.perform(get("/verleihstock"))
 			.andExpect(status().isFound())
 			.andExpect(header().string(HttpHeaders.LOCATION, endsWith("/login")));
 
@@ -26,7 +26,7 @@ public class InventoryControllerIntegrationTests {
 	@Test
 	@WithMockUser(username = "verleih" , roles = "VERLEIHMANAGER_ROLE")
 	void stockIsAccessibleForAdmin() throws Exception {
-		mvc.perform(get("/stock"))
+		mvc.perform(get("/verleihstock"))
 			.andExpect(status().isOk())
 			.andExpect(model().attributeExists("stock"));
 	}
