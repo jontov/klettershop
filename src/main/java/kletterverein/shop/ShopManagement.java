@@ -50,4 +50,12 @@ public class ShopManagement {
       public Streamable<UniqueInventoryItem> findAllInInventory(){
             return shopInventar.findAll();
       }
+
+      public Optional<Produkt> findProduktAusKatalog(ProductIdentifier id){
+            return shopKatalog.findById(id);
+      }
+
+      public Optional<UniqueInventoryItem> findItemAusInventar(ProductIdentifier id){
+            return shopInventar.findByProductIdentifier(id);
+      }
 }
