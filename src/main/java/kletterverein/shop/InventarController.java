@@ -34,7 +34,6 @@ public class InventarController {
       @GetMapping("/shopNewProdukt")
       @PreAuthorize("hasAnyRole('ADMIN', 'SHOPMANAGER')")
       String neuesProdukt(Model model, ShopFormular formular){
-            // formular ist schon in model unter dem Namen "formular"
             return "shop_neu";
       }
 
@@ -48,7 +47,7 @@ public class InventarController {
       }
 
       @PreAuthorize("hasAnyRole('ADMIN', 'SHOPMANAGER')")
-      @PostMapping("/deleteProdukt/{id}")
+      @GetMapping("/deleteProdukt/{id}")
       String entferneProdukt(@PathVariable Optional<ProductIdentifier> id){
             if(id.isPresent()){
                   shopManagement.deleteProdukt(id.get());
@@ -58,14 +57,18 @@ public class InventarController {
 
       @PreAuthorize("hasAnyRole('ADMIN', 'SHOPMANAGER')")
       @GetMapping("/changeProdukt/{id}")
-      String aendereProdukt(@PathVariable Optional<ProductIdentifier> id, Model model, ShopFormular formular){
+      String aendereProdukt(@PathVariable Optional<ProductIdentifier> id, Model model){
             if(id.isPresent()){
                   Optional<Produkt> ergebnisInKatalog = shopManagement.findProduktAusKatalog(id.get());
                   Optional<UniqueInventoryItem> ergebnisInInventar = shopManagement.findItemAusInventar(id.get());
                   if(ergebnisInKatalog.isPresent() && ergebnisInInventar.isPresent()){
-                        model.addAttribute("katalogProdukt", ergebnisInKatalog.get());
-                        model.addAttribute("inventarItem", ergebnisInInventar.get());
-                        return "shop_change";
+                        Produkt tmpProdukt = ergebnisInKatalog.get();
+                        UniqueInventoryItem tmpItem = ergebnisInInventar.get();
+                        ShopFormular formular = new ShopFormular(tmpProdukt.getTitel(), tmpProdukt.getBeschreibung(),tmpProdukt//
+                              .getBild(), tmpProdukt.getPrice().getNumber(), tmpItem.getQuantity().getAmount().intValue());
+                        model.addAttribute("shopFormular", formular);
+                        model.addAttribute("id", tmpProdukt.getId());
+                        return "shop_aendern";
                   }
             }
             return returnToInventar;

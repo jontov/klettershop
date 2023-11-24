@@ -9,6 +9,9 @@ public class Produkt extends org.salespointframework.catalog.Product {
 	private String beschreibung;
 	private String bild;
 
+      @SuppressWarnings({"unused", "deprecation"})
+      private Produkt(){}
+
 	public Produkt(Money preis, String titel, String beschreibung, String bild){
 		super(titel, preis);
 		this.beschreibung = beschreibung;
