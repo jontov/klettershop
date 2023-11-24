@@ -3,8 +3,6 @@ package kletterverein.shop;
 import java.util.Optional;
 
 import org.salespointframework.catalog.Product.ProductIdentifier;
-import org.salespointframework.inventory.UniqueInventory;
-import org.salespointframework.inventory.UniqueInventoryItem;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;

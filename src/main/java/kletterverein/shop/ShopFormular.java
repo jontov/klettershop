@@ -1,12 +1,5 @@
 package kletterverein.shop;
 
-import static org.salespointframework.core.Currencies.*;
-
-import java.math.BigDecimal;
-
-import org.javamoney.moneta.Money;
-import org.salespointframework.quantity.Quantity;
-
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
