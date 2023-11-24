@@ -16,13 +16,13 @@ import java.util.Optional;
 @Controller
 public class VerleihKatalogController {
 
-    
     private final VerleihKatalog katalog;
     private final UniqueInventory<UniqueInventoryItem> inventory;
     private final BusinessTime businessTime;
 
     // Constructor to initialize the controller with the catalog, inventory, and business time.
-    public VerleihKatalogController(VerleihKatalog katalog, UniqueInventory<UniqueInventoryItem> inventory, BusinessTime businessTime) {
+    public VerleihKatalogController(VerleihKatalog katalog, UniqueInventory<UniqueInventoryItem> inventory,
+            BusinessTime businessTime) {
         this.katalog = katalog;
         this.inventory = inventory;
         this.businessTime = businessTime;
@@ -42,7 +42,7 @@ public class VerleihKatalogController {
         model.addAttribute("items", items);
         return "verleihkatalog";
     }
-    
+
     // Mapping for displaying details of a specific item identified by itemId.
     @GetMapping("/verleih/{itemId}")
     String artikelDetail(@PathVariable ProductIdentifier itemId, Model model) {
@@ -52,7 +52,7 @@ public class VerleihKatalogController {
             return "verleihitemdetail";
         }
         // Redirects to the main catalog if the item is not found.
-        return "redirect:/verleihkatalog"; 
+        return "redirect:/verleih";
     }
-    
+
 }

@@ -15,9 +15,9 @@ import org.springframework.ui.Model;
 @Controller
 class InventarController {
     private final UniqueInventory<UniqueInventoryItem> inventory;
-    private final VerleihKatalog verleihKatalog;  // Dependency injection for VerleihKatalog
+    private final VerleihKatalog verleihKatalog; // Dependency injection for VerleihKatalog
     @Autowired
-    private ItemManagement itemManagement;  // Autowired ItemManagement service
+    private ItemManagement itemManagement; // Autowired ItemManagement service
 
     // Constructor for controller, initializes inventory and VerleihKatalog
     InventarController(UniqueInventory<UniqueInventoryItem> inventory, VerleihKatalog verleihKatalog) {
@@ -38,13 +38,14 @@ class InventarController {
     public String showAddItemForm() {
         return "verleihformular";
     }
-    
+
     // Mapping for adding a new item, redirects to verleihstock page after addition
     @PostMapping("/additem")
-    public String addItem(@RequestParam String name, @RequestParam String description, @RequestParam String image,
-                          @RequestParam int availableQuantity) {
-        itemManagement.addItem(new Item(name, description, image, availableQuantity));
-        return "redirect:/verleihstock";
+    public String addItem(@RequestParam String name, @RequestParam String description,
+            @RequestParam String image, @RequestParam int availableQuantity, Model model) {
+        String result = itemManagement.addItem(new Item(name, description, image, availableQuantity));
+        model.addAttribute("addItemStatus", result);
+        return "verleihformular"; // Name Ihres Thymeleaf-Templates
     }
 
     // Mapping for deleting an item, redirects to verleihstock page after deletion
@@ -54,13 +55,14 @@ class InventarController {
         return "redirect:/verleihstock";
     }
 
-    // Mapping for editing an existing item, redirects to verleihstock page after updating
+    // Mapping for editing an existing item, redirects to verleihstock page after
+    // updating
     @PostMapping("/edititem")
-    public String editItem(@RequestParam("productId") ProductIdentifier productId, 
-                           @RequestParam String name, 
-                           @RequestParam String description, 
-                           @RequestParam String image,
-                           @RequestParam int availableQuantity) {
+    public String editItem(@RequestParam("productId") ProductIdentifier productId,
+            @RequestParam String name,
+            @RequestParam String description,
+            @RequestParam String image,
+            @RequestParam int availableQuantity) {
         itemManagement.updateItem(productId, name, description, image, availableQuantity);
         return "redirect:/verleihstock";
     }
@@ -76,7 +78,5 @@ class InventarController {
             return "redirect:/verleihstock";
         }
     }
-}    
 
-
-
+}

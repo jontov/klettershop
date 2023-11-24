@@ -1,4 +1,3 @@
-
 /*
  * Copyright 2014-2023 the original author or authors.
  *
@@ -21,10 +20,19 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
 public class WelcomeController {
+
 	@GetMapping("/")
 	public String index() {
 		return "welcome";
 	}
 
-}
+	@GetMapping("/login")
+	public String login() {
+		return "login";
+	}
 
+	@GetMapping("/navigation")
+	public String navigation() {
+		return "navigation";
+	}
+}
