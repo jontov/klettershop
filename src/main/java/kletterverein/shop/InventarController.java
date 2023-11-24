@@ -3,6 +3,7 @@ package kletterverein.shop;
 import java.util.Optional;
 
 import org.salespointframework.catalog.Product.ProductIdentifier;
+import org.salespointframework.inventory.UniqueInventoryItem;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -15,6 +16,7 @@ import jakarta.validation.Valid;
 
 @Controller
 public class InventarController {
+      private static String returnToInventar = "redirect:/shopInventar";
       private final ShopManagement shopManagement;
       
       InventarController(ShopManagement shopManagement){
@@ -32,7 +34,6 @@ public class InventarController {
       @GetMapping("/shopNewProdukt")
       @PreAuthorize("hasAnyRole('ADMIN', 'SHOPMANAGER')")
       String neuesProdukt(Model model, ShopFormular formular){
-            model.addAttribute("formular", formular);
             // formular ist schon in model unter dem Namen "formular"
             return "shop_neu";
       }
@@ -43,7 +44,7 @@ public class InventarController {
                   return "shop_neu";
             }
             shopManagement.createProdukt(formular);
-            return "redirect:/shopInventar";
+            return returnToInventar;
       }
 
       @PreAuthorize("hasAnyRole('ADMIN', 'SHOPMANAGER')")
@@ -52,6 +53,21 @@ public class InventarController {
             if(id.isPresent()){
                   shopManagement.deleteProdukt(id.get());
             }
-            return "redirect:/shopInventar";
+            return returnToInventar;
+      }
+
+      @PreAuthorize("hasAnyRole('ADMIN', 'SHOPMANAGER')")
+      @GetMapping("/changeProdukt/{id}")
+      String aendereProdukt(@PathVariable Optional<ProductIdentifier> id, Model model, ShopFormular formular){
+            if(id.isPresent()){
+                  Optional<Produkt> ergebnisInKatalog = shopManagement.findProduktAusKatalog(id.get());
+                  Optional<UniqueInventoryItem> ergebnisInInventar = shopManagement.findItemAusInventar(id.get());
+                  if(ergebnisInKatalog.isPresent() && ergebnisInInventar.isPresent()){
+                        model.addAttribute("katalogProdukt", ergebnisInKatalog.get());
+                        model.addAttribute("inventarItem", ergebnisInInventar.get());
+                        return "shop_change";
+                  }
+            }
+            return returnToInventar;
       }
 }
