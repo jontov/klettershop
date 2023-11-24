@@ -70,4 +70,12 @@ public class InventarController {
             }
             return returnToInventar;
       }
+
+      @PostMapping("/changeProdukt/{id}")
+      String aendereProduktInDatenbanken(@PathVariable Optional<ProductIdentifier> id, ShopFormular formular){
+            if(id.isPresent()){
+                  shopManagement.changeProdukt(id.get(), formular);
+            }
+            return returnToInventar;
+      }
 }
