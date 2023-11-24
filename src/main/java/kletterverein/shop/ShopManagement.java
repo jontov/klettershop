@@ -47,6 +47,22 @@ public class ShopManagement {
             }
       }
 
+      public void changeProdukt(ProductIdentifier id, ShopFormular formular){
+            Assert.notNull(id, "die ID des zu ändernden Produktes darf nicht Null sein");
+            Assert.notNull(formular, "das ShopFormular darf nicht Null sein");
+
+            Optional<Produkt> ergebnisKatalog = shopKatalog.findById(id);
+
+            if(ergebnisKatalog.isPresent()){
+                  Produkt produkt = ergebnisKatalog.get();
+
+                  produkt.setName(formular.getTitel());
+                  produkt.setPrice(Money.of(formular.getPreis(), EURO));
+                  produkt.setBeschreibung(formular.getBeschreibung());
+                  produkt.setBild(formular.getBild());
+            }
+      }
+
       public Streamable<UniqueInventoryItem> findAllInInventory(){
             return shopInventar.findAll();
       }
