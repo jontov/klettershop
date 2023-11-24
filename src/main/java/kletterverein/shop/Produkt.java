@@ -31,6 +31,8 @@ public class Produkt extends org.salespointframework.catalog.Product {
             return this.getPrice().toString();
       }
 
+      
+
       @Override
       public int hashCode() {
             final int prime = 31;
@@ -60,5 +62,13 @@ public class Produkt extends org.salespointframework.catalog.Product {
             } else if (!bild.equals(other.bild))
                   return false;
             return true;
+      }
+
+      public void setBeschreibung(String beschreibung) {
+            this.beschreibung = beschreibung;
+      }
+
+      public void setBild(String bild) {
+            this.bild = bild;
       }
 }
