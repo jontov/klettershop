@@ -1,0 +1,99 @@
+package kickstart.group;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+public class Group {
+
+  private @Id @GeneratedValue Long id;
+
+  private String name;
+
+  private LocalDateTime creationDate;
+
+  public Group() {
+    // Default constructor
+  }
+
+  public Group(String name) {
+    this.name = name;
+    this.creationDate = LocalDateTime.now();
+  }
+
+  public static enum GroupStatus {
+    ACTIVE, CLOSED
+  }
+
+  @OneToMany(cascade = CascadeType.ALL) //
+  private final List<GroupMember> attendees = new ArrayList<>();
+
+  @OneToMany(cascade = CascadeType.ALL) //
+  private final List<GroupTrainingSession> sessions = new ArrayList<>();
+
+  public Iterable<GroupMember> getAttendees() {
+    return attendees;
+  }
+
+  public Iterable<GroupTrainingSession> getSessions() {
+    return sessions;
+  }
+
+  public GroupMember getGroupLeader() {
+    for (GroupMember member : attendees) {
+      if (member.isGroupLeader()) {
+        return member;
+      }
+    }
+    return null;
+  }
+
+  public GroupMember setGroupLeader(Long memberId) {
+    GroupMember oldLeader = getGroupLeader();
+    for (GroupMember member : attendees) {
+      if (member.getMemberID() == memberId) {
+        member.setGroupLeader(true);
+        member.setStatusInGroup(GroupMember.GroupMemberStatus.ACTIVE);
+        oldLeader.setGroupLeader(false);
+        return member;
+      }
+    }
+    return null;
+  }
+
+  public Long addMember(Long memberID) {
+    GroupMember newMember = new GroupMember(memberID, GroupMember.GroupMemberStatus.ACTIVE, false);
+    attendees.add(newMember);
+    return newMember.getMemberID();
+  }
+
+  public Long changeMemberStatus(Long memberID, GroupMember.GroupMemberStatus newStatus) {
+    for (GroupMember member : attendees) {
+      if (member.getMemberID() == memberID && member.getMemberID() != getGroupLeader().getMemberID()) {
+        member.setStatusInGroup(newStatus);
+        return member.getMemberID();
+      }
+    }
+    return null;
+  }
+
+  public long getId() {
+    return id;
+  }
+
+  public String getName() {
+    return name;
+  }
+
+  public LocalDateTime getCreationDate() {
+    return creationDate;
+  }
+
+}
