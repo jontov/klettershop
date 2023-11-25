@@ -34,37 +34,29 @@ public class Produkt extends org.salespointframework.catalog.Product {
             return this.getPrice().toString();
       }
 
-      
-
       @Override
       public int hashCode() {
             final int prime = 31;
-            int result = super.hashCode();
-            result = prime * result + ((beschreibung == null) ? 0 : beschreibung.hashCode());
-            result = prime * result + ((bild == null) ? 0 : bild.hashCode());
+            int result = getTitel().hashCode();
+            result = prime * result + beschreibung.hashCode();
+            result = prime * result + bild.hashCode();
+            result = prime * result + getPreis().hashCode();
             return result;
       }
 
       @Override
       public boolean equals(Object obj) {
-            if (this == obj)
+            if (this == obj){
                   return true;
-            if (!super.equals(obj))
-                  return false;
-            if (getClass() != obj.getClass())
-                  return false;
-            Produkt other = (Produkt) obj;
-            if (beschreibung == null) {
-                  if (other.beschreibung != null)
-                        return false;
-            } else if (!beschreibung.equals(other.beschreibung))
-                  return false;
-            if (bild == null) {
-                  if (other.bild != null)
-                        return false;
-            } else if (!bild.equals(other.bild))
-                  return false;
-            return true;
+            }
+            if (obj instanceof Produkt){
+                  Produkt other = (Produkt) obj;
+                  if(getTitel().equals(other.getTitel()) && beschreibung.equals(other.getBeschreibung()) && bild.equals(other.getBild())
+                              && getPrice().equals(other.getPrice())){
+                        return true;
+                  }
+            }
+            return false;
       }
 
       public void setBeschreibung(String beschreibung) {
