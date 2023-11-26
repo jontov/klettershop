@@ -26,7 +26,7 @@ public class VerleihKatalogInitialisierer implements DataInitializer {
         // Log the creation of default catalog entries.
         LOG.info("Creating default catalog entries.");
         // Save a new item to the VerleihKatalog.
-        verleihKatalog.save(new Item("Kletterseil 40m","123", null, 0));
+        verleihKatalog.save(new Item("Kletterseil 40m","123", null, 10));
     }
 }
 

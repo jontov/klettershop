@@ -1,5 +1,6 @@
 package kickstart.catalog;
 
+
 import static org.assertj.core.api.Assertions.*;
 
 import kickstart.AbstractIntegrationTests;

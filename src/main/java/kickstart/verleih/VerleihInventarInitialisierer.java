@@ -8,6 +8,8 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.util.Assert;
 
+import kickstart.verleih.VerleihKatalog;
+
 @Component
 @Order(20)
 public class VerleihInventarInitialisierer implements DataInitializer {

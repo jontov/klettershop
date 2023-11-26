@@ -1,11 +1,15 @@
 package kickstart.verleih;
 
 import java.util.Optional;
+
+import org.jmolecules.ddd.annotation.Repository;
 import org.salespointframework.catalog.Product.ProductIdentifier;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
 import org.salespointframework.quantity.Quantity;
+import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
+
 
 @Service
 public class ItemManagement {
@@ -22,13 +26,17 @@ public class ItemManagement {
 
     // Method to add a new item to the catalog and inventory.
     public void addItem(Item item) {
-        // Save the item to the catalog.
+        // Save the item to the catalog
+		if (!verleihKatalog.existsByName(item.getName())) {
         verleihKatalog.save(item);
     
         // Create and save a corresponding inventory item with the initial quantity.
         UniqueInventoryItem inventoryItem = new UniqueInventoryItem(item, Quantity.of(item.getAvailableQuantity()));
-        inventory.save(inventoryItem);
-    }
+        inventory.save(inventoryItem); }
+		else {
+			throw new IllegalStateException("Product with the name: " + item.getName() + "is already added");
+		}
+	}
 
     // Method to delete an item from the catalog and inventory using its product identifier.
     public void deleteItem(ProductIdentifier productId) {
