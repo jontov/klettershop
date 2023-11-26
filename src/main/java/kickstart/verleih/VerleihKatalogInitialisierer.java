@@ -29,5 +29,3 @@ public class VerleihKatalogInitialisierer implements DataInitializer {
         verleihKatalog.save(new Item("Kletterseil 40m","123", null, 10));
     }
 }
-
-

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Meine Ausleihen</title>
+</head>
+<body>
+    <h1>Meine ausgeliehenen Artikel</h1>
+
+    <div th:if="${ausleihen.isEmpty()}">
+        <p>Es wurden keine Artikel ausgeliehen.</p>
+    </div>
+
+    <div th:unless="${ausleihen.isEmpty()}">
+        <table>
+            <thead>
+                <tr>
+                    <th>Artikelname</th>
+                    <th>Ausleihdatum</th>
+                    <th>Rückgabedatum</th>
+                    <th>Ausleiher</th>
+                    <th>Anzahl</th>
+                    <th>Rückgabe</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="ausleihe : ${ausleihen}">
+                    <td th:text="${ausleihe.item != null ? ausleihe.item.name : 'Unbekannt'}">Artikelname</td>
+                    <td th:text="${#temporals.format(ausleihe.ausleihDatum, 'dd.MM.yyyy HH:mm')}">Ausleihdatum</td>
+                    <td th:text="${ausleihe.rueckgabeDatum != null ? #temporals.format(ausleihe.rueckgabeDatum, 'dd.MM.yyyy HH:mm') : 'Noch nicht zurückgegeben'}">Rückgabedatum</td>
+                    <td th:text="${ausleihe.userAccount != null ? ausleihe.userAccount.username : 'Unbekannt'}">Ausleiher</td>
+                    <td th:text="${ausleihe.quantity}">Anzahl</td>
+                    <td th:if="${#authorization.expression('hasRole(''ROLE_VERLEIHMANAGER'')')} and ${ausleihe.rueckgabeDatum == null}">
+                        <form th:action="@{/return/{ausleiheId}(ausleiheId=${ausleihe.id})}" method="post">
+                            <input type="submit" value="Rückgabe" />
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <a href="/verleih">Weitere Artikel ausleihen</a>
+</body>
+</html>
+

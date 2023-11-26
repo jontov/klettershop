@@ -84,4 +84,12 @@
 
 
 </body>
+
+<div th:if="${addItemStatus == 'success'}">
+    <p>Artikel erfolgreich hinzugefügt.</p>
+</div>
+<div th:if="${addItemStatus == 'exists'}">
+    <p>Fehler: Der Artikel existiert bereits im Katalog.</p>
+</div>
+
 </html>

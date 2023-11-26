@@ -32,7 +32,7 @@
 
         /* Style for the table displaying the items */
         table {
-            width: 80%;
+            width: 60%;
             margin: 20px auto;
             border-collapse: collapse;
             box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
@@ -128,8 +128,9 @@
 
 </head>
 <body>
-    <!-- Main heading of the page -->
     <h1>Verleih</h1>
+
+    <a th:href="@{/verleihstock}" class="btn btn-primary">Inventar</a>
 
     <!-- Search form for finding articles -->
     <form th:action="@{/search}" method="get" class="search-form">
@@ -139,36 +140,25 @@
      
     <!-- Table to display items -->
     <table>
-        <thead>
-            <!-- Table header with column names -->
-            <tr>
-                <th>Name</th>
-                <th>Beschreibung</th>
-                <th>Verfügbarkeit</th>
-                <th>Bild</th>
-                <th>Ausleihen</th>
-            </tr>
-        </thead>
         <tbody>
-            <!-- Loop through items and display each one -->
+             <!-- Loop through items and display each one -->
             <tr th:each="item : ${items}">
-                <td><a th:href="@{'/verleih/' + ${item.id}}" th:text="${item.name}"></a></td>
+                <td><a th:href="@{'/verleih/' + ${item.id}}" th:text="${item.name}">Artikelname</a></td>
                 <td th:text="${item.description}"></td>
                 <td th:text="${item.availableQuantity}"></td>
                 <td><img th:src="${item.image}" alt="Bild des Artikels" /></td>
                 <td>
                     <!-- Quantity control and borrow button -->
-                    <button onclick="decreaseQuantity('quantity-${item.id}')">-</button>
-                    <span id="quantity-${item.id}" th:text="1">1</span>
-                    <button onclick="increaseQuantity('quantity-${item.id}')">+</button>
-                    <button class="ausleih-button" th:text="'Ausleihen'" th:attr="data-item-id=${item.id}">Ausleihen</button>
+                    <form th:action="@{/borrow/{itemId}(itemId=${item.id})}" method="post">
+                        <input type="number" name="quantity" min="1" max="3" value="1" required />
+                        <button type="submit" class="ausleih-button">Ausleihen</button>
+                    </form>
                 </td>
             </tr>
         </tbody>
     </table>
     <!--  -->
 
-    <!-- Footer with copyright notice -->
     <footer style="text-align: center; margin-top: 20px;">
         <p>&copy; 2023 Kletterverein</p>
     </footer>
