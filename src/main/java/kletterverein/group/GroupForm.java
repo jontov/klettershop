@@ -1,4 +1,4 @@
-package kickstart.group;
+package kletterverein.group;
 
 import jakarta.validation.constraints.NotBlank;
 

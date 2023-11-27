@@ -1,4 +1,4 @@
-package kickstart.group;
+package kletterverein.group;
 
 public class Member {
 

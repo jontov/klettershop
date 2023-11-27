@@ -1,4 +1,4 @@
-package kickstart.group;
+package kletterverein.group;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

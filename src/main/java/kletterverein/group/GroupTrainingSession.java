@@ -1,4 +1,4 @@
-package kickstart.group;
+package kletterverein.group;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;

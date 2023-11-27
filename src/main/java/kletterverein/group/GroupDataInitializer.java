@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package kickstart.group;
+package kletterverein.group;
 
 import org.salespointframework.core.DataInitializer;
 import org.slf4j.Logger;

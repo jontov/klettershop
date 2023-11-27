@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{admin-layout.html}">
+
+<head>
+</head>
+
+<body>
+  <div layout:fragment="content">
+    <div class="d-flex align-items-center">
+      <div class="rounded-pill overflow-hidden border shadow-sm" style="aspect-ratio: 1;">
+        <img style="width: 40px;"
+          src="https://connectkaro.org/wp-content/uploads/2019/03/placeholder-profile-male-500x500.png" />
+      </div>
+
+      <h3 class="mb-0 ms-3">Max Mustermann</h3>
+      <span class="ms-2">(Admin)</span>
+      <button class="btn btn-outline-primary ms-5">Profil ansehen</button>
+    </div>
+    <div class="w-100 row" style="padding-top: 70px">
+      <div class="col-12 col-sm-5 col-md-4 border-end py-3 pe-3">
+        <ul class="list-group m-0 p-0 mb-3">
+          <a class="list-group-item" href="/admin/sales">Varkauf</a>
+        </ul>
+        <ul class="list-group m-0 p-0 mb-3">
+          <a class="list-group-item" href="/admin/rental">Ausleihe</a>
+        </ul>
+        <ul class="list-group m-0 p-0 mb-3">
+          <a class="list-group-item" href="/admin/news">News verwalten</a>
+        </ul>
+        <ul class="list-group m-0 p-0 mb-3">
+          <a class="list-group-item" href="/admin/staff">Personal verwalten</a>
+        </ul>
+        <ul class="list-group m-0 p-0">
+          <a class="list-group-item active" href="/">Gruppen verwalten</a>
+        </ul>
+      </div>
+      <div class="col-12 col-sm-7 col-md-8 border-end  pt-5" style="overflow: auto;">
+        <div class="position-relative">
+          <div class="position-absolute d-flex align-items-center w-100 justify-content-end"
+            style="top: 5px; left: 0px; padding-left: 300px; gap: 28px">
+            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#exampleModal">Gruppe
+              erstellen</button>
+            <button class="btn btn-secondary btn-sm">Übungsstunden abrechnen</button>
+
+          </div>
+          <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="exampleModalLabel">Gruppe erstellen</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                  <form>
+                    <div class="mb-4">
+                      <label for="exampleInputEmail1" class="form-label">Titel</label>
+                      <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+                    </div>
+                    <div>
+                      <label for="membersSelect" class="form-label">
+                        Mitglieder
+                      </label>
+                      <ul class="list-group mb-3">
+                        <li class="list-group-item position-relative">
+                          <span class="badge rounded-pill bg-primary"
+                            style="position:absolute; top: 50%; transform: translateY(-50%)">Leiter</span>
+                          <span style="margin-left: 85px;">Gruppenleiter Name</span>
+                        </li>
+                        <li class="list-group-item position-relative">
+                          <span class="badge rounded-pill bg-secondary"
+                            style="position:absolute; top: 50%; transform: translateY(-50%); cursor: pointer;">Leiter</span>
+
+                          <span style="margin-left: 85px;">Mitglied Name</span>
+                          <span class="badge bg-success float-end" style="cursor: pointer;">Aktiv</span>
+                        </li>
+
+                        <li class="list-group-item position-relative">
+                          <span class="badge rounded-pill bg-secondary"
+                            style="position:absolute; top: 50%; transform: translateY(-50%); cursor: pointer;">Leiter</span>
+                          <span style="margin-left: 85px;">Mitglied Name</span>
+                          <span class="badge bg-secondary  float-end" style="cursor: pointer;">Inaktiv</span>
+                        </li>
+                      </ul>
+
+                    </div>
+                    <div>
+                      <label for="membersSelect" class="form-label">
+                        Mitglieder hinzufügen
+                      </label>
+                      <ul class="list-group mb-3">
+                        <li class="list-group-item position-relative">
+                          <span class="badge rounded-pill bg-secondary"
+                            style="position:absolute; top: 50%; transform: translateY(-50%); cursor: pointer;">320-00-xxxxxx</span>
+                          <span style="margin-left: 150px;">Mitglied Name</span>
+                          <span class="badge bg-primary  float-end" style="cursor: pointer;">Hinzufügen</span>
+                        </li>
+                        <li class="list-group-item position-relative">
+                          <span class="badge rounded-pill bg-secondary"
+                            style="position:absolute; top: 50%; transform: translateY(-50%); cursor: pointer;">320-00-xxxxxx</span>
+                          <span style="margin-left: 150px;">Mitglied Name</span>
+
+                          <span class="badge bg-primary  float-end" style="cursor: pointer;">Hinzufügen</span>
+                        </li>
+
+                        <li class="list-group-item position-relative">
+                          <span class="badge rounded-pill bg-secondary"
+                            style="position:absolute; top: 50%; transform: translateY(-50%); cursor: pointer;">320-00-xxxxxx</span>
+                          <span style="margin-left: 150px;">Mitglied Name</span>
+                          <span class="badge bg-primary  float-end" style="cursor: pointer;">Hinzufügen</span>
+                        </li>
+                      </ul>
+
+                    </div>
+                  </form>
+
+
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+                    <button type="button" class="btn btn-primary">Bestätigen</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <ul class="nav nav-tabs" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+              <a class="nav-link" aria-current="page" href="/admin/all-groups">Alle Gruppen</a>
+            </li>
+
+            <li class="nav-item" role="presentation">
+              <a class="nav-link active" aria-current="page" href="/admin/my-groups">Meine Gruppen</a>
+            </li>
+
+          </ul>
+        </div>
+        <div class="tab-content bg-white border-start border-end  border-bottom " id="myTabContent">
+          <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">...</div>
+          <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

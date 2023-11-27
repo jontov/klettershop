@@ -13,11 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package kickstart.group;
+package kletterverein.group;
 
 import jakarta.validation.Valid;
 import java.util.Optional;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -42,12 +43,14 @@ class GroupController {
     this.groups = groups;
   }
 
+  @PreAuthorize("hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER', 'EHRENAMT')")
   @GetMapping("/admin/my-groups")
   String myGroups(Model model) {
     model.addAttribute("groups", groups.findAll());
     return "my-groups";
   }
 
+  @PreAuthorize("hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER', 'EHRENAMT')")
   @GetMapping("/admin/all-groups")
   String allGroups(Model model, @ModelAttribute(binding = false) GroupForm form) {
 
@@ -57,6 +60,7 @@ class GroupController {
     return "all-groups";
   }
 
+  @PreAuthorize("hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER')")
   @HxRequest
   @PostMapping(path = "/create-group")
   HtmxResponse createGroup(@Valid GroupForm form, Model model) {
@@ -70,6 +74,7 @@ class GroupController {
 
   }
 
+  @PreAuthorize("hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER')")
   @HxRequest
   @DeleteMapping(path = "/groups/{entry}")
   HtmxResponse removeEntryHtmx(@PathVariable Optional<Group> entry, Model model) {
