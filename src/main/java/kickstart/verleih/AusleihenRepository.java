@@ -21,5 +21,6 @@ public interface AusleihenRepository extends CrudRepository<Ausleihe, Long> {
     List<Ausleihe> findByUserAccountAndAusleihDatum(UserAccount userAccount, LocalDateTime ausleihDatum);
 
     Optional<Ausleihe> findById(Long id);
+	List<Ausleihe> getRentalHistory(String name);
 
 }
