@@ -5,6 +5,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 
+import kletterverein.shop.KatalogController;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -15,8 +17,9 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
 @AutoConfigureMockMvc
-public class InventarControllerIntegrationTests {
+public class InventarControllerWebIntegrationTests {
 	@Autowired MockMvc mvc;
+	@Autowired KatalogController controller;
 
 
 	@Test
@@ -39,8 +42,7 @@ public class InventarControllerIntegrationTests {
 	void providesAccessForAdmin() throws Exception {
 		mvc.perform(get("/shopInventar"))
 			.andExpect(status().isOk())
-			.andExpect(model()
-				.attributeExists("inventar"));
+			.andExpect(model().attributeExists("inventar"));
 	}
 
 
