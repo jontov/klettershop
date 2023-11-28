@@ -5,10 +5,13 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
+import kletterverein.mitglieder.Mitglied;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+
+import org.salespointframework.useraccount.UserAccount.UserAccountIdentifier;
 
 @Entity
 public class Group {
@@ -58,7 +61,7 @@ public class Group {
   public GroupMember setGroupLeader(Long memberId) {
     GroupMember oldLeader = getGroupLeader();
     for (GroupMember member : attendees) {
-      if (member.getMemberID() == memberId) {
+      if (member.getId() == memberId) {
         member.setGroupLeader(true);
         member.setStatusInGroup(GroupMember.GroupMemberStatus.ACTIVE);
         oldLeader.setGroupLeader(false);
@@ -68,17 +71,17 @@ public class Group {
     return null;
   }
 
-  public Long addMember(Long memberID) {
-    GroupMember newMember = new GroupMember(memberID, GroupMember.GroupMemberStatus.ACTIVE, false);
+  public GroupMember addMember(Mitglied member) {
+    GroupMember newMember = new GroupMember(GroupMember.GroupMemberStatus.ACTIVE, false, member);
     attendees.add(newMember);
-    return newMember.getMemberID();
+    return newMember;
   }
 
   public Long changeMemberStatus(Long memberID, GroupMember.GroupMemberStatus newStatus) {
     for (GroupMember member : attendees) {
-      if (member.getMemberID() == memberID && member.getMemberID() != getGroupLeader().getMemberID()) {
+      if (member.getId() == memberID && member.getId() != getGroupLeader().getId()) {
         member.setStatusInGroup(newStatus);
-        return member.getMemberID();
+        return member.getId();
       }
     }
     return null;

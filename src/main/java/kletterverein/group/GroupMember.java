@@ -1,8 +1,13 @@
 package kletterverein.group;
 
+import org.salespointframework.useraccount.UserAccount;
+import org.salespointframework.useraccount.UserAccount.UserAccountIdentifier;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
+import kletterverein.mitglieder.Mitglied;
 
 @Entity
 public class GroupMember {
@@ -10,10 +15,13 @@ public class GroupMember {
   @GeneratedValue
   private long id;
 
-  public GroupMember(Long memberID, GroupMemberStatus statusInGroup, boolean isGroupLeader) {
-    this.memberID = memberID;
+  @OneToOne
+  private final Mitglied mitglied;
+
+  public GroupMember(GroupMemberStatus statusInGroup, boolean isGroupLeader, Mitglied mitglied) {
     this.statusInGroup = statusInGroup;
     this.isGroupLeader = isGroupLeader;
+    this.mitglied = mitglied;
   }
 
   public static enum GroupMemberStatus {
@@ -22,7 +30,6 @@ public class GroupMember {
 
   private GroupMemberStatus statusInGroup = GroupMemberStatus.ACTIVE;
   private boolean isGroupLeader = false;
-  private final Long memberID;
 
   public GroupMemberStatus getStatusInGroup() {
     return statusInGroup;
@@ -32,8 +39,12 @@ public class GroupMember {
     return isGroupLeader;
   }
 
-  public Long getMemberID() {
-    return memberID;
+  public Mitglied getMitglied() {
+    return mitglied;
+  }
+
+  public Long getId() {
+    return id;
   }
 
   public void setStatusInGroup(GroupMemberStatus statusInGroup) {
@@ -42,5 +53,9 @@ public class GroupMember {
 
   public void setGroupLeader(boolean isGroupLeader) {
     this.isGroupLeader = isGroupLeader;
+  }
+
+  public UserAccount getUserAccount() {
+    return mitglied.getUserAccount();
   }
 }

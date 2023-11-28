@@ -1,0 +1,32 @@
+<div th:fragment="modal-one" id="modal">
+  <div class="modal-backdrop fade show"></div>
+  <div class="modal fade show" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+    style="display: block;" aria-modal="true" role="dialog">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Gruppe erstellen</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+            hx-delete="/create-group-one" hx-target="#modal" hx-swap="outerHTML"></button>
+        </div>
+        <div class="modal-body">
+          <form method="post" role="form" id="form" hx:post="@{/create-group-two}" hx-swap="outerHTML"
+            hx-target="#modal" th:action="@{/create-group-two}" th:object="${form}">
+            <div class="mb-4">
+              <label for="name" class="form-label">Titel</label>
+              <input type="text" required class="form-control" id="name" aria-describedby="nameHelp" th:field="*{name}"
+                name="name" />
+              <div th:if="${#fields.hasErrors('name')}" class="invalid-feedback">
+                Please provide a name.
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="submit" class="btn btn-primary" data-bs-dismiss="modal">Weiter</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
