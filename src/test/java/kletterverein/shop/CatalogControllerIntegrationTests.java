@@ -13,7 +13,6 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.ui.ExtendedModelMap;
 import org.springframework.ui.Model;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 @SpringBootTest
@@ -35,6 +34,7 @@ class CatalogControllerIntegrationTests{
 
       @Test
       @WithMockUser(username = "mitglied1", roles="MITGLIED")
+      @SuppressWarnings("unchecked")
       void CatalogIsAccessibleForMember(){
             Model model = new ExtendedModelMap();
 
