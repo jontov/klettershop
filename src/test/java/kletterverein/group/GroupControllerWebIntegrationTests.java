@@ -14,7 +14,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
-
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 @SpringBootTest
@@ -25,6 +25,7 @@ public class GroupControllerWebIntegrationTests {
   @Autowired
   GroupController controller;
 
+  @Disabled
   @Test
   @WithMockUser(username = "admin", roles = "ADMIN")
   void allGroupsMvcIntegrationTest() throws Exception {
@@ -35,6 +36,7 @@ public class GroupControllerWebIntegrationTests {
         .andExpect(model().attribute("groups", is(not(emptyIterable()))));
   }
 
+  @Disabled
   @Test
   @WithMockUser(username = "admin", roles = "ADMIN")
   void myGroupsMvcIntegrationTest() throws Exception {

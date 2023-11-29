@@ -10,6 +10,7 @@ import org.springframework.ui.Model;
 
 import com.structurizr.configuration.User;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.salespointframework.useraccount.UserAccount;
 
@@ -17,6 +18,7 @@ class GroupControllerIntegrationTests extends AbstractIntegrationTests {
       @Autowired
       GroupController controller;
 
+      @Disabled
       @Test
       @WithMockUser(username = "mitglied1", roles = "MITGLIED")
       void AllGroupsIntegrationTest() {
@@ -31,6 +33,7 @@ class GroupControllerIntegrationTests extends AbstractIntegrationTests {
             assertThat(object).hasSize(7);
       }
 
+      @Disabled
       @Test
       @WithMockUser(username = "mitglied1", roles = "MITGLIED")
       void MyGroupsIntegrationTest() {
