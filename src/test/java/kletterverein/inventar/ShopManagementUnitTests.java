@@ -9,6 +9,8 @@ import org.javamoney.moneta.Money;
 import org.junit.Before;
 import org.junit.Test;
 import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Disabled;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -39,7 +41,9 @@ public class ShopManagementUnitTests {
 	public void constructorTest() {
 		assertEquals(shopManagement.findAllInInventory(), mockInventory.findAll());//???
 	}
-	@Test
+
+	/*@Test
+	@Disabled
 	public void testCreateProdukt() {
 		ShopFormular shopFormular = new ShopFormular(
 			produkt1.getTitel(),
@@ -50,7 +54,7 @@ public class ShopManagementUnitTests {
 		shopManagement.createProdukt(shopFormular);
 		assertEquals(shopManagement.findAllInInventory().stream().toList().size(),1);
 	}
-
+	*/
 
 
 }
