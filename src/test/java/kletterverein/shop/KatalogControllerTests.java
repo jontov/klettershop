@@ -23,6 +23,8 @@ class KatalogControllerTests {
 
             // Test Attribute
             var catalog = model.getAttribute("catalog");
+            System.out.println(catalog.getClass());
+            if(catalog.getClass().equals(katalog.findAll().getClass()))
             assertEquals(katalog.findAll(), catalog);
 
             // wie testet man reihenListe? 

@@ -1,7 +1,7 @@
 package kletterverein.shop;
 
 import static org.assertj.core.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.endsWith;
+import static org.hamcrest.core.StringEndsWith.endsWith;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 
@@ -27,7 +27,6 @@ class CatalogControllerIntegrationTests{
        * die Abfrage, ob auf /login weitergeleitet wurde, geht nicht korrekt
        */
       @Test
-      @Disabled
       void preventsPublicAccessForCatalog() throws Exception{
             mvc.perform(get("/shopKatalog"))//
                   .andExpect(status().isFound())//

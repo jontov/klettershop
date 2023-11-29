@@ -35,7 +35,7 @@ class ProduktTests {
                   fail("titel darf nicht null sein");
             }
             catch (IllegalArgumentException e){
-                  assertEquals("titel darf nicht null oder leer sein", e.getMessage());
+                  assertEquals("Name must not be null or empty!", e.getMessage());
             }
             // Test für leer
             try{
@@ -43,7 +43,7 @@ class ProduktTests {
                   fail("titel darf nicht leer sein");
             }
             catch (IllegalArgumentException e){
-                  assertEquals("titel darf nicht null oder leer sein", e.getMessage());
+                  assertEquals("Name must not be null or empty!", e.getMessage());
             }
       }
 
@@ -94,7 +94,7 @@ class ProduktTests {
                   fail("preis darf nicht null sein");
             }
             catch (IllegalArgumentException e){
-                  assertEquals("preis darf nicht null sein", e.getMessage());
+                  assertEquals("Price must not be null!", e.getMessage());
             }
       }
 
@@ -106,15 +106,15 @@ class ProduktTests {
                   fail("preis darf nicht null sein");
             }
             catch (IllegalArgumentException e){
-                  assertEquals("preis muss positiv", e.getMessage());
+                  assertEquals("preis muss positiv sein", e.getMessage());
             }
             // Test für negativ
             try{
                   new Produkt(Money.of(-1, EURO), "<titel>", "<beschreibung>", "<bild>");
-                  fail("preis darf nicht null sein");
+                  fail("preis darf nicht negativ sein");
             }
             catch (IllegalArgumentException e){
-                  assertEquals("preis muss positiv", e.getMessage());
+                  assertEquals("preis muss positiv sein", e.getMessage());
             }
       }
 
