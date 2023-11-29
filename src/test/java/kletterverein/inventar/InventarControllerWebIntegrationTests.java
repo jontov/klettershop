@@ -106,7 +106,7 @@ public class InventarControllerWebIntegrationTests {
 
 	@Test
 	void preventsPublicAccessForChanges() throws Exception {
-		mvc.perform(get("/changeProdukt/"))
+		mvc.perform(get("/changeProdukt/399ae48d-19d3-4b99-9a45-041a634d001a"))
 			.andExpect(status().isFound())
 			.andExpect(header()
 				.string(HttpHeaders.LOCATION, endsWith("/login")));
