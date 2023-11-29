@@ -76,7 +76,6 @@ class GroupController {
 
     model.addAttribute("groups", groups.findAll());
 
-
     return "all-groups";
   }
 
@@ -157,13 +156,11 @@ class GroupController {
   HtmxResponse searchMembers(@RequestParam(name = "q") String query, Model model,
       @ModelAttribute(binding = false) GroupForm form) {
     System.out.println("searchMembers" + " " + query);
-    System.out.println(form.getName());
     List<Mitglied> customers = customerManagement.findAll().toList();
     List<Mitglied> filteredCustomers = fuzzySearch(query, customers);
     for (GroupMember member : form.getMembers()) {
       filteredCustomers.removeIf(customer -> customer.getUserAccount().getId().equals(member.getUserAccount().getId()));
     }
-    System.out.println(filteredCustomers.size());
     model.addAttribute("customers", filteredCustomers);
     model.addAttribute("members", form.getMembers().toList());
     model.addAttribute("form", form);
@@ -175,12 +172,11 @@ class GroupController {
   HtmxResponse addMember(@RequestParam(name = "memberId") String memberId, Model model,
       @ModelAttribute(binding = false) GroupForm form) {
     System.out.println(memberId);
-    System.out.println("addMember" + " " + form.getMembers().toList().size());
     List<Mitglied> customers = customerManagement.findAll().toList();
     Optional<Mitglied> customer = customers.stream().filter(c -> c.getId().toString().equals(memberId))
         .findFirst();
     customer.ifPresent(c -> form.addMember(new GroupMember(GroupMember.GroupMemberStatus.ACTIVE, false, c)));
-    System.out.println(form.getMembers().toList().size());
+
     model.addAttribute("form", form);
     model.addAttribute("members", form.getMembers().toList());
     model.addAttribute("customers", new ArrayList<>());
