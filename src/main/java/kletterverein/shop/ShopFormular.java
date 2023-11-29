@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 
-class ShopFormular {
+public class ShopFormular {
       @NotEmpty
       private String titel;
       @NotEmpty

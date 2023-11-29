@@ -20,7 +20,7 @@ public class ShopManagement {
       private final ShopKatalog shopKatalog;
       private final UniqueInventory<UniqueInventoryItem> shopInventar;
       
-      ShopManagement(ShopKatalog shopKatalog, UniqueInventory<UniqueInventoryItem> shopInventar) {
+      public ShopManagement(ShopKatalog shopKatalog, UniqueInventory<UniqueInventoryItem> shopInventar) {
             Assert.notNull(shopKatalog, "ShopKatalog must not be null!");
             Assert.notNull(shopInventar, "ShopInventar must not be null!");
             this.shopKatalog = shopKatalog;
