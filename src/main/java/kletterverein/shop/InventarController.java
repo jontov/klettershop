@@ -25,7 +25,7 @@ public class InventarController {
 
       @GetMapping("/shopInventar")
       @PreAuthorize("hasAnyRole('ADMIN', 'SHOPMANAGER')")
-      String lager(Model model){
+	  public String lager(Model model){
             model.addAttribute("inventar", shopManagement.findAllInInventory());
 
             return "shop_inventar";
