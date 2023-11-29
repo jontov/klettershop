@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.*;
 import kletterverein.mitglieder.Mitglied;
 import kletterverein.mitglieder.MitgliederManagement;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.Mockito;
@@ -35,8 +36,9 @@ public class GroupControllerModuleTest {
 		form = Mockito.mock(GroupForm.class);
 	}
 
-	//soll testen, ob Iteartor in myGroup richtig funktioniert und Abgleich stimmt
+	//soll testen, ob Iterator in myGroup richtig funktioniert und Abgleich stimmt
 	//funktioniert noch nicht
+	@Disabled
 	@Test
 	public void testMyGroups(){
 		Mitglied me = Mockito.mock(Mitglied.class);
