@@ -22,9 +22,6 @@ class CatalogControllerIntegrationTests{
 
       @Autowired MockMvc mvc;
 
-      /**
-       * die Abfrage, ob auf /login weitergeleitet wurde, geht nicht korrekt
-       */
       @Test
       void preventsPublicAccessForCatalog() throws Exception{
             mvc.perform(get("/shopKatalog"))//
