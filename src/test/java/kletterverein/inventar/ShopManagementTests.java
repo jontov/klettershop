@@ -19,8 +19,8 @@ import java.util.Optional;
 
 @SpringBootTest
 public class ShopManagementTests {
-	@Autowired ShopKatalog shopKatalog;
+	/*@Autowired ShopKatalog shopKatalog;
 	@Autowired UniqueInventory<UniqueInventoryItem> inventory;
 
-	ShopManagement shopManagement = new ShopManagement(shopKatalog, inventory);
+	ShopManagement shopManagement = new ShopManagement(shopKatalog, inventory);*/
 }

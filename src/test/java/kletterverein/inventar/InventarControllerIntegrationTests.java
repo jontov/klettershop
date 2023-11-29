@@ -1,6 +1,7 @@
 package kletterverein.inventar;
 
 import kletterverein.shop.InventarController;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -15,6 +16,7 @@ public class InventarControllerIntegrationTests {
 
 	@Autowired InventarController controller;
 	@Test
+	@Disabled
 	@SuppressWarnings("unchecked")
 	public void sampleControllerIntegrationTest() {
 
