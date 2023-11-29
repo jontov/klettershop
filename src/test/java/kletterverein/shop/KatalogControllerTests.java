@@ -1,9 +1,13 @@
 package kletterverein.shop;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
+import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.util.Streamable;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.ui.ExtendedModelMap;
@@ -17,17 +21,27 @@ class KatalogControllerTests {
 
       @Test
       @WithMockUser(username="mitglied1", roles="MITGLIED")
+      @SuppressWarnings("unchecked")
       void showCatalogTest(){
             KatalogController controller = new KatalogController(katalog);
             String returnedView = controller.showCatalog(model);
 
             // Test Attribute
-            var catalog = model.getAttribute("catalog");
-            System.out.println(catalog.getClass());
-            if(catalog.getClass().equals(katalog.findAll().getClass()))
-            assertEquals(katalog.findAll(), catalog);
+            // Test für "catalog"
+            Streamable<Produkt> catalog = (Streamable<Produkt>) model.getAttribute("catalog");
+            assertEquals(katalog.findAll().toList(), catalog.toList());
 
-            // wie testet man reihenListe? 
+            // Test für "reihenListe"
+            int i = 0;
+            List<List<Produkt>> reihenListe = (List<List<Produkt>>) model.getAttribute("reihenListe");
+            for (List<Produkt> reihe : reihenListe) {
+                  for (Produkt produkt : reihe) {
+                        i++;
+                        assertNotNull(katalog.findById(produkt.getId()), "reihenListe besitzt Elemente, die es nicht haben darf");
+                  }
+            }
+            // müssen gleich viele Argumente haben
+            assertEquals(katalog.findAll().toList().size(), i, "katalog und reihenListe haben nicht gleich viele Argumente");
 
             // Test returnedView
             assertEquals("shop_catalog", returnedView);
