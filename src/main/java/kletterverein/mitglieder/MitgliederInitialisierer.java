@@ -16,7 +16,6 @@ q * Copyright 2017-2019 the original author or authors.
 package kletterverein.mitglieder;
 
 import org.salespointframework.core.DataInitializer;
-import org.salespointframework.useraccount.Password.UnencryptedPassword;
 import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.slf4j.Logger;
