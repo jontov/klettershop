@@ -1,36 +1,39 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<html lang="de">
     <head>
+      <meta charset="UTF-8">
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
+      <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+      <title>neues Produkt</title>
+
     </head>
     <body>
         <section layout:fragment="content">
             <form class="ui form" role="form" th:action="@{/shopNewProdukt}" th:object="${shopFormular}" method="post">
 
                   <div class="form-group">
-                        <label th:text="Titel" for="test">Titel</label>
-                        <input type="text" th:field="*{titel}" required="required"/> <br/>
+                        <label th:text="Titel" for="input_titel">Titel</label>
+                        <input type="text" th:field="*{titel}" required="required" id="input_titel"/> <br/>
                   </div>
 
                   <div class="form-group">
-                        <label th:text="Beschreibung" for="test0">Beschreibung</label>
-                        <textarea type="text" th:field="*{beschreibung}" required="required"></textarea> <br/>
+                        <label th:text="Beschreibung" for="input_beschreibung">Beschreibung</label>
+                        <textarea type="text" th:field="*{beschreibung}" required="required" id="input_beschreibung"></textarea> <br/>
                   </div>
 
                   <div class="form-group">
-                        <label th:text="Bild" for="test1">Bild</label>
-                        <input type="text" th:field="*{bild}" required="required"/> <br/>
+                        <label th:text="Bild" for="input_bild">Bild</label>
+                        <input type="text" th:field="*{bild}" required="required" id="input_bild"/> <br/>
                   </div>
 
                   <div class="form-group">
-                        <label th:text="Preis" for="test2">Preis</label>
-                        <input type="number" step="0.01" min="0.01" th:field="*{preis}" required="required"/> <br/>
+                        <label th:text="Preis" for="input_preis">Preis</label>
+                        <input type="number" step="0.01" min="0.01" th:field="*{preis}" required="required" id="input_preis"/> <br/>
                   </div>
 
                   <div class="form-group">
-                        <label th:text="Menge" for="test3">Menge</label>
-                        <input type="number" th:field="*{quantity}" min="0" required="required"/> <br/>
+                        <label th:text="Menge" for="input_menge">Menge</label>
+                        <input type="number" th:field="*{quantity}" min="0" required="required" id="input_menge"/> <br/>
                   </div>
 
                 <button type="submit" th:text="Erstellen" class="ui button">Erstellen</button>
