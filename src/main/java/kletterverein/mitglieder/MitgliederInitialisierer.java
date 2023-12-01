@@ -92,7 +92,6 @@ class MitgliederInitialisierer implements DataInitializer {
 		customerManagement.createCustomer("mitglied1", password, MITGLIEDER_ROLE);
             customerManagement.createCustomer("mitglied2", password, MITGLIEDER_ROLE);
             customerManagement.createCustomer("mitglied3", password, MITGLIEDER_ROLE);
-
-
+            customerManagement.createCustomer("ehrenamt", password, MITGLIEDER_ROLE, EHRENAMT_ROLE);
 	}
 }
