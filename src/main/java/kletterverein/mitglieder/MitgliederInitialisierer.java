@@ -77,15 +77,13 @@ class MitgliederInitialisierer implements DataInitializer {
 	public void initialize() {
 
 		// Skip creation if database was already populated
-		if (userAccountManagement.findByUsername("boss").isPresent()) {
+		if (userAccountManagement.findByUsername("admin").isPresent()) {
 			return;
 		}
 
-		LOG.info("Creating default users and customers.");
+		LOG.info("Erzeuuge dummy-Mitglieder");
 
-		userAccountManagement.create("boss", UnencryptedPassword.of("123"), Role.of("BOSS"));
-
-		var password = "123";
+		String password = "123";
 
 		customerManagement.createCustomer("admin", password, MITGLIEDER_ROLE, ADMIN_ROLE);
             customerManagement.createCustomer("verleih", password, MITGLIEDER_ROLE, VERLEIHMANAGER_ROLE);
