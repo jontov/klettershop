@@ -5,7 +5,7 @@
     <title>Meine Ausleihen</title>
 </head>
 <body>
-    <h1>Meine ausgeliehenen Artikel</h1>
+    <h1>Ausgeliehene Artikel</h1>
 
     <div th:if="${ausleihen.isEmpty()}">
         <p>Es wurden keine Artikel ausgeliehen.</p>
@@ -34,6 +34,14 @@
                         <form th:action="@{/return/{ausleiheId}(ausleiheId=${ausleihe.id})}" method="post">
                             <input type="submit" value="Rückgabe" />
                         </form>
+                    </td>
+                    <td th:if="${ausleihe.rueckgabeDatum != null}">
+                        <div sec:authorize="hasRole('ROLE_VERLEIHMANAGER')">
+                            <form th:action="@{/delete-borrowed-item}" method="post">
+                                <input type="hidden" name="ausleiheId" th:value="${ausleihe.id}" />
+                                <button type="submit" class="btn btn-danger">Löschen</button>
+                            </form>
+                        </div>
                     </td>
                 </tr>
             </tbody>
