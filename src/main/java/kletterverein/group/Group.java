@@ -64,7 +64,7 @@ public class Group {
       if (member.getId() == memberId) {
         member.setGroupLeader(true);
         member.setStatusInGroup(GroupMember.GroupMemberStatus.ACTIVE);
-        oldLeader.setGroupLeader(false);
+        if(oldLeader != null){oldLeader.setGroupLeader(false);}
         return member;
       }
     }
