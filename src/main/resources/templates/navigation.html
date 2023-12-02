@@ -9,6 +9,8 @@
                   <a class="item" href="welcome.html" th:href="@{/index}">Startseite</a>                  
                   <a class="item" href="shopInventar.html" th:href="@{/shopInventar}" sec:authorize="hasAnyRole('ADMIN', 'SHOPMANAGER')">Lager</a>
                   <a class="item" href="shopKatalog.html" th:href="@{/shopKatalog}" sec:authorize="hasRole('MITGLIED')">Shop Katalog</a>
+                  <a class="item" href="verleihkatatlog.html" th:href="@{/verleih}" sec:authorize="hasAnyRole('VERLEIHMANAGER','ERENAMT')">Verleih Katalog</a>
+                  <a class="item" href="verleihstock.html" th:href="@{/verleihstock}" sec:authorize="hasAnyRole('ADMIN','VERLEIHMANAGER')">Verleihlager</a>
                   <a class="item" href="warenkorb.html" th:href="@{/warenkorb}" sec:authorize="hasRole('MITGLIED')">Warenkorb</a>
 
                   <div class="right menu">
