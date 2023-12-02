@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class ItemManagement {
 
-    // Dependencies for item catalog and inventory management.
+    
     private final VerleihKatalog verleihKatalog;
     private final UniqueInventory<UniqueInventoryItem> inventory;
 

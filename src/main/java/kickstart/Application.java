@@ -22,12 +22,17 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer.FrameOptionsConfig;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
  * The main application class.
  */
 @EnableSalespoint
 public class Application {
+
+      private static final String LOGIN_ROUTE = "/login";
+
 
 	/**
 	 * The main application method
@@ -37,6 +42,23 @@ public class Application {
 	public static void main(String[] args) {
 		SpringApplication.run(Application.class, args);
 	}
+
+      @Configuration
+	static class VideoShopWebConfiguration implements WebMvcConfigurer {
+
+		/**
+		 * We configure {@code /login} to be directly routed to the {@code login} template without any controller
+		 * interaction.
+		 * 
+		 * @see org.springframework.web.servlet.config.annotation.WebMvcConfigurer#addViewControllers(org.springframework.web.servlet.config.annotation.ViewControllerRegistry)
+		 */
+		@Override
+		public void addViewControllers(ViewControllerRegistry registry) {
+			registry.addViewController(LOGIN_ROUTE).setViewName("login");
+			registry.addViewController("/").setViewName("index");
+		}
+	}
+
 
 	@Configuration
 	static class WebSecurityConfiguration {

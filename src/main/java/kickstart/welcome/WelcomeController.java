@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package kickstart;
+package kickstart.welcome;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,16 +23,6 @@ public class WelcomeController {
 
 	@GetMapping("/")
 	public String index() {
-		return "welcome";
-	}
-
-	@GetMapping("/login")
-	public String login() {
-		return "login";
-	}
-
-	@GetMapping("/navigation")
-	public String navigation() {
-		return "navigation";
+		return "redirect:/index";
 	}
 }

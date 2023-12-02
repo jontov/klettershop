@@ -15,8 +15,6 @@
  */
 package kickstart.welcome;
 
-import kickstart.Application;
-
 import java.io.IOException;
 
 import org.junit.jupiter.api.Disabled;
@@ -25,6 +23,8 @@ import org.springframework.modulith.core.ApplicationModules;
 import org.springframework.modulith.docs.Documenter;
 import org.springframework.modulith.docs.Documenter.CanvasOptions;
 import org.springframework.modulith.docs.Documenter.DiagramOptions;
+
+import kickstart.Application;
 
 /**
  * Test case to verify the modular structure of the application.

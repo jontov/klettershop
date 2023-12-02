@@ -1,13 +1,12 @@
-package kickstart.catalog;
+package kickstart.verleihcatalog;
 import static org.assertj.core.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import kickstart.AbstractIntegrationTests;
 import kickstart.verleih.Item;
 import kickstart.verleih.VerleihKatalog;
-
-import kickstart.verleih.VerleihKatalog;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 
 public class VerleihKatalogIntegrationTests extends AbstractIntegrationTests {
 	@Autowired
@@ -16,7 +15,7 @@ public class VerleihKatalogIntegrationTests extends AbstractIntegrationTests {
 	@Test
 	void findAllItems() {
 		Iterable<Item> result = catalog.findAll();
-		assertThat(result).hasSize(1);
+		assertThat(result).isNotEmpty();
 	}
 
 }

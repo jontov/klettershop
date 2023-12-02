@@ -15,11 +15,10 @@
  */
 package kickstart.mitglieder;
 
-import kickstart.mitglieder.Mitglied.CustomerIdentifier;
-
-import org.springframework.context.annotation.Bean;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.util.Streamable;
+
+import kickstart.mitglieder.Mitglied.CustomerIdentifier;
 
 /**
  * A repository interface to manage {@link Mitglied} instances.
@@ -32,7 +31,6 @@ interface MitgliederRepository extends CrudRepository<Mitglied, CustomerIdentifi
 	/**
 	 * Re-declared {@link CrudRepository#findAll()} to return a {@link Streamable} instead of {@link Iterable}.
 	 */
-    @Bean
 	@Override
 	Streamable<Mitglied> findAll();
 }

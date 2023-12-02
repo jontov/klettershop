@@ -53,29 +53,21 @@
     </style>
 </head>
 <body>
-    <!-- Main title of the page -->
+
     <h1>Artikeldetails</h1>
 
-    <!-- Container for displaying item details -->
+  
     <div class="details-container">
-        <!-- Display item name using Thymeleaf expression -->
+       
         <h2 th:text="${item.name}">Item Name</h2>
-        <!-- Display item description -->
         <p><strong>Beschreibung:</strong> <span th:text="${item.description}">Item Description</span></p>
-        <!-- Display item availability -->
         <p><strong>Verfügbarkeit:</strong> <span th:text="${item.availableQuantity}">Available Quantity</span></p>
-        <!-- Display item image -->
         <p><img th:src="${item.image}" alt="Bild des Artikels" /></p>
-        <!-- Placeholder for additional item details if needed -->
+       
     </div>
 
     <!-- Link to go back to the catalog -->
-    <a href="/verleih" class="details-button">Zurück zum Katalog</a>
-
-    <!-- Footer with copyright notice -->
-    <footer style="text-align: center; margin-top: 20px;">
-        <p>&copy; 2023 Kletterverein</p>
-    </footer>
+    <a href="/verleih" class="details-button">Zurück zum Katalog</a<#>
 </body>
 </html>
 

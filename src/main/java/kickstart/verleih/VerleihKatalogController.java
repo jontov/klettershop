@@ -20,7 +20,7 @@ public class VerleihKatalogController {
     private final UniqueInventory<UniqueInventoryItem> inventory;
     private final BusinessTime businessTime;
 
-    // Constructor to initialize the controller with the catalog, inventory, and business time.
+    
     public VerleihKatalogController(VerleihKatalog katalog, UniqueInventory<UniqueInventoryItem> inventory,
             BusinessTime businessTime) {
         this.katalog = katalog;

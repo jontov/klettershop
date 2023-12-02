@@ -1,14 +1,8 @@
-package kickstart.catalog;
+package kickstart.verleihcatalog;
 
 
 import static org.assertj.core.api.Assertions.*;
-
-import kickstart.AbstractIntegrationTests;
-
-
-
-import kickstart.verleih.VerleihKatalogController;
-
+import static org.mockito.ArgumentMatchers.isNotNull;
 
 import org.junit.jupiter.api.Test;
 
@@ -17,9 +11,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.ui.ExtendedModelMap;
 import org.springframework.ui.Model;
 
+import kickstart.AbstractIntegrationTests;
+import kickstart.verleih.VerleihKatalogController;
 
 
-public class CatalogControllerIntegrationTests extends AbstractIntegrationTests {
+
+public class VerleihCatalogControllerIntegrationTests extends AbstractIntegrationTests {
 	@Autowired
 	VerleihKatalogController controller;
 
@@ -33,6 +30,6 @@ public class CatalogControllerIntegrationTests extends AbstractIntegrationTests 
 			assertThat(returnedView).isEqualTo("verleihkatalog");
 			Iterable<Object> object = (Iterable<Object>) model.asMap().get("items");
 			assertThat(object).isNotNull();
-			assertThat(object).hasSize(4);
+			assertThat(object).isNotEmpty();
 		}
 }

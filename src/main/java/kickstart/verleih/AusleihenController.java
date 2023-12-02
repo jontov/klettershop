@@ -3,9 +3,6 @@ package kickstart.verleih;
 import org.salespointframework.catalog.Product.ProductIdentifier;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
-import org.salespointframework.order.Order;
-import org.salespointframework.order.OrderManagement;
-import org.salespointframework.payment.Cash;
 import org.salespointframework.quantity.Quantity;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
@@ -28,23 +25,20 @@ import java.util.Optional;
 @Controller
 public class AusleihenController {
 
-    private final OrderManagement<Order> orderManagement;
     private final VerleihKatalog verleihKatalog;
     private final AusleihenRepository ausleihenRepository;
     private final UniqueInventory<UniqueInventoryItem> inventory;
 
-    AusleihenController(OrderManagement<Order> orderManagement, VerleihKatalog verleihKatalog,
+    AusleihenController(VerleihKatalog verleihKatalog,
             AusleihenRepository ausleihenRepository, UniqueInventory<UniqueInventoryItem> inventory) {
-        Assert.notNull(orderManagement, "OrderManagement must not be null");
+        
         Assert.notNull(verleihKatalog, "VerleihKatalog must not be null");
         Assert.notNull(ausleihenRepository, "AusleihenRepository must not be null");
-        this.orderManagement = orderManagement;
         this.verleihKatalog = verleihKatalog;
         this.ausleihenRepository = ausleihenRepository;
         this.inventory = inventory;
     }
 
-    
 
     // Handle borrowing of an item
     @PreAuthorize("hasRole('EHRENAMT')")
@@ -82,18 +76,13 @@ public class AusleihenController {
                     item.setAvailableQuantity(item.getAvailableQuantity() - quantity);
                     verleihKatalog.save(item);
 
-                    // Create and save a new order for the borrowed item
-                    Order order = new Order(account, Cash.CASH);
-                    order.addOrderLine(item, Quantity.of(quantity));
-                    orderManagement.save(order);
-
                     // Create and save a new borrowing record
                     Ausleihe ausleihe = new Ausleihe(LocalDateTime.now(), null, item, quantity);
                     ausleihe.setUserAccount(account);
                     ausleihenRepository.save(ausleihe);
 
                     // Redirect to a page showing the user's borrowed items, indicating success
-                    return "redirect:/my-borrowed-items?success";
+                    return "redirect:/ausgeliehene-artikel?success";
                 }
             }
             // Redirect to an error page if the item is not available or other errors occur
@@ -103,7 +92,7 @@ public class AusleihenController {
 
     // View for Ehrenamt and Verleihmanager to see borrowed items
     @ PreAuthorize("hasRole('EHRENAMT') or hasRole('VERLEIHMANAGER')")
-    @GetMapping("/my-borrowed-items")
+    @GetMapping("/ausgeliehene-artikel")
     public String viewBorrowedItems(@LoggedIn Optional<UserAccount> userAccount, Model model) {
 
         // Process the request based on the user's logged-in status
@@ -119,7 +108,7 @@ public class AusleihenController {
             model.addAttribute("ausleihen", ausleihen);
 
             // Return the view template for displaying borrowed items
-            return "myBorrowedItems";
+            return "ausgelieheneArtikel";
         }).orElse("redirect:/login"); // Redirect to the login page if the user is not logged in
     }
 
@@ -140,7 +129,7 @@ public class AusleihenController {
                 // Check if the item has already been returned
                 if (ausleihe.getRueckgabeDatum() != null) {
                     // Redirect to a page indicating the item has already been returned
-                    return "redirect:/my-borrowed-items?alreadyReturned";
+                    return "redirect:/ausgeliehene-artikel?alreadyReturned";
                 }
 
                 // Retrieve the item and the quantity of the borrowing record
@@ -166,21 +155,20 @@ public class AusleihenController {
 
                 // Redirect to a page showing the user's borrowed items, indicating successful
                 // return
-                return "redirect:/my-borrowed-items?success";
+                return "redirect:/ausgeliehene-artikel?success";
             }
 
             // Redirect to an error page if the borrowing record does not exist or other
             // errors occur
-            return "redirect:/my-borrowed-items?error";
+            return "redirect:/ausgeliehene-artikel?error";
         }).orElse("redirect:/login"); // Redirect to login if the user is not logged in
     }
 
     // Define a constant representing the maximum number of different items a user
     // can borrow.
-    private static final int MAX_DIFFERENT_ITEMS_PER_USER = 5;
+    private static final int MAX_DIFFERENT_ITEMS_PER_USER = 2;
 
-    // This method checks if a user can borrow more items based on their current
-    // loans.
+    // method checks if a user can borrow more items based on their current loans
     private boolean canBorrowMoreItems(UserAccount userAccount) {
         // Retrieve a list of current loans associated with the user from the
         // repository.
@@ -195,6 +183,19 @@ public class AusleihenController {
         // Check if the count of active loans is less than the maximum allowed.
         // If it is, the user can borrow more items, so return true. Otherwise, return
         // false.
-        return countActiveLoans < MAX_DIFFERENT_ITEMS_PER_USER; // MAX_DIFFERENT_ITEMS_PER_USER = 5
-    }  
+        return countActiveLoans < MAX_DIFFERENT_ITEMS_PER_USER;
+    } 
+
+    @PostMapping("/delete-ausgeliehene-artikel")
+    @PreAuthorize("hasRole('ROLE_VERLEIHMANAGER')")
+    public String deleteBorrowedItem(@RequestParam("ausleiheId") Long ausleiheId) {
+        Optional<Ausleihe> ausleiheOptional = ausleihenRepository.findById(ausleiheId);
+
+        if (ausleiheOptional.isPresent() && ausleiheOptional.get().getRueckgabeDatum() != null) {
+            ausleihenRepository.deleteById(ausleiheId);
+            return "redirect:/ausgeliehene-artikel";
+        }
+
+        return "redirect:/ausgeliehene-artikel?error=notReturned";
+    }
 }

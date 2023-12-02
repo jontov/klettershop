@@ -17,9 +17,9 @@ public class Ausleihe {
     @GeneratedValue(strategy = GenerationType.AUTO) 
     private Long id;
 
-    private LocalDateTime ausleihDatum; // The date and time of borrowing
-    private LocalDateTime rueckgabeDatum; // The date and time of return
-    private int quantity; // The quantity of the borrowed item
+    private LocalDateTime ausleihDatum; 
+    private LocalDateTime rueckgabeDatum; 
+    private int quantity; // quantity of borrowed item
     @ManyToOne
     private UserAccount userAccount;
     @ManyToOne
