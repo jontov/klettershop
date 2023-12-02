@@ -1,4 +1,4 @@
-package kickstart.verleih;
+package kletterverein.verleih;
 
 import java.util.Optional;
 import org.salespointframework.catalog.Product.ProductIdentifier;
@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class ItemManagement {
 
-    // Dependencies for item catalog and inventory management.
+    
     private final VerleihKatalog verleihKatalog;
     private final UniqueInventory<UniqueInventoryItem> inventory;
 

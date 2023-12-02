@@ -13,11 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package kickstart.mitglieder;
+package kletterverein.mitglieder;
 
-import kickstart.mitglieder.Mitglied.CustomerIdentifier;
+import kletterverein.mitglieder.Mitglied.CustomerIdentifier;
 
-import org.springframework.context.annotation.Bean;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.util.Streamable;
 
@@ -32,7 +31,6 @@ interface MitgliederRepository extends CrudRepository<Mitglied, CustomerIdentifi
 	/**
 	 * Re-declared {@link CrudRepository#findAll()} to return a {@link Streamable} instead of {@link Iterable}.
 	 */
-    @Bean
 	@Override
 	Streamable<Mitglied> findAll();
 }

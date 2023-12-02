@@ -1,4 +1,4 @@
-package kickstart.verleih;
+package kletterverein.verleih;
 
 import org.springframework.data.util.Streamable;
 import org.salespointframework.catalog.Catalog;

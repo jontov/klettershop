@@ -1,4 +1,4 @@
-package kickstart.verleih;
+package kletterverein.verleih;
 
 import jakarta.persistence.Entity;
 import org.javamoney.moneta.Money;
