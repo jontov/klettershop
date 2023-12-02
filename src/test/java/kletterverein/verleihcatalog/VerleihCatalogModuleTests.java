@@ -1,4 +1,4 @@
-package kickstart.catalog;
+package kletterverein.verleihcatalog;
 
 import static org.assertj.core.api.Assertions.*;
 
@@ -9,5 +9,5 @@ import org.salespointframework.accountancy.Accountancy;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.assertj.AssertableApplicationContext;
 import org.springframework.context.ConfigurableApplicationContext;
-public class CatalogModuleTests {
+public class VerleihCatalogModuleTests {
 }

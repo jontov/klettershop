@@ -1,7 +1,8 @@
-package kickstart.Inventory;
+package kletterverein.verleihInventory;
 import static org.hamcrest.CoreMatchers.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.hamcrest.core.StringEndsWith.endsWith;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,7 +14,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 @SpringBootTest
 @AutoConfigureMockMvc
-public class InventoryControllerIntegrationTests {
+public class VerleihInventoryControllerIntegrationTests {
 	@Autowired MockMvc mvc;
 
 	@Test
@@ -23,7 +24,7 @@ public class InventoryControllerIntegrationTests {
 			.andExpect(header().string(HttpHeaders.LOCATION, endsWith("/login")));
 	}
 	@Test
-	@WithMockUser(username = "verleih" , roles = "VERLEIHMANAGER_ROLE")
+	@WithMockUser(username = "verleih" , roles = "VERLEIHMANAGER")
 	void stockIsAccessibleForAdmin() throws Exception {
 		mvc.perform(get("/verleihstock"))
 			.andExpect(status().isOk())
