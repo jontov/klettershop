@@ -4,22 +4,22 @@ import org.springframework.stereotype.Component;
 import org.salespointframework.core.DataInitializer;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
+import org.springframework.core.annotation.Order;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 @Component
+@Order(10)
 public class VerleihKatalogInitialisierer implements DataInitializer {
 
 
     private static final Logger LOG = LoggerFactory.getLogger(VerleihInventarInitialisierer.class);
     private final VerleihKatalog verleihKatalog;
-    private final UniqueInventory<UniqueInventoryItem> inventory;
     
 
     // Constructor to initialize the VerleihKatalog.
-    public VerleihKatalogInitialisierer(VerleihKatalog verleihKatalog, UniqueInventory<UniqueInventoryItem> inventory) {
+    public VerleihKatalogInitialisierer(VerleihKatalog verleihKatalog) {
         this.verleihKatalog = verleihKatalog;
-        this.inventory = inventory;
 
     }
 

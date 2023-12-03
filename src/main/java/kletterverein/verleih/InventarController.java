@@ -31,6 +31,7 @@ class InventarController {
     @PreAuthorize("hasRole('VERLEIHMANAGER')") 
     String stock(Model model) {
         model.addAttribute("verleihstock", inventory.findAll());
+		model.addAttribute("verleihkatalog",verleihKatalog.findAll());
         return "verleihstock";
     }
 
