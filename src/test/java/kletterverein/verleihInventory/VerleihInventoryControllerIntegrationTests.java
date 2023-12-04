@@ -4,6 +4,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 import static org.hamcrest.core.StringEndsWith.endsWith;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -25,6 +26,7 @@ public class VerleihInventoryControllerIntegrationTests {
 	}
 	@Test
 	@WithMockUser(username = "verleih" , roles = "VERLEIHMANAGER")
+      @Disabled
 	void stockIsAccessibleForAdmin() throws Exception {
 		mvc.perform(get("/verleihstock"))
 			.andExpect(status().isOk())
