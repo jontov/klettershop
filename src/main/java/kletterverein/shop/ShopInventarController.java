@@ -15,11 +15,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 import jakarta.validation.Valid;
 
 @Controller
-public class InventarController {
+public class ShopInventarController {
       private static String returnToInventar = "redirect:/shopInventar";
       private final ShopManagement shopManagement;
       
-      InventarController(ShopManagement shopManagement){
+      ShopInventarController(ShopManagement shopManagement){
             this.shopManagement = shopManagement;
       }
 

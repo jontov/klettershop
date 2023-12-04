@@ -12,7 +12,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 public class InventarControllerIntegrationTests {
 
-	@Autowired InventarController controller;
+	@Autowired ShopInventarController controller;
 	@Test
 	@Disabled
 	@SuppressWarnings("unchecked")
