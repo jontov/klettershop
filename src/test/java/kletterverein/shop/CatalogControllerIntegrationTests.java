@@ -37,7 +37,7 @@ class CatalogControllerIntegrationTests{
 
             String returnedView = controller.showCatalog(model);
 
-            assertThat(returnedView).isEqualTo("shop_catalog");
+            assertThat(returnedView).isEqualTo("shop_katalog");
 
             Iterable<Object> object = (Iterable<Object>) model.asMap().get("catalog");
 
