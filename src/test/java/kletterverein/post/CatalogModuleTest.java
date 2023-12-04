@@ -1,7 +1,7 @@
 package kletterverein.post;
 
 import static org.assertj.core.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.endsWith;
+import static org.hamcrest.core.StringEndsWith.endsWith;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.hamcrest.CoreMatchers.*;
@@ -23,7 +23,6 @@ class CatalogModuleTest {
 
       
       @Test
-      @Disabled
       void preventsPublicDeletionOfPosts() throws Exception{
             mvc.perform(post("/deletePost/id"))//
                   .andExpect(status().isFound())
@@ -37,6 +36,6 @@ class CatalogModuleTest {
             Post postToDelete = postKatalog.findAll().toList().get(0);
             postKatalog.deleteById(postToDelete.getId());
             assertThat(postKatalog.findById(postToDelete.getId())).isEmpty();
-            assertThat(postKatalog.findAll().toList().size()).isEqualTo(NumberBefore-1);
+            assertThat(postKatalog.findAll().toList()).hasSize(NumberBefore-1);
       }
 }
