@@ -15,22 +15,20 @@ import org.springframework.ui.Model;
 
 @Controller
 class InventarController {
-    private final UniqueInventory<UniqueInventoryItem> inventory;
-    private final VerleihKatalog verleihKatalog; // Dependency injection for VerleihKatalog
-    @Autowired
-    private ItemManagement itemManagement; // Autowired ItemManagement service
+    
+     // Dependency injection for VerleihKatalog
+    private final ItemManagement itemManagement; // Autowired ItemManagement service
 
     // Constructor for controller, initializes inventory and VerleihKatalog
-    InventarController(UniqueInventory<UniqueInventoryItem> inventory, VerleihKatalog verleihKatalog) {
-        this.inventory = inventory;
-        this.verleihKatalog = verleihKatalog;
+    InventarController(ItemManagement itemManagement) {
+        this.itemManagement = itemManagement;
     }
 
     // Mapping for the verleihstock page, displays inventory and catalog items
     @GetMapping("/verleihstock")
     @PreAuthorize("hasRole('VERLEIHMANAGER')") 
-    String stock(Model model) {
-        model.addAttribute("verleihstock", inventory.findAll());
+    public String stock(Model model) {
+        model.addAttribute("verleihstock", itemManagement.findAllInInventory());
         return "verleihstock";
     }
 
@@ -49,6 +47,9 @@ class InventarController {
         model.addAttribute("addItemStatus", result);
         return "verleihformular"; // Name Ihres Thymeleaf-Templates
     }
+
+    
+
 
     // Mapping for deleting an item, redirects to verleihstock page after deletion
     @PostMapping("/deleteitem")
@@ -72,7 +73,7 @@ class InventarController {
     // Mapping for displaying the edit item form with pre-filled item details
     @GetMapping("/edit-item-form/{productId}")
     public String showEditItemForm(@PathVariable ProductIdentifier productId, Model model) {
-        Optional<Item> item = verleihKatalog.findById(productId);
+        Optional<Item> item = itemManagement.findProduktAusKatalog(productId);
         if (item.isPresent()) {
             model.addAttribute("item", item.get());
             return "verleihformular";

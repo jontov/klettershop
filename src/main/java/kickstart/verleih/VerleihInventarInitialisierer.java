@@ -1,3 +1,4 @@
+/* 
 package kickstart.verleih;
 
 import org.salespointframework.core.DataInitializer;
@@ -38,3 +39,5 @@ public class VerleihInventarInitialisierer implements DataInitializer {
 }
 
 
+
+*/
