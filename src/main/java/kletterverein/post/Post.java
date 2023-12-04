@@ -47,8 +47,19 @@ public class Post extends Product {
       public boolean equals(Object o){
             if(o instanceof Post){
                   Post post = (Post)o;
-                  return super.getName().equals(post.getTitel())&&post.getInhalt().equals(inhalt)&&post.getBild().equals(bild)&&post.getDatum().equals(datum);
+                  return super.getName().equals(post.getTitel())&&post.getInhalt().equals(inhalt)
+                        &&post.getBild().equals(bild)&&post.getDatum().equals(datum);
             }
             return false;
+      }
+
+      @Override
+      public int hashCode() {
+            final int prime = 31;
+            int result = getTitel().hashCode();
+            result = prime*result+getBild().hashCode();
+            result = prime*result+getInhalt().hashCode();
+            result = prime*result+getDatumAsString().hashCode();
+            return result;
       }
 }
