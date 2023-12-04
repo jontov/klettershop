@@ -13,6 +13,7 @@ class PostControllerIntegrationTests extends AbstractIntegrationTests{
       @Autowired PostController controller;
 
       @Test
+      @SuppressWarnings("unchecked")
       void ControllerIntegrationTest(){
             Model model = new ExtendedModelMap();
 

@@ -33,6 +33,7 @@ class PostControllerWebIntegrationTests {
 
       @Test
       @WithMockUser(username = "post", roles = "POSTMANAGER")
+      @SuppressWarnings("unchecked")
       void deleteOfPostPerUrl() throws Exception{
             Model model = new ExtendedModelMap();
 
