@@ -1,9 +1,4 @@
-package kletterverein.inventar;
-
-import kletterverein.shop.Produkt;
-import kletterverein.shop.ShopFormular;
-import kletterverein.shop.ShopKatalog;
-import kletterverein.shop.ShopManagement;
+package kletterverein.shop;
 
 import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.Test;
