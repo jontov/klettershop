@@ -12,11 +12,6 @@
             <form class="ui form" role="form" th:action="@{/changeProdukt/{id}(id=${id})}" th:object="${shopFormular}" method="post">
 
                   <div class="form-group">
-                        <label th:text="Titel" for="test">Titel</label>
-                        <input type="text" th:field="*{titel}" required="required"/> <br/>
-                  </div>
-
-                  <div class="form-group">
                         <label th:text="Titel" for="input_titel">Titel</label>
                         <input type="text" th:field="*{titel}" required="required" id="input_titel"/> <br/>
                   </div>
