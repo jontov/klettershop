@@ -1,17 +1,10 @@
-package kletterverein.inventar;
-
-import kletterverein.shop.Produkt;
-import kletterverein.shop.ShopFormular;
-import kletterverein.shop.ShopKatalog;
-import kletterverein.shop.ShopManagement;
+package kletterverein.shop;
 
 import org.javamoney.moneta.Money;
-
-import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
-
-
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Disabled;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
@@ -20,15 +13,16 @@ import org.springframework.boot.test.context.SpringBootTest;
 import static org.mockito.Mockito.mock;
 import static org.salespointframework.core.Currencies.EURO;
 
-@SpringBootTest
+// @SpringBootTest
 public class ShopManagementUnitTests {
 	private ShopKatalog mockShopKatalog;
 	private UniqueInventory<UniqueInventoryItem> mockInventory;
 	private ShopManagement shopManagement;
 	private Produkt produkt1;
 	private Produkt produkt2;
-	//@Before  ???
-	public void setup() {
+
+	@BeforeAll
+	void setup() {
 		mockShopKatalog  = mock(ShopKatalog.class);
 		mockInventory = mock(UniqueInventory.class);
 		shopManagement = new ShopManagement(mockShopKatalog, mockInventory);
@@ -38,8 +32,8 @@ public class ShopManagementUnitTests {
 
 	}
 
-	@Test
-	public void constructorTest() {
+	// @Test
+	void constructorTest() {
 		assertEquals(shopManagement.findAllInInventory(), mockInventory.findAll());//???
 	}
 

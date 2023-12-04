@@ -44,7 +44,7 @@ public class Application {
 	}
 
       @Configuration
-	static class KlettervereinWebConfiguration implements WebMvcConfigurer {
+	  static class VideoShopWebConfiguration implements WebMvcConfigurer{
 
 		/**
 		 * We configure {@code /login} to be directly routed to the {@code login} template without any controller
@@ -64,12 +64,12 @@ public class Application {
 	static class WebSecurityConfiguration {
 
 		@Bean
-		SecurityFilterChain videoShopSecurity(HttpSecurity http) throws Exception {
+		SecurityFilterChain kletterVereinSecurity(HttpSecurity http) throws Exception {
 
 			return http
 					.headers(headers -> headers.frameOptions(FrameOptionsConfig::sameOrigin))
 					.csrf(csrf -> csrf.disable())
-					.formLogin(login -> login.loginProcessingUrl("/login"))
+					.formLogin(login -> login.loginProcessingUrl(LOGIN_ROUTE))
 					.logout(logout -> logout.logoutUrl("/logout").logoutSuccessUrl("/"))
 					.build();
 		}
