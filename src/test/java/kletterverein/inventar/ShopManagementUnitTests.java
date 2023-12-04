@@ -6,9 +6,11 @@ import kletterverein.shop.ShopKatalog;
 import kletterverein.shop.ShopManagement;
 
 import org.javamoney.moneta.Money;
-import org.junit.Before;
-import org.junit.Test;
+
 import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+
+
 
 import org.junit.jupiter.api.Disabled;
 import org.salespointframework.inventory.UniqueInventory;
@@ -25,8 +27,7 @@ public class ShopManagementUnitTests {
 	private ShopManagement shopManagement;
 	private Produkt produkt1;
 	private Produkt produkt2;
-
-	@Before
+	//@Before  ???
 	public void setup() {
 		mockShopKatalog  = mock(ShopKatalog.class);
 		mockInventory = mock(UniqueInventory.class);
