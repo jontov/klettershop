@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+        <table class="warenkorb_tabelle">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Anzahl</th>
+                    <th>Preis</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="item : ${cart}">
+                    <th th:text="${item.productName}"></th>
+                    <th th:text="${item.quantity}"></th>
+                    <th th:text="${item.price}"></th>
+                </tr>
+            </tbody>
+        </table>
+</body>
+</html>

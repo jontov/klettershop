@@ -75,6 +75,15 @@
         <div class="inhalt">
             <h1 th:text="${produkt.name}">Produkt</h1>
             <h2 th:text="${produkt.getBeschreibung()}">Beschreibung</h2>
+            <!-- if orderable? -->
+            <form method="post" th:action="@{/warenkorb}">
+                <input type="hidden" name="produktID" value="0" th:value="${produkt.id}">
+                <input type="number" name="anzahl" min="0" max="10" step="1">
+                <button type="submit">
+                     <i class="add to cart icon"></i><span> Hinzufügen</span>
+                </button>
+            </form>
+
 
         </div>
 
