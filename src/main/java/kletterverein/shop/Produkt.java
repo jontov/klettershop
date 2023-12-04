@@ -2,16 +2,31 @@ package kletterverein.shop;
 
 import jakarta.persistence.Entity;
 import org.javamoney.moneta.Money;
+import org.springframework.util.Assert;
 
 @Entity
 public class Produkt extends org.salespointframework.catalog.Product {
 
 	private String beschreibung;
 	private String bild;
-	private Produkt() {};
+
+      @SuppressWarnings({"unused", "deprecation"})
+      private Produkt(){}
 
 	public Produkt(Money preis, String titel, String beschreibung, String bild){
-		super(titel, preis);
+            super(titel, preis);
+            /*(IllegalArgumentException e){
+                  if(e.getMessage().equals("name must not be null")){
+                        throw new IllegalArgumentException("titel darf nicht null oder leer sein");
+                  }
+                  if(e.getMessage().equals("Price must not be null!")){
+                        throw new IllegalArgumentException("preis darf nicht null sein");
+                  }
+            }*/
+            Assert.isTrue(preis.isPositive(), "preis muss positiv sein");
+            Assert.hasText(bild, "bild darf nicht null oder leer sein");
+            Assert.hasText(beschreibung, "beschreibung darf nicht null oder leer sein");
+
 		this.beschreibung = beschreibung;
 		this.bild = bild;
 	}
@@ -30,5 +45,38 @@ public class Produkt extends org.salespointframework.catalog.Product {
 
       public String getPreis(){
             return this.getPrice().toString();
+      }
+
+      @Override
+      public int hashCode() {
+            final int prime = 31;
+            int result = getTitel().hashCode();
+            result = prime * result + beschreibung.hashCode();
+            result = prime * result + bild.hashCode();
+            result = prime * result + getPreis().hashCode();
+            return result;
+      }
+
+      @Override
+      public boolean equals(Object obj) {
+            if (this == obj){
+                  return true;
+            }
+            if (obj instanceof Produkt){
+                  Produkt other = (Produkt) obj;
+                  if(getTitel().equals(other.getTitel()) && beschreibung.equals(other.getBeschreibung()) && bild.equals(other.getBild())
+                              && getPrice().equals(other.getPrice())){
+                        return true;
+                  }
+            }
+            return false;
+      }
+
+      public void setBeschreibung(String beschreibung) {
+            this.beschreibung = beschreibung;
+      }
+
+      public void setBild(String bild) {
+            this.bild = bild;
       }
 }

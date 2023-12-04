@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+    <head>
+      <meta charset="UTF-8">
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
+      <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+    </head>
+    <body>
+      <nav th:insert="~{navigation :: navigation}"></nav>
+
+      <a href="/shopNewProdukt">neues Produkt erstellen</a>
+      <br>
+
+      <section layout:fragment="content">
+            <table class="ui celled table">
+                <thead>
+                <tr>
+                    <th>Titel</th>
+                    <th>ID</th>
+                    <th>Anzahl</th>
+                    <th th:text="bearbeiten">bearbeiten</th>
+                </tr>
+                </thead>
+                <tbody th:remove="all-but-first">
+                <tr th:each="item : ${inventar}">
+                    <td th:text="${item.product.name}">Item-Name</td>
+                    <td th:text="${item.product.id}">Item-ID</td>
+                    <td th:text="${item.quantity}">Item-Anzahl</td>
+                    <td><a th:href="@{/changeProdukt/{id}(id=${item.product.id})}">Produkt bearbeiten</a></td>
+                </tr>
+                </tbody>
+            </table>
+      </section>
+    </body>
+</html>
