@@ -1,9 +1,5 @@
-package kletterverein.inventar;
+package kletterverein.shop;
 
-import kletterverein.shop.Produkt;
-import kletterverein.shop.ShopFormular;
-import kletterverein.shop.ShopKatalog;
-import kletterverein.shop.ShopManagement;
 
 import org.javamoney.moneta.Money;
 
@@ -12,7 +8,6 @@ import org.junit.jupiter.api.Test;
 
 
 
-import org.junit.jupiter.api.Disabled;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
 import org.springframework.boot.test.context.SpringBootTest;
