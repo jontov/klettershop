@@ -44,7 +44,7 @@ class KatalogControllerTests {
             assertEquals(katalog.findAll().toList().size(), i, "katalog und reihenListe haben nicht gleich viele Argumente");
 
             // Test returnedView
-            assertEquals("shop_catalog", returnedView);
+            assertEquals("shop_katalog", returnedView);
       }
 
       @Test
