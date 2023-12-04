@@ -10,27 +10,17 @@ public class Item extends Product {
     private String description;
     private String image; 
     private int availableQuantity;
+    private boolean isVerleihItem;
 
 	@SuppressWarnings({ "unused", "deprecation" })
 	public Item() {}
 
     public Item( String name, String description, String image, int availableQuantity) {
 		super(name, Money.of(0, "EUR"));
-
-		if (description == null || description.isEmpty()) {
-			throw new IllegalArgumentException("Description cannot be null or empty");
-		}
-
-		if (image == null || image.isEmpty()) {
-			throw new IllegalArgumentException("Image cannot be null or empty");
-		}
-
-		if (availableQuantity < 0) {
-			throw new IllegalArgumentException("Quantity cannot be negative");
-		}
         this.description = description;
         this.image = image;
         this.availableQuantity = availableQuantity;
+        this.isVerleihItem = true;
     }
 
     public String getDescription() {
@@ -57,5 +47,13 @@ public class Item extends Product {
         this.image = image;
     }
 
+    public boolean isVerleihItem() {
+        return isVerleihItem;
+    }
+
+    public void setVerleihItem(boolean isVerleihItem) {
+        this.isVerleihItem = isVerleihItem;
+    }
 }
+
 

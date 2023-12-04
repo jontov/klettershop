@@ -1,6 +1,9 @@
 package kickstart.verleih;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
+
 import org.salespointframework.catalog.Product.ProductIdentifier;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
@@ -15,20 +18,26 @@ import org.springframework.ui.Model;
 
 @Controller
 class InventarController {
-    
-     // Dependency injection for VerleihKatalog
-    private final ItemManagement itemManagement; // Autowired ItemManagement service
+    private final UniqueInventory<UniqueInventoryItem> inventory;
+    private final VerleihKatalog verleihKatalog; // Dependency injection for VerleihKatalog
+    @Autowired
+    private ItemManagement itemManagement; // Autowired ItemManagement service
 
     // Constructor for controller, initializes inventory and VerleihKatalog
-    InventarController(ItemManagement itemManagement) {
-        this.itemManagement = itemManagement;
+    InventarController(UniqueInventory<UniqueInventoryItem> inventory, VerleihKatalog verleihKatalog) {
+        this.inventory = inventory;
+        this.verleihKatalog = verleihKatalog;
     }
 
     // Mapping for the verleihstock page, displays inventory and catalog items
     @GetMapping("/verleihstock")
     @PreAuthorize("hasRole('VERLEIHMANAGER')") 
     public String stock(Model model) {
-        model.addAttribute("verleihstock", itemManagement.findAllInInventory());
+        List<UniqueInventoryItem> verleihItems = inventory.findAll().stream()
+            .filter(inventoryItem -> ((Item) inventoryItem.getProduct()).isVerleihItem())
+            .collect(Collectors.toList());
+
+        model.addAttribute("verleihstock", verleihItems);
         return "verleihstock";
     }
 
@@ -47,9 +56,6 @@ class InventarController {
         model.addAttribute("addItemStatus", result);
         return "verleihformular"; // Name Ihres Thymeleaf-Templates
     }
-
-    
-
 
     // Mapping for deleting an item, redirects to verleihstock page after deletion
     @PostMapping("/deleteitem")
@@ -73,7 +79,7 @@ class InventarController {
     // Mapping for displaying the edit item form with pre-filled item details
     @GetMapping("/edit-item-form/{productId}")
     public String showEditItemForm(@PathVariable ProductIdentifier productId, Model model) {
-        Optional<Item> item = itemManagement.findProduktAusKatalog(productId);
+        Optional<Item> item = verleihKatalog.findById(productId);
         if (item.isPresent()) {
             model.addAttribute("item", item.get());
             return "verleihformular";
@@ -83,3 +89,4 @@ class InventarController {
     }
 
 }
+
