@@ -31,7 +31,8 @@ class InventarController {
 
     // Mapping for the verleihstock page, displays inventory and catalog items
     @GetMapping("/verleihstock")
-    @PreAuthorize("hasRole('VERLEIHMANAGER')") 
+	@PreAuthorize("hasRole('VERLEIHMANAGER') || hasRole('ADMIN')")
+
     public String stock(Model model) {
         List<UniqueInventoryItem> verleihItems = inventory.findAll().stream()
         .filter(inventoryItem -> inventoryItem.getProduct() instanceof Item 

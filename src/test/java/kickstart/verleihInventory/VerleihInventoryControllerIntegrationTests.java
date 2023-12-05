@@ -24,7 +24,7 @@ public class VerleihInventoryControllerIntegrationTests {
 			.andExpect(header().string(HttpHeaders.LOCATION, endsWith("/login")));
 	}
 	@Test
-	@WithMockUser(username = "admin" , roles = "ADMIN")
+	@WithMockUser(username = "admin", roles = "ADMIN")
 	void stockIsAccessibleForAdmin() throws Exception {
 		mvc.perform(get("/verleihstock"))
 			.andExpect(status().isOk())
