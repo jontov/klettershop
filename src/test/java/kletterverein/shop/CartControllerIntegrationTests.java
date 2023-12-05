@@ -28,7 +28,6 @@ class CartControllerIntegrationTests {
       @WithMockUser(username = "mitglied1", roles="MITGLIED")
       void WarenkorbIsAccessibleForMember() throws Exception{
             mvc.perform(get("/warenkorb"))//
-                  .andExpect(status().isFound())//
                   .andExpect(status().isOk());
       }
 }
