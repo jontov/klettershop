@@ -47,7 +47,7 @@ public class Mitglied extends AbstractAggregateRoot<CustomerIdentifier> {
 	private UserAccount userAccount;
 
 	@SuppressWarnings("unused")
-	private Mitglied() {}
+	Mitglied() {}
 
 	public Mitglied(UserAccount userAccount, String address) {
 		this.userAccount = userAccount;
