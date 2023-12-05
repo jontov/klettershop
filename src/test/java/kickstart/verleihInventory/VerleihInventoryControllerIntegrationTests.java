@@ -24,8 +24,16 @@ public class VerleihInventoryControllerIntegrationTests {
 			.andExpect(header().string(HttpHeaders.LOCATION, endsWith("/login")));
 	}
 	@Test
-	@WithMockUser(username = "verleih" , roles = "VERLEIHMANAGER")
+	@WithMockUser(username = "admin" , roles = "ADMIN")
 	void stockIsAccessibleForAdmin() throws Exception {
+		mvc.perform(get("/verleihstock"))
+			.andExpect(status().isOk())
+			.andExpect(model().attributeExists("verleihstock"));
+	}
+
+	@Test
+	@WithMockUser(username = "verleih" , roles = "VERLEIHMANAGER")
+	void stockIsAccessibleForVerleihManager() throws Exception {
 		mvc.perform(get("/verleihstock"))
 			.andExpect(status().isOk())
 			.andExpect(model().attributeExists("verleihstock"));
