@@ -61,7 +61,7 @@ public class MitgliederManagement {
 		this.userAccounts = userAccounts;
 	}
 
-      public Mitglied createCustomer(String name, String pwd, Role... rollen) {
+      public Mitglied createCustomer(String name, String pwd, Role rollen) {
 
 		var password = UnencryptedPassword.of(pwd);
 		var userAccount = userAccounts.create(name, password, rollen);

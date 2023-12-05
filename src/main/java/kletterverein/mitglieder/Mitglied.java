@@ -62,6 +62,9 @@ public class Mitglied extends AbstractAggregateRoot<CustomerIdentifier> {
 	public CustomerIdentifier getId() {
 		return id;
 	}
+	public String getFullName() {
+		return "musty Mustermann " ;
+	}
 
 	public String getAddress() {
 		return address;

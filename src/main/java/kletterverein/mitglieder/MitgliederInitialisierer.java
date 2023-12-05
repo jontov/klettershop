@@ -16,7 +16,6 @@ q * Copyright 2017-2019 the original author or authors.
 package kletterverein.mitglieder;
 
 import org.salespointframework.core.DataInitializer;
-import org.salespointframework.useraccount.Password.UnencryptedPassword;
 import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.slf4j.Logger;
@@ -85,13 +84,13 @@ class MitgliederInitialisierer implements DataInitializer {
 
 		String password = "123";
 
-		customerManagement.createCustomer("admin", password, MITGLIEDER_ROLE, ADMIN_ROLE);
-            customerManagement.createCustomer("verleih", password, MITGLIEDER_ROLE, VERLEIHMANAGER_ROLE);
-            customerManagement.createCustomer("shop", password, MITGLIEDER_ROLE, SHOPMANAGER_ROLE);
-            customerManagement.createCustomer("gruppen", password, MITGLIEDER_ROLE, GRUPPENMANAGER_ROLE);
+		customerManagement.createCustomer("admin", password, MITGLIEDER_ROLE);
+            customerManagement.createCustomer("verleih", password, MITGLIEDER_ROLE);
+            customerManagement.createCustomer("shop", password, MITGLIEDER_ROLE);
+            customerManagement.createCustomer("gruppen", password, MITGLIEDER_ROLE);
 		customerManagement.createCustomer("mitglied1", password, MITGLIEDER_ROLE);
             customerManagement.createCustomer("mitglied2", password, MITGLIEDER_ROLE);
             customerManagement.createCustomer("mitglied3", password, MITGLIEDER_ROLE);
-            customerManagement.createCustomer("ehrenamt", password, MITGLIEDER_ROLE, EHRENAMT_ROLE);
+            customerManagement.createCustomer("ehrenamt", password, MITGLIEDER_ROLE);
 	}
 }
