@@ -18,6 +18,10 @@ public class GroupMember {
   @OneToOne
   private final Mitglied mitglied;
 
+  public GroupMember() {
+    this.mitglied = null;
+  }
+
   public GroupMember(GroupMemberStatus statusInGroup, boolean isGroupLeader, Mitglied mitglied) {
     this.statusInGroup = statusInGroup;
     this.isGroupLeader = isGroupLeader;

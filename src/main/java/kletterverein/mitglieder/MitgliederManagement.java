@@ -33,23 +33,22 @@ import org.springframework.util.Assert;
 public class MitgliederManagement {
 
 	public static final Role MITGLIEDER_ROLE = Role.of("MITGLIED");
-      public static final Role ADMIN_ROLE = Role.of("ADMIN");
+	public static final Role ADMIN_ROLE = Role.of("ADMIN");
 	public static final Role SHOPMANAGER_ROLE = Role.of("SHOPMANAGER");
 	public static final Role VERLEIHMANAGER_ROLE = Role.of("VERLEIHMANAGER");
-      public static final Role EHRENAMT_ROLE = Role.of("EHRENAMT");
+	public static final Role EHRENAMT_ROLE = Role.of("EHRENAMT");
 	public static final Role GESCHAEFTSFUEHRUNG_ROLE = Role.of("GESCHAEFTSFUEHRUNG");
 	public static final Role GRUPPENMANAGER_ROLE = Role.of("GRUPPENMANAGER");
-
-
 
 	private final MitgliederRepository customers;
 	private final UserAccountManagement userAccounts;
 
 	/**
-	 * Creates a new {@link MitgliederManagement} with the given {@link MitgliederRepository} and
+	 * Creates a new {@link MitgliederManagement} with the given
+	 * {@link MitgliederRepository} and
 	 * {@link UserAccountManagement}.
 	 *
-	 * @param customers must not be {@literal null}.
+	 * @param customers    must not be {@literal null}.
 	 * @param userAccounts must not be {@literal null}.
 	 */
 	MitgliederManagement(MitgliederRepository customers, UserAccountManagement userAccounts) {
@@ -61,7 +60,7 @@ public class MitgliederManagement {
 		this.userAccounts = userAccounts;
 	}
 
-      public Mitglied createCustomer(String name, String pwd, Role... rollen) {
+	public Mitglied createCustomer(String name, String pwd, Role... rollen) {
 
 		var password = UnencryptedPassword.of(pwd);
 		var userAccount = userAccounts.create(name, password, rollen);

@@ -29,7 +29,8 @@ import org.springframework.data.util.Streamable;
 interface MitgliederRepository extends CrudRepository<Mitglied, CustomerIdentifier> {
 
 	/**
-	 * Re-declared {@link CrudRepository#findAll()} to return a {@link Streamable} instead of {@link Iterable}.
+	 * Re-declared {@link CrudRepository#findAll()} to return a {@link Streamable}
+	 * instead of {@link Iterable}.
 	 */
 	@Override
 	Streamable<Mitglied> findAll();

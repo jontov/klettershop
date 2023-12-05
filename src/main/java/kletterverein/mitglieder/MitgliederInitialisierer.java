@@ -29,7 +29,8 @@ import org.springframework.util.Assert;
  * Initializes default user accounts and customers. The following are created:
  * <ul>
  * <li>An admin user named "boss".</li>
- * <li>The customers "hans", "dextermorgan", "earlhickey", "mclovinfogell" backed by user accounts with the same
+ * <li>The customers "hans", "dextermorgan", "earlhickey", "mclovinfogell"
+ * backed by user accounts with the same
  * name.</li>
  * </ul>
  *
@@ -41,24 +42,24 @@ class MitgliederInitialisierer implements DataInitializer {
 
 	private static final Logger LOG = LoggerFactory.getLogger(MitgliederInitialisierer.class);
 
-      public static final Role MITGLIEDER_ROLE = Role.of("MITGLIED");
-      public static final Role ADMIN_ROLE = Role.of("ADMIN");
+	public static final Role MITGLIEDER_ROLE = Role.of("MITGLIED");
+	public static final Role ADMIN_ROLE = Role.of("ADMIN");
 	public static final Role SHOPMANAGER_ROLE = Role.of("SHOPMANAGER");
 	public static final Role VERLEIHMANAGER_ROLE = Role.of("VERLEIHMANAGER");
-      public static final Role EHRENAMT_ROLE = Role.of("EHRENAMT");
+	public static final Role EHRENAMT_ROLE = Role.of("EHRENAMT");
 	public static final Role GESCHAEFTSFUEHRUNG_ROLE = Role.of("GESCHAEFTSFUEHRUNG");
 	public static final Role GRUPPENMANAGER_ROLE = Role.of("GRUPPENMANAGER");
-
 
 	private final UserAccountManagement userAccountManagement;
 	private final MitgliederManagement customerManagement;
 
 	/**
-	 * Creates a new {@link MitgliederInitialisierer} with the given {@link UserAccountManagement} and
+	 * Creates a new {@link MitgliederInitialisierer} with the given
+	 * {@link UserAccountManagement} and
 	 * {@link MitgliederRepository}.
 	 *
 	 * @param userAccountManagement must not be {@literal null}.
-	 * @param customerManagement must not be {@literal null}.
+	 * @param customerManagement    must not be {@literal null}.
 	 */
 	MitgliederInitialisierer(UserAccountManagement userAccountManagement, MitgliederManagement customerManagement) {
 
@@ -71,6 +72,7 @@ class MitgliederInitialisierer implements DataInitializer {
 
 	/*
 	 * (non-Javadoc)
+	 * 
 	 * @see org.salespointframework.core.DataInitializer#initialize()
 	 */
 	@Override
@@ -86,12 +88,12 @@ class MitgliederInitialisierer implements DataInitializer {
 		String password = "123";
 
 		customerManagement.createCustomer("admin", password, MITGLIEDER_ROLE, ADMIN_ROLE);
-            customerManagement.createCustomer("verleih", password, MITGLIEDER_ROLE, VERLEIHMANAGER_ROLE);
-            customerManagement.createCustomer("shop", password, MITGLIEDER_ROLE, SHOPMANAGER_ROLE);
-            customerManagement.createCustomer("gruppen", password, MITGLIEDER_ROLE, GRUPPENMANAGER_ROLE);
+		customerManagement.createCustomer("verleih", password, MITGLIEDER_ROLE, VERLEIHMANAGER_ROLE);
+		customerManagement.createCustomer("shop", password, MITGLIEDER_ROLE, SHOPMANAGER_ROLE);
+		customerManagement.createCustomer("gruppen", password, MITGLIEDER_ROLE, GRUPPENMANAGER_ROLE);
 		customerManagement.createCustomer("mitglied1", password, MITGLIEDER_ROLE);
-            customerManagement.createCustomer("mitglied2", password, MITGLIEDER_ROLE);
-            customerManagement.createCustomer("mitglied3", password, MITGLIEDER_ROLE);
-            customerManagement.createCustomer("ehrenamt", password, MITGLIEDER_ROLE, EHRENAMT_ROLE);
+		customerManagement.createCustomer("mitglied2", password, MITGLIEDER_ROLE);
+		customerManagement.createCustomer("mitglied3", password, MITGLIEDER_ROLE);
+		customerManagement.createCustomer("ehrenamt", password, MITGLIEDER_ROLE, EHRENAMT_ROLE);
 	}
 }

@@ -41,13 +41,15 @@ public class Mitglied extends AbstractAggregateRoot<CustomerIdentifier> {
 	private String address;
 
 	// (｡◕‿◕｡)
-	// Jedem Customer ist genau ein UserAccount zugeordnet, um später über den UserAccount an den
+	// Jedem Customer ist genau ein UserAccount zugeordnet, um später über den
+	// UserAccount an den
 	// Customer zu kommen, speichern wir den hier
 	@OneToOne //
 	private UserAccount userAccount;
 
 	@SuppressWarnings("unused")
-	private Mitglied() {}
+	private Mitglied() {
+	}
 
 	public Mitglied(UserAccount userAccount, String address) {
 		this.userAccount = userAccount;
@@ -56,6 +58,7 @@ public class Mitglied extends AbstractAggregateRoot<CustomerIdentifier> {
 
 	/*
 	 * (non-Javadoc)
+	 * 
 	 * @see org.springframework.data.domain.Persistable#getId()
 	 */
 	@Override
@@ -99,6 +102,7 @@ public class Mitglied extends AbstractAggregateRoot<CustomerIdentifier> {
 
 		/*
 		 * (non-Javadoc)
+		 * 
 		 * @see java.lang.Object#hashCode()
 		 */
 		@Override
@@ -114,6 +118,7 @@ public class Mitglied extends AbstractAggregateRoot<CustomerIdentifier> {
 
 		/*
 		 * (non-Javadoc)
+		 * 
 		 * @see java.lang.Object#equals(java.lang.Object)
 		 */
 		@Override

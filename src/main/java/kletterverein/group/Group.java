@@ -11,8 +11,6 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.salespointframework.useraccount.UserAccount.UserAccountIdentifier;
-
 @Entity
 public class Group {
 
@@ -22,24 +20,25 @@ public class Group {
 
   private LocalDateTime creationDate;
 
+  @OneToMany(cascade = CascadeType.ALL)
+  private final List<GroupMember> attendees = new ArrayList<>();
+
+  @OneToMany(cascade = CascadeType.ALL)
+  private final List<GroupTrainingSession> sessions = new ArrayList<>();
+
   public Group() {
     // Default constructor
   }
 
-  public Group(String name) {
+  public Group(String name, List<GroupMember> members) {
     this.name = name;
+    this.attendees.addAll(members);
     this.creationDate = LocalDateTime.now();
   }
 
   public static enum GroupStatus {
     ACTIVE, CLOSED
   }
-
-  @OneToMany(cascade = CascadeType.ALL) //
-  private final List<GroupMember> attendees = new ArrayList<>();
-
-  @OneToMany(cascade = CascadeType.ALL) //
-  private final List<GroupTrainingSession> sessions = new ArrayList<>();
 
   public Iterable<GroupMember> getAttendees() {
     return attendees;
@@ -64,7 +63,9 @@ public class Group {
       if (member.getId() == memberId) {
         member.setGroupLeader(true);
         member.setStatusInGroup(GroupMember.GroupMemberStatus.ACTIVE);
-        if(oldLeader != null){oldLeader.setGroupLeader(false);}
+        if (oldLeader != null) {
+          oldLeader.setGroupLeader(false);
+        }
         return member;
       }
     }
@@ -97,6 +98,10 @@ public class Group {
 
   public LocalDateTime getCreationDate() {
     return creationDate;
+  }
+
+  public String toString() {
+    return "Group: " + name + " with " + attendees.size() + " members. Created on " + creationDate.toString();
   }
 
 }
