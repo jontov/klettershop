@@ -34,8 +34,9 @@ class InventarController {
     @PreAuthorize("hasRole('VERLEIHMANAGER')") 
     public String stock(Model model) {
         List<UniqueInventoryItem> verleihItems = inventory.findAll().stream()
-            .filter(inventoryItem -> ((Item) inventoryItem.getProduct()).isVerleihItem())
-            .collect(Collectors.toList());
+        .filter(inventoryItem -> inventoryItem.getProduct() instanceof Item 
+            && ((Item) inventoryItem.getProduct()).isVerleihItem())
+        .collect(Collectors.toList());
 
         model.addAttribute("verleihstock", verleihItems);
         return "verleihstock";

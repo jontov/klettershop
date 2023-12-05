@@ -1,0 +1,92 @@
+package kickstart.verleihcatalog;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import java.time.LocalDateTime;
+
+import kickstart.verleih.Item;
+import org.junit.jupiter.api.Test;
+import kickstart.verleih.Ausleihe;
+
+public class AusleiheTests {
+
+  
+    private Item sampleItem = new Item("name", "description", "image" , 1);
+
+    
+   @Test
+    void constructorTest() {
+         Ausleihe sampleAusleihe = new Ausleihe(LocalDateTime.of(2023, 1, 1, 1, 0, 0),LocalDateTime.of(2023, 1, 1, 1, 1, 0), sampleItem, 2);
+            assertEquals(sampleItem, sampleAusleihe.getItem());
+            assertEquals(2, sampleAusleihe.getQuantity());
+            assertEquals(LocalDateTime.of(2023, 1, 1, 1, 0, 0), sampleAusleihe.getAusleihDatum());
+            assertEquals(LocalDateTime.of(2023, 1, 1, 1, 1, 0), sampleAusleihe.getRueckgabeDatum());
+    }
+
+    @Test 
+    void availableQuantityTest() {
+        assertThrows( IllegalArgumentException.class, () -> new Ausleihe(LocalDateTime.of(2023, 1, 1, 1, 0, 0),LocalDateTime.of(2023, 1, 1, 1, 1, 0), sampleItem, -1), "Quantity cannot be negative");
+    }
+
+    @Test
+    void ausleihDatumTest() { 
+        assertThrows( IllegalArgumentException.class, () -> new Ausleihe(null,LocalDateTime.of(2023, 1, 1, 1, 1, 0), sampleItem, 1), "ausleihDatum cannot be null"); 
+    }
+
+
+    @Test
+    void getItemTest() {
+        Ausleihe sampleAusleihe = new Ausleihe(LocalDateTime.of(2023, 1, 1, 1, 0, 0),LocalDateTime.of(2023, 1, 1, 1, 1, 0), sampleItem, 2);
+        assertEquals(sampleItem, sampleAusleihe.getItem());
+    }
+
+    @Test
+    void getQuantityTest() {
+        Ausleihe sampleAusleihe = new Ausleihe(LocalDateTime.of(2023, 1, 1, 1, 0, 0),LocalDateTime.of(2023, 1, 1, 1, 1, 0), sampleItem, 2);
+        assertEquals(2, sampleAusleihe.getQuantity());
+    }
+
+    @Test
+    void getAusleihDatumTest() {
+        Ausleihe sampleAusleihe = new Ausleihe(LocalDateTime.of(2023, 1, 1, 1, 0, 0),LocalDateTime.of(2023, 1, 1, 1, 1, 0), sampleItem, 2);
+        assertEquals(LocalDateTime.of(2023, 1, 1, 1, 0, 0), sampleAusleihe.getAusleihDatum());
+    }
+
+    @Test
+    void getRueckgabeDatumTest() {
+        Ausleihe sampleAusleihe = new Ausleihe(LocalDateTime.of(2023, 1, 1, 1, 0, 0),LocalDateTime.of(2023, 1, 1, 1, 1, 0), sampleItem, 2);
+        assertEquals(LocalDateTime.of(2023, 1, 1, 1, 1, 0), sampleAusleihe.getRueckgabeDatum());
+    }
+
+    @Test
+    void setItemTest() {
+        Ausleihe sampleAusleihe = new Ausleihe(LocalDateTime.of(2023, 1, 1, 1, 0, 0),LocalDateTime.of(2023, 1, 1, 1, 1, 0), sampleItem, 2);
+        Item sampleItem2 = new Item("name2", "description2", "image2" , 2);
+        sampleAusleihe.setItem(sampleItem2);
+        assertEquals(sampleItem2, sampleAusleihe.getItem());
+    }
+
+    @Test
+    void setQuantityTest() {
+        Ausleihe sampleAusleihe = new Ausleihe(LocalDateTime.of(2023, 1, 1, 1, 0, 0),LocalDateTime.of(2023, 1, 1, 1, 1, 0), sampleItem, 2);
+        sampleAusleihe.setQuantity(3);
+        assertEquals(3, sampleAusleihe.getQuantity());
+    }
+
+    @Test
+    void setAusleihDatumTest() {
+        Ausleihe sampleAusleihe = new Ausleihe(LocalDateTime.of(2023, 1, 1, 1, 0, 0),LocalDateTime.of(2023, 1, 1, 1, 1, 0), sampleItem, 2);
+        sampleAusleihe.setAusleihDatum(LocalDateTime.of(2023, 1, 1, 1, 2, 0));
+        assertEquals(LocalDateTime.of(2023, 1, 1, 1, 2, 0), sampleAusleihe.getAusleihDatum());
+    }
+
+    @Test
+    void setRueckgabeDatumTest() {
+        Ausleihe sampleAusleihe = new Ausleihe(LocalDateTime.of(2023, 1, 1, 1, 0, 0),LocalDateTime.of(2023, 1, 1, 1, 1, 0), sampleItem, 2);
+        sampleAusleihe.setRueckgabeDatum(LocalDateTime.of(2023, 1, 1, 1, 2, 0));
+        assertEquals(LocalDateTime.of(2023, 1, 1, 1, 2, 0), sampleAusleihe.getRueckgabeDatum());
+    }
+
+    
+}
