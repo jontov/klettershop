@@ -5,11 +5,12 @@ import java.util.List;
 
 import org.springframework.data.util.Streamable;
 
-import jakarta.validation.constraints.NotBlank;
-
 public class GroupForm {
-  private final @NotBlank String name;
-  private final List<GroupMember> members = new ArrayList<>();
+  private String name;
+  private List<GroupMember> members = new ArrayList<>();
+
+  public GroupForm() {
+  }
 
   public GroupForm(String name) {
     this.name = name;
@@ -19,8 +20,8 @@ public class GroupForm {
     return name;
   }
 
-  Group toNewEntry() {
-    return new Group(name);
+  public void setName(String name) {
+    this.name = name;
   }
 
   public Streamable<GroupMember> getMembers() {
@@ -29,6 +30,26 @@ public class GroupForm {
 
   public void addMember(GroupMember member) {
     members.add(member);
+  }
+
+  public void setMembers(List<GroupMember> members) {
+    this.members = members;
+  }
+
+  public void removeMember(GroupMember member) {
+    members.remove(member);
+  }
+
+  public void clearMembers() {
+    members.clear();
+  }
+
+  public boolean containsMember(GroupMember member) {
+    return members.contains(member);
+  }
+
+  public Group toNewEntry() {
+    return new Group(name, members);
   }
 
 }

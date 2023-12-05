@@ -77,12 +77,13 @@
                 </div>
 
                 <div class="card-body">
-                  <b>Leiter</b>: Max Mustermann
+                  <b>Leiter</b>: <span th:text="${group.getGroupLeader().getUserAccount().getUsername()}"></span>
                   <br />
-                  <b>Anzahl</b> Mitglieder: 10
-                  <br />
-                  <b>Dauer</b>: 32 Std.
-                  <br />
+                  <b>Anzahl Mitglieder</b>: <span>
+                    <span th:text="${group.getAttendees().size()}"></span>
+                    <br />
+                    <b>Dauer</b>: 32 Std.
+                    <br />
                 </div>
               </div>
             </div>

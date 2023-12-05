@@ -15,6 +15,8 @@
  */
 package kletterverein.group;
 
+import java.util.ArrayList;
+
 import org.salespointframework.core.DataInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -59,13 +61,13 @@ class GroupDataInitializer implements DataInitializer {
 
     LOG.info("Creating default catalog entries.");
 
-    groupRepository.save(new Group("Group 1"));
-    groupRepository.save(new Group("Group 2"));
-    groupRepository.save(new Group("Group 3"));
-    groupRepository.save(new Group("Group 4"));
-    groupRepository.save(new Group("Group 5"));
-    groupRepository.save(new Group("Group 6"));
-    groupRepository.save(new Group("Group 7"));
+    // groupRepository.save(new Group("Group 1", new ArrayList<>()));
+    // groupRepository.save(new Group("Group 2", new ArrayList<>()));
+    // groupRepository.save(new Group("Group 3", new ArrayList<>()));
+    // groupRepository.save(new Group("Group 4", new ArrayList<>()));
+    // groupRepository.save(new Group("Group 5", new ArrayList<>()));
+    // groupRepository.save(new Group("Group 6", new ArrayList<>()));
+    // groupRepository.save(new Group("Group 7", new ArrayList<>()));
 
     LOG.info("Created default catalog entries.");
   }
