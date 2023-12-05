@@ -78,6 +78,8 @@ public class Mitglied extends AbstractAggregateRoot<CustomerIdentifier> {
 		return userAccount;
 	}
 
+
+
 	@Embeddable
 	public static final class CustomerIdentifier implements Identifier, Serializable {
 
