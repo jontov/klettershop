@@ -17,8 +17,11 @@ package kletterverein.mitglieder;
 
 import kletterverein.mitglieder.Mitglied.CustomerIdentifier;
 
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.util.Streamable;
+
+import java.util.List;
 
 /**
  * A repository interface to manage {@link Mitglied} instances.
@@ -33,4 +36,6 @@ interface MitgliederRepository extends CrudRepository<Mitglied, CustomerIdentifi
 	 */
 	@Override
 	Streamable<Mitglied> findAll();
+
+
 }
