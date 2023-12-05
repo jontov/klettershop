@@ -17,6 +17,18 @@ public class Item extends Product {
 
     public Item( String name, String description, String image, int availableQuantity) {
 		super(name, Money.of(0, "EUR"));
+		if (description == null || description.isEmpty()) {
+			throw new IllegalArgumentException ("description cannot be empty");
+		}
+
+		if (image == null|| image.isEmpty()) {
+			throw new IllegalArgumentException ("image cannot be empty or null");
+		}
+
+		if (availableQuantity < 0) {
+			throw new IllegalArgumentException ("available Quantity cannot be less than 0");
+		}
+
         this.description = description;
         this.image = image;
         this.availableQuantity = availableQuantity;
