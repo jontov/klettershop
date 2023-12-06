@@ -24,7 +24,7 @@ public class ShopInitialisierer implements DataInitializer {
       
       @Override
       public void initialize() {
-            if(shopManagement.findAllInInventory().isEmpty()){
+            if(shopManagement.findInInventorySortedByMenge(true).isEmpty()){
                   LOG.info("Erzeuge Katalog- und Inventareinträge für Shop");
 
                   List.of(//
