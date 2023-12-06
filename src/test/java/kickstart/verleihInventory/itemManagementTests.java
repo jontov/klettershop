@@ -20,6 +20,7 @@ import java.util.Optional;
 
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 @SpringBootTest
 
@@ -83,27 +84,33 @@ public class itemManagementTests {
 		assertFalse(mockVerleihKatalog.findById(itemId).isPresent());
 	}
 
-	@Disabled
+
 	@Test
 	void updateItemSuccess() {
-		mockVerleihKatalog.save(sampleItem);
-		ProductIdentifier itemId = sampleItem.getId();
+    // Vor dem Aktualisieren des Artikels sicherstellen, dass er im Katalog vorhanden ist.
+    mockVerleihKatalog.save(sampleItem); // Speichern Sie das sampleItem im Mock-Katalog
+    ProductIdentifier itemId = sampleItem.getId();
 
-		UniqueInventoryItem inventoryItem = new UniqueInventoryItem(sampleItem, Quantity.of(sampleItem.getAvailableQuantity()));
-		mockVerleihInventory.save(inventoryItem);
+    UniqueInventoryItem inventoryItem = new UniqueInventoryItem(sampleItem, Quantity.of(sampleItem.getAvailableQuantity()));
+	when(mockVerleihKatalog.findById(itemId)).thenReturn(Optional.of(sampleItem));
+	when(mockVerleihInventory.findByProduct(sampleItem)).thenReturn(Optional.of(inventoryItem));
 
-		itemManagement.updateItem(itemId,"new name","new description", "new image",15);
+    // Artikel aktualisieren.
+    itemManagement.updateItem(itemId, "new name", "new description", "new image",8);
 
-		Optional<Item> updatedItem = mockVerleihKatalog.findById(itemId);
+	
+    // Nach dem Aktualisieren des Artikels sicherstellen, dass er die erwarteten Werte hat.
+    Optional<Item> updatedItem = mockVerleihKatalog.findById(itemId);
 
-		assertTrue(updatedItem.isPresent());
+    assertTrue(updatedItem.isPresent());
 
-		assertEquals("new name", updatedItem.get().getName());
-		assertEquals("new description", updatedItem.get().getDescription());
-		assertEquals("new image", updatedItem.get().getImage());
-		assertEquals(15, updatedItem.get().getAvailableQuantity());
+    assertEquals("new name", updatedItem.get().getName());
+    assertEquals("new description", updatedItem.get().getDescription());
+    assertEquals("new image", updatedItem.get().getImage());
+    assertEquals(8, updatedItem.get().getAvailableQuantity());
+}
 
-	}
+
 
 
 }
