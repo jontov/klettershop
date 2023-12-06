@@ -80,7 +80,8 @@ public class GroupControllerModuleTest {
 	public void testCreateGroup() {
 		Group group = new Group("test1", new ArrayList<>());
 		Mockito.when(form.toNewEntry()).thenReturn(group);
-		controller.createGroup(form, model);
+		SessionStatus sessionStatus = Mockito.mock(SessionStatus.class);
+		controller.createGroup(sessionStatus, form, model);
 		Mockito.verify(groups, Mockito.times(1)).save(group);
 	}
 
@@ -91,7 +92,8 @@ public class GroupControllerModuleTest {
 		List<Group> list = new ArrayList<Group>();
 		list.add(group);
 		Mockito.when(groups.count()).thenReturn((long) list.size());
-		controller.createGroup(form, model);
+		SessionStatus sessionStatus = Mockito.mock(SessionStatus.class);
+		controller.createGroup(sessionStatus, form, model);
 		Mockito.verify(model, Mockito.times(1)).addAttribute("index", groups.count());
 		Mockito.verify(model, Mockito.times(1)).addAttribute("group", null);
 	}

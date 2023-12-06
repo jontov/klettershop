@@ -94,8 +94,9 @@ class GroupController {
 
   @PreAuthorize("hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER')")
   @PostMapping(path = "/create-group")
-  String createGroup(@ModelAttribute("form") GroupForm form, Model model) {
+  String createGroup(SessionStatus status, @ModelAttribute("form") GroupForm form, Model model) {
     System.out.println("createGroup");
+    status.setComplete();
     Group group = groups.save(new Group(
         form.getName(),
         form.getMembers().toList()));
@@ -170,7 +171,7 @@ class GroupController {
   @GetMapping(path = "/search-members")
   HtmxResponse searchMembers(@RequestParam(name = "q") String query, Model model,
       @ModelAttribute("form") GroupForm form) {
-    System.out.println("searchMembers" + " " + model);
+    System.out.println("searchMembers" + " " + form);
 
     List<Mitglied> customers = customerManagement.findAll().toList();
     List<Mitglied> filteredCustomers = fuzzySearch(query, customers);
@@ -256,6 +257,131 @@ class GroupController {
           .build();
 
     }).orElseThrow(() -> new IllegalArgumentException("Entry not found!"));
+  }
+
+  @PreAuthorize("hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER')")
+  @HxRequest
+  @PostMapping(path = "/edit-group-modal")
+  HtmxResponse editGroup(
+      @RequestParam(name = "groupId") String groupId,
+      Model model) {
+    System.out.println("editGroup");
+    Group group = groups.findById(Long.parseLong(groupId)).get();
+    List<GroupMember> members = new ArrayList<>();
+    group.getAttendees().forEach(members::add);
+    GroupForm form = new GroupForm();
+    form.setMembers(members);
+    form.setName(group.getName());
+    form.setId(group.getId());
+    System.out.println(form.getName());
+    System.out.println(form.getId());
+    System.out.println("/edit-group-modal " + form);
+    model.addAttribute("form", form);
+    model.addAttribute("customers", new ArrayList<>());
+    return new HtmxResponse.Builder().view("admin_groups_edit_modal :: modal-three").build();
+  }
+
+  @PreAuthorize("hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER')")
+  @HxRequest
+  @PostMapping(path = "/edit-group-name")
+  HtmxResponse editGroupName(@RequestParam(name = "name") String name,
+      Model model, @ModelAttribute("form") GroupForm form) {
+    form.setName(name);
+    System.out.println("/edit-group-name " + form);
+    model.addAttribute("form", form);
+    return new HtmxResponse.Builder().view("admin_groups_edit_modal :: modal-three").build();
+  }
+
+  @PreAuthorize("hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER')")
+  @HxRequest
+  @PostMapping(path = "/edit-group")
+  String editGroup(
+      Model model, @ModelAttribute("form") GroupForm form) {
+    Group foundGroup = groups.findById(form.getId()).get();
+    foundGroup.setName(form.getName());
+    foundGroup.setAttendees(form.getMembers().toList());
+    groups.save(foundGroup);
+    return "redirect:/admin/all-groups";
+  }
+
+  @HxRequest
+  @GetMapping(path = "/search-members-edit")
+  HtmxResponse searchMembersEdit(@RequestParam(name = "q") String query, Model model,
+      @ModelAttribute("form") GroupForm form) {
+    System.out.println("/search-members-edit " + " " + form);
+
+    List<Mitglied> customers = customerManagement.findAll().toList();
+    List<Mitglied> filteredCustomers = fuzzySearch(query, customers);
+    List<GroupMember> existingMembers = form.getMembers().toList();
+    filteredCustomers.removeIf(
+        c -> existingMembers.stream().anyMatch(m -> m.getUserAccount().getId().equals(c.getUserAccount().getId())));
+    model.addAttribute("customers", filteredCustomers);
+    System.out.println("while search" + " " + form.getMembers().toList().size());
+
+    model.addAttribute("form", form);
+
+    return new HtmxResponse.Builder().view("admin_groups_edit_modal :: members-search-output").build();
+  }
+
+  @HxRequest
+  @PostMapping(path = "/toggle-member-active-edit")
+  HtmxResponse removeMemberEdit(@RequestParam(name = "memberId") String memberId, Model model,
+      @ModelAttribute("form") GroupForm form) {
+    System.out.println("/toggle-member-active-edit " + " " + form);
+
+    List<GroupMember> members = form.getMembers().toList();
+    Optional<GroupMember> member = members.stream().filter(m -> m.getUserAccount().getId().toString().equals(memberId))
+        .findFirst();
+    member.ifPresent(m -> {
+      if (m.getStatusInGroup() == GroupMember.GroupMemberStatus.ACTIVE) {
+        m.setStatusInGroup(GroupMember.GroupMemberStatus.INACTIVE);
+      } else {
+        m.setStatusInGroup(GroupMember.GroupMemberStatus.ACTIVE);
+      }
+    });
+    return new HtmxResponse.Builder().view("admin_groups_edit_modal :: members-list").build();
+  }
+
+  @HxRequest
+  @PostMapping(path = "/make-leader-edit")
+  HtmxResponse makeLeaderEdit(@RequestParam(name = "memberId") String memberId, Model model,
+      @ModelAttribute("form") GroupForm form) {
+    System.out.println("/make-leader-edit " + " " + form);
+
+    List<GroupMember> members = form.getMembers().toList();
+    Optional<GroupMember> member = members.stream().filter(m -> m.getUserAccount().getId().toString().equals(memberId))
+        .findFirst();
+    member.ifPresent(m -> {
+      m.setGroupLeader(true);
+      m.setStatusInGroup(GroupMember.GroupMemberStatus.ACTIVE);
+      for (GroupMember otherMember : members) {
+        if (otherMember.getUserAccount().getId() != m.getUserAccount().getId()) {
+          otherMember.setGroupLeader(false);
+        }
+      }
+    });
+    model.addAttribute("form", form);
+    return new HtmxResponse.Builder().view("admin_groups_edit_modal :: members-list").build();
+  }
+
+  @HxRequest
+  @PostMapping(path = "/add-member-edit")
+  HtmxResponse addMemberEdit(@RequestParam(name = "memberId") String memberId, Model model,
+      @ModelAttribute("form") GroupForm form) {
+    System.out.println("/add-member-edit " + " " + form);
+
+    List<Mitglied> customers = customerManagement.findAll().toList();
+    Optional<Mitglied> customer = customers.stream().filter(c -> c.getId().toString().equals(memberId))
+        .findFirst();
+    customer.ifPresent(c -> form.addMember(new GroupMember(GroupMember.GroupMemberStatus.ACTIVE, false, c)));
+    if (form.getMembers().toList().size() == 1) {
+      form.getMembers().toList().get(0).setGroupLeader(true);
+    }
+    System.out.println("while adding" + " " + form.getMembers().toList().size());
+    model.addAttribute("form", form);
+    model.addAttribute("customers", new ArrayList<>());
+
+    return new HtmxResponse.Builder().view("admin_groups_edit_modal :: modal-three").build();
   }
 
 }

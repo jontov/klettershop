@@ -44,6 +44,11 @@ public class Group {
     return attendees;
   }
 
+  public void setAttendees(List<GroupMember> attendees) {
+    this.attendees.clear();
+    this.attendees.addAll(attendees);
+  }
+
   public Iterable<GroupTrainingSession> getSessions() {
     return sessions;
   }
@@ -94,6 +99,10 @@ public class Group {
 
   public String getName() {
     return name;
+  }
+
+  public void setName(String newName) {
+    this.name = newName;
   }
 
   public LocalDateTime getCreationDate() {

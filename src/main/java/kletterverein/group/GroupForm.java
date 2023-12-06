@@ -8,6 +8,7 @@ import org.springframework.data.util.Streamable;
 public class GroupForm {
   private String name;
   private List<GroupMember> members = new ArrayList<>();
+  private Long id;
 
   public GroupForm() {
   }
@@ -16,8 +17,21 @@ public class GroupForm {
     this.name = name;
   }
 
+  public GroupForm(String name, Long id) {
+    this.id = id;
+    this.name = name;
+  }
+
   public String getName() {
     return name;
+  }
+
+  public Long getId() {
+    return id;
+  }
+
+  public void setId(Long id) {
+    this.id = id;
   }
 
   public void setName(String name) {
