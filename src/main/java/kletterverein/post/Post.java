@@ -10,9 +10,9 @@ import jakarta.persistence.Entity;
 
 @Entity
 public class Post extends Product {
-      String inhalt;
-      String bild;
-      LocalDate datum;
+      private String inhalt;
+      private String bild;
+      private LocalDate datum;
 
       @SuppressWarnings({ "unused", "deprecation" })
 	private Post() {}
