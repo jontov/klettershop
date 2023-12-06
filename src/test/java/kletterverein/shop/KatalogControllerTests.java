@@ -8,22 +8,31 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.util.Streamable;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.ui.ExtendedModelMap;
 import org.springframework.ui.Model;
 
 @SpringBootTest
 @WithMockUser(roles = "MITGLIED")
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class KatalogControllerTests {
       
       @Autowired ShopKatalog katalog;
+      @Autowired ShopManagement management;
+      KatalogController controller;
       private Model model = new ExtendedModelMap();
+
+      @BeforeAll
+      public void setUp(){
+            controller = new KatalogController(katalog);
+      }
 
       @Test
       @SuppressWarnings("unchecked")
       void showCatalogTest(){
-            KatalogController controller = new KatalogController(katalog);
             String returnedView = controller.showCatalog(model);
 
             // Test Attribute
@@ -49,7 +58,6 @@ class KatalogControllerTests {
 
       @Test
       void showDetailTest(){            
-            KatalogController controller = new KatalogController(katalog);
             Produkt produkt = katalog.findAll().iterator().next();
             String returnedView = controller.showDetail(produkt.getId(), model);
 
@@ -59,5 +67,12 @@ class KatalogControllerTests {
             
             // Test returnedView
             assertEquals("shop_detail", returnedView);
+      }
+
+      @Test
+      void showDetailIfIdWrong(){
+            Produkt produkt = katalog.findAll().iterator().next();
+            management.deleteProdukt(produkt.getId());
+            assertEquals("redirect:/shopKatalog", controller.showDetail(produkt.getId(), model));
       }
 }
