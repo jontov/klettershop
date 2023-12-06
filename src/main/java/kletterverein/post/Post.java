@@ -47,7 +47,7 @@ public class Post extends Product {
       public boolean equals(Object o){
             if(o instanceof Post){
                   Post post = (Post)o;
-                  return super.getName().equals(post.getTitel())&&post.getInhalt().equals(inhalt)
+                  return super.getName().equals(post.getTitel())&&post.getInhalt().equals(inhalt)//
                         &&post.getBild().equals(bild)&&post.getDatum().equals(datum);
             }
             return false;

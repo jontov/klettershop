@@ -26,8 +26,11 @@ public class PostInitialisierer implements DataInitializer {
 			return;
 		}
             postKatalog.save(new Post("test", "das ist nur ein Test", null, LocalDate.of(2023, 10, 29)));
-            postKatalog.save(new Post("test2", "das sollte über dem anderen stehen, da es einen Tag jünger ist", null, LocalDate.of(2023, 10, 30)));
-            postKatalog.save(new Post("test3", "das sollte unter dem anderen stehen, da es einen Tag jünger ist", null, LocalDate.of(2023, 9, 30)));
-            postKatalog.save(new Post("test100", "das ist sehr weit in der Vergangenheit", null, LocalDate.of(2003, 9, 30)));
+            postKatalog.save(new Post("test2", "das sollte über dem anderen stehen, da es einen Tag jünger ist",//
+                  null, LocalDate.of(2023, 10, 30)));
+            postKatalog.save(new Post("test3", "das sollte unter dem anderen stehen, da es einen Tag jünger ist",//
+                  null, LocalDate.of(2023, 9, 30)));
+            postKatalog.save(new Post("test100", "das ist sehr weit in der Vergangenheit", null,//
+                  LocalDate.of(2003, 9, 30)));
       }
 }

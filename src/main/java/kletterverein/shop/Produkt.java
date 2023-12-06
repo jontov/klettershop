@@ -56,8 +56,8 @@ public class Produkt extends org.salespointframework.catalog.Product {
             }
             if (obj instanceof Produkt){
                   Produkt other = (Produkt) obj;
-                  if(getTitel().equals(other.getTitel()) && beschreibung.equals(other.getBeschreibung()) && bild.equals(other.getBild())
-                              && getPrice().equals(other.getPrice())){
+                  if(getTitel().equals(other.getTitel()) && beschreibung.equals(other.getBeschreibung())//
+                        && bild.equals(other.getBild()) && getPrice().equals(other.getPrice())){
                         return true;
                   }
             }

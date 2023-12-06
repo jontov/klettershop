@@ -26,7 +26,8 @@ public class ShopManagement {
       }
 
       public void createProdukt(ShopFormular shopFormular){
-            Produkt newProdukt = shopKatalog.save(new Produkt(Money.of(shopFormular.getPreis(), EURO), shopFormular.getTitel(), shopFormular.getBeschreibung(), shopFormular.getBild()));
+            Produkt newProdukt = shopKatalog.save(new Produkt(Money.of(shopFormular.getPreis(), EURO),//
+                  shopFormular.getTitel(), shopFormular.getBeschreibung(), shopFormular.getBild()));
             shopInventar.save(new UniqueShopInventarItem(newProdukt, Quantity.of(shopFormular.getQuantity())));
       }
 
