@@ -8,6 +8,7 @@ import org.springframework.data.util.Streamable;
 import jakarta.validation.constraints.NotBlank;
 
 public class GroupForm {
+	private String memberId;
   private final @NotBlank String name;
   private final List<GroupMember> members = new ArrayList<>();
 

@@ -13,9 +13,8 @@
     <h2>Personal Verwalten</h2>
 
     <!-- Button to open modal -->
-    <button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#createMitgliedModal">
-        Mitglied Hinzufügen
-    </button>
+    <button hx-get="/get-members" hx-target="tbody" hx-trigger="click">Mitglied Hinzufügen</button>
+
     <br>
 
     <table class="table table-bordered">
@@ -43,6 +42,8 @@
         </tr>
         </tbody>
     </table>
+
+
 
     <!--  new Mitglied -->
     <div class="modal fade" id="createMitgliedModal" tabindex="-1" aria-labelledby="createMitgliedModalLabel"
