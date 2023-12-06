@@ -83,7 +83,7 @@ class MitgliederInitialisierer implements DataInitializer {
 			return;
 		}
 
-		LOG.info("Erzeuuge dummy-Mitglieder");
+		LOG.info("Erzeuge dummy-Mitglieder");
 
 		String password = "123";
 
