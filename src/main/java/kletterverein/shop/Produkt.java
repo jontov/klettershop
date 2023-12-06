@@ -1,14 +1,20 @@
 package kletterverein.shop;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+
+import javax.money.MonetaryAmount;
+
 import org.javamoney.moneta.Money;
+import org.salespointframework.catalog.Product;
 import org.springframework.util.Assert;
 
 @Entity
-public class Produkt extends org.salespointframework.catalog.Product {
+public class Produkt extends Product {
 
 	private String beschreibung;
 	private String bild;
+      private float preisvalue;
 
       @SuppressWarnings({"unused", "deprecation"})
       private Produkt(){}
@@ -21,6 +27,7 @@ public class Produkt extends org.salespointframework.catalog.Product {
 
 		this.beschreibung = beschreibung;
 		this.bild = bild;
+            preisvalue = getPrice().getNumber().floatValue();
 	}
 
 	public String getBeschreibung() {
@@ -37,6 +44,10 @@ public class Produkt extends org.salespointframework.catalog.Product {
 
       public String getPreis(){
             return this.getPrice().toString();
+      }
+
+      public float getPreisvalue(){
+            return preisvalue;
       }
 
       @Override
@@ -70,5 +81,17 @@ public class Produkt extends org.salespointframework.catalog.Product {
 
       public void setBild(String bild) {
             this.bild = bild;
+      }
+
+      @Override
+      public int compareTo(Product other) {
+            return getPrice().compareTo(other.getPrice());
+      }
+
+      @Override
+      public Product setPrice(MonetaryAmount price) {
+            super.setPrice(price);
+            preisvalue = getPrice().getNumber().floatValue();
+            return this;
       }
 }
