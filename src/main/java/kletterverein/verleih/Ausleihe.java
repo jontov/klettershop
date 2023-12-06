@@ -27,6 +27,11 @@ public class Ausleihe {
     @ManyToOne
     private Item item;
 
+    public Ausleihe() {
+    }
+
+
+
     public Ausleihe(String string, String string2, Item sampleItem, int i) {
     }
 
