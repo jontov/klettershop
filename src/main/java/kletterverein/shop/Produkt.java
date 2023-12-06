@@ -1,6 +1,5 @@
 package kletterverein.shop;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 
 import javax.money.MonetaryAmount;
