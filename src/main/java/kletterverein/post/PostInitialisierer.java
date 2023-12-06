@@ -2,7 +2,6 @@ package kletterverein.post;
 
 import java.time.LocalDate;
 
-import org.salespointframework.catalog.Catalog;
 import org.salespointframework.core.DataInitializer;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;

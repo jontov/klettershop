@@ -27,6 +27,7 @@ public class VerleihInventoryControllerIntegrationTests {
 
 	@Disabled
 	@Test
+
 	@WithMockUser(username = "admin", roles = "ADMIN")
 	void stockIsAccessibleForAdmin() throws Exception {
 		mvc.perform(get("/verleihstock"))

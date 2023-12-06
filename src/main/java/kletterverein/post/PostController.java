@@ -3,7 +3,6 @@ package kletterverein.post;
 import java.util.Optional;
 
 import org.salespointframework.catalog.Product.ProductIdentifier;
-import org.springframework.data.domain.Sort;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -21,7 +20,6 @@ class PostController {
       
       @GetMapping("/index")
       String startseite(Model model){
-            // model.addAttribute("posts", getPostsSorted(false));
             model.addAttribute("posts", postKatalog.findSortedByDatum(true));
             return "welcome";
       }
