@@ -17,7 +17,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
 @AutoConfigureMockMvc
-public class InventarControllerWebIntegrationTests {
+class InventarControllerWebIntegrationTests {
 	@Autowired MockMvc mvc;
 	@Autowired ShopInventarController controller;
 
