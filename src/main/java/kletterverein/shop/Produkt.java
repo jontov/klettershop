@@ -13,16 +13,8 @@ public class Produkt extends org.salespointframework.catalog.Product {
       @SuppressWarnings({"unused", "deprecation"})
       private Produkt(){}
 
-	public Produkt(Money preis, String titel, String beschreibung, String bild){
+	public Produkt(Money preis, String titel, String beschreibung, String bild) throws IllegalArgumentException{
             super(titel, preis);
-            /*(IllegalArgumentException e){
-                  if(e.getMessage().equals("name must not be null")){
-                        throw new IllegalArgumentException("titel darf nicht null oder leer sein");
-                  }
-                  if(e.getMessage().equals("Price must not be null!")){
-                        throw new IllegalArgumentException("preis darf nicht null sein");
-                  }
-            }*/
             Assert.isTrue(preis.isPositive(), "preis muss positiv sein");
             Assert.hasText(bild, "bild darf nicht null oder leer sein");
             Assert.hasText(beschreibung, "beschreibung darf nicht null oder leer sein");
