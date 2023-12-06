@@ -4,6 +4,7 @@ import java.time.LocalDate;
 
 import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
+import org.springframework.util.Assert;
 
 import jakarta.persistence.Entity;
 
@@ -18,6 +19,9 @@ public class Post extends Product {
 
       Post(String titel, String inhalt, String bild, LocalDate datum){
             super(titel, Money.of(0.0, "EUR"));
+            Assert.hasText(inhalt, "Inhalt darf nicht null oder leer sein");
+            Assert.hasText(bild, "Bild darf nicht null oder leer sein");
+            Assert.notNull(datum, "Datum darf nicht null sein");
             this.inhalt = inhalt;
             this.bild = bild;
             this.datum = datum;
@@ -47,7 +51,7 @@ public class Post extends Product {
       public boolean equals(Object o){
             if(o instanceof Post){
                   Post post = (Post)o;
-                  return super.getName().equals(post.getTitel())&&post.getInhalt().equals(inhalt)//
+                  return getTitel().equals(post.getTitel())&&post.getInhalt().equals(inhalt)//
                         &&post.getBild().equals(bild)&&post.getDatum().equals(datum);
             }
             return false;
