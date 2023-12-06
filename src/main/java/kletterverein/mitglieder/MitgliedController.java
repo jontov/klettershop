@@ -23,17 +23,17 @@ public class MitgliedController {
 		Role role = Role.of(rolle);
 		Mitglied newMitglied = mitgliederManagement.createCustomer(mitgliedName, "defaultPassword", role);
 
-		// Redirect to the members page after creation
+
 		return "redirect:/admin/staff";
 	}
 
 	@GetMapping("/admin/staff")
 	public String showMitglieder(Model model) {
-		// Fetch and add Mitglieder to the model for rendering in the template
+
 		model.addAttribute("mitglieder", mitgliederManagement.findAll());
 
 		return "mitglieder";
 	}
 
-	// Additional methods for updating roles, adding, and deleting members can be added here
+
 }

@@ -29,13 +29,13 @@
         </tr>
         </thead>
         <tbody>
-        <!-- Iterate over Mitglieder and display in rows -->
+
         <tr th:each="mitglied : ${mitglieder}">
             <td th:text="${#strings.substring(mitglied.userAccount.id.toString(), mitglied.userAccount.id.toString().length() - 5)}"></td>
             <td th:text="${mitglied.fullName}"></td>
             <td th:text="${mitglied.userAccount.roles.toList()[0].name}"></td>
             <td>
-                <!-- Add the button for changing roles -->
+                <!-- button for changing roles -->
                 <button type="button" class="btn btn-primary" data-bs-toggle="modal"
                         data-bs-target="#changeRolleModal">Rolle bearbeiten
                 </button>
@@ -44,13 +44,13 @@
         </tbody>
     </table>
 
-    <!-- Modal for creating new Mitglied -->
+    <!--  new Mitglied -->
     <div class="modal fade" id="createMitgliedModal" tabindex="-1" aria-labelledby="createMitgliedModalLabel"
          aria-hidden="true">
-        <!-- ... (Same as before) ... -->
+
     </div>
 
-    <!-- Additional Modals can be added as needed -->
+
 
 </div>
 </body>
