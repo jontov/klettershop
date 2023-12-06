@@ -27,12 +27,12 @@ public class ShopManagement {
 
       public void createProdukt(ShopFormular shopFormular){
             Produkt newProdukt = shopKatalog.save(new Produkt(Money.of(shopFormular.getPreis(), EURO), shopFormular.getTitel(), shopFormular.getBeschreibung(), shopFormular.getBild()));
-            shopInventar.save(new UniqueShopItem(newProdukt, Quantity.of(shopFormular.getQuantity())));
+            shopInventar.save(new UniqueShopInventarItem(newProdukt, Quantity.of(shopFormular.getQuantity())));
       }
 
       public void deleteProdukt(ProductIdentifier productId){
             Assert.notNull(productId, "die ID des zu löschenden Produktes darf nicht Null sein");
-            Optional<UniqueShopItem> ergebnisInventar = shopInventar.findByProductIdentifier(productId);
+            Optional<UniqueShopInventarItem> ergebnisInventar = shopInventar.findByProductIdentifier(productId);
 
             // XOR Operation, falls richtig, dann ist Item in Katalog aber nicht in Inventar oder andersherum
             if(ergebnisInventar.isPresent() ^ shopKatalog.findById(productId).isPresent()){
@@ -61,7 +61,7 @@ public class ShopManagement {
             }
       }
 
-      public Streamable<UniqueShopItem> findInInventorySortedByMenge(boolean descending){
+      public Streamable<UniqueShopInventarItem> findInInventorySortedByMenge(boolean descending){
             return shopInventar.findSortedByMenge(descending);
       }
 
@@ -69,7 +69,7 @@ public class ShopManagement {
             return shopKatalog.findById(id);
       }
 
-      public Optional<UniqueShopItem> findItemAusInventar(ProductIdentifier id){
+      public Optional<UniqueShopInventarItem> findItemAusInventar(ProductIdentifier id){
             return shopInventar.findByProductIdentifier(id);
       }
 }

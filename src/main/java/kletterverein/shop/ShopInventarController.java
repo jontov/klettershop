@@ -59,10 +59,10 @@ public class ShopInventarController {
       String aendereProdukt(@PathVariable Optional<ProductIdentifier> id, Model model){
             if(id.isPresent()){
                   Optional<Produkt> ergebnisInKatalog = shopManagement.findProduktAusKatalog(id.get());
-                  Optional<UniqueShopItem> ergebnisInInventar = shopManagement.findItemAusInventar(id.get());
+                  Optional<UniqueShopInventarItem> ergebnisInInventar = shopManagement.findItemAusInventar(id.get());
                   if(ergebnisInKatalog.isPresent() && ergebnisInInventar.isPresent()){
                         Produkt tmpProdukt = ergebnisInKatalog.get();
-                        UniqueShopItem tmpItem = ergebnisInInventar.get();
+                        UniqueShopInventarItem tmpItem = ergebnisInInventar.get();
                         ShopFormular formular = new ShopFormular(tmpProdukt.getTitel(), tmpProdukt.getBeschreibung(),tmpProdukt//
                               .getBild(), tmpProdukt.getPrice().getNumber(), tmpItem.getQuantity().getAmount().intValue());
                         model.addAttribute("shopFormular", formular);

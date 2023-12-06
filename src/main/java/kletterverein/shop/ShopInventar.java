@@ -6,8 +6,8 @@ import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Repository;
 
 @Repository("shopInventar")
-interface ShopInventar extends UniqueInventory<UniqueShopItem>{
-      default Streamable<UniqueShopItem> findSortedByMenge(boolean descending){
+interface ShopInventar extends UniqueInventory<UniqueShopInventarItem>{
+      default Streamable<UniqueShopInventarItem> findSortedByMenge(boolean descending){
             if(descending){
                   return findAll(Sort.by(Sort.Direction.DESC, "quantity"));
             }

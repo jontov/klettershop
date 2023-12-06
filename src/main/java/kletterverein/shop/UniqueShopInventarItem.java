@@ -9,13 +9,13 @@ import org.salespointframework.quantity.Quantity;
 import jakarta.persistence.Entity;
 
 @Entity
-public class UniqueShopItem extends UniqueInventoryItem {
+public class UniqueShopInventarItem extends UniqueInventoryItem {
 
-      private UniqueShopItem(){
+      private UniqueShopInventarItem(){
             super(new Produkt(Money.of(1, EURO), "titel", "beschreibung", "bild"), Quantity.of(0));
       }
 
-      UniqueShopItem(Produkt produkt, Quantity quantity){
+      UniqueShopInventarItem(Produkt produkt, Quantity quantity){
             super(produkt, quantity);
       }
 }
