@@ -51,6 +51,10 @@ public class GroupMember {
     return id;
   }
 
+  public Boolean isActive() {
+    return statusInGroup == GroupMemberStatus.ACTIVE;
+  }
+
   public void setStatusInGroup(GroupMemberStatus statusInGroup) {
     this.statusInGroup = statusInGroup;
   }

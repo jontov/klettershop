@@ -1,0 +1,108 @@
+<div th:fragment="modal-three" id="modal">
+  <div class="modal-backdrop fade show"></div>
+  <div class="modal fade show" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+    style="display: block;" aria-modal="true" role="dialog">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Gruppe erstellen</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+            hx-delete="/create-group-one" hx-target="#modal" hx-swap="outerHTML"></button>
+        </div>
+        <div class="modal-body">
+
+          <div class="mb-4">
+            <label for="name" class="form-label">Titel</label>
+            <form class="d-flex">
+              <input type="hidden" id="groupId" name="groupId" th:name="groupId" th:value="${form.getId()}" />
+              <input type="text" required class="form-control" style="flex: 1" id="name" aria-describedby="nameHelp"
+                name="name" th:name="name" th:value="${form.getName()}" /><button class="btn btn-primary ms-2"
+                hx-post="/edit-group-name" hx-trigger="click" hx-target="#modal" hx-params="*"
+                hx-swap="outerHTML">Speichern</button>
+            </form>
+          </div>
+          <div>
+            <label for="membersSelect" class="form-label">
+              Mitglieder
+            </label>
+            <ul class="list-group mb-3" id="members-list" th:fragment="members-list">
+              <li th:each="member, it : ${form.getMembers()}" th:with="index = ${it.count}"
+                class="list-group-item position-relative">
+
+                <span th:if="${member.isGroupLeader()}" class="badge rounded-pill bg-primary"
+                  style="position:absolute; top: 50%; transform: translateY(-50%)">Leiter</span>
+
+                <form style="position:absolute; top: 50%; transform: translateY(-50%)"><input type="hidden"
+                    th:name="memberId" th:value="${member.getUserAccount().getId()}" />
+                  <button th:unless="${member.isGroupLeader()}" hx-post="/make-leader-edit" hx-target="#members-list"
+                    th:action="@{/make-leader}" hx-trigger="click"
+                    class="badge rounded-pill bg-secondary border-none">Leiter</button>
+                </form>
+
+
+                <span style="margin-left: 85px;"
+                  th:text="${member.getMitglied().getUserAccount().getUsername()}">Gruppenleiter
+                  Name</span>
+
+
+                <form class="float-end"><input type="hidden" th:name="memberId"
+                    th:value="${member.getUserAccount().getId()}" /><span
+                    th:if="${member.isActive() && member.isGroupLeader() == false}" style="cursor: pointer"
+                    class="badge bg-success" hx-post="/toggle-member-active-edit" hx-target="#members-list"
+                    hx-trigger="click" hx-swap="outerHTML">Aktiv</span>
+                  <span th:if="${member.isActive() == false && member.isGroupLeader() == false}" style="cursor: pointer"
+                    class="badge bg-secondary" hx-post="/toggle-member-active-edit" hx-target="#members-list"
+                    hx-trigger="click" hx-swap="outerHTML">Inaktiv</span>
+                </form>
+
+              </li>
+            </ul>
+
+          </div>
+          <div>
+
+            <label for="membersSelect" class="form-label">
+              Mitglieder hinzufügen
+            </label>
+            <input type="text" class="form-control w-100 mb-3" id="membersSelect" aria-describedby="membersSelectHelp"
+              placeholder="Mitglied suchen" name="q" hx-get="/search-members-edit"
+              hx-trigger="input changed delay:500ms, search" hx-target="#members-search-output" hx-swap="outerHTML" />
+
+
+
+            <!-- check if customers is not null -->
+            <ul class="list-group mb-3" id="members-search-output" th:fragment="members-search-output">
+              <!-- show only customers that are not in members -->
+
+              <li th:each="customer, it : ${customers}" th:with="index = ${it.count}"
+                class=" list-group-item position-relative d-flex align-content-center justify-content-between"
+                th:id="customer+${customer.id}">
+                <span class="badge rounded-pill bg-secondary"
+                  style="position:absolute; top: 50%; transform: translateY(-50%); cursor: pointer;">320-00-xxxxxx</span>
+                <span style="margin-left: 150px;" th:text="${customer.getUserAccount().getUsername()}">Mitglied
+                  Name</span>
+                <form>
+                  <input type="hidden" th:name="memberId" th:value="${customer.getId()}" />
+                  <span class="badge bg-primary" style="cursor: pointer;" hx-post="/add-member-edit" hx-params="*"
+                    hx-trigger="click" hx-target="#modal" hx-swap="outerHTML">Hinzufügen</span>
+                </form>
+
+              </li>
+            </ul>
+
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" hx-delete="/create-group-one" hx-target="#modal"
+              hx-swap="outerHTML">Zurück</button>
+            <button th:if="${form.getMembers().toList().size() == 0}" disabled="true" class="btn btn-primary"
+              data-bs-dismiss="modal">Bestätigen</button>
+            <button th:if="${form.getMembers().toList().size() > 0}" class="btn btn-primary" hx-post="/edit-group"
+              hx-target="body" hx-trigger="click" data-bs-dismiss="modal">Bestätigen</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
