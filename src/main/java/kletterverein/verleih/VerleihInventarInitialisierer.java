@@ -35,6 +35,7 @@ public class VerleihInventarInitialisierer implements DataInitializer {
             }
         });
     }
-}
 
+    
+}
 

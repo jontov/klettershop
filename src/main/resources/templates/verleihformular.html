@@ -70,6 +70,7 @@
     
     <!-- Form for adding or editing an item with dynamic action URL -->
     <form th:action="${item != null ? '/edititem' : '/additem'}" method="post">
+        <input type="hidden" name="productId" th:value="${item != null ? item.id : ''}" />
         <input type="text" name="name" th:value="${item != null ? item.name : ''}" placeholder="Artikelname" required><br>
         <input type="text" name="description" th:value="${item != null ? item.description : ''}" placeholder="Beschreibung"><br>
         <input type="text" name="image" th:value="${item != null ? item.image : ''}" placeholder="Bild-URL"><br>

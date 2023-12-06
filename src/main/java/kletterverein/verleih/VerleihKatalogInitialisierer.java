@@ -13,7 +13,7 @@ import org.slf4j.LoggerFactory;
 public class VerleihKatalogInitialisierer implements DataInitializer {
 
 
-    private static final Logger LOG = LoggerFactory.getLogger(VerleihInventarInitialisierer.class);
+    private static final Logger LOG = LoggerFactory.getLogger(VerleihKatalogInitialisierer.class);
     private final VerleihKatalog verleihKatalog;
     
 
@@ -49,4 +49,5 @@ public class VerleihKatalogInitialisierer implements DataInitializer {
  
         }
     }
+    
 }
