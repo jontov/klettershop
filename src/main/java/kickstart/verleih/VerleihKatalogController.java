@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Controller
+
 public class VerleihKatalogController {
 
     private final VerleihKatalog katalog;
@@ -54,5 +55,6 @@ public class VerleihKatalogController {
         // Redirects to the main catalog if the item is not found.
         return "redirect:/verleih";
     }
+    
 
 }

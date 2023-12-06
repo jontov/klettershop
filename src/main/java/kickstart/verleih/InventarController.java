@@ -19,17 +19,16 @@ import org.springframework.ui.Model;
 @Controller
 class InventarController {
     private final UniqueInventory<UniqueInventoryItem> inventory;
-    private final VerleihKatalog verleihKatalog; // Dependency injection for VerleihKatalog
+    private final VerleihKatalog verleihKatalog; 
     @Autowired
-    private ItemManagement itemManagement; // Autowired ItemManagement service
-
-    // Constructor for controller, initializes inventory and VerleihKatalog
+    private ItemManagement itemManagement; 
+    
     InventarController(UniqueInventory<UniqueInventoryItem> inventory, VerleihKatalog verleihKatalog) {
         this.inventory = inventory;
         this.verleihKatalog = verleihKatalog;
     }
 
-    // Mapping for the verleihstock page, displays inventory and catalog items
+    
     @GetMapping("/verleihstock")
 	@PreAuthorize("hasRole('VERLEIHMANAGER') || hasRole('ADMIN')")
 
@@ -43,31 +42,29 @@ class InventarController {
         return "verleihstock";
     }
 
-    // Mapping for displaying the add item form
+    
     @GetMapping("/add-item-form")
     @PreAuthorize("hasRole('VERLEIHMANAGER')")
     public String showAddItemForm() {
         return "verleihformular";
     }
 
-    // Mapping for adding a new item, redirects to verleihstock page after addition
     @PostMapping("/additem")
     public String addItem(@RequestParam String name, @RequestParam String description,
             @RequestParam String image, @RequestParam int availableQuantity, Model model) {
         String result = itemManagement.addItem(new Item(name, description, image, availableQuantity));
         model.addAttribute("addItemStatus", result);
-        return "verleihformular"; // Name Ihres Thymeleaf-Templates
+        return "verleihformular"; 
     }
 
-    // Mapping for deleting an item, redirects to verleihstock page after deletion
+    
     @PostMapping("/deleteitem")
     public String deleteItem(@RequestParam("productId") ProductIdentifier productId) {
         itemManagement.deleteItem(productId);
         return "redirect:/verleihstock";
     }
 
-    // Mapping for editing an existing item, redirects to verleihstock page after
-    // updating
+    
     @PostMapping("/edititem")
     public String editItem(@RequestParam("productId") ProductIdentifier productId,
             @RequestParam String name,
@@ -78,7 +75,7 @@ class InventarController {
         return "redirect:/verleihstock";
     }
 
-    // Mapping for displaying the edit item form with pre-filled item details
+    
     @GetMapping("/edit-item-form/{productId}")
     public String showEditItemForm(@PathVariable ProductIdentifier productId, Model model) {
         Optional<Item> item = verleihKatalog.findById(productId);
@@ -90,5 +87,8 @@ class InventarController {
         }
     }
 
+    
+
 }
+
 

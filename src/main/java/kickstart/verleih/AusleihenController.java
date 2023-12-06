@@ -39,150 +39,117 @@ public class AusleihenController {
         this.inventory = inventory;
     }
 
-
-    // Handle borrowing of an item
     @PreAuthorize("hasRole('EHRENAMT')")
     @PostMapping("/borrow/{itemId}")
     public String borrowItem(@PathVariable ProductIdentifier itemId,
             @RequestParam("quantity") int quantity,
             @LoggedIn Optional<UserAccount> userAccount) {
 
-        // Check if the user can borrow more items
         if (!canBorrowMoreItems(userAccount.get())) {
-            // Redirect to a page indicating the user has reached the borrowing limit
             return "redirect:/borrow-limit-reached";
         }
 
-        // Process the borrowing request
         return userAccount.map(account -> {
 
-            // Find the item in the catalog
             Optional<Item> itemOptional = verleihKatalog.findById(itemId);
-            // Check if the item exists and the requested quantity is positive
             if (itemOptional.isPresent() && quantity > 0) {
                 Item item = itemOptional.get();
 
-                // Check the availability of the item in the inventory
                 Optional<UniqueInventoryItem> inventoryItem = inventory.findByProduct(item);
-                // Check if the item is available in the requested quantity
                 if (inventoryItem.isPresent()
                         && inventoryItem.get().getQuantity().isGreaterThanOrEqualTo(Quantity.of(quantity))) {
 
-                    // Update the available quantity in the inventory
                     inventoryItem.get().decreaseQuantity(Quantity.of(quantity));
                     inventory.save(inventoryItem.get());
 
-                    // Synchronize the available quantity in the catalog item
                     item.setAvailableQuantity(item.getAvailableQuantity() - quantity);
                     verleihKatalog.save(item);
 
-                    // Create and save a new borrowing record
                     Ausleihe ausleihe = new Ausleihe(LocalDateTime.now(), null, item, quantity);
                     ausleihe.setUserAccount(account);
                     ausleihenRepository.save(ausleihe);
 
-                    // Redirect to a page showing the user's borrowed items, indicating success
+                    
                     return "redirect:/ausgeliehene-artikel?success";
                 }
             }
-            // Redirect to an error page if the item is not available or other errors occur
+          
             return "redirect:/verleih?error";
-        }).orElse("redirect:/login"); // Redirect to login if the user is not logged in
+        }).orElse("redirect:/login");
     }
 
-    // View for Ehrenamt and Verleihmanager to see borrowed items
+    
     @ PreAuthorize("hasRole('EHRENAMT') or hasRole('VERLEIHMANAGER')")
     @GetMapping("/ausgeliehene-artikel")
     public String viewBorrowedItems(@LoggedIn Optional<UserAccount> userAccount, Model model) {
 
-        // Process the request based on the user's logged-in status
+       
         return userAccount.map(account -> {
-            // Fetch a list of borrowed items (Ausleihe)
-            // If the user has the 'VERLEIHMANAGER' role, fetch all borrowing records
-            // Otherwise, fetch only the records associated with the logged-in user
+            
             List<Ausleihe> ausleihen = (account.hasRole(MitgliederManagement.VERLEIHMANAGER_ROLE))
                     ? ausleihenRepository.findAll()
                     : ausleihenRepository.findByUserAccount(account);
 
-            // Adding the list of borrowed items to the model for display in the view
+           
             model.addAttribute("ausleihen", ausleihen);
 
-            // Return the view template for displaying borrowed items
+            
             return "ausgelieheneArtikel";
-        }).orElse("redirect:/login"); // Redirect to the login page if the user is not logged in
+        }).orElse("redirect:/login");
+        
     }
 
-    // Handle returning of an item
     @PreAuthorize("hasRole('ROLE_VERLEIHMANAGER')")
     @PostMapping("/return/{ausleiheId}")
     public String returnItem(@PathVariable Long ausleiheId, @LoggedIn Optional<UserAccount> userAccount) {
 
-        // Process the return request based on the user's logged-in status
         return userAccount.map(account -> {
-            // Find the borrowing record (Ausleihe) by its ID
             Optional<Ausleihe> ausleiheOptional = ausleihenRepository.findById(ausleiheId);
 
-            // Check if the borrowing record exists
             if (ausleiheOptional.isPresent()) {
                 Ausleihe ausleihe = ausleiheOptional.get();
 
-                // Check if the item has already been returned
                 if (ausleihe.getRueckgabeDatum() != null) {
-                    // Redirect to a page indicating the item has already been returned
                     return "redirect:/ausgeliehene-artikel?alreadyReturned";
                 }
 
-                // Retrieve the item and the quantity of the borrowing record
                 Item item = ausleihe.getItem();
                 int quantity = ausleihe.getQuantity();
 
-                // Update inventory and catalog
-                // Find the inventory record for the returned item
                 Optional<UniqueInventoryItem> inventoryItem = inventory.findByProduct(item);
                 if (inventoryItem.isPresent()) {
-                    // Increase the available quantity in the inventory
                     inventoryItem.get().increaseQuantity(Quantity.of(quantity));
                     inventory.save(inventoryItem.get());
 
-                    // Update the available quantity in the catalog item
                     item.setAvailableQuantity(item.getAvailableQuantity() + quantity);
                     verleihKatalog.save(item);
                 }
 
-                // Set the return date for the borrowing record
                 ausleihe.setRueckgabeDatum(LocalDateTime.now());
                 ausleihenRepository.save(ausleihe);
 
-                // Redirect to a page showing the user's borrowed items, indicating successful
-                // return
+               
                 return "redirect:/ausgeliehene-artikel?success";
             }
 
-            // Redirect to an error page if the borrowing record does not exist or other
-            // errors occur
+           
             return "redirect:/ausgeliehene-artikel?error";
-        }).orElse("redirect:/login"); // Redirect to login if the user is not logged in
+        }).orElse("redirect:/login"); 
     }
 
     // Define a constant representing the maximum number of different items a user
     // can borrow.
     private static final int MAX_DIFFERENT_ITEMS_PER_USER = 2;
 
-    // method checks if a user can borrow more items based on their current loans
+    
     private boolean canBorrowMoreItems(UserAccount userAccount) {
-        // Retrieve a list of current loans associated with the user from the
-        // repository.
+       
         List<Ausleihe> currentLoans = ausleihenRepository.findByUserAccount(userAccount);
 
-        // Count the number of active loans (loans with no return date set) using Java
-        // streams.
         long countActiveLoans = currentLoans.stream()
                 .filter(ausleihe -> ausleihe.getRueckgabeDatum() == null)
                 .count();
 
-        // Check if the count of active loans is less than the maximum allowed.
-        // If it is, the user can borrow more items, so return true. Otherwise, return
-        // false.
         return countActiveLoans < MAX_DIFFERENT_ITEMS_PER_USER;
     } 
 
@@ -198,4 +165,7 @@ public class AusleihenController {
 
         return "redirect:/ausgeliehene-artikel?error=notReturned";
     }
+
+    
 }
+
