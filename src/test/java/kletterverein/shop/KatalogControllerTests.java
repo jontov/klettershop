@@ -14,13 +14,13 @@ import org.springframework.ui.ExtendedModelMap;
 import org.springframework.ui.Model;
 
 @SpringBootTest
+@WithMockUser(roles = "MITGLIED")
 class KatalogControllerTests {
       
       @Autowired ShopKatalog katalog;
       private Model model = new ExtendedModelMap();
 
       @Test
-      @WithMockUser(username="mitglied1", roles="MITGLIED")
       @SuppressWarnings("unchecked")
       void showCatalogTest(){
             KatalogController controller = new KatalogController(katalog);
@@ -48,7 +48,6 @@ class KatalogControllerTests {
       }
 
       @Test
-      @WithMockUser(username="mitglied1", roles="MITGLIED")
       void showDetailTest(){            
             KatalogController controller = new KatalogController(katalog);
             Produkt produkt = katalog.findAll().iterator().next();
@@ -61,5 +60,4 @@ class KatalogControllerTests {
             // Test returnedView
             assertEquals("shop_detail", returnedView);
       }
-
 }
