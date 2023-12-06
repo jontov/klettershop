@@ -3,7 +3,6 @@ package kletterverein.shop;
 import java.util.Optional;
 
 import org.salespointframework.catalog.Product.ProductIdentifier;
-import org.salespointframework.inventory.UniqueInventoryItem;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -26,7 +25,7 @@ public class ShopInventarController {
       @GetMapping("/shopInventar")
       @PreAuthorize("hasAnyRole('ADMIN', 'SHOPMANAGER')")
 	  public String lager(Model model){
-            model.addAttribute("inventar", shopManagement.findAllInInventory());
+            model.addAttribute("inventar", shopManagement.findInInventorySortedByMenge(true));
 
             return "shop_inventar";
       }
@@ -60,10 +59,10 @@ public class ShopInventarController {
       String aendereProdukt(@PathVariable Optional<ProductIdentifier> id, Model model){
             if(id.isPresent()){
                   Optional<Produkt> ergebnisInKatalog = shopManagement.findProduktAusKatalog(id.get());
-                  Optional<UniqueInventoryItem> ergebnisInInventar = shopManagement.findItemAusInventar(id.get());
+                  Optional<UniqueShopItem> ergebnisInInventar = shopManagement.findItemAusInventar(id.get());
                   if(ergebnisInKatalog.isPresent() && ergebnisInInventar.isPresent()){
                         Produkt tmpProdukt = ergebnisInKatalog.get();
-                        UniqueInventoryItem tmpItem = ergebnisInInventar.get();
+                        UniqueShopItem tmpItem = ergebnisInInventar.get();
                         ShopFormular formular = new ShopFormular(tmpProdukt.getTitel(), tmpProdukt.getBeschreibung(),tmpProdukt//
                               .getBild(), tmpProdukt.getPrice().getNumber(), tmpItem.getQuantity().getAmount().intValue());
                         model.addAttribute("shopFormular", formular);
