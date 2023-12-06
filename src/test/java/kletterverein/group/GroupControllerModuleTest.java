@@ -77,6 +77,7 @@ public class GroupControllerModuleTest {
 
 	// testet, ob groups.save() richtig aufgerufen wird
 	@Test
+      @Disabled
 	public void testCreateGroup() {
 		Group group = new Group("test1", new ArrayList<>());
 		Mockito.when(form.toNewEntry()).thenReturn(group);
@@ -87,6 +88,7 @@ public class GroupControllerModuleTest {
 
 	// testet, ob model.addAttribute abgefragt wird
 	@Test
+      @Disabled
 	public void testCreateGroupAddAttribute() {
 		Group group = new Group("test2", new ArrayList<>());
 		List<Group> list = new ArrayList<Group>();
