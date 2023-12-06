@@ -1,35 +1,34 @@
 package kickstart.verleihcatalog;
 
-
-import static org.assertj.core.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.isNotNull;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.data.domain.PageRequest.of;
 
 import org.junit.jupiter.api.Test;
-
 import org.springframework.beans.factory.annotation.Autowired;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.ui.ExtendedModelMap;
 import org.springframework.ui.Model;
 
 import kickstart.AbstractIntegrationTests;
 import kickstart.verleih.VerleihKatalogController;
 
-
-
 public class VerleihCatalogControllerIntegrationTests extends AbstractIntegrationTests {
-	@Autowired
-	VerleihKatalogController controller;
+    @Autowired
+    VerleihKatalogController controller;
 
-		@Test
-		public void ControllerIntegrationTests() {
-			Model model = new ExtendedModelMap();
-			//Item sampleItem = new Item("test name", "test description", "test image", 5);
+    @Test
+    public void ControllerIntegrationTests() {
+        Model model = new ExtendedModelMap();
+        Pageable pageable = of(0, 10); 
+        String returnedView = controller.showCatalog(model, pageable);
+        assertThat(returnedView).isEqualTo("verleihkatalog");
 
+        Object pageObject = model.asMap().get("page");
+        assertThat(pageObject).isNotNull();
+        assertThat(pageObject).isInstanceOf(Page.class);
 
-			String returnedView = controller.showCatalog(model);
-			assertThat(returnedView).isEqualTo("verleihkatalog");
-			Iterable<Object> object = (Iterable<Object>) model.asMap().get("items");
-			assertThat(object).isNotNull();
-			assertThat(object).isNotEmpty();
-		}
+        Page<?> page = (Page<?>) pageObject;
+        assertThat(page.getContent()).isNotEmpty();
+    }
 }

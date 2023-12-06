@@ -9,6 +9,9 @@ import org.salespointframework.catalog.Product.ProductIdentifier;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.time.BusinessTime;
 import org.salespointframework.inventory.UniqueInventoryItem;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 
 import java.util.List;
 import java.util.Optional;
@@ -31,18 +34,21 @@ public class VerleihKatalogController {
 
     // Mapping for the main catalog page, adds all items to the model.
     @GetMapping("/verleih")
-    public String showCatalog(Model model) {
-        model.addAttribute("items", katalog.findAll().toList());
+    public String showCatalog(Model model, @PageableDefault(size = 10) Pageable pageable) {
+        Page<Item> page = katalog.findAll(pageable);
+        model.addAttribute("page", page);
         return "verleihkatalog";
     }
 
     // Mapping for searching items in the catalog based on a query string.
-    @GetMapping("/search")
-    public String searchItems(@RequestParam(name = "query") String query, Model model) {
-        List<Item> items = katalog.findByNameContainingIgnoreCase(query);
-        model.addAttribute("items", items);
-        return "verleihkatalog";
-    }
+@GetMapping("/search")
+public String searchItems(@RequestParam(name = "query") String query, 
+                          Model model,
+                          @PageableDefault(size = 10) Pageable pageable) {
+    Page<Item> page = katalog.findByNameContainingIgnoreCase(query, pageable);
+    model.addAttribute("page", page);
+    return "verleihkatalog";
+}
 
     // Mapping for displaying details of a specific item identified by itemId.
     @GetMapping("/verleih/{itemId}")
