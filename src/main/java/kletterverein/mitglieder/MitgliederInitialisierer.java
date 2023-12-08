@@ -1,19 +1,5 @@
-/*
-q * Copyright 2017-2019 the original author or authors.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package kletterverein.mitglieder;
+
 
 import org.salespointframework.core.DataInitializer;
 import org.salespointframework.useraccount.Role;
@@ -38,19 +24,13 @@ import org.springframework.util.Assert;
 @Order(10)
 class MitgliederInitialisierer implements DataInitializer {
 
-	private static final Logger LOG = LoggerFactory.getLogger(MitgliederInitialisierer.class);
-
-      public static final Role MITGLIEDER_ROLE = Role.of("MITGLIED");
-      public static final Role ADMIN_ROLE = Role.of("ADMIN");
-	public static final Role SHOPMANAGER_ROLE = Role.of("SHOPMANAGER");
-	public static final Role VERLEIHMANAGER_ROLE = Role.of("VERLEIHMANAGER");
-      public static final Role EHRENAMT_ROLE = Role.of("EHRENAMT");
-	public static final Role GESCHAEFTSFUEHRUNG_ROLE = Role.of("GESCHAEFTSFUEHRUNG");
-	public static final Role GRUPPENMANAGER_ROLE = Role.of("GRUPPENMANAGER");
-
+	// existing code...
 
 	private final UserAccountManagement userAccountManagement;
 	private final MitgliederManagement customerManagement;
+	private static final Logger LOG = LoggerFactory.getLogger(MitgliederInitialisierer.class);
+
+	// existing code...
 
 	/**
 	 * Creates a new {@link MitgliederInitialisierer} with the given {@link UserAccountManagement} and
@@ -60,9 +40,8 @@ class MitgliederInitialisierer implements DataInitializer {
 	 * @param customerManagement must not be {@literal null}.
 	 */
 	MitgliederInitialisierer(UserAccountManagement userAccountManagement, MitgliederManagement customerManagement) {
-
 		Assert.notNull(userAccountManagement, "UserAccountManagement must not be null!");
-		Assert.notNull(customerManagement, "CustomerRepository must not be null!");
+		Assert.notNull(customerManagement, "MitgliederManagement must not be null!");
 
 		this.userAccountManagement = userAccountManagement;
 		this.customerManagement = customerManagement;
@@ -75,22 +54,35 @@ class MitgliederInitialisierer implements DataInitializer {
 	@Override
 	public void initialize() {
 
-		// Skip creation if database was already populated
+		// Skip creation if the database was already populated
 		if (userAccountManagement.findByUsername("admin").isPresent()) {
 			return;
 		}
 
-		LOG.info("Erzeuuge dummy-Mitglieder");
+		LOG.info("Erzeuge dummy-Mitglieder");
 
 		String password = "123";
 
-		customerManagement.createCustomer("admin", password, MITGLIEDER_ROLE);
-            customerManagement.createCustomer("verleih", password, MITGLIEDER_ROLE);
-            customerManagement.createCustomer("shop", password, MITGLIEDER_ROLE);
-            customerManagement.createCustomer("gruppen", password, MITGLIEDER_ROLE);
-		customerManagement.createCustomer("mitglied1", password, MITGLIEDER_ROLE);
-            customerManagement.createCustomer("mitglied2", password, MITGLIEDER_ROLE);
-            customerManagement.createCustomer("mitglied3", password, MITGLIEDER_ROLE);
-            customerManagement.createCustomer("ehrenamt", password, MITGLIEDER_ROLE);
+		customerManagement.createCustomer(createRegistrationForm("admin", password, "Admin", "User", "Admin Address"));
+		customerManagement.createCustomer(createRegistrationForm("verleih", password, "Verleih", "User", "Verleih Address"));
+		customerManagement.createCustomer(createRegistrationForm("shop", password, "Shop", "User", "Shop Address"));
+		customerManagement.createCustomer(createRegistrationForm("gruppen", password, "Gruppen", "User", "Gruppen Address"));
+		customerManagement.createCustomer(createRegistrationForm("mitglied1", password, "Mitglied", "One", "Address1"));
+		customerManagement.createCustomer(createRegistrationForm("mitglied2", password, "Mitglied", "Two", "Address2"));
+		customerManagement.createCustomer(createRegistrationForm("mitglied3", password, "Mitglied", "Three", "Address3"));
+		customerManagement.createCustomer(createRegistrationForm("ehrenamt", password, "Ehrenamt", "User", "Ehrenamt Address"));
+	}
+
+	private RegistrationForm createRegistrationForm(String username, String password, String firstName,
+													String lastName, String address) {
+		RegistrationFormImpl registrationForm = new RegistrationFormImpl();
+		registrationForm.setUsername(username);
+		registrationForm.setPassword(password);
+		registrationForm.setFirstName(firstName);
+		registrationForm.setLastName(lastName);
+		registrationForm.setAddress(address);
+		registrationForm.setRole(MitgliederManagement.MITGLIED_ROLE); // Set the default role
+
+		return registrationForm;
 	}
 }

@@ -30,18 +30,6 @@ public class MitgliedControllerModuleTest {
 	@InjectMocks
 	private MitgliedController mitgliedController;
 
-	@Test
-	public void testCreateMitglied() throws Exception {
-		// Arrange
-		when(mitgliederManagement.createCustomer(any(), any(), any())).thenReturn(new Mitglied());
-
-		// Act & Assert
-		mockMvc.perform(post("/admin/staff/createMitglied")
-				.param("mitgliedName", "John Doe")
-				.param("rolle", "USER"))
-			.andExpect(status().is3xxRedirection())
-			.andExpect(redirectedUrl("/admin/staff"));
-	}
 
 	// Additional tests for other controller methods can be added here
 }

@@ -17,43 +17,30 @@ import java.util.List;
 import java.util.Optional;
 
 @Controller
-public class MitgliedController<SelectedMemberForm> {
+public class MitgliedController {
 
 	private final MitgliederManagement mitgliederManagement;
+
 
 	public MitgliedController(MitgliederManagement mitgliederManagement) {
 		this.mitgliederManagement = mitgliederManagement;
 	}
 
-	@PostMapping("/admin/staff/createMitglied")
-	public String createMitglied(@RequestParam("mitgliedName") String mitgliedName,
-								 @RequestParam("rolle") String rolle) {
-
-		Role role = Role.of(rolle);
-		Mitglied newMitglied = mitgliederManagement.createCustomer(mitgliedName, "defaultPassword", role);
-
-
-		return "redirect:/admin/staff";
-	}
-
 	@GetMapping("/admin/staff")
 	public String showMitglieder(Model model) {
-
 		model.addAttribute("mitglieder", mitgliederManagement.findAll());
-
 		return "mitglieder";
 	}
 
+	@GetMapping("/register")
+	public String showRegistrationForm(Model model) {
+		model.addAttribute("registrationForm", new RegistrationFormImpl());
+		return "register";
+	}
 
-
-		@GetMapping("/get-members")
-		public String getMembers(Model model) {
-			List<Mitglied> members = mitgliederManagement.findAll().toList();
-			model.addAttribute("members", members);
-			return "member-list";
-		}
-
-
-
-
+	@PostMapping("/register")
+	public String register(@ModelAttribute RegistrationFormImpl registrationForm) {
+		Mitglied newMitglied = mitgliederManagement.createCustomer(registrationForm);
+		return "redirect:/login";
+	}
 }

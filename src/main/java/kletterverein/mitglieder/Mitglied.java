@@ -1,69 +1,55 @@
-/*
- * Copyright 2013-2019 the original author or authors.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package kletterverein.mitglieder;
 
 import jakarta.persistence.Embeddable;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToOne;
-import kletterverein.mitglieder.Mitglied.CustomerIdentifier;
 
 import java.io.Serializable;
+import java.util.Objects;
 import java.util.UUID;
 
 import org.jmolecules.ddd.types.Identifier;
 import org.salespointframework.core.AbstractAggregateRoot;
 import org.salespointframework.useraccount.UserAccount;
 
-// (｡◕‿◕｡)
-// Salespoint bietet nur eine UserAccount Verwaltung, für weitere Attribute sollte eine extra
-// Klasse geschrieben werden. Unser Kunde hat noch eine Adresse, das bietet der UserAccount nicht.
-// Um den Customer in die Datenbank zu bekommen, schreiben wir ein CustomerRepository.
-
 @Entity
-public class Mitglied extends AbstractAggregateRoot<CustomerIdentifier> {
+public class Mitglied extends AbstractAggregateRoot<Mitglied.CustomerIdentifier> {
 
-	private @EmbeddedId CustomerIdentifier id = new CustomerIdentifier();
+	@EmbeddedId
+	private CustomerIdentifier customerIdentifier = new CustomerIdentifier();
 
+	private String username;
 	private String address;
 
-	// (｡◕‿◕｡)
-	// Jedem Customer ist genau ein UserAccount zugeordnet, um später über den UserAccount an den
-	// Customer zu kommen, speichern wir den hier
-	@OneToOne //
+	@OneToOne
 	private UserAccount userAccount;
 
-	@SuppressWarnings("unused")
-	Mitglied() {}
-
-	public Mitglied(UserAccount userAccount, String address) {
+	public Mitglied(UserAccount userAccount, String username, String address) {
 		this.userAccount = userAccount;
+		this.username = username;
 		this.address = address;
 	}
 
-	/*
-	 * (non-Javadoc)
-	 * @see org.springframework.data.domain.Persistable#getId()
-	 */
+	public Mitglied() {
+
+	}
+
 	@Override
 	public CustomerIdentifier getId() {
-		return id;
+		return customerIdentifier;
 	}
+
+	public String getUsername() {
+		return username;
+	}
+
+	public void setUsername(String username) {
+		this.username = username;
+	}
+
 	public String getFullName() {
-		return "musty Mustermann " ;
+		return username; // Update to use the actual username field
 	}
 
 	public String getAddress() {
@@ -78,61 +64,37 @@ public class Mitglied extends AbstractAggregateRoot<CustomerIdentifier> {
 		return userAccount;
 	}
 
-
-
 	@Embeddable
 	public static final class CustomerIdentifier implements Identifier, Serializable {
 
 		private static final long serialVersionUID = 7740660930809051850L;
-		private final @SuppressWarnings("unused") UUID identifier;
+		private final UUID identifier;
 
-		/**
-		 * Creates a new unique identifier for {@link Mitglied}s.
-		 */
 		CustomerIdentifier() {
 			this(UUID.randomUUID());
 		}
 
-		/**
-		 * Only needed for property editor, shouldn't be used otherwise.
-		 *
-		 * @param identifier The string representation of the identifier.
-		 */
 		CustomerIdentifier(UUID identifier) {
 			this.identifier = identifier;
 		}
 
-		/*
-		 * (non-Javadoc)
-		 * @see java.lang.Object#hashCode()
-		 */
 		@Override
 		public int hashCode() {
-
-			final int prime = 31;
-			int result = 1;
-
-			result = prime * result + (identifier == null ? 0 : identifier.hashCode());
-
-			return result;
+			return Objects.hash(identifier);
 		}
 
-		/*
-		 * (non-Javadoc)
-		 * @see java.lang.Object#equals(java.lang.Object)
-		 */
 		@Override
 		public boolean equals(Object obj) {
-
-			if (obj == this) {
+			if (this == obj) {
 				return true;
 			}
 
-			if (!(obj instanceof CustomerIdentifier that)) {
+			if (!(obj instanceof CustomerIdentifier)) {
 				return false;
 			}
 
-			return this.identifier.equals(that.identifier);
+			CustomerIdentifier that = (CustomerIdentifier) obj;
+			return Objects.equals(identifier, that.identifier);
 		}
 	}
 }

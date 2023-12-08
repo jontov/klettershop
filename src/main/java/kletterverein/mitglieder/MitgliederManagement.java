@@ -18,6 +18,7 @@ package kletterverein.mitglieder;
 import org.salespointframework.useraccount.Password.UnencryptedPassword;
 import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccountManagement;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,32 +29,25 @@ import org.springframework.util.Assert;
  *
  * @author Oliver Gierke
  */
+
 @Service
 @Transactional
 public class MitgliederManagement {
 
-	public static final Role MITGLIEDER_ROLE = Role.of("MITGLIED");
-      public static final Role ADMIN_ROLE = Role.of("ADMIN");
+	public static final Role MITGLIED_ROLE = Role.of("MITGLIED");
+	public static final Role ADMIN_ROLE = Role.of("ADMIN");
 	public static final Role SHOPMANAGER_ROLE = Role.of("SHOPMANAGER");
 	public static final Role VERLEIHMANAGER_ROLE = Role.of("VERLEIHMANAGER");
-      public static final Role EHRENAMT_ROLE = Role.of("EHRENAMT");
+	public static final Role EHRENAMT_ROLE = Role.of("EHRENAMT");
 	public static final Role GESCHAEFTSFUEHRUNG_ROLE = Role.of("GESCHAEFTSFUEHRUNG");
 	public static final Role GRUPPENMANAGER_ROLE = Role.of("GRUPPENMANAGER");
-
 
 
 	private final MitgliederRepository customers;
 	private final UserAccountManagement userAccounts;
 
-	/**
-	 * Creates a new {@link MitgliederManagement} with the given {@link MitgliederRepository} and
-	 * {@link UserAccountManagement}.
-	 *
-	 * @param customers must not be {@literal null}.
-	 * @param userAccounts must not be {@literal null}.
-	 */
-	MitgliederManagement(MitgliederRepository customers, UserAccountManagement userAccounts) {
-
+	@Autowired
+	public MitgliederManagement(MitgliederRepository customers, UserAccountManagement userAccounts) {
 		Assert.notNull(customers, "CustomerRepository must not be null!");
 		Assert.notNull(userAccounts, "UserAccountManagement must not be null!");
 
@@ -61,20 +55,37 @@ public class MitgliederManagement {
 		this.userAccounts = userAccounts;
 	}
 
-      public Mitglied createCustomer(String name, String pwd, Role rollen) {
+	public Mitglied createCustomer(RegistrationForm registrationForm) {
+		Assert.notNull(registrationForm, "RegistrationForm must not be null");
 
+		String firstName = registrationForm.getFirstName();
+		String lastName = registrationForm.getLastName();
+		String username = registrationForm.getUsername();
+		String pwd = registrationForm.getPassword();
+
+		Assert.hasText(firstName, "First name must not be empty or null");
+		Assert.hasText(lastName, "Last name must not be empty or null");
+		Assert.hasText(username, "Username must not be empty or null");
+		Assert.hasText(pwd, "Password must not be empty or null");
+
+		// Additional validation checks can be added here
+
+		String name = firstName + " " + lastName;
 		var password = UnencryptedPassword.of(pwd);
-		var userAccount = userAccounts.create(name, password, rollen);
+		Role role = determineDefaultRole(registrationForm);
+		var userAccount = userAccounts.create(username, password, role);
 
-		return customers.save(new Mitglied(userAccount, "adresse"));
+		return customers.save(new Mitglied(userAccount, username, registrationForm.getAddress()));
 	}
 
-	/**
-	 * Returns all {@link Mitglied}s currently available in the system.
-	 *
-	 * @return all {@link Mitglied} entities.
-	 */
 	public Streamable<Mitglied> findAll() {
 		return customers.findAll();
 	}
+
+	private Role determineDefaultRole(RegistrationForm registrationForm) {
+		// You can implement custom logic to determine the default role based on conditions.
+		// For now, returning MITGLIED_ROLE as the default.
+		return MITGLIED_ROLE;
+	}
 }
+

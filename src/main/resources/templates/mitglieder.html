@@ -9,16 +9,16 @@
 <body>
 <div layout:fragment="content">
 
-
     <h2>Personal Verwalten</h2>
 
-    <!-- Button to open modal -->
-    <button hx-get="/get-members" hx-target="tbody" hx-trigger="click">Mitglied Hinzufügen</button>
+    <!-- Simplified button without hx-get attribute -->
+    <button type="button" class="btn btn-primary" hx-trigger="click">
+        Mitglied Hinzufügen
+    </button>
 
     <br>
 
     <table class="table table-bordered">
-
         <thead>
         <tr>
             <th>ID</th>
@@ -28,7 +28,6 @@
         </tr>
         </thead>
         <tbody>
-
         <tr th:each="mitglied : ${mitglieder}">
             <td th:text="${#strings.substring(mitglied.userAccount.id.toString(), mitglied.userAccount.id.toString().length() - 5)}"></td>
             <td th:text="${mitglied.fullName}"></td>
@@ -43,15 +42,27 @@
         </tbody>
     </table>
 
-
-
-    <!--  new Mitglied -->
+    <!-- new Mitglied modal -->
     <div class="modal fade" id="createMitgliedModal" tabindex="-1" aria-labelledby="createMitgliedModalLabel"
          aria-hidden="true">
-
+        <!-- Placeholder for modal content -->
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="createMitgliedModalLabel">Create New Mitglied</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Your modal content goes here -->
+                    <!-- Add form or other content for creating a new Mitglied -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <!-- Add button for submitting the form or other actions -->
+                </div>
+            </div>
+        </div>
     </div>
-
-
 
 </div>
 </body>
