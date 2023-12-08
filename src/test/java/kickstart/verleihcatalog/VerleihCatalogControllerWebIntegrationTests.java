@@ -24,8 +24,8 @@ public class VerleihCatalogControllerWebIntegrationTests {
 	public void MvcIntegrationTests() throws Exception {
 		mvc.perform(get("/verleih"))
 			.andExpect(status().isOk()) //
-			.andExpect(model().attributeExists("items")) //
-			.andExpect(model().attribute("items", is(not(emptyIterable()))));
+			.andExpect(model().attributeExists("page")) //
+			.andExpect(model().attribute("page", is(not(emptyIterable()))));
 	}
 
 }
