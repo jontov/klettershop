@@ -27,5 +27,12 @@
                 </tr>
             </tbody>
         </table>
+
+        <form class="ui form" role="form" th:action="@{/kaufen}" method="post">
+            <div class="form-group">
+                  <label for="warenkorb.kaufen">Kaufen</label>
+                  <button type="submit" th:text="Kaufen" class="ui button">Kaufen jetzt</button>     
+            </div>
+        </form>
 </body>
 </html>
