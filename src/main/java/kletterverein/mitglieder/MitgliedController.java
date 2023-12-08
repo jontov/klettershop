@@ -46,12 +46,9 @@ public class MitgliedController<SelectedMemberForm> {
 
 
 
-		@GetMapping("/get-members")
-		public String getMembers(Model model) {
-			List<Mitglied> members = mitgliederManagement.findAll().toList();
-			model.addAttribute("members", members);
-			return "member-list";
-		}
+
+
+
 
 
 
