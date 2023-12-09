@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.web.bind.support.SessionStatus;
 
+import java.lang.reflect.Member;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -45,4 +46,18 @@ public class GroupUnitTest {
 		assertThat(group.getGroupLeader().getMitglied()).isEqualTo(mitglied1);
 	}
 
+	@Test
+	public void testAtendees(){
+		Mitglied m1 = Mockito.mock(Mitglied.class);
+		GroupMember g1 = new GroupMember(GroupMember.GroupMemberStatus.ACTIVE,false, m1);
+		Group group = new Group("Gruppe", new ArrayList<>());
+		List<GroupMember> liste = new ArrayList<>();
+		liste.add(g1);
+		group.setAttendees(liste);
+		GroupMember g2 = new GroupMember();
+		for (GroupMember groupMember: group.getAttendees()){
+			g2 = groupMember;
+		}
+		assertThat(g1).isEqualTo(g2);
+	}
 }
