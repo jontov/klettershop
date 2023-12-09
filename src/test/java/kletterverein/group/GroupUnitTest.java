@@ -47,7 +47,7 @@ public class GroupUnitTest {
 	}
 
 	@Test
-	public void testAtendees(){
+	public void testAttendees(){
 		Mitglied m1 = Mockito.mock(Mitglied.class);
 		GroupMember g1 = new GroupMember(GroupMember.GroupMemberStatus.ACTIVE,false, m1);
 		Group group = new Group("Gruppe", new ArrayList<>());
