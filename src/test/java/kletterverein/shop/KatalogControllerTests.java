@@ -20,9 +20,9 @@ import org.springframework.ui.Model;
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class KatalogControllerTests {
       
-      @Autowired ShopKatalog katalog;
-      @Autowired ShopManagement management;
-      KatalogController controller;
+      @Autowired private ShopKatalog katalog;
+      @Autowired private ShopManagement management;
+      private KatalogController controller;
       private Model model = new ExtendedModelMap();
 
       @BeforeAll
