@@ -11,6 +11,7 @@
 		<h1 th:text="#{welcome.title}">Welcome!</h1>
 		<p th:text="#{welcome.text}"></p>
 
+
             <div id="entries" class="mx-auto">			
 			<div th:each="post : ${posts}" th:fragment="posts">
 				<div class="card" th:fragment="post" th:id="post+${post.id}">

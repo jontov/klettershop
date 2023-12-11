@@ -18,6 +18,7 @@
                         <form class="item" sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
                               <button type="submit" class="ui button">Logout</button>
                         </form>
+                      <a class="item" href="register.html" th:href="@{/register}" sec:authorize="!isAuthenticated()">Register</a>
                   </div>
             </div>
             <br/>
