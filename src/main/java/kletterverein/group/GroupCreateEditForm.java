@@ -5,19 +5,19 @@ import java.util.List;
 
 import org.springframework.data.util.Streamable;
 
-public class GroupForm {
+public class GroupCreateEditForm {
   private String name;
   private List<GroupMember> members = new ArrayList<>();
   private Long id;
 
-  public GroupForm() {
+  public GroupCreateEditForm() {
   }
 
-  public GroupForm(String name) {
+  public GroupCreateEditForm(String name) {
     this.name = name;
   }
 
-  public GroupForm(String name, Long id) {
+  public GroupCreateEditForm(String name, Long id) {
     this.id = id;
     this.name = name;
   }

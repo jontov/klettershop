@@ -84,11 +84,20 @@
                     <br />
                     <b>Dauer</b>: 32 Std.
                     <br />
-                    <form>
-                      <input type="hidden" id="groupId" name="groupId" th:name="groupId" th:value="${group.getId()}" />
-                      <button class="btn btn-primary btn-sm" hx-params="*" hx-post="/edit-group-modal" type="submit"
-                        hx-target="body" hx-trigger="click" hx-swap="beforeend">Bearbeiten</button>
-                    </form>
+                    <div class="d-flex" style="gap: 10px">
+                      <form>
+                        <input type="hidden" id="groupId" name="groupId" th:name="groupId"
+                          th:value="${group.getId()}" />
+                        <button class="btn btn-primary btn-sm" hx-params="*" hx-post="/edit-group-modal" type="submit"
+                          hx-target="body" hx-trigger="click" hx-swap="beforeend">Bearbeiten</button>
+                      </form>
+                      <form>
+                        <input type="hidden" id="groupId" name="groupId" th:name="groupId"
+                          th:value="${group.getId()}" />
+                        <button class="btn btn-secondary btn-sm" hx-params="*" hx-post="/time-tracking-modal"
+                          type="submit" hx-target="body" hx-trigger="click" hx-swap="beforeend">Zeiterfassung</button>
+                      </form>
+                    </div>
                 </div>
               </div>
             </div>

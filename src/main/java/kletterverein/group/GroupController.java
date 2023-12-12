@@ -53,8 +53,8 @@ class GroupController {
   private final MitgliederManagement customerManagement;
 
   @ModelAttribute("form")
-  public GroupForm initForm() {
-    return new GroupForm();
+  public GroupCreateEditForm initForm() {
+    return new GroupCreateEditForm();
   }
 
   private static final Logger LOG = LoggerFactory.getLogger(GroupController.class);
@@ -94,7 +94,7 @@ class GroupController {
 
   @PreAuthorize("hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER')")
   @PostMapping(path = "/create-group")
-  String createGroup(SessionStatus status, @ModelAttribute("form") GroupForm form, Model model) {
+  String createGroup(SessionStatus status, @ModelAttribute("form") GroupCreateEditForm form, Model model) {
     System.out.println("createGroup");
     status.setComplete();
     Group group = groups.save(new Group(
@@ -115,7 +115,7 @@ class GroupController {
 
   @HxRequest
   @GetMapping(path = "/create-group-one")
-  HtmxResponse createGroupOne(Model model, @ModelAttribute("form") GroupForm form) {
+  HtmxResponse createGroupOne(Model model, @ModelAttribute("form") GroupCreateEditForm form) {
     model.addAttribute("form", form);
     return new HtmxResponse.Builder().view("admin_groups_create_modal_one :: modal-one").build();
 
@@ -133,7 +133,7 @@ class GroupController {
 
   @HxRequest
   @PostMapping(path = "/create-group-two")
-  HtmxResponse createGroupTwo(Model model, @ModelAttribute("form") GroupForm form) {
+  HtmxResponse createGroupTwo(Model model, @ModelAttribute("form") GroupCreateEditForm form) {
     System.out.println("createGroupOne");
     model.addAttribute("form", form);
     model.addAttribute("customers", new ArrayList<>());
@@ -170,7 +170,7 @@ class GroupController {
   @HxRequest
   @GetMapping(path = "/search-members")
   HtmxResponse searchMembers(@RequestParam(name = "q") String query, Model model,
-      @ModelAttribute("form") GroupForm form) {
+      @ModelAttribute("form") GroupCreateEditForm form) {
     System.out.println("searchMembers" + " " + form);
 
     List<Mitglied> customers = customerManagement.findAll().toList();
@@ -189,7 +189,7 @@ class GroupController {
   @HxRequest
   @DeleteMapping(path = "/remove-member")
   HtmxResponse removeMember(@RequestParam(name = "memberId") String memberId, Model model,
-      @ModelAttribute("form") GroupForm form) {
+      @ModelAttribute("form") GroupCreateEditForm form) {
     System.out.println("before adding" + " " + form.getMembers().toList().size());
 
     form.removeMember(form.getMembers().toList().stream()
@@ -202,7 +202,7 @@ class GroupController {
   @HxRequest
   @PostMapping(path = "/make-leader")
   HtmxResponse makeLeader(@RequestParam(name = "memberId") String memberId, Model model,
-      @ModelAttribute("form") GroupForm form) {
+      @ModelAttribute("form") GroupCreateEditForm form) {
     System.out.println("before adding" + " " + form.getMembers().toList().size());
 
     List<GroupMember> members = form.getMembers().toList();
@@ -224,7 +224,7 @@ class GroupController {
   @HxRequest
   @PostMapping(path = "/add-member")
   HtmxResponse addMember(@RequestParam(name = "memberId") String memberId, Model model,
-      @ModelAttribute("form") GroupForm form) {
+      @ModelAttribute("form") GroupCreateEditForm form) {
     System.out.println("before adding" + " " + form.getMembers().toList().size());
 
     List<Mitglied> customers = customerManagement.findAll().toList();
@@ -269,7 +269,7 @@ class GroupController {
     Group group = groups.findById(Long.parseLong(groupId)).get();
     List<GroupMember> members = new ArrayList<>();
     group.getAttendees().forEach(members::add);
-    GroupForm form = new GroupForm();
+    GroupCreateEditForm form = new GroupCreateEditForm();
     form.setMembers(members);
     form.setName(group.getName());
     form.setId(group.getId());
@@ -285,7 +285,7 @@ class GroupController {
   @HxRequest
   @PostMapping(path = "/edit-group-name")
   HtmxResponse editGroupName(@RequestParam(name = "name") String name,
-      Model model, @ModelAttribute("form") GroupForm form) {
+      Model model, @ModelAttribute("form") GroupCreateEditForm form) {
     form.setName(name);
     System.out.println("/edit-group-name " + form);
     model.addAttribute("form", form);
@@ -296,7 +296,7 @@ class GroupController {
   @HxRequest
   @PostMapping(path = "/edit-group")
   String editGroup(
-      Model model, @ModelAttribute("form") GroupForm form) {
+      Model model, @ModelAttribute("form") GroupCreateEditForm form) {
     Group foundGroup = groups.findById(form.getId()).get();
     foundGroup.setName(form.getName());
     foundGroup.setAttendees(form.getMembers().toList());
@@ -307,7 +307,7 @@ class GroupController {
   @HxRequest
   @GetMapping(path = "/search-members-edit")
   HtmxResponse searchMembersEdit(@RequestParam(name = "q") String query, Model model,
-      @ModelAttribute("form") GroupForm form) {
+      @ModelAttribute("form") GroupCreateEditForm form) {
     System.out.println("/search-members-edit " + " " + form);
 
     List<Mitglied> customers = customerManagement.findAll().toList();
@@ -326,7 +326,7 @@ class GroupController {
   @HxRequest
   @PostMapping(path = "/toggle-member-active-edit")
   HtmxResponse removeMemberEdit(@RequestParam(name = "memberId") String memberId, Model model,
-      @ModelAttribute("form") GroupForm form) {
+      @ModelAttribute("form") GroupCreateEditForm form) {
     System.out.println("/toggle-member-active-edit " + " " + form);
 
     List<GroupMember> members = form.getMembers().toList();
@@ -345,7 +345,7 @@ class GroupController {
   @HxRequest
   @PostMapping(path = "/make-leader-edit")
   HtmxResponse makeLeaderEdit(@RequestParam(name = "memberId") String memberId, Model model,
-      @ModelAttribute("form") GroupForm form) {
+      @ModelAttribute("form") GroupCreateEditForm form) {
     System.out.println("/make-leader-edit " + " " + form);
 
     List<GroupMember> members = form.getMembers().toList();
@@ -367,7 +367,7 @@ class GroupController {
   @HxRequest
   @PostMapping(path = "/add-member-edit")
   HtmxResponse addMemberEdit(@RequestParam(name = "memberId") String memberId, Model model,
-      @ModelAttribute("form") GroupForm form) {
+      @ModelAttribute("form") GroupCreateEditForm form) {
     System.out.println("/add-member-edit " + " " + form);
 
     List<Mitglied> customers = customerManagement.findAll().toList();

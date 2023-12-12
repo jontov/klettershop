@@ -16,6 +16,7 @@
 package kletterverein.group;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 
 import org.salespointframework.core.DataInitializer;
 import org.slf4j.Logger;
@@ -23,6 +24,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.util.Assert;
+
+import kletterverein.mitglieder.Mitglied;
+import kletterverein.mitglieder.MitgliederManagement;
 
 /**
  * A {@link DataInitializer} implementation that will create dummy data for the
@@ -39,12 +43,14 @@ class GroupDataInitializer implements DataInitializer {
   private static final Logger LOG = LoggerFactory.getLogger(GroupDataInitializer.class);
 
   private final GroupRepository groupRepository;
+  private final MitgliederManagement customerManagement;
 
-  GroupDataInitializer(GroupRepository groupRepository) {
+  GroupDataInitializer(GroupRepository groupRepository, MitgliederManagement customerManagement) {
 
     Assert.notNull(groupRepository, "groupRepository must not be null!");
 
     this.groupRepository = groupRepository;
+    this.customerManagement = customerManagement;
   }
 
   /*
@@ -61,14 +67,16 @@ class GroupDataInitializer implements DataInitializer {
 
     LOG.info("Creating default catalog entries.");
 
-    // groupRepository.save(new Group("Group 1", new ArrayList<>()));
-    // groupRepository.save(new Group("Group 2", new ArrayList<>()));
-    // groupRepository.save(new Group("Group 3", new ArrayList<>()));
-    // groupRepository.save(new Group("Group 4", new ArrayList<>()));
-    // groupRepository.save(new Group("Group 5", new ArrayList<>()));
-    // groupRepository.save(new Group("Group 6", new ArrayList<>()));
-    // groupRepository.save(new Group("Group 7", new ArrayList<>()));
-
+    Iterator<Mitglied> m1 = customerManagement.findAll().iterator();
+    GroupMember gm1 = new GroupMember(GroupMember.GroupMemberStatus.ACTIVE, true, m1.next());
+    GroupMember gm2 = new GroupMember(GroupMember.GroupMemberStatus.ACTIVE, false, m1.next());
+    GroupMember gm3 = new GroupMember(GroupMember.GroupMemberStatus.ACTIVE, false, m1.next());
+    ArrayList<GroupMember> members = new ArrayList<>();
+    members.add(gm1);
+    members.add(gm2);
+    members.add(gm3);
+    Group group1 = new Group("Group 1", members);
+    groupRepository.save(group1);
     LOG.info("Created default catalog entries.");
   }
 }
