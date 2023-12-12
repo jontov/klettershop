@@ -24,7 +24,7 @@
                     <td> <a th:href="@{/produktseite/{id}(id=${item.product.id})}" th:text="${item.productName}">Produktname</a> </td>
                     <td>
                         <p th:text="${item.quantity}">10</p>
-                        <!-- <p  th:if="${#fields.hasErrors('${item.product.id.toString()}')}"> -->
+                        <!-- <p  th:if="${#fields.hasErrors()}"> -->
                               <!-- invalid Menge</p> -->
                         <div>
                             <form th:action="@{/warenkorbplus}" method="post" >
