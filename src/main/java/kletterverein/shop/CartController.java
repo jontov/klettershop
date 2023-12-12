@@ -1,9 +1,8 @@
 package kletterverein.shop;
 
-import java.util.Iterator;
+import java.util.List;
 
 import org.salespointframework.order.Cart;
-import org.salespointframework.order.CartItem;
 import org.salespointframework.order.Order;
 import org.salespointframework.order.OrderManagement;
 import org.salespointframework.order.OrderStatus;
@@ -15,10 +14,9 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.Assert;
-import org.springframework.validation.Errors;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
 
 @Controller
@@ -64,17 +62,15 @@ public class CartController {
 	}
 
       @PostMapping("/kaufen")
-      String kaufen(@ModelAttribute Cart cart, Errors errors, @LoggedIn UserAccount userAccount){
-            Iterator<CartItem> iter = cart.iterator();
-            while(iter.hasNext()){
-                  CartItem cartItem = iter.next();
-                  if(cartItem.getProduct().getId() == null){
-                        continue;
-                  }
-                  if(!cartItem.getProduct().supports(cartItem.getQuantity())){
-                        errors.rejectValue(cartItem.getProduct().getId().toString(), "invalid quantity");
-                        return "shop_warenkorb";
-                  }
+      String kaufen(@ModelAttribute Cart cart, BindingResult errors, @LoggedIn UserAccount userAccount){
+            List<String> vali = ValidationService.validateCart(cart);
+            if(!vali.isEmpty()){
+                  vali.forEach(id ->{
+                        errors.addError(new ObjectError("globalError", id));
+                  });
+            }
+            if(errors.hasErrors()){
+                  return "shop_warenkorb";
             }
             if(userAccount.getId() != null){
                   Order order = cart.createOrderFor(userAccount.getId());
