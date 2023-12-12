@@ -39,16 +39,16 @@ public class itemManagementTests {
 		itemManagement = new ItemManagement(mockVerleihKatalog, mockVerleihInventory);
 	}
 
+
 	@Test
 	void findAllInInventory() {
-		Item item1 = new Item("name1", "description1", "image1", 5);
-		Item item2 = new Item("name2", "description2", "image2", 10);
+		Item item1 = new Item("name1","description1","image1",5);
+		Item item2 = new Item("name2","description2","image2", 10);
 
-		UniqueInventoryItem uniqueItem1 = new UniqueInventoryItem(item1, Quantity.of(item1.getAvailableQuantity()));
-		UniqueInventoryItem uniqueItem2 = new UniqueInventoryItem(item2, Quantity.of(item2.getAvailableQuantity()));
-		
-		when(mockVerleihInventory.findAll()).thenReturn(Streamable.of(uniqueItem1, uniqueItem2));
-		
+		UniqueInventoryItem uniqueitem1 = new UniqueInventoryItem(item1, Quantity.of(item1.getAvailableQuantity()));
+		UniqueInventoryItem uniqueitem2 = new UniqueInventoryItem(item2,Quantity.of(item2.getAvailableQuantity()));
+
+		when(mockVerleihInventory.findAll()).thenReturn(Streamable.of(uniqueitem1,uniqueitem2));
 		Streamable<UniqueInventoryItem> inventoryItems = itemManagement.findAllInInventory();
 		
 		assertEquals(2, inventoryItems.toList().size());
@@ -80,16 +80,15 @@ public class itemManagementTests {
 
     void deleteItemSuccess() {
 		mockVerleihKatalog.save(sampleItem);
-        ProductIdentifier itemId = sampleItem.getId();
-        when(mockVerleihKatalog.findById(itemId)).thenReturn(Optional.of(sampleItem));
-        when(mockVerleihInventory.findByProduct(sampleItem)).thenReturn(Optional.of(new UniqueInventoryItem(sampleItem, Quantity.of(sampleItem.getAvailableQuantity()))));
+		ProductIdentifier itemId = sampleItem.getId();
+		when(mockVerleihKatalog.findById(itemId)).thenReturn(Optional.of(sampleItem));
+		when(mockVerleihInventory.findByProduct(sampleItem)).thenReturn(Optional.of(new UniqueInventoryItem(sampleItem,Quantity.of(sampleItem.getAvailableQuantity()))));
 
-        itemManagement.deleteItem(itemId);
+		itemManagement.deleteItem(itemId);
 
-        verify(mockVerleihKatalog).deleteById(itemId);
-        verify(mockVerleihInventory).delete(any(UniqueInventoryItem.class));
-		assertFalse(mockVerleihKatalog.findById(itemId).isPresent());
-    }
+		verify(mockVerleihKatalog).deleteById(itemId);
+		verify(mockVerleihInventory).delete(any(UniqueInventoryItem.class));
+	}
 
 
 	@Test
