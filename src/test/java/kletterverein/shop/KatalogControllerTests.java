@@ -49,7 +49,7 @@ class KatalogControllerTests {
                         assertNotNull(katalog.findById(produkt.getId()), "reihenListe besitzt Elemente, die es nicht haben darf");
                   }
             }
-            // müssen gleich viele Argumente haben
+            // müssen gleich viele Elemente haben
             assertEquals(katalog.findAll().toList().size(), i, "katalog und reihenListe haben nicht gleich viele Argumente");
 
             // Test returnedView
