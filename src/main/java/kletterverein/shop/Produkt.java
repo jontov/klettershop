@@ -1,9 +1,9 @@
 package kletterverein.shop;
 
+import static org.salespointframework.core.Currencies.EURO;
+
 import jakarta.persistence.Entity;
-
 import javax.money.MonetaryAmount;
-
 import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
 import org.springframework.util.Assert;
@@ -19,7 +19,13 @@ public class Produkt extends Product {
       private Produkt(){}
 
 	public Produkt(Money preis, String titel, String beschreibung, String bild) throws IllegalArgumentException{
-            super(titel, preis);
+            // super-Konstruktor mit Standard-Werten aufrufen, damit nicht sofort Exception geworfen wird
+            // könnte auch weg, aber dann wird "deprecated" Fehler angezeigt
+            super("titel", Money.of(1, EURO));
+            Assert.hasText(titel, "titel darf nicht null oder leer sein");
+            Assert.notNull(preis, "preis darf nicht null sein");
+            setName(titel);
+            setPrice(preis);
             Assert.isTrue(preis.isPositive(), "preis muss positiv sein");
             Assert.hasText(bild, "bild darf nicht null oder leer sein");
             Assert.hasText(beschreibung, "beschreibung darf nicht null oder leer sein");
