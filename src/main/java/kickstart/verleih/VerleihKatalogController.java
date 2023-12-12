@@ -52,7 +52,7 @@ public String searchItems(@RequestParam(name = "query") String query,
 
     // Mapping for displaying details of a specific item identified by itemId.
     @GetMapping("/verleih/{itemId}")
-    String artikelDetail(@PathVariable ProductIdentifier itemId, Model model) {
+    public String artikelDetail(@PathVariable ProductIdentifier itemId, Model model) {
         Optional<Item> item = katalog.findById(itemId);
         if(item.isPresent()){
             model.addAttribute("item", item.get());
