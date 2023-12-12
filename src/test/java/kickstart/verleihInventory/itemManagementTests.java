@@ -20,6 +20,7 @@ import java.util.Optional;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -49,25 +50,35 @@ public class itemManagementTests {
 
 		when(mockVerleihInventory.findAll()).thenReturn(Streamable.of(uniqueitem1,uniqueitem2));
 		Streamable<UniqueInventoryItem> inventoryItems = itemManagement.findAllInInventory();
-
+		
 		assertEquals(2, inventoryItems.toList().size());
 	}
 
-	@Test
-	void addItemSuccess() {
-		assertEquals("success", itemManagement.addItem(sampleItem));
-	}
+
+	
 
 	@Test
-	void addAlreadyExistedItem() {
-		if (mockVerleihKatalog.existsByName(sampleItem.getName()) == true) {
-			mockVerleihKatalog.save(sampleItem);
-			assertEquals("exists", itemManagement.addItem(sampleItem));
-		}
-	}
+    void addItemSuccess() {
+        when(mockVerleihKatalog.existsByName(sampleItem.getName())).thenReturn(false);
+
+        assertEquals("success", itemManagement.addItem(sampleItem));
+
+        verify(mockVerleihKatalog).save(sampleItem);
+        verify(mockVerleihInventory).save(any(UniqueInventoryItem.class));
+    }
 
 	@Test
-	void deleteItemSuccess() {
+    void addAlreadyExistedItem() {
+        when(mockVerleihKatalog.existsByName(sampleItem.getName())).thenReturn(true);
+
+        assertEquals("exists", itemManagement.addItem(sampleItem));
+
+        verify(mockVerleihKatalog, never()).save(sampleItem);
+    }
+
+	
+
+    void deleteItemSuccess() {
 		mockVerleihKatalog.save(sampleItem);
 		ProductIdentifier itemId = sampleItem.getId();
 		when(mockVerleihKatalog.findById(itemId)).thenReturn(Optional.of(sampleItem));
@@ -82,19 +93,16 @@ public class itemManagementTests {
 
 	@Test
 	void updateItemSuccess() {
-    // Vor dem Aktualisieren des Artikels sicherstellen, dass er im Katalog vorhanden ist.
-    mockVerleihKatalog.save(sampleItem); // Speichern Sie das sampleItem im Mock-Katalog
+    
+    mockVerleihKatalog.save(sampleItem); 
     ProductIdentifier itemId = sampleItem.getId();
 
     UniqueInventoryItem inventoryItem = new UniqueInventoryItem(sampleItem, Quantity.of(sampleItem.getAvailableQuantity()));
 	when(mockVerleihKatalog.findById(itemId)).thenReturn(Optional.of(sampleItem));
 	when(mockVerleihInventory.findByProduct(sampleItem)).thenReturn(Optional.of(inventoryItem));
-
-    // Artikel aktualisieren.
+ 
     itemManagement.updateItem(itemId, "new name", "new description", "new image",8);
 
-	
-    // Nach dem Aktualisieren des Artikels sicherstellen, dass er die erwarteten Werte hat.
     Optional<Item> updatedItem = mockVerleihKatalog.findById(itemId);
 
     assertTrue(updatedItem.isPresent());
