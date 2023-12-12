@@ -12,7 +12,7 @@
                   <a class="item" href="bestellungen" th:href="@{/bestellungen}" sec:authorize="hasAnyRole('ADMIN', 'CEO', 'SHOPMANAGER')">Bestellungen</a>
                   <a class="item" href="verleihkatatlog.html" th:href="@{/verleih}" sec:authorize="hasAnyRole('VERLEIHMANAGER','ERENAMT')">Verleih Katalog</a>
                   <a class="item" href="verleihstock.html" th:href="@{/verleihstock}" sec:authorize="hasAnyRole('ADMIN','VERLEIHMANAGER')">Verleihlager</a>
-                  <a class="item" href="warenkorb.html" th:href="@{/warenkorb}" sec:authorize="hasRole('MITGLIED')">Warenkorb</a>
+                  <a class="item" href="shop_warenkorb.html" th:href="@{/warenkorb}" sec:authorize="hasRole('MITGLIED')">Warenkorb</a>
 
                   <div class="right menu">
                         <a class="item" th:href="@{/login}" sec:authorize="!isAuthenticated()">Login</a>

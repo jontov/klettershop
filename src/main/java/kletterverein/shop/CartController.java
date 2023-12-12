@@ -38,7 +38,7 @@ public class CartController {
 
 	@GetMapping("/warenkorb")
 	public String showCart() {
-		return "warenkorb";
+		return "shop_warenkorb";
 	}
 
 	@PostMapping("/warenkorb")
@@ -48,6 +48,15 @@ public class CartController {
 		cart.addOrUpdateItem(produkt, Quantity.of(anzahl_neu));
 
 		return "redirect:shopKatalog";
+	}
+	@PostMapping("/warenkorbplus")
+	public String addFromCart(@RequestParam("produktID") Produkt produkt, @RequestParam("anzahl") int anzahl, @ModelAttribute Cart cart){
+
+		int anzahl_neu = anzahl < -1 || anzahl > 1 ? 0 : anzahl;
+
+		cart.addOrUpdateItem(produkt, Quantity.of(anzahl_neu));
+
+		return "redirect:/warenkorb";
 	}
 
       @PostMapping("/kaufen")
