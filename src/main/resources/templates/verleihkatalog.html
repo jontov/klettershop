@@ -136,6 +136,9 @@
     </form>
      
     <table>
+        <div th:if="${borrowLimitReached}">
+            <p>Sie haben die maximale Anzahl von ausleihbaren Artikeln erreicht.</p>
+        </div>
         
         <tbody>
             <tr th:each="item : ${page.content}">

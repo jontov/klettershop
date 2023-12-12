@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import kickstart.mitglieder.MitgliederManagement;
 
@@ -42,41 +43,46 @@ public class AusleihenController {
     @PreAuthorize("hasRole('EHRENAMT')")
     @PostMapping("/borrow/{itemId}")
     public String borrowItem(@PathVariable ProductIdentifier itemId,
-            @RequestParam("quantity") int quantity,
-            @LoggedIn Optional<UserAccount> userAccount) {
+                         @RequestParam("quantity") int quantity,
+                         @LoggedIn Optional<UserAccount> userAccount,
+                         RedirectAttributes redirectAttributes) {
 
-        if (!canBorrowMoreItems(userAccount.get())) {
-            return "redirect:/borrow-limit-reached";
-        }
-
-        return userAccount.map(account -> {
-
-            Optional<Item> itemOptional = verleihKatalog.findById(itemId);
-            if (itemOptional.isPresent() && quantity > 0) {
-                Item item = itemOptional.get();
-
-                Optional<UniqueInventoryItem> inventoryItem = inventory.findByProduct(item);
-                if (inventoryItem.isPresent()
-                        && inventoryItem.get().getQuantity().isGreaterThanOrEqualTo(Quantity.of(quantity))) {
-
-                    inventoryItem.get().decreaseQuantity(Quantity.of(quantity));
-                    inventory.save(inventoryItem.get());
-
-                    item.setAvailableQuantity(item.getAvailableQuantity() - quantity);
-                    verleihKatalog.save(item);
-
-                    Ausleihe ausleihe = new Ausleihe(LocalDateTime.now(), null, item, quantity);
-                    ausleihe.setUserAccount(account);
-                    ausleihenRepository.save(ausleihe);
-
-                    
-                    return "redirect:/ausgeliehene-artikel?success";
-                }
-            }
-          
-            return "redirect:/verleih?error";
-        }).orElse("redirect:/login");
+    if (!userAccount.isPresent()) {
+        return "redirect:/login";
     }
+
+    UserAccount account = userAccount.get();
+
+    if (!canBorrowMoreItems(account)) {
+        redirectAttributes.addFlashAttribute("borrowLimitReached", true);
+        return "redirect:/verleih";  // Annahme: '/verleih' ist die URL der Verleihseite
+    }
+
+    Optional<Item> itemOptional = verleihKatalog.findById(itemId);
+    if (!itemOptional.isPresent() || quantity <= 0) {
+        return "redirect:/verleih?error";
+    }
+
+    Item item = itemOptional.get();
+    Optional<UniqueInventoryItem> inventoryItem = inventory.findByProduct(item);
+    if (!inventoryItem.isPresent() 
+        || !inventoryItem.get().getQuantity().isGreaterThanOrEqualTo(Quantity.of(quantity))) {
+        return "redirect:/verleih?error";
+    }
+
+    inventoryItem.get().decreaseQuantity(Quantity.of(quantity));
+    inventory.save(inventoryItem.get());
+
+    item.setAvailableQuantity(item.getAvailableQuantity() - quantity);
+    verleihKatalog.save(item);
+
+    Ausleihe ausleihe = new Ausleihe(LocalDateTime.now(), null, item, quantity);
+    ausleihe.setUserAccount(account);
+    ausleihenRepository.save(ausleihe);
+
+    return "redirect:/ausgeliehene-artikel?success";
+}
+
 
     
     @ PreAuthorize("hasRole('EHRENAMT') or hasRole('VERLEIHMANAGER')")
