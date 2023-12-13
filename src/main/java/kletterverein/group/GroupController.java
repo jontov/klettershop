@@ -52,6 +52,7 @@ import org.slf4j.LoggerFactory;
 class GroupController {
 
   private final GroupRepository groups;
+  private final GroupTrainingInvoiceRepository groupTrainingInvoiceRepository;
   private final MitgliederManagement customerManagement;
 
   @ModelAttribute("form")
@@ -66,9 +67,11 @@ class GroupController {
 
   private static final Logger LOG = LoggerFactory.getLogger(GroupController.class);
 
-  GroupController(GroupRepository groups, MitgliederManagement customerManagement) {
+  GroupController(GroupRepository groups, MitgliederManagement customerManagement,
+      GroupTrainingInvoiceRepository groupTrainingInvoiceRepository) {
     this.groups = groups;
     this.customerManagement = customerManagement;
+    this.groupTrainingInvoiceRepository = groupTrainingInvoiceRepository;
   }
 
   @PreAuthorize("hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER', 'EHRENAMT')")
@@ -455,6 +458,26 @@ class GroupController {
     model.addAttribute("sessions", group.getSessionsSorted());
 
     return new HtmxResponse.Builder().view("admin_groups_time_tracking_modal :: time-tracking-modal").build();
+  }
+
+  @PreAuthorize("hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER')")
+  @HxRequest
+  @PostMapping(path = "/generate-invoice")
+  HtmxResponse generateInvoice(
+      @RequestParam(name = "groupId") String groupId,
+      Model model) {
+    System.out.println("generateInvoice");
+    Group group = groups.findById(Long.parseLong(groupId)).get();
+    ArrayList<GroupTrainingSession> sessionsNotOlderThanHalfYear = new ArrayList<>();
+    group.getSessions().forEach(s -> {
+      if (s.getTrainingSessionInterval().getStart().isAfter(LocalDateTime.now().minusMonths(6))) {
+        sessionsNotOlderThanHalfYear.add(s);
+      }
+    });
+    GroupTrainingInvoice invoice = new GroupTrainingInvoice(group.getGroupLeader(), group.getId(),
+        sessionsNotOlderThanHalfYear);
+    groupTrainingInvoiceRepository.save(invoice);
+    return new HtmxResponse.Builder().build();
   }
 
 }
