@@ -3,69 +3,43 @@ package kletterverein.verleihInventory;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import kletterverein.verleih.Item;
 import org.junit.jupiter.api.Test;
+
+import kletterverein.verleih.VerleihFormular;
 
 public class VerleihFormularTests {
 
-    // erstelle item
-    @Test
-    void constructorTest() {
-        Item sampleItem = new Item("name", "description", "image" , 1);
-        assertEquals("name", sampleItem.getName());
-        assertEquals("description", sampleItem.getDescription());
-        assertEquals("image", sampleItem.getImage());
-        assertEquals(1, sampleItem.getAvailableQuantity());
-    }
-
-    // teste name
-    @Test
-    void itemNameTest() {
-        assertThrows( IllegalArgumentException.class, () -> new Item(null, "description", "image" , 1), "name cannot be null");
-        assertThrows( IllegalArgumentException.class, () -> new Item("", "description", "image" , 1), "name cannot be empty");
+     @Test
+    void ConstructorTest() {
+        VerleihFormular formular = new VerleihFormular("Kletterseil", "Hochwertiges Seil", 1, "image.jpg");
+        assertEquals("Kletterseil", formular.getName());
+        assertEquals("Hochwertiges Seil", formular.getDescription());
+        assertEquals(1, formular.getAvailableQuantity());
+        assertEquals("image.jpg", formular.getImage());
     }
 
     @Test
-    void itemDescriptionTest() {
-        assertThrows( IllegalArgumentException.class, () -> new Item("name", null, "image" , 1), "description cannot be null");
-        assertThrows( IllegalArgumentException.class, () -> new Item("name", "", "image" , 1), "description cannot be empty");
-    }
-
-    @Test 
-    void itemImageTest() {
-        assertThrows( IllegalArgumentException.class, () -> new Item("name", "description", null , 1), "image cannot be empty");
-        assertThrows( IllegalArgumentException.class, () -> new Item("name", "description", "" , 1), "image cannot be empty");
-    }
-
-    @Test 
-    void itemAvailableQuantityTest() {
-        assertThrows( IllegalArgumentException.class, () -> new Item("name", "description", "image" , -1), "Quantity cannot be negative");
-    }
-
-    //getter test
-
-    @Test
-    void getNameTest() {
-        Item sampleItem = new Item("name", "description", "image" , 1);
-        assertEquals("name", sampleItem.getName());
+    void VerleihFormularNameTest()  {
+        assertThrows(IllegalArgumentException.class, () -> new VerleihFormular(null, "Hochwertiges Seil", 1, "image.jpg"), "Name cannot be null");
+        assertThrows(IllegalArgumentException.class, () -> new VerleihFormular("", "Hochwertiges Seil", 1, "image.jpg"), "Name cannot be empty");
     }
 
     @Test
-    void getDescriptionTest() {
-        Item sampleItem = new Item("name", "description", "image" , 1);
-        assertEquals("description", sampleItem.getDescription());
+    void VerleihFormularDescriptionTest() {
+        assertThrows(IllegalArgumentException.class, () -> new VerleihFormular("Kletterseil", null, 1, "image.jpg"), "Description cannot be null");
+        assertThrows(IllegalArgumentException.class, () -> new VerleihFormular("Kletterseil", "", 1, "image.jpg"), "Description cannot be empty");
     }
 
     @Test
-    void getImageTest() {
-        Item sampleItem = new Item("name", "description", "image" , 1);
-        assertEquals("image", sampleItem.getImage());
+    void VerleihFormularImageTest() {
+        assertThrows(IllegalArgumentException.class, () -> new VerleihFormular("Kletterseil", "Hochwertiges Seil", 1, null), "Image cannot be null");
+        assertThrows(IllegalArgumentException.class, () -> new VerleihFormular("Kletterseil", "Hochwertiges Seil", 1, ""), "Image cannot be empty");
     }
 
     @Test
-    void getAvailableQuantityTest() {
-        Item sampleItem = new Item("name", "description", "image" , 1);
-        assertEquals(1, sampleItem.getAvailableQuantity());
+    void VerleihFormularAvailableQuantityTest() {
+        assertThrows(IllegalArgumentException.class, () -> new VerleihFormular("Kletterseil", "Hochwertiges Seil", 0, "image.jpg"), "Quantity cannot be null");
+        assertThrows(IllegalArgumentException.class, () -> new VerleihFormular("Kletterseil", "Hochwertiges Seil", -1, "image.jpg"), "Quantity cannot be negative");
     }
-
+    
 }
