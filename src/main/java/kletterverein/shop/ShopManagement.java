@@ -75,14 +75,16 @@ public class ShopManagement {
             return shopKatalog.findById(id);
       }
 
-      public Optional<UniqueShopInventarItem> findItemAusInventar(ProductIdentifier id){
-            return shopInventar.findByProductIdentifier(id);
+      public UniqueShopInventarItem findItemAusInventar(ProductIdentifier id){
+            Optional<UniqueShopInventarItem> opt = shopInventar.findByProductIdentifier(id);
+            if(opt.isPresent()){
+                  return opt.get();
+            }
+            return null;
       }
 
       public List<String> validateAndGenerateString(Cart cart){
             Assert.notNull(cart, "cart darf nicht null sein");
-
-            List<ProductIdentifier> list = new LinkedList<>();
             List<String> result = new LinkedList<>(); 
             Iterator<CartItem> iter = cart.iterator();
             while(iter.hasNext()){
@@ -97,5 +99,9 @@ public class ShopManagement {
                   }
             }
             return result;
+      }
+
+      public void increaseQuantity(UniqueShopInventarItem item, int anzahl){
+            item.increaseQuantity(Quantity.of(anzahl));
       }
 }
