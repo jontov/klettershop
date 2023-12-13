@@ -63,7 +63,7 @@ class MitgliederInitialisierer implements DataInitializer {
 
 		String password = "123";
 
-		customerManagement.createCustomer(createRegistrationForm("admin", password, "Admin", "User", "Admin Address"));
+		customerManagement.createCustomer(createRegistrationForm("admin1", password, "test 1", "User", "Admin Address"));
 		customerManagement.createCustomer(createRegistrationForm("verleih", password, "Verleih", "User", "Verleih Address"));
 		customerManagement.createCustomer(createRegistrationForm("shop", password, "Shop", "User", "Shop Address"));
 		customerManagement.createCustomer(createRegistrationForm("gruppen", password, "Gruppen", "User", "Gruppen Address"));
@@ -81,7 +81,7 @@ class MitgliederInitialisierer implements DataInitializer {
 		registrationForm.setFirstName(firstName);
 		registrationForm.setLastName(lastName);
 		registrationForm.setAddress(address);
-		registrationForm.setRole(MitgliederManagement.MITGLIED_ROLE); // Set the default role
+		registrationForm.setRole(MitgliederManagement.MITGLIED_ROLE); // default role
 
 		return registrationForm;
 	}

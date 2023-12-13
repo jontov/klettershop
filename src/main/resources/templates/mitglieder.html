@@ -11,7 +11,7 @@
 
     <h2>Personal Verwalten</h2>
 
-    <!-- Simplified button without hx-get attribute -->
+
     <button type="button" class="btn btn-primary" hx-trigger="click">
         Mitglied Hinzufügen
     </button>
@@ -21,7 +21,7 @@
     <table class="table table-bordered">
         <thead>
         <tr>
-            <th>ID</th>
+            <th>Username</th>
             <th>Mitglied Name</th>
             <th>Rolle</th>
             <th>Action</th>
@@ -29,13 +29,13 @@
         </thead>
         <tbody>
         <tr th:each="mitglied : ${mitglieder}">
-            <td th:text="${#strings.substring(mitglied.userAccount.id.toString(), mitglied.userAccount.id.toString().length() - 5)}"></td>
-            <td th:text="${mitglied.fullName}"></td>
+            <td th:text="${mitglied.getUsername()}"></td>
+            <td th:text="${mitglied.getFullName()}"></td>
             <td th:text="${mitglied.userAccount.roles.toList()[0].name}"></td>
             <td>
-                <!-- button for changing roles -->
                 <button type="button" class="btn btn-primary" data-bs-toggle="modal"
-                        data-bs-target="#changeRolleModal">Rolle bearbeiten
+                        data-bs-target="#changeRolleModal" hx-get="/admin/staff/roles?userId=${mitglied.userAccount.identifier}">
+                    Rolle bearbeiten
                 </button>
             </td>
         </tr>
@@ -45,7 +45,7 @@
     <!-- new Mitglied modal -->
     <div class="modal fade" id="createMitgliedModal" tabindex="-1" aria-labelledby="createMitgliedModalLabel"
          aria-hidden="true">
-        <!-- Placeholder for modal content -->
+
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
@@ -53,17 +53,39 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <!-- Your modal content goes here -->
-                    <!-- Add form or other content for creating a new Mitglied -->
+
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <!-- Add button for submitting the form or other actions -->
+
                 </div>
             </div>
         </div>
     </div>
 
+</div>
+
+<div class="modal fade" id="changeRolleModal" tabindex="-1" aria-labelledby="changeRolleModalLabel"
+     aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="changeRolleModalLabel">Rolle bearbeiten</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form hx-post="/admin/staff/roles" hx-swap="afterend" hx-target="#mitgliederTable">
+                    <input type="hidden" id="userId" name="userId" th:value="${userId}"/>
+                    <label for="newRolle">Neue Rolle:</label>
+                    <select id="newRolle" name="newRolle">
+                        <!-- Add options for each role -->
+                        <option th:each="role : ${roles}" th:value="${role.name}" th:text="${role.name}"></option>
+                    </select>
+                    <button type="submit" class="btn btn-primary">Speichern</button>
+                </form>
+            </div>
+        </div>
+    </div>
 </div>
 </body>
 

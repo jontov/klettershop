@@ -5,14 +5,13 @@ import io.github.wimdeblauwe.htmx.spring.boot.mvc.HxRequest;
 import kletterverein.group.GroupForm;
 import kletterverein.group.GroupMember;
 import org.salespointframework.useraccount.Role;
+import org.salespointframework.useraccount.UserAccount;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -43,4 +42,7 @@ public class MitgliedController {
 		Mitglied newMitglied = mitgliederManagement.createCustomer(registrationForm);
 		return "redirect:/login";
 	}
+
+
+
 }

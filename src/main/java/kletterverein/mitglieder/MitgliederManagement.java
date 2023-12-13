@@ -17,6 +17,7 @@ package kletterverein.mitglieder;
 
 import org.salespointframework.useraccount.Password.UnencryptedPassword;
 import org.salespointframework.useraccount.Role;
+import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.util.Streamable;
@@ -41,7 +42,6 @@ public class MitgliederManagement {
 	public static final Role EHRENAMT_ROLE = Role.of("EHRENAMT");
 	public static final Role GESCHAEFTSFUEHRUNG_ROLE = Role.of("GESCHAEFTSFUEHRUNG");
 	public static final Role GRUPPENMANAGER_ROLE = Role.of("GRUPPENMANAGER");
-
 
 	private final MitgliederRepository customers;
 	private final UserAccountManagement userAccounts;
@@ -68,15 +68,19 @@ public class MitgliederManagement {
 		Assert.hasText(username, "Username must not be empty or null");
 		Assert.hasText(pwd, "Password must not be empty or null");
 
-		// Additional validation checks can be added here
-
-		String name = firstName + " " + lastName;
+		String fullName = firstName + " " + lastName;
 		var password = UnencryptedPassword.of(pwd);
 		Role role = determineDefaultRole(registrationForm);
-		var userAccount = userAccounts.create(username, password, role);
 
+		// Create UserAccount with firstname and lastname
+		var userAccount = userAccounts.create(username, password, role);
+		userAccount.setFirstname(firstName);
+		userAccount.setLastname(lastName);
+
+		// Save the Mitglied with the created UserAccount
 		return customers.save(new Mitglied(userAccount, username, registrationForm.getAddress()));
 	}
+
 
 	public Streamable<Mitglied> findAll() {
 		return customers.findAll();
@@ -87,5 +91,7 @@ public class MitgliederManagement {
 		// For now, returning MITGLIED_ROLE as the default.
 		return MITGLIED_ROLE;
 	}
+
+
 }
 

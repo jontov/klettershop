@@ -4,17 +4,18 @@ import jakarta.persistence.Embeddable;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToOne;
-
 import java.io.Serializable;
 import java.util.Objects;
 import java.util.UUID;
-
 import org.jmolecules.ddd.types.Identifier;
 import org.salespointframework.core.AbstractAggregateRoot;
+import org.salespointframework.useraccount.Password.UnencryptedPassword;
+import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 
 @Entity
 public class Mitglied extends AbstractAggregateRoot<Mitglied.CustomerIdentifier> {
+
 
 	@EmbeddedId
 	private CustomerIdentifier customerIdentifier = new CustomerIdentifier();
@@ -29,6 +30,7 @@ public class Mitglied extends AbstractAggregateRoot<Mitglied.CustomerIdentifier>
 		this.userAccount = userAccount;
 		this.username = username;
 		this.address = address;
+
 	}
 
 	public Mitglied() {
@@ -49,8 +51,9 @@ public class Mitglied extends AbstractAggregateRoot<Mitglied.CustomerIdentifier>
 	}
 
 	public String getFullName() {
-		return username; // Update to use the actual username field
+		return userAccount.getFirstname() + " " + userAccount.getLastname();
 	}
+
 
 	public String getAddress() {
 		return address;
@@ -60,9 +63,13 @@ public class Mitglied extends AbstractAggregateRoot<Mitglied.CustomerIdentifier>
 		this.address = address;
 	}
 
-	public UserAccount getUserAccount() {
-		return userAccount;
+	// New method to get the email
+	public String getEmail() {
+		return userAccount.getEmail();
 	}
+
+	public UserAccount getUserAccount() {
+	return  userAccount;}
 
 	@Embeddable
 	public static final class CustomerIdentifier implements Identifier, Serializable {
