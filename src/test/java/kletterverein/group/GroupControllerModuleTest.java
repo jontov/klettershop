@@ -28,12 +28,14 @@ public class GroupControllerModuleTest {
 	Model model;
 	GroupCreateEditForm form;
 	MitgliederManagement customerManagement;
+	GroupTrainingInvoiceRepository groupTrainingInvoiceRepository;
 
 	@BeforeEach
 	public void setUp() {
 		groups = Mockito.mock(GroupRepository.class);
 		customerManagement = Mockito.mock(MitgliederManagement.class);
-		controller = new GroupController(groups, customerManagement);
+		groupTrainingInvoiceRepository = Mockito.mock(GroupTrainingInvoiceRepository.class);
+		controller = new GroupController(groups, customerManagement, groupTrainingInvoiceRepository);
 		model = Mockito.mock(Model.class);
 		form = Mockito.mock(GroupCreateEditForm.class);
 	}

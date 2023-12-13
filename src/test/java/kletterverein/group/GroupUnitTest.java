@@ -1,8 +1,10 @@
 package kletterverein.group;
 
 import kletterverein.mitglieder.Mitglied;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
+import org.salespointframework.time.Interval;
 import org.springframework.web.bind.support.SessionStatus;
 
 import java.lang.reflect.Member;
@@ -12,10 +14,14 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.*;
 
 public class GroupUnitTest {
+	Group group;
+	@BeforeEach
+	public void setUp(){
+		group = new Group("Gruppe1", new ArrayList<>());
+	}
 	@Test
 	public void testSetGroupLeader() {
 		Mitglied futureLeader = Mockito.mock(Mitglied.class);
-		Group group = new Group("Gruppe1", new ArrayList<>());
 		group.addMember(futureLeader);
 		GroupMember leader = new GroupMember(GroupMember.GroupMemberStatus.INACTIVE, false, futureLeader);
 		for (GroupMember member : group.getAttendees()) {
@@ -30,7 +36,6 @@ public class GroupUnitTest {
 	public void testGetGroupLeader() {
 		Mitglied mitglied1 = Mockito.mock(Mitglied.class);
 		Mitglied mitglied2 = Mockito.mock(Mitglied.class);
-		Group group = new Group("Gruppe1", new ArrayList<>());
 		group.addMember(mitglied1);
 		group.addMember(mitglied2);
 		GroupMember leader1 = new GroupMember(GroupMember.GroupMemberStatus.INACTIVE, false, mitglied1);
@@ -50,7 +55,6 @@ public class GroupUnitTest {
 	public void testAttendees(){
 		Mitglied m1 = Mockito.mock(Mitglied.class);
 		GroupMember g1 = new GroupMember(GroupMember.GroupMemberStatus.ACTIVE,false, m1);
-		Group group = new Group("Gruppe", new ArrayList<>());
 		List<GroupMember> liste = new ArrayList<>();
 		liste.add(g1);
 		group.setAttendees(liste);
@@ -59,5 +63,17 @@ public class GroupUnitTest {
 			g2 = groupMember;
 		}
 		assertThat(g1).isEqualTo(g2);
+	}
+	@Test
+	public void testGroupSession(){
+		Interval i = Mockito.mock(Interval.class);
+		GroupTrainingSession session = new GroupTrainingSession(i);
+		group.addSession(session);
+		long id = session.getId();
+		GroupTrainingSession session1 = group.getSessionById(id);
+		assertThat(session).isEqualTo(session1);
+		group.removeSession(session);
+		assertThat(group.getSessions()).isEmpty();
+
 	}
 }
