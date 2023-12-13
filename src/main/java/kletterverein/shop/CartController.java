@@ -1,23 +1,46 @@
 package kletterverein.shop;
 
+import java.util.List;
+
 import org.salespointframework.order.Cart;
+import org.salespointframework.order.Order;
+import org.salespointframework.order.OrderManagement;
+import org.salespointframework.order.OrderStatus;
+import org.salespointframework.payment.Cash;
 import org.salespointframework.quantity.Quantity;
+import org.salespointframework.useraccount.UserAccount;
+import org.salespointframework.useraccount.web.LoggedIn;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.util.Assert;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.*;
+
 
 @Controller
 @PreAuthorize("isAuthenticated()")
 @SessionAttributes("cart")
 public class CartController {
-	CartController() {};
+      private final ShopManagement shopManagement;
+      private final OrderManagement<Order> orderManagement;
+
+	CartController(ShopManagement shopManagement, OrderManagement<Order> orderManagement) {
+            Assert.notNull(shopManagement, "ShopManagement darf nicht null sein!");
+            Assert.notNull(orderManagement, "OrderManagement darf nicht null sein!");
+            this.shopManagement = shopManagement;
+            this.orderManagement = orderManagement;
+      }
+
 	@ModelAttribute("cart")
 	Cart initializeCart() {
 		return new Cart();
 	}
+
 	@GetMapping("/warenkorb")
 	public String showCart() {
-		return "warenkorb";
+		return "shop_warenkorb";
 	}
 
 	@PostMapping("/warenkorb")
@@ -27,7 +50,45 @@ public class CartController {
 		cart.addOrUpdateItem(produkt, Quantity.of(anzahl_neu));
 
 		return "redirect:shopKatalog";
-
 	}
+	@PostMapping("/warenkorbplus")
+	public String addFromCart(@RequestParam("produktID") Produkt produkt, @RequestParam("anzahl") int anzahl, @ModelAttribute Cart cart){
+
+		int anzahl_neu = anzahl < -1 || anzahl > 1 ? 0 : anzahl;
+
+		cart.addOrUpdateItem(produkt, Quantity.of(anzahl_neu));
+
+		return "redirect:/warenkorb";
+	}
+
+      @PostMapping("/kaufen")
+      String kaufen(@ModelAttribute Cart cart, BindingResult errors, @LoggedIn UserAccount userAccount){
+            List<String> vali = ValidationService.validateCart(cart);
+            if(!vali.isEmpty()){
+                  vali.forEach(id ->{
+                        errors.addError(new ObjectError("globalError", id));
+                  });
+            }
+            if(errors.hasErrors()){
+                  return "shop_warenkorb";
+            }
+            if(userAccount.getId() != null){
+                  Order order = cart.createOrderFor(userAccount.getId());
+                  order.setPaymentMethod(Cash.CASH);
+                  orderManagement.payOrder(order);
+                  orderManagement.completeOrder(order);
+                  cart.clear();
+                  return "redirect:/";
+            }
+            return "redirect:/warenkorb";
+      }
+
+      @PreAuthorize("hasAnyRole('ADMIN', 'CEO', 'SHOPMANAGER')")
+      @GetMapping("/bestellungen")
+      String bestellung(Model model){
+            model.addAttribute("bestellungen", orderManagement.findBy(OrderStatus.COMPLETED));
+            return "shop_bestellungen";
+      }
+      
 
 }

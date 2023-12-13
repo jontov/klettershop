@@ -20,7 +20,7 @@ class CartControllerUnitTests {
       void showCartTest(){
             String returnedView = controller.showCart();
             // muss man Cart testen? ist ja aus Salespoint
-            assertEquals("warenkorb", returnedView);
+            assertEquals("shop_warenkorb", returnedView);
       }
 
       @Test
