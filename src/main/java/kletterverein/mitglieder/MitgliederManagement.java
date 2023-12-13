@@ -72,7 +72,7 @@ public class MitgliederManagement {
 		var password = UnencryptedPassword.of(pwd);
 		Role role = determineDefaultRole(registrationForm);
 
-		// Create UserAccount with firstname and lastname
+
 		var userAccount = userAccounts.create(username, password, role);
 		userAccount.setFirstname(firstName);
 		userAccount.setLastname(lastName);

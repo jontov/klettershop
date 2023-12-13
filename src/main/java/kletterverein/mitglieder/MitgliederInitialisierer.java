@@ -24,13 +24,13 @@ import org.springframework.util.Assert;
 @Order(10)
 class MitgliederInitialisierer implements DataInitializer {
 
-	// existing code...
+
 
 	private final UserAccountManagement userAccountManagement;
 	private final MitgliederManagement customerManagement;
 	private static final Logger LOG = LoggerFactory.getLogger(MitgliederInitialisierer.class);
 
-	// existing code...
+
 
 	/**
 	 * Creates a new {@link MitgliederInitialisierer} with the given {@link UserAccountManagement} and

@@ -11,14 +11,13 @@
 
     <h2>Personal Verwalten</h2>
 
-
     <button type="button" class="btn btn-primary" hx-trigger="click">
         Mitglied Hinzufügen
     </button>
 
     <br>
 
-    <table class="table table-bordered">
+    <table class="table table-bordered" id="mitgliederTable">
         <thead>
         <tr>
             <th>Username</th>
@@ -31,33 +30,53 @@
         <tr th:each="mitglied : ${mitglieder}">
             <td th:text="${mitglied.getUsername()}"></td>
             <td th:text="${mitglied.getFullName()}"></td>
-            <td th:text="${mitglied.userAccount.roles.toList()[0].name}"></td>
             <td>
-                <button type="button" class="btn btn-primary" data-bs-toggle="modal"
-                        data-bs-target="#changeRolleModal" hx-get="/admin/staff/roles?userId=${mitglied.userAccount.identifier}">
-                    Rolle bearbeiten
+                <div class="dropdown">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" id="rolleDropdown"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                        <!-- Display the current role -->
+                        <span th:text="${mitglied.userAccount.roles.toList()[0].name}"></span>
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="rolleDropdown">
+                        <!-- Add options for each role -->
+                        <li th:each="role : ${roles}">
+                            <a class="dropdown-item" href="#"
+                               th:data-role="${role.name}">${role.name}</a>
+                        </li>
+                    </ul>
+                </div>
+            </td>
+            <td>
+                <button type="button" class="btn btn-danger" data-bs-toggle="modal"
+                        data-bs-target="#deleteMitgliedModal">
+                    Mitglied löschen
                 </button>
             </td>
         </tr>
         </tbody>
     </table>
 
-    <!-- new Mitglied modal -->
+
     <div class="modal fade" id="createMitgliedModal" tabindex="-1" aria-labelledby="createMitgliedModalLabel"
          aria-hidden="true">
 
-        <div class="modal-dialog">
+    </div>
+
+    <!-- Delete Mitglied  -->
+    <div class="modal fade" id="deleteMitgliedModal" tabindex="-1" role="dialog"
+         aria-labelledby="deleteMitgliedModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="createMitgliedModalLabel">Create New Mitglied</h5>
+                    <h5 class="modal-title" id="deleteMitgliedModalLabel">Mitglied löschen</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
 
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+                    <button type="button" class="btn btn-danger">Löschen</button>
                 </div>
             </div>
         </div>
@@ -65,28 +84,6 @@
 
 </div>
 
-<div class="modal fade" id="changeRolleModal" tabindex="-1" aria-labelledby="changeRolleModalLabel"
-     aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="changeRolleModalLabel">Rolle bearbeiten</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <form hx-post="/admin/staff/roles" hx-swap="afterend" hx-target="#mitgliederTable">
-                    <input type="hidden" id="userId" name="userId" th:value="${userId}"/>
-                    <label for="newRolle">Neue Rolle:</label>
-                    <select id="newRolle" name="newRolle">
-                        <!-- Add options for each role -->
-                        <option th:each="role : ${roles}" th:value="${role.name}" th:text="${role.name}"></option>
-                    </select>
-                    <button type="submit" class="btn btn-primary">Speichern</button>
-                </form>
-            </div>
-        </div>
-    </div>
-</div>
 </body>
 
 </html>

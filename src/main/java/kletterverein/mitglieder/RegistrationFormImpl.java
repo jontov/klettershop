@@ -12,7 +12,7 @@ public class RegistrationFormImpl implements RegistrationForm {
 	private String address;
 	private Role role;
 
-	// Constructors, getters, and setters
+
 
 	@Override
 	public String getFirstName() {
@@ -49,7 +49,7 @@ public class RegistrationFormImpl implements RegistrationForm {
 		return role;
 	}
 
-	// Add setter methods for each property
+
 
 	public void setUsername(String username) {
 		this.username = username;
