@@ -1,9 +1,6 @@
 package kletterverein.shop;
 
-import java.util.LinkedList;
 import java.util.List;
-import java.util.Optional;
-import org.salespointframework.catalog.Product.ProductIdentifier;
 import org.salespointframework.order.Cart;
 import org.salespointframework.order.Order;
 import org.salespointframework.order.OrderManagement;
@@ -16,8 +13,6 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.Assert;
-import org.springframework.validation.BindingResult;
-import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.*;
 
 
@@ -85,6 +80,4 @@ public class CartController {
             model.addAttribute("bestellungen", orderManagement.findBy(OrderStatus.COMPLETED));
             return "shop_bestellungen";
       }
-      
-
 }
