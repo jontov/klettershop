@@ -5,17 +5,22 @@ import java.util.ArrayList;
 
 import org.springframework.cglib.core.Local;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 
 @Entity
 public class GroupTrainingInvoice {
   private @Id @GeneratedValue Long id;
 
   private LocalDateTime creationDate;
+  @OneToOne(cascade = CascadeType.ALL)
   private GroupMember trainer;
   private Long groupId;
+  @OneToMany(cascade = CascadeType.ALL)
   private ArrayList<GroupTrainingSession> sessions;
 
   public GroupTrainingInvoice() {
