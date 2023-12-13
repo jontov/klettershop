@@ -10,10 +10,13 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Optional;
+import io.github.wimdeblauwe.htmx.spring.boot.mvc.HtmxResponse;
+import io.github.wimdeblauwe.htmx.spring.boot.mvc.HxRequest;
+
+import java.util.*;
+import java.util.stream.Collectors;
+
+import static io.github.wimdeblauwe.htmx.spring.boot.mvc.HtmxResponse.*;
 
 @Controller
 public class MitgliedController {
@@ -42,6 +45,44 @@ public class MitgliedController {
 		Mitglied newMitglied = mitgliederManagement.createCustomer(registrationForm);
 		return "redirect:/login";
 	}
+
+	@GetMapping("/admin/staff/roles")
+	public String showRoleEditModal(@RequestParam("userId") UserAccount.UserAccountIdentifier userId, Model model) {
+		Mitglied mitglied = mitgliederManagement.findById(userId);
+
+		List<Role> roles = Arrays.asList(
+			MitgliederManagement.MITGLIED_ROLE,
+			MitgliederManagement.ADMIN_ROLE,
+			MitgliederManagement.SHOPMANAGER_ROLE,
+			MitgliederManagement.VERLEIHMANAGER_ROLE,
+			MitgliederManagement.GESCHAEFTSFUEHRUNG_ROLE
+			// Add other roles as needed
+		);
+
+		model.addAttribute("mitglied", mitglied);
+		model.addAttribute("roles", roles);
+		return "mitglieder :: #changeRolleModal";
+	}
+
+	@PostMapping("/admin/staff/roles")
+	public String handleRoleUpdate(@RequestParam("userId") UserAccount.UserAccountIdentifier userId,
+								   @RequestParam("newRolle") String newRolle) {
+		Mitglied mitglied = mitgliederManagement.findById(userId);
+
+
+		Role newRole = Role.of(newRolle);
+
+
+		UserAccount userAccount = mitglied.getUserAccount();
+		userAccount.getRoles().forEach(userAccount::remove);
+		userAccount.add(newRole);
+
+
+		mitgliederManagement.save(mitglied);
+
+		return "redirect:/admin/staff";
+	}
+
 
 
 

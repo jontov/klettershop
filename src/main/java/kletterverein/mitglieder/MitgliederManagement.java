@@ -86,11 +86,21 @@ public class MitgliederManagement {
 		return customers.findAll();
 	}
 
+	public Mitglied findById(UserAccount.UserAccountIdentifier userId) {
+		return customers.findById(userId).orElseThrow(() -> new IllegalArgumentException("Member not found"));
+	}
+
+	public void save(Mitglied mitglied) {
+		customers.save(mitglied);
+	}
+
 	private Role determineDefaultRole(RegistrationForm registrationForm) {
 		// You can implement custom logic to determine the default role based on conditions.
 		// For now, returning MITGLIED_ROLE as the default.
 		return MITGLIED_ROLE;
 	}
+
+
 
 
 }
