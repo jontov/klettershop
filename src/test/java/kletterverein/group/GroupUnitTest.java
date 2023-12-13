@@ -81,5 +81,5 @@ public class GroupUnitTest {
 		group.setName("this_name");
 		assertThat(group.getName()).isEqualTo("this_name");
 	}
-	
+
 }
