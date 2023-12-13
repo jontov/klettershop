@@ -76,8 +76,7 @@ public class itemManagementTests {
         verify(mockVerleihKatalog, never()).save(sampleItem);
     }
 
-	
-
+	@Test
     void deleteItemSuccess() {
 		mockVerleihKatalog.save(sampleItem);
 		ProductIdentifier itemId = sampleItem.getId();
