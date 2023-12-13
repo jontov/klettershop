@@ -68,16 +68,15 @@
     <!-- Dynamic heading text based on the item's existence -->
     <h1 th:text="${item != null ? 'Artikel bearbeiten' : 'Artikel hinzufügen'}">Artikel hinzufügen</h1>
     
-    <!-- Form for adding or editing an item with dynamic action URL -->
     <form th:action="${item != null ? '/edititem' : '/additem'}" method="post">
         <input type="hidden" name="productId" th:value="${item != null ? item.id : ''}" />
-        <input type="text" name="name" th:value="${item != null ? item.name : ''}" placeholder="Artikelname" required><br>
-        <input type="text" name="description" th:value="${item != null ? item.description : ''}" placeholder="Beschreibung"><br>
-        <input type="text" name="image" th:value="${item != null ? item.image : ''}" placeholder="Bild-URL"><br>
-        <input type="number" name="availableQuantity" th:value="${item != null ? item.availableQuantity : ''}" placeholder="Verfügbare Menge" required min="1"><br>
-        <!-- Submit button with dynamic text -->
+        <input type="text" name="name" th:attr="value=${item != null ? item.name : 'Kletterseil'}" placeholder="Artikelname" required><br>
+        <input type="text" name="description" th:attr="value=${item != null ? item.description : 'Kletterseil'}" placeholder="Beschreibung"><br>
+        <input type="text" name="image" th:attr="value=${item != null ? item.image : 'standardbild.jpg'}" placeholder="Bild-URL"><br>
+        <input type="number" name="availableQuantity" th:attr="value=${item != null ? item.availableQuantity : '10'}" placeholder="Verfügbare Menge" required min="1"><br>
         <button type="submit" th:text="${item != null ? 'Artikel aktualisieren' : 'Artikel hinzufügen'}"></button>
     </form>
+    
 
 
 </body>
