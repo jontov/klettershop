@@ -1,6 +1,8 @@
 package kletterverein.group;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 
 import org.salespointframework.time.Interval;
 
@@ -13,6 +15,9 @@ public class GroupTrainingSession {
   @Id
   @GeneratedValue
   private long id;
+
+  public GroupTrainingSession() {
+  }
 
   public GroupTrainingSession(Interval trainingSessionInterval) {
     this.trainingSessionInterval = trainingSessionInterval;
@@ -32,6 +37,18 @@ public class GroupTrainingSession {
 
   public Long getId() {
     return id;
+  }
+
+  public String getFormattedStart() {
+    DateTimeFormatter germanFormatter = DateTimeFormatter.ofPattern("dd. MMMM yyyy, HH:mm:ss", Locale.GERMANY);
+
+    return trainingSessionInterval.getStart().format(germanFormatter);
+  }
+
+  public String getFormattedEnd() {
+    DateTimeFormatter germanFormatter = DateTimeFormatter.ofPattern("dd. MMMM yyyy, HH:mm:ss", Locale.GERMANY);
+
+    return trainingSessionInterval.getEnd().format(germanFormatter);
   }
 
 }

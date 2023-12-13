@@ -53,6 +53,12 @@ public class Group {
     return sessions;
   }
 
+  public Iterable<GroupTrainingSession> getSessionsSorted() {
+    sessions.sort(
+        (s1, s2) -> s1.getTrainingSessionInterval().getStart().compareTo(s2.getTrainingSessionInterval().getStart()));
+    return sessions;
+  }
+
   public GroupMember getGroupLeader() {
     for (GroupMember member : attendees) {
       if (member.isGroupLeader()) {

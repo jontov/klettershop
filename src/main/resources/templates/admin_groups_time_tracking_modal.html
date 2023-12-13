@@ -7,7 +7,7 @@
         <div class="modal-header">
           <h5 class="modal-title" id="exampleModalLabel">Zeiterfassung verwalten</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
-            hx-delete="/time-tracking-modal" hx-target="#time-tracking-modal" hx-swap="outerHTML"></button>
+            hx-delete="/create-group-one" hx-target="#time-tracking-modal" hx-swap="outerHTML"></button>
         </div>
         <div class="modal-body">
           <div class="mb-4">
@@ -20,19 +20,21 @@
               Alle Übungsstunden
             </label>
             <ul class="list-group mb-3" id="time-tracks-list" th:fragment="time-tracks-list">
-              <li th:each="session, it : ${form.getTrainingSessionIntervals()}" th:with="index = ${it.count}"
-                class="list-group-item position-relative d-flex">
+              <li th:each="s, it : ${sessions}" th:with="index = ${it.count}"
+                class="list-group-item position-relative d-flex align-items-center">
 
-                <div class="d-flex flex-column">
-                  <span th:text="${session.getStart()}"></span>
-                  <span th:text="${session.getEnd()}"></span>
+
+                <div class="d-flex">
+                  <span th:text="${s.getFormattedStart()}"></span>
+                  <span class="mx-2">-</span>
+                  <span th:text="${s.getFormattedEnd()}"></span>
                 </div>
+
                 <form>
                   <input type="hidden" id="groupId" name="groupId" th:name="groupId" th:value="${form.getGroupId()}" />
-                  <input type="hidden" id="sessionId" name="sessionId" th:name="sessionId"
-                    th:value="${session.getId()}" />
-                  <button class="btn btn-sm btn-danger position-absolute top-0 end-0" hx-delete="/delete-session"
-                    hx-target="#time-tracking-modal" hx-swap="outerHTML">X</button>
+                  <input type="hidden" id="sessionId" name="sessionId" th:name="sessionId" th:value="${s.getId()}" />
+                  <button class="btn btn-sm btn-danger" hx-delete="/remove-session" hx-target="#time-tracking-modal"
+                    hx-swap="outerHTML">X</button>
                 </form>
 
               </li>

@@ -402,7 +402,7 @@ class GroupController {
     GroupTrainingSessionForm form = new GroupTrainingSessionForm(group.getId(), group.getName());
     System.out.println("/edit-group-modal " + form);
     model.addAttribute("form", form);
-    model.addAttribute("sessions", group.getSessions());
+    model.addAttribute("sessions", group.getSessionsSorted());
     return new HtmxResponse.Builder().view("admin_groups_time_tracking_modal :: time-tracking-modal").build();
   }
 
@@ -422,43 +422,37 @@ class GroupController {
     System.out.println("startDateTime " + startDateTime);
 
     LocalDateTime endDateTime = LocalDateTime.parse(end);
-    System.out.println("endDateTime " + endDateTime);
+
     System.out.println("addSession");
     Group group = groups.findById(Long.parseLong(groupId)).get();
-    System.out.println("group " + startDateTime.isAfter(endDateTime));
-    System.out.println("equal " + startDateTime.isEqual(endDateTime));
-
     Interval newInterval = Interval.from(startDateTime).to(endDateTime);
     group.addSession(new GroupTrainingSession(newInterval));
     status.setComplete();
-
+    groups.save(group);
     GroupTrainingSessionForm newForm = new GroupTrainingSessionForm(group.getId(), group.getName());
     model.addAttribute("form", newForm);
-    model.addAttribute("sessions", group.getSessions());
-    System.out.println("/add-session " + newForm);
+    model.addAttribute("sessions", group.getSessionsSorted());
 
-    groups.save(group);
+    group.getSessions().forEach(s -> System.out.println(s.getTrainingSessionInterval().getStart()));
     return new HtmxResponse.Builder().view("admin_groups_time_tracking_modal :: time-tracking-modal").build();
   }
 
   @PreAuthorize("hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER')")
   @HxRequest
-  @PostMapping(path = "/remove-session")
+  @DeleteMapping(path = "/remove-session")
   HtmxResponse removeSession(
-      SessionStatus status,
       @RequestParam(name = "groupId") String groupId,
       @RequestParam(name = "sessionId") String sessionId,
       Model model) {
     System.out.println("removeSession");
     Group group = groups.findById(Long.parseLong(groupId)).get();
-    status.setComplete();
     GroupTrainingSessionForm newForm = new GroupTrainingSessionForm(group.getId(), group.getName());
 
     group.removeSession(group.getSessionById(Long.parseLong(sessionId)));
     groups.save(group);
     System.out.println("/remove-session " + newForm);
     model.addAttribute("form", newForm);
-    model.addAttribute("sessions", group.getSessions());
+    model.addAttribute("sessions", group.getSessionsSorted());
 
     return new HtmxResponse.Builder().view("admin_groups_time_tracking_modal :: time-tracking-modal").build();
   }
