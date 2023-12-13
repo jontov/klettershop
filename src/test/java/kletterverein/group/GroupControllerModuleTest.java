@@ -77,7 +77,7 @@ public class GroupControllerModuleTest {
 
 	}
 
-	@Disabled
+
 	// testet, ob groups.save() richtig aufgerufen wird
 	@Test
       @Disabled
@@ -89,7 +89,7 @@ public class GroupControllerModuleTest {
 		Mockito.verify(groups, Mockito.times(1)).save(group);
 	}
 
-	@Disabled
+
 	// testet, ob model.addAttribute abgefragt wird
 	@Test
       @Disabled

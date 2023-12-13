@@ -66,6 +66,7 @@ public class GroupUnitTest {
 	}
 	@Test
 	public void testGroupSession(){
+		//tests add,remove,get
 		Interval i = Mockito.mock(Interval.class);
 		GroupTrainingSession session = new GroupTrainingSession(i);
 		group.addSession(session);
@@ -74,6 +75,11 @@ public class GroupUnitTest {
 		assertThat(session).isEqualTo(session1);
 		group.removeSession(session);
 		assertThat(group.getSessions()).isEmpty();
-
 	}
+	@Test
+	public void testName(){
+		group.setName("this_name");
+		assertThat(group.getName()).isEqualTo("this_name");
+	}
+	
 }
