@@ -1,55 +1,42 @@
 package kletterverein.group;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import org.springframework.data.util.Streamable;
+import org.salespointframework.time.Interval;
 
 public class GroupTrainingSessionForm {
-  private String name;
-  private List<GroupMember> members = new ArrayList<>();
+  Interval trainingSessionIntervals;
+  Long groupId;
+  String groupName;
 
   public GroupTrainingSessionForm() {
   }
 
-  public GroupTrainingSessionForm(String name) {
-    this.name = name;
+  public GroupTrainingSessionForm(Long groupId, String groupName) {
+    this.groupId = groupId;
+    this.groupName = groupName;
   }
 
-  public String getName() {
-    return name;
+  public Long getGroupId() {
+    return groupId;
   }
 
-  public void setName(String name) {
-    this.name = name;
+  public String getGroupName() {
+    return groupName;
   }
 
-  public Streamable<GroupMember> getMembers() {
-    return Streamable.of(members);
+  public Interval getTrainingSessionIntervals() {
+    return trainingSessionIntervals;
   }
 
-  public void addMember(GroupMember member) {
-    members.add(member);
+  public GroupTrainingSession toNewEntry() {
+    return new GroupTrainingSession(trainingSessionIntervals);
   }
 
-  public void setMembers(List<GroupMember> members) {
-    this.members = members;
+  public String getStart() {
+    return trainingSessionIntervals.getStart().toString();
   }
 
-  public void removeMember(GroupMember member) {
-    members.remove(member);
-  }
-
-  public void clearMembers() {
-    members.clear();
-  }
-
-  public boolean containsMember(GroupMember member) {
-    return members.contains(member);
-  }
-
-  public Group toNewEntry() {
-    return new Group(name, members);
+  public String getEnd() {
+    return trainingSessionIntervals.getEnd().toString();
   }
 
 }

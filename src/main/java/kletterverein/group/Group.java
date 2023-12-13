@@ -113,4 +113,21 @@ public class Group {
     return "Group: " + name + " with " + attendees.size() + " members. Created on " + creationDate.toString();
   }
 
+  public void addSession(GroupTrainingSession session) {
+    sessions.add(session);
+  }
+
+  public void removeSession(GroupTrainingSession session) {
+    sessions.remove(session);
+  }
+
+  public GroupTrainingSession getSessionById(Long sessionId) {
+    for (GroupTrainingSession session : sessions) {
+      if (session.getId() == sessionId) {
+        return session;
+      }
+    }
+    return null;
+  }
+
 }

@@ -21,6 +21,7 @@ import javassist.bytecode.Descriptor.Iterator;
 import kletterverein.mitglieder.Mitglied;
 import kletterverein.mitglieder.MitgliederManagement;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -40,13 +41,14 @@ import org.springframework.web.bind.support.SessionStatus;
 import io.github.wimdeblauwe.htmx.spring.boot.mvc.HtmxResponse;
 import io.github.wimdeblauwe.htmx.spring.boot.mvc.HxRequest;
 
+import org.salespointframework.time.Interval;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 @Controller
-@SessionAttributes("form")
+@SessionAttributes({ "form", "sessionForm" })
 class GroupController {
 
   private final GroupRepository groups;
@@ -55,6 +57,11 @@ class GroupController {
   @ModelAttribute("form")
   public GroupCreateEditForm initForm() {
     return new GroupCreateEditForm();
+  }
+
+  @ModelAttribute("sessionForm")
+  public GroupTrainingSessionForm initSessionForm() {
+    return new GroupTrainingSessionForm();
   }
 
   private static final Logger LOG = LoggerFactory.getLogger(GroupController.class);
@@ -382,6 +389,78 @@ class GroupController {
     model.addAttribute("customers", new ArrayList<>());
 
     return new HtmxResponse.Builder().view("admin_groups_edit_modal :: modal-three").build();
+  }
+
+  @PreAuthorize("hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER')")
+  @HxRequest
+  @PostMapping(path = "/time-tracking-modal")
+  HtmxResponse timeTracking(
+      @RequestParam(name = "groupId") String groupId,
+      Model model) {
+    System.out.println("timeTracking");
+    Group group = groups.findById(Long.parseLong(groupId)).get();
+    GroupTrainingSessionForm form = new GroupTrainingSessionForm(group.getId(), group.getName());
+    System.out.println("/edit-group-modal " + form);
+    model.addAttribute("form", form);
+    model.addAttribute("sessions", group.getSessions());
+    return new HtmxResponse.Builder().view("admin_groups_time_tracking_modal :: time-tracking-modal").build();
+  }
+
+  @PreAuthorize("hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER')")
+  @HxRequest
+  @PostMapping(path = "/add-session")
+  HtmxResponse addSession(
+      SessionStatus status,
+      @RequestParam(name = "groupId") String groupId,
+      @RequestParam(name = "start") String start,
+      @RequestParam(name = "end") String end,
+      Model model) {
+
+    // convert start to LocalDateTime
+    // convert end to LocalDateTime
+    LocalDateTime startDateTime = LocalDateTime.parse(start);
+    System.out.println("startDateTime " + startDateTime);
+
+    LocalDateTime endDateTime = LocalDateTime.parse(end);
+    System.out.println("endDateTime " + endDateTime);
+    System.out.println("addSession");
+    Group group = groups.findById(Long.parseLong(groupId)).get();
+    System.out.println("group " + startDateTime.isAfter(endDateTime));
+    System.out.println("equal " + startDateTime.isEqual(endDateTime));
+
+    Interval newInterval = Interval.from(startDateTime).to(endDateTime);
+    group.addSession(new GroupTrainingSession(newInterval));
+    status.setComplete();
+
+    GroupTrainingSessionForm newForm = new GroupTrainingSessionForm(group.getId(), group.getName());
+    model.addAttribute("form", newForm);
+    model.addAttribute("sessions", group.getSessions());
+    System.out.println("/add-session " + newForm);
+
+    groups.save(group);
+    return new HtmxResponse.Builder().view("admin_groups_time_tracking_modal :: time-tracking-modal").build();
+  }
+
+  @PreAuthorize("hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER')")
+  @HxRequest
+  @PostMapping(path = "/remove-session")
+  HtmxResponse removeSession(
+      SessionStatus status,
+      @RequestParam(name = "groupId") String groupId,
+      @RequestParam(name = "sessionId") String sessionId,
+      Model model) {
+    System.out.println("removeSession");
+    Group group = groups.findById(Long.parseLong(groupId)).get();
+    status.setComplete();
+    GroupTrainingSessionForm newForm = new GroupTrainingSessionForm(group.getId(), group.getName());
+
+    group.removeSession(group.getSessionById(Long.parseLong(sessionId)));
+    groups.save(group);
+    System.out.println("/remove-session " + newForm);
+    model.addAttribute("form", newForm);
+    model.addAttribute("sessions", group.getSessions());
+
+    return new HtmxResponse.Builder().view("admin_groups_time_tracking_modal :: time-tracking-modal").build();
   }
 
 }
