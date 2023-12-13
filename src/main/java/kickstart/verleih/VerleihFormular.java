@@ -6,27 +6,29 @@ import jakarta.validation.constraints.NotNull;
 
 public class VerleihFormular {
 
-	@NotNull
-	@NotEmpty
+
 	private final String name;
-	@NotNull
-	@NotEmpty
 	private final String description;
-	@NotNull
-	@NotEmpty
-	private final int id;
 	private int availableQuantity;
-	@NotNull
-	@NotEmpty
 	private final String image;
 
-	public VerleihFormular(String name, String description, int id, String image) {
-		if (availableQuantity == 0) {
+	public VerleihFormular(String name, String description, int availableQuantity, String image) {
+		if (availableQuantity == 0 || availableQuantity < 0 ) {
 			throw new IllegalArgumentException("Quantity cannot be negative");
 		}
+		if (image == null || image.isEmpty()) {
+			throw new IllegalArgumentException("Image cannot be null");
+		}
+		if (description == null || description.isEmpty()) {
+			throw new IllegalArgumentException("Description cannot be null");
+		}
+		if (name == null || name.isEmpty()) {
+			throw new IllegalArgumentException("Name cannot be null");
+		}
+
 		this.name = name;
 		this.description = description;
-		this.id = id;
+		this.availableQuantity = availableQuantity;
 		this.image = image;
 	}
 
@@ -36,10 +38,6 @@ public class VerleihFormular {
 
 	public String getDescription() {
 		return description;
-	}
-
-	public int getId() {
-		return id;
 	}
 
 	public int getAvailableQuantity() {
