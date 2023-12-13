@@ -25,7 +25,7 @@ public class VerleihInventoryControllerIntegrationTests {
 			.andExpect(header().string(HttpHeaders.LOCATION, endsWith("/login")));
 	}
 
-	@Disabled
+	
 	@Test
 
 	@WithMockUser(username = "admin", roles = "ADMIN")
@@ -35,7 +35,7 @@ public class VerleihInventoryControllerIntegrationTests {
 			.andExpect(model().attributeExists("verleihstock"));
 	}
 
-    @Disabled
+   
 	@Test
 	@WithMockUser(username = "verleih" , roles = "VERLEIHMANAGER")
 	void stockIsAccessibleForVerleihManager() throws Exception {

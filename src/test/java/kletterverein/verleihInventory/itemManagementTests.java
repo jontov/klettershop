@@ -18,7 +18,9 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 import java.util.Optional;
 
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -37,69 +39,70 @@ public class itemManagementTests {
 		itemManagement = new ItemManagement(mockVerleihKatalog, mockVerleihInventory);
 	}
 
-	@Disabled
+
 	@Test
 	void findAllInInventory() {
 		Item item1 = new Item("name1","description1","image1",5);
 		Item item2 = new Item("name2","description2","image2", 10);
 
+		UniqueInventoryItem uniqueitem1 = new UniqueInventoryItem(item1, Quantity.of(item1.getAvailableQuantity()));
+		UniqueInventoryItem uniqueitem2 = new UniqueInventoryItem(item2,Quantity.of(item2.getAvailableQuantity()));
 
-		mockVerleihKatalog.save(item1);
-		mockVerleihKatalog.save(item2);
-
-
-		mockVerleihInventory.save(new UniqueInventoryItem(item1, Quantity.of(item1.getAvailableQuantity())));
-		mockVerleihInventory.save(new UniqueInventoryItem(item2,Quantity.of(item2.getAvailableQuantity())));
-
+		when(mockVerleihInventory.findAll()).thenReturn(Streamable.of(uniqueitem1,uniqueitem2));
 		Streamable<UniqueInventoryItem> inventoryItems = itemManagement.findAllInInventory();
-
+		
 		assertEquals(2, inventoryItems.toList().size());
 	}
 
-	@Test
-	void addItemSuccess() {
-		assertEquals("success", itemManagement.addItem(sampleItem));
-	}
+
+	
 
 	@Test
-	void addAlreadyExistedItem() {
-		if (mockVerleihKatalog.existsByName(sampleItem.getName()) == true) {
-			mockVerleihKatalog.save(sampleItem);
-			assertEquals("exists", itemManagement.addItem(sampleItem));
-		}
-	}
+    void addItemSuccess() {
+        when(mockVerleihKatalog.existsByName(sampleItem.getName())).thenReturn(false);
 
-	@Disabled
+        assertEquals("success", itemManagement.addItem(sampleItem));
+
+        verify(mockVerleihKatalog).save(sampleItem);
+        verify(mockVerleihInventory).save(any(UniqueInventoryItem.class));
+    }
+
 	@Test
-	void deleteItemSuccess() {
+    void addAlreadyExistedItem() {
+        when(mockVerleihKatalog.existsByName(sampleItem.getName())).thenReturn(true);
+
+        assertEquals("exists", itemManagement.addItem(sampleItem));
+
+        verify(mockVerleihKatalog, never()).save(sampleItem);
+    }
+
+	
+
+    void deleteItemSuccess() {
 		mockVerleihKatalog.save(sampleItem);
 		ProductIdentifier itemId = sampleItem.getId();
-
-		UniqueInventoryItem inventoryItem = new UniqueInventoryItem(sampleItem, Quantity.of(sampleItem.getAvailableQuantity()));
-		mockVerleihInventory.save(inventoryItem);
-
+		when(mockVerleihKatalog.findById(itemId)).thenReturn(Optional.of(sampleItem));
+		when(mockVerleihInventory.findByProduct(sampleItem)).thenReturn(Optional.of(new UniqueInventoryItem(sampleItem,Quantity.of(sampleItem.getAvailableQuantity()))));
 
 		itemManagement.deleteItem(itemId);
 
-		assertFalse(mockVerleihKatalog.findById(itemId).isPresent());
+		verify(mockVerleihKatalog).deleteById(itemId);
+		verify(mockVerleihInventory).delete(any(UniqueInventoryItem.class));
 	}
 
 
 	@Test
 	void updateItemSuccess() {
-    // Vor dem Aktualisieren des Artikels sicherstellen, dass er im Katalog vorhanden ist.
-    mockVerleihKatalog.save(sampleItem); // Speichern Sie das sampleItem im Mock-Katalog
+    
+    mockVerleihKatalog.save(sampleItem); 
     ProductIdentifier itemId = sampleItem.getId();
 
     UniqueInventoryItem inventoryItem = new UniqueInventoryItem(sampleItem, Quantity.of(sampleItem.getAvailableQuantity()));
 	when(mockVerleihKatalog.findById(itemId)).thenReturn(Optional.of(sampleItem));
 	when(mockVerleihInventory.findByProduct(sampleItem)).thenReturn(Optional.of(inventoryItem));
-
-    // Artikel aktualisieren.
+ 
     itemManagement.updateItem(itemId, "new name", "new description", "new image",8);
 
-	
-    // Nach dem Aktualisieren des Artikels sicherstellen, dass er die erwarteten Werte hat.
     Optional<Item> updatedItem = mockVerleihKatalog.findById(itemId);
 
     assertTrue(updatedItem.isPresent());

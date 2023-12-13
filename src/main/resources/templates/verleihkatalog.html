@@ -127,8 +127,8 @@
 <body>
     <h1>Verleih</h1>
 
-    <a th:href="@{/verleihstock}" class="btn btn-primary">Inventar</a>
-
+    <nav th:insert="~{navigation :: navigation}"></nav>
+    
     <!-- Search form for finding articles -->
     <form th:action="@{/search}" method="get" class="search-form">
         <input type="text" name="query" placeholder="Suche nach Artikeln" class="search-input">
@@ -136,8 +136,12 @@
     </form>
      
     <table>
+        <div th:if="${borrowLimitReached}">
+            <p>Sie haben die maximale Anzahl von ausleihbaren Artikeln erreicht.</p>
+        </div>
+        
         <tbody>
-            <tr th:each="item : ${items}">
+            <tr th:each="item : ${page.content}">
                 <td><a th:href="@{'/verleih/' + ${item.id}}" th:text="${item.name}">Artikelname</a></td>
                 <td th:text="${item.description}"></td>
                 <td th:text="${item.availableQuantity}"></td>
@@ -146,12 +150,19 @@
                     <!-- Quantity control and borrow button -->
                     <form th:action="@{/borrow/{itemId}(itemId=${item.id})}" method="post">
                         <input type="number" name="quantity" min="1" max="3" value="1" required />
-                        <button type="submit" class="ausleih-button">Ausleihen</button>
+                        <button type="submit" class="ausleih-button"onclick="return confirm('Möchten Sie diesen Artiekl wirklich ausleihen?');">Ausleihen</button>
+
                     </form>
                 </td>
             </tr>
         </tbody>
     </table>
+
+    <div>
+        <a th:if="${page.hasPrevious()}" th:href="@{/verleih(page=${page.number - 1})}">Vorherige</a>
+        <span>Seite [[${page.number + 1}]] von [[${page.totalPages}]]</span>	
+        <a th:if="${page.hasNext()}" th:href="@{/verleih(page=${page.number + 1})}">Nächste</a>
+    </div>
 
 </body>
 </html>
