@@ -2,7 +2,6 @@ package kletterverein.shop;
 
 import java.util.Optional;
 import org.salespointframework.catalog.Product.ProductIdentifier;
-import org.salespointframework.quantity.Quantity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -18,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class ShopInventarController {
       private static String returnToInventar = "redirect:/shopInventar";
+      private static String returnToIndex = "redirect:/";
       private final ShopManagement shopManagement;
       
       ShopInventarController(ShopManagement shopManagement){
@@ -79,10 +79,10 @@ public class ShopInventarController {
             return returnToInventar;
       }
 
-      @GetMapping("/nachbestellen/{id}")
-      public String nachbestellenAnzeigen(@PathVariable Optional<ProductIdentifier> id, Model model) {
-            if(id.isPresent()){
-                  ProductIdentifier productIdentifier = id.get();
+      @GetMapping("/nachbestellen/{optId}")
+      public String nachbestellenAnzeigen(@PathVariable Optional<ProductIdentifier> optId, Model model) {
+            if(optId.isPresent()){
+                  ProductIdentifier productIdentifier = optId.get();
                   if(shopManagement.findItemAusInventar(productIdentifier) != null){
                         model.addAttribute("id", productIdentifier);
                         model.addAttribute("anzahl", 0);
@@ -90,16 +90,22 @@ public class ShopInventarController {
                         return "shop_nachbestellen";
                   }
             } 
-            return "redirect:/";
+            return returnToIndex;
       }
 
-      @PostMapping("/nachbestellen/{id}")
-      public String nachbestellenAktualisieren(@RequestParam Integer anzahl, Model model, @PathVariable Optional<ProductIdentifier> id) {
-            ProductIdentifier productIdentifier = id.get();
-            model.addAttribute("id", productIdentifier);
-            model.addAttribute("price", shopManagement.findProduktAusKatalog(productIdentifier).get().getPreisvalue()*0.5*anzahl);
-            model.addAttribute("anzahl", anzahl);
-            return "shop_nachbestellen";
+      @PostMapping("/nachbestellen/{optId}")
+      public String nachbestellenAktualisieren(@RequestParam Integer anzahl, Model model, @PathVariable Optional<ProductIdentifier> optId) {
+            if(optId.isPresent()){
+                  ProductIdentifier productIdentifier = optId.get();
+                  Optional<Produkt> optProdukt = shopManagement.findProduktAusKatalog(productIdentifier);
+                  if(optProdukt.isPresent()){
+                        model.addAttribute("id", productIdentifier);
+                        model.addAttribute("price", optProdukt.get().getPreisvalue()*0.5*anzahl);
+                        model.addAttribute("anzahl", anzahl);
+                        return "shop_nachbestellen";
+                  }
+            }
+            return returnToIndex;
       }
 
       @GetMapping("/nachbestellenCheckout/{optId}/{anzahl}")
@@ -114,10 +120,10 @@ public class ShopInventarController {
                          * sonst ging die Erweiterung des Inventars nicht
                          * nach der Auslagerung auf ShopManagement, geht es aber auch ohne den Befehl
                          */ 
-                        return "redirect:/shopInventar";
+                        return returnToInventar;
                   }
                   return "redirect:/shopKatalog";
             }
-            return "redirect:/";
+            return returnToIndex;
       }    
 }
