@@ -1,7 +1,9 @@
 package kletterverein.shop;
 
+import java.util.LinkedList;
 import java.util.List;
-
+import java.util.Optional;
+import org.salespointframework.catalog.Product.ProductIdentifier;
 import org.salespointframework.order.Cart;
 import org.salespointframework.order.Order;
 import org.salespointframework.order.OrderManagement;
@@ -62,25 +64,19 @@ public class CartController {
 	}
 
       @PostMapping("/kaufen")
-      String kaufen(@ModelAttribute Cart cart, BindingResult errors, @LoggedIn UserAccount userAccount){
-            List<String> vali = ValidationService.validateCart(cart);
-            if(!vali.isEmpty()){
-                  vali.forEach(id ->{
-                        errors.addError(new ObjectError("globalError", id));
-                  });
-            }
-            if(errors.hasErrors()){
-                  return "shop_warenkorb";
-            }
-            if(userAccount.getId() != null){
+      String kaufen(@ModelAttribute Cart cart, Model model, @LoggedIn UserAccount userAccount){
+            List<String> message = shopManagement.validateAndGenerateString(cart);
+            if(message.isEmpty()){
                   Order order = cart.createOrderFor(userAccount.getId());
                   order.setPaymentMethod(Cash.CASH);
                   orderManagement.payOrder(order);
                   orderManagement.completeOrder(order);
                   cart.clear();
-                  return "redirect:/";
-            }
-            return "redirect:/warenkorb";
+                  return "redirect:/";            
+            } else{
+                  model.addAttribute("messages", message);
+                  return "shop_error_kaufen";
+            }  
       }
 
       @PreAuthorize("hasAnyRole('ADMIN', 'CEO', 'SHOPMANAGER')")
