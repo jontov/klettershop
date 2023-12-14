@@ -19,6 +19,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import java.util.Optional;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -70,9 +71,7 @@ public class itemManagementTests {
 	@Test
     void addAlreadyExistedItem() {
         when(mockVerleihKatalog.existsByName(sampleItem.getName())).thenReturn(true);
-
         assertEquals("exists", itemManagement.addItem(sampleItem));
-
         verify(mockVerleihKatalog, never()).save(sampleItem);
     }
 
@@ -87,8 +86,18 @@ public class itemManagementTests {
 		itemManagement.deleteItem(itemId);
 
 		verify(mockVerleihKatalog).deleteById(itemId);
-		verify(mockVerleihInventory).delete(any(UniqueInventoryItem.class));
+		verify(mockVerleihInventory).delete(any(UniqueInventoryItem.class));	
 	}
+
+	@Test
+	void deleteItemProductNotFound() {
+    ProductIdentifier nonExistingProductId = mock(ProductIdentifier.class);
+    when(mockVerleihKatalog.findById(eq(nonExistingProductId))).thenReturn(Optional.empty());
+    assertThrows(IllegalStateException.class, () -> {
+        itemManagement.deleteItem(nonExistingProductId);
+    });
+}
+
 
 
 	@Test
@@ -111,6 +120,17 @@ public class itemManagementTests {
     assertEquals("new description", updatedItem.get().getDescription());
     assertEquals("new image", updatedItem.get().getImage());
     assertEquals(8, updatedItem.get().getAvailableQuantity());
+
+
+	itemManagement.updateItem(itemId, "new name2", "new description2", "new image2",12);
+
+	Optional<Item> updateItem = mockVerleihKatalog.findById(itemId);
+	assertTrue(updateItem.isPresent());
+	assertEquals("new name2", updateItem.get().getName());
+	assertEquals("new description2", updateItem.get().getDescription());
+	assertEquals("new image2", updateItem.get().getImage());
+	assertEquals(12, updateItem.get().getAvailableQuantity());
+
 }
 
 

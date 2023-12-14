@@ -31,7 +31,7 @@
                     <th th:if="${#authorization.expression('hasRole(''ROLE_VERLEIHMANAGER'')')}">Rückgabe</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody>  
                 <tr th:each="ausleihe : ${ausleihen}">
                     <td th:text="${ausleihe.item != null ? ausleihe.item.name : 'Unbekannt'}">Artikelname</td>
                     <td th:text="${#temporals.format(ausleihe.ausleihDatum, 'dd.MM.yyyy HH:mm')}">Ausleihdatum</td>
