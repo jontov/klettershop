@@ -25,6 +25,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.Assert;
 
+import java.util.Optional;
+
 /**
  * Implementation of business logic related to {@link Mitglied}s.
  *
@@ -100,8 +102,15 @@ public class MitgliederManagement {
 		return MITGLIED_ROLE;
 	}
 
+	public void deleteUser(UserAccount.UserAccountIdentifier userId) {
+		Optional<Mitglied> customer = customers.findById(userId);
 
-
+		if (customer.isPresent()) {
+			customers.deleteById(userId);
+		} else {
+			throw new IllegalStateException("User with ID " + userId + " was not found.");
+		}
+	}
 
 }
 

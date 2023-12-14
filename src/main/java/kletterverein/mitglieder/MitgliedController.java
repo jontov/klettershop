@@ -83,6 +83,14 @@ public class MitgliedController {
 		return "redirect:/admin/staff";
 	}
 
+	@PostMapping("/delete-user")
+	public String deleteUser(@RequestParam("userId") UserAccount.UserAccountIdentifier userId) {
+		mitgliederManagement.deleteUser(userId);
+
+		// hier habe ich etwas falsh gemacht
+		return "redirect:/admin/staff";
+	}
+
 
 
 
