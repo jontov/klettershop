@@ -130,7 +130,6 @@ public class GroupUnitTest {
 		}
 		assertThat(g1.toString()).isEqualTo("Group: " + g1.getName() + " with " + size + " members. Created on " + g1.getCreationDate().toString());
 	}
-
 	@Test
 	public void testChangeGroupMemberStatus(){
 		List<GroupMember> l = new ArrayList<>();
@@ -150,5 +149,24 @@ public class GroupUnitTest {
 		assertThat(member.getStatusInGroup()).isEqualTo(GroupMember.GroupMemberStatus.INACTIVE);
 		g1.changeMemberStatus(member.getId(), GroupMember.GroupMemberStatus.ACTIVE);
 		assertThat(member.getStatusInGroup()).isEqualTo(GroupMember.GroupMemberStatus.ACTIVE);
+	}
+
+	@Test
+	public void testAddMember(){
+		Mitglied member = Mockito.mock(Mitglied.class);
+		int size = 0;
+		for (GroupMember gm : group.getAttendees()){
+			size++;
+		}
+		assertThat(size).isEqualTo(0);
+		group.addMember(member);
+		Mitglied member2 = Mockito.mock(Mitglied.class);
+		int size1 = 0;
+		for (GroupMember gm : group.getAttendees()){
+			size1++;
+			member2 = gm.getMitglied();
+		}
+		assertThat(size1).isEqualTo(1);
+		assertThat(member).isEqualTo(member2);
 	}
 }
