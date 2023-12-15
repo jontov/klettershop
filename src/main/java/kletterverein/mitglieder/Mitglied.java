@@ -82,6 +82,14 @@ public class Mitglied extends AbstractAggregateRoot<Mitglied.Mitgliedsnummer> {
             this.dateOfBirth = dateOfBirth;
       }
 
+      public String getUsername(){
+            return userAccount.getUsername();
+      }
+
+      public String getFullName(){
+            return userAccount.getFirstname()+" "+userAccount.getLastname();
+      }
+
 	@Embeddable
 	public static final class Mitgliedsnummer implements Identifier, Serializable {
 
