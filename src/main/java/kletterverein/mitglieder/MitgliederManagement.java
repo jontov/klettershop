@@ -23,9 +23,13 @@ import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.Assert;
+
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Optional;
+import java.util.SortedSet;
+import java.util.TreeSet;
 
 /**
  * Implementation of business logic related to {@link Mitglied}s.
@@ -46,7 +50,8 @@ public class MitgliederManagement {
 	public static final Role GRUPPEN_Role = Role.of("GRUPPENMANAGER");
       public static final Role POST_Role = Role.of("POSTMANAGER");
 
-      private double firstFreeId = 23000000001.0;
+      private double nextFreeId = 23000000001.0;
+      private SortedSet<Double> listOfHoles = new TreeSet<>();
 
 	private final MitgliederRepository mitglieder;
 	private final UserAccountManagement userAccounts;
@@ -60,7 +65,7 @@ public class MitgliederManagement {
 		this.userAccounts = userAccounts;
 	}
 
-	public void createMitglied(RegistrationForm registrationForm) {
+	public UsernameAndPassword createMitglied(RegistrationForm registrationForm) {
 		Assert.notNull(registrationForm, "RegistrationForm must not be null");
 
 		String firstName = registrationForm.getFirstName();
@@ -97,10 +102,11 @@ public class MitgliederManagement {
 
 		// Save Mitglied
 		mitglieder.save(mitglied);
-            firstFreeId+=1;
             
             // muss später aktiviert werden, damit nicht jedes neue Mitglied sich sofort anmelden kann
             // userAccounts.disable(userAccount.getId());
+
+            return new UsernameAndPassword(username, pwd);
 	}
 
 	public Streamable<Mitglied> findAll() {
@@ -124,16 +130,19 @@ public class MitgliederManagement {
                   String username = optMitglied.get().getUserAccount().getUsername();
                   double tmpDouble = Double.parseDouble(username);
                   mitglieder.deleteById(userId);
-                  if(tmpDouble < firstFreeId){
-                        firstFreeId = tmpDouble;
-                  }
+                  listOfHoles.add(tmpDouble);
 		} else {
 			throw new IllegalStateException("User with ID " + userId + " was not found.");
 		}
 	}
 
       private String getFirstFreeId(){
-            return String.valueOf(firstFreeId).split("\\.")[0];
+            if(listOfHoles.isEmpty()){
+                  nextFreeId+=1;
+                  return BigDecimal.valueOf(nextFreeId-1).toString();
+            }
+            return BigDecimal.valueOf(listOfHoles.first()).toString();
+            // return String.valueOf(firstFreeId).split("\\.")[0];
       }
 
       public void bestaetigeMitglied(UserAccount.UserAccountIdentifier userAccountIdentifier){
@@ -160,5 +169,22 @@ public class MitgliederManagement {
                   }
             });
             return result;
+      }
+
+      public class UsernameAndPassword{
+            private String username;
+            private String password;
+            
+            public UsernameAndPassword(String username, String password) {
+                  this.username = username;
+                  this.password = password;
+            }
+
+            public String getUsername() {
+                  return username;
+            }
+            public String getPassword() {
+                  return password;
+            }
       }
 }
