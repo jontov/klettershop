@@ -76,7 +76,7 @@ public class itemManagementTests {
     }
 
 	
-
+	@Test
     void deleteItemSuccess() {
 		mockVerleihKatalog.save(sampleItem);
 		ProductIdentifier itemId = sampleItem.getId();
@@ -132,8 +132,6 @@ public class itemManagementTests {
 	assertEquals(12, updateItem.get().getAvailableQuantity());
 
 }
-
-
 
 
 }
