@@ -1,9 +1,11 @@
 package kletterverein.mitglieder;
 
 
+import java.time.LocalDate;
+
 import org.salespointframework.core.DataInitializer;
-import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccountManagement;
+import org.salespointframework.useraccount.Password.UnencryptedPassword;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.Order;
@@ -27,7 +29,7 @@ class MitgliederInitialisierer implements DataInitializer {
 
 
 	private final UserAccountManagement userAccountManagement;
-	private final MitgliederManagement customerManagement;
+	private final MitgliederManagement mitgliederManagement;
 	private static final Logger LOG = LoggerFactory.getLogger(MitgliederInitialisierer.class);
 
 
@@ -37,14 +39,14 @@ class MitgliederInitialisierer implements DataInitializer {
 	 * {@link MitgliederRepository}.
 	 *
 	 * @param userAccountManagement must not be {@literal null}.
-	 * @param customerManagement must not be {@literal null}.
+	 * @param mitgliederManagement must not be {@literal null}.
 	 */
-	MitgliederInitialisierer(UserAccountManagement userAccountManagement, MitgliederManagement customerManagement) {
+	MitgliederInitialisierer(UserAccountManagement userAccountManagement, MitgliederManagement mitgliederManagement) {
 		Assert.notNull(userAccountManagement, "UserAccountManagement must not be null!");
-		Assert.notNull(customerManagement, "MitgliederManagement must not be null!");
+		Assert.notNull(mitgliederManagement, "MitgliederManagement must not be null!");
 
 		this.userAccountManagement = userAccountManagement;
-		this.customerManagement = customerManagement;
+		this.mitgliederManagement = mitgliederManagement;
 	}
 
 	/*
@@ -59,30 +61,23 @@ class MitgliederInitialisierer implements DataInitializer {
 			return;
 		}
 
-		LOG.info("Erzeuge dummy-Mitglieder");
+            LOG.info("Erzeuge dummy-Mitglieder");
+            UnencryptedPassword password = UnencryptedPassword.of("123");
 
-		String password = "123";
+            userAccountManagement.create("admin", password, MitgliederManagement.ADMIN_Role, MitgliederManagement.MITGLIED_Role);
+            userAccountManagement.create("shop", password, MitgliederManagement.SHOP_Role, MitgliederManagement.MITGLIED_Role);
+            userAccountManagement.create("verleih", password, MitgliederManagement.VERLEIH_Role, MitgliederManagement.MITGLIED_Role);
+            userAccountManagement.create("gruppen", password, MitgliederManagement.GRUPPEN_Role, MitgliederManagement.MITGLIED_Role);
+            userAccountManagement.create("post", password, MitgliederManagement.POST_Role, MitgliederManagement.MITGLIED_Role);
+            userAccountManagement.create("ehrenamt", password, MitgliederManagement.ADMIN_Role, MitgliederManagement.MITGLIED_Role);
 
-		customerManagement.createCustomer(createRegistrationForm("admin1", password, "test 1", "User", "Admin Address", "DE89370400440532013000"));
-		customerManagement.createCustomer(createRegistrationForm("verleih", password, "Verleih", "User", "Verleih Address", "DE89370400440532013001"));
-		customerManagement.createCustomer(createRegistrationForm("shop", password, "Shop", "User", "Shop Address", "DE89370400440532013002"));
-		customerManagement.createCustomer(createRegistrationForm("gruppen", password, "Gruppen", "User", "Gruppen Address", "DE89370400440532013003"));
-		customerManagement.createCustomer(createRegistrationForm("mitglied1", password, "Mitglied", "One", "Address1", "DE89370400440532013004"));
-		customerManagement.createCustomer(createRegistrationForm("mitglied2", password, "Mitglied", "Two", "Address2", "DE89370400440532013005"));
-		customerManagement.createCustomer(createRegistrationForm("mitglied3", password, "Mitglied", "Three", "Address3", "DE89370400440532013006"));
-		customerManagement.createCustomer(createRegistrationForm("ehrenamt", password, "Ehrenamt", "User", "Ehrenamt Address", "DE89370400440532013007"));}
-
-	private RegistrationForm createRegistrationForm(String username, String password, String firstName,
-													String lastName, String address,String iban) {
-		RegistrationFormImpl registrationForm = new RegistrationFormImpl();
-		registrationForm.setUsername(username);
-		registrationForm.setPassword(password);
-		registrationForm.setFirstName(firstName);
-		registrationForm.setLastName(lastName);
-		registrationForm.setAddress(address);
-		registrationForm.setIban(iban);
-		registrationForm.setRole(MitgliederManagement.MITGLIED_ROLE); // default role
-
-		return registrationForm;
-	}
+		mitgliederManagement.createMitglied(new RegistrationForm("Hans", "Meier", "Musterstrasse 1 01111 Dresden",
+                  LocalDate.of(2000, 1, 1), "muster@mail.com", "DE933445334453"));
+            mitgliederManagement.createMitglied(new RegistrationForm("Malte", "Malteson", "Musterstrasse 2 01111 Dresden",
+                  LocalDate.of(2000, 4, 5), "muster3@mail.com", "DE933443434453"));
+            mitgliederManagement.createMitglied(new RegistrationForm("Jochen", "Jürgeson", "Musterstrasse 3 01111 Dresden",
+                  LocalDate.of(2000, 11, 23), "muster34@mail.com", ""));
+            mitgliederManagement.createMitglied(new RegistrationForm("Ulrike", "Mehr", "Musterstrasse 4 01111 Dresden",
+                  LocalDate.of(2000, 10, 10), "muster43@mail.com", ""));
+      }
 }
