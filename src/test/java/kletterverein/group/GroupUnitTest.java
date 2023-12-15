@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
 public class GroupUnitTest {
 	Group group;
@@ -118,4 +119,39 @@ public class GroupUnitTest {
 		}
 	}
 
+	@Test
+	public void testToString(){
+		List<GroupMember> l = new ArrayList<>();
+		l.add(Mockito.mock(GroupMember.class));
+		Group g1 = new Group("group", l);
+		int size = 0;
+		for (GroupMember groupMember : g1.getAttendees()){
+			size++;
+		}
+		assertThat(g1.toString()).isEqualTo("Group: " + g1.getName() + " with " + size + " members. Created on " + g1.getCreationDate().toString());
+	}
+
+	GroupMember.GroupMemberStatus status = GroupMember.GroupMemberStatus.ACTIVE;
+	public void setActive(){status = GroupMember.GroupMemberStatus.ACTIVE;}
+	public void setInactive(){status = GroupMember.GroupMemberStatus.INACTIVE;}
+	@Test
+	public void testChangeGroupMemberStatus(){
+		List<GroupMember> l = new ArrayList<>();
+		GroupMember leader = new GroupMember(GroupMember.GroupMemberStatus.ACTIVE,true,Mockito.mock(Mitglied.class));
+		GroupMember gm = new GroupMember(GroupMember.GroupMemberStatus.ACTIVE,false,Mockito.mock(Mitglied.class));
+		GroupMember member = spy(gm);
+		l.add(leader);
+		l.add(member);
+		
+		Mockito.when(member.getId()).thenReturn((long)1);
+		Mockito.when(member.getStatusInGroup()).thenCallRealMethod();
+		doCallRealMethod().when(member).setStatusInGroup(GroupMember.GroupMemberStatus.ACTIVE);
+		doCallRealMethod().when(member).setStatusInGroup(GroupMember.GroupMemberStatus.INACTIVE);
+
+		Group g1 = new Group("group", l);
+		g1.changeMemberStatus(member.getId(), GroupMember.GroupMemberStatus.INACTIVE);
+		assertThat(member.getStatusInGroup()).isEqualTo(GroupMember.GroupMemberStatus.INACTIVE);
+		g1.changeMemberStatus(member.getId(), GroupMember.GroupMemberStatus.ACTIVE);
+		assertThat(member.getStatusInGroup()).isEqualTo(GroupMember.GroupMemberStatus.ACTIVE);
+	}
 }
