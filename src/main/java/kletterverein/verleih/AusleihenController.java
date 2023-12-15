@@ -100,7 +100,7 @@ public class AusleihenController {
             // Fetch a list of borrowed items (Ausleihe)
             // If the user has the 'VERLEIHMANAGER' role, fetch all borrowing records
             // Otherwise, fetch only the records associated with the logged-in user
-            List<Ausleihe> ausleihen = (account.hasRole(MitgliederManagement.VERLEIHMANAGER_ROLE))
+            List<Ausleihe> ausleihen = (account.hasRole(MitgliederManagement.VERLEIH_Role))
                     ? ausleihenRepository.findAll()
                     : ausleihenRepository.findByUserAccount(account);
 
