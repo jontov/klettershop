@@ -69,7 +69,7 @@ class MitgliederInitialisierer implements DataInitializer {
             userAccountManagement.create("verleih", password, MitgliederManagement.VERLEIH_Role, MitgliederManagement.MITGLIED_Role);
             userAccountManagement.create("gruppen", password, MitgliederManagement.GRUPPEN_Role, MitgliederManagement.MITGLIED_Role);
             userAccountManagement.create("post", password, MitgliederManagement.POST_Role, MitgliederManagement.MITGLIED_Role);
-            userAccountManagement.create("ehrenamt", password, MitgliederManagement.ADMIN_Role, MitgliederManagement.MITGLIED_Role);
+            userAccountManagement.create("ehrenamt", password, MitgliederManagement.EHRENAMT_Role, MitgliederManagement.MITGLIED_Role);
 
 		mitgliederManagement.createMitglied(new RegistrationForm("Hans", "Meier", "Musterstrasse 1 01111 Dresden",
                   LocalDate.of(2000, 1, 1), "muster@mail.com", "DE933445334453"));
