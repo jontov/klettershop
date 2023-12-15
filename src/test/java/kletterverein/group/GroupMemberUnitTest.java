@@ -17,8 +17,7 @@ public class GroupMemberUnitTest {
 	@BeforeEach
 	void setUp(){
 		userAccount = Mockito.mock(UserAccount.class);
-		m = new Mitglied(userAccount,"1");
-		member = spy(m);
+		member = new Mitglied(userAccount,"1");
 		gm = new GroupMember(GroupMember.GroupMemberStatus.ACTIVE,false,member);
 	}
 	@Test
