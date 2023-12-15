@@ -12,10 +12,10 @@ import org.salespointframework.core.AbstractAggregateRoot;
 import org.salespointframework.useraccount.UserAccount;
 
 @Entity
-public class Mitglied extends AbstractAggregateRoot<Mitglied.Mitgliedsnummer> {
+public class Mitglied extends AbstractAggregateRoot<Mitglied.MitgliedIdentifier> {
 
 	@EmbeddedId
-	private Mitgliedsnummer mitgliedsnummer;
+	private MitgliedIdentifier mitgliedIdentifier;
       @OneToOne
 	private UserAccount userAccount;
 	private String address;
@@ -30,7 +30,7 @@ public class Mitglied extends AbstractAggregateRoot<Mitglied.Mitgliedsnummer> {
             if(iban != null){
                   this.iban = iban;
             }
-            this.mitgliedsnummer = new Mitgliedsnummer();
+            this.mitgliedIdentifier = new MitgliedIdentifier();
             this.dateOfBirth = dateOfBirth;
 	}
 
@@ -42,8 +42,8 @@ public class Mitglied extends AbstractAggregateRoot<Mitglied.Mitgliedsnummer> {
 	}
 
 	@Override
-	public Mitgliedsnummer getId() {
-		return mitgliedsnummer;
+	public MitgliedIdentifier getId() {
+		return mitgliedIdentifier;
 	}
 
       public UserAccount getUserAccount() {
@@ -91,7 +91,7 @@ public class Mitglied extends AbstractAggregateRoot<Mitglied.Mitgliedsnummer> {
       }
 
 	@Embeddable
-	public static final class Mitgliedsnummer implements Identifier, Serializable {
+	public static final class MitgliedIdentifier implements Identifier, Serializable {
 
 		private static final long serialVersionUID = 7740660930809051850L;
 		private final @SuppressWarnings("unused") UUID identifier;
@@ -99,7 +99,7 @@ public class Mitglied extends AbstractAggregateRoot<Mitglied.Mitgliedsnummer> {
 		/**
 		 * Creates a new unique identifier for {@link Mitglied}s.
 		 */
-		Mitgliedsnummer() {
+		MitgliedIdentifier() {
 			this(UUID.randomUUID());
 		}
 
@@ -108,7 +108,7 @@ public class Mitglied extends AbstractAggregateRoot<Mitglied.Mitgliedsnummer> {
 		 *
 		 * @param identifier The string representation of the identifier.
 		 */
-		Mitgliedsnummer(UUID identifier) {
+		MitgliedIdentifier(UUID identifier) {
 			this.identifier = identifier;
 		}
 
@@ -140,7 +140,7 @@ public class Mitglied extends AbstractAggregateRoot<Mitglied.Mitgliedsnummer> {
 				return true;
 			}
 
-			if (!(obj instanceof Mitgliedsnummer that)) {
+			if (!(obj instanceof MitgliedIdentifier that)) {
 				return false;
 			}
 
