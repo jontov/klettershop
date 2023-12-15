@@ -9,8 +9,6 @@
 <h2>Registration</h2>
 
 <form th:action="@{/register}" th:object="${registrationForm}" method="post">
-    <label for="username">Username:</label>
-    <input type="text" id="username" th:field="*{username}" required/><br/>
 
     <label for="firstName">First Name:</label>
     <input type="text" id="firstName" th:field="*{firstName}" required/><br/>
@@ -18,17 +16,17 @@
     <label for="lastName">Last Name:</label>
     <input type="text" id="lastName" th:field="*{lastName}" required/><br/>
 
-    <label for="password">Password:</label>
-    <input type="password" id="password" th:field="*{password}" required/><br/>
-
     <label for="address">Address:</label>
-    <input type="text" id="address" th:field="*{address}" required/><br/>
+    <input type="text" id="addresse" th:field="*{addresse}" required/><br/>
+
+    <label for="dateOfBirth">Geburtdatum:</label>
+    <input type="date" id="dateOfBirth" th:field="*{}"required>
 
     <label for="email">Email:</label>
     <input type="text" id="email" th:field="*{email}" required/><br/>
 
     <label for="iban">IBAN:</label>
-    <input type="text" id="iban" th:field="*{iban}" required/><br/>
+    <input type="text" id="iban" th:field="*{iban}"/><br/>
 
     <input type="submit" value="Register"/>
 </form>
