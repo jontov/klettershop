@@ -17,15 +17,16 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.ui.Model;
 
 @Controller
-class InventarController {
+public class InventarController {
     private final UniqueInventory<UniqueInventoryItem> inventory;
     private final VerleihKatalog verleihKatalog; 
     @Autowired
     private ItemManagement itemManagement; 
     
-    InventarController(UniqueInventory<UniqueInventoryItem> inventory, VerleihKatalog verleihKatalog) {
+    public InventarController(UniqueInventory<UniqueInventoryItem> inventory, VerleihKatalog verleihKatalog, ItemManagement itemManagement) {
         this.inventory = inventory;
         this.verleihKatalog = verleihKatalog;
+		this.itemManagement = itemManagement;
     }
 
     

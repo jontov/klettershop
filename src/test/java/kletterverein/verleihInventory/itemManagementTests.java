@@ -75,6 +75,7 @@ public class itemManagementTests {
         verify(mockVerleihKatalog, never()).save(sampleItem);
     }
 
+	
 	@Test
     void deleteItemSuccess() {
 		mockVerleihKatalog.save(sampleItem);
@@ -131,8 +132,6 @@ public class itemManagementTests {
 	assertEquals(12, updateItem.get().getAvailableQuantity());
 
 }
-
-
 
 
 }
