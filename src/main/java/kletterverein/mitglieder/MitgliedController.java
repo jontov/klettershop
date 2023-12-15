@@ -32,12 +32,15 @@ public class MitgliedController {
 	}
 
 	@PostMapping("/register")
-	public String register(@Valid RegistrationForm registrationForm, BindingResult result) {
+	public String register(@Valid RegistrationForm registrationForm, BindingResult result, Model model) {
 		if(result.hasErrors()){
                   return "register";
             }
-            mitgliederManagement.createMitglied(registrationForm);
-		return "registerSucess";
+
+            MitgliederManagement.UsernameAndPassword usernameAndPassword = mitgliederManagement.createMitglied(registrationForm);
+            model.addAttribute("username", usernameAndPassword.getUsername());
+            model.addAttribute("password", usernameAndPassword.getPassword());
+		return "mitglied_registerSuccess";
 	}
 
 	@GetMapping("/admin/staff/roles")
