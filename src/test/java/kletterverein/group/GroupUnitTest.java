@@ -131,9 +131,6 @@ public class GroupUnitTest {
 		assertThat(g1.toString()).isEqualTo("Group: " + g1.getName() + " with " + size + " members. Created on " + g1.getCreationDate().toString());
 	}
 
-	GroupMember.GroupMemberStatus status = GroupMember.GroupMemberStatus.ACTIVE;
-	public void setActive(){status = GroupMember.GroupMemberStatus.ACTIVE;}
-	public void setInactive(){status = GroupMember.GroupMemberStatus.INACTIVE;}
 	@Test
 	public void testChangeGroupMemberStatus(){
 		List<GroupMember> l = new ArrayList<>();
@@ -142,7 +139,7 @@ public class GroupUnitTest {
 		GroupMember member = spy(gm);
 		l.add(leader);
 		l.add(member);
-		
+
 		Mockito.when(member.getId()).thenReturn((long)1);
 		Mockito.when(member.getStatusInGroup()).thenCallRealMethod();
 		doCallRealMethod().when(member).setStatusInGroup(GroupMember.GroupMemberStatus.ACTIVE);
