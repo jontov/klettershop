@@ -13,6 +13,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.Assert;
+import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.*;
 
 
@@ -22,6 +23,7 @@ import org.springframework.web.bind.annotation.*;
 public class CartController {
       private final ShopManagement shopManagement;
       private final OrderManagement<Order> orderManagement;
+      private static String returnToWarenkorb = "redirect:/warenkorb";
 
 	CartController(ShopManagement shopManagement, OrderManagement<Order> orderManagement) {
             Assert.notNull(shopManagement, "ShopManagement darf nicht null sein!");
@@ -41,20 +43,30 @@ public class CartController {
 	}
 
 	@PostMapping("/warenkorb")
-	public String add(@RequestParam("produktID") Produkt produkt, @RequestParam("anzahl") int anzahl, @ModelAttribute Cart cart){
-		int anzahl_neu = anzahl <= 0 || anzahl > 5 ? 1 : anzahl;
-
-		cart.addOrUpdateItem(produkt, Quantity.of(anzahl_neu));
-
-		return "redirect:shopKatalog";
+	public String add(@RequestParam("produktID") Produkt produkt, @RequestParam("anzahl") int anzahl,
+                  @ModelAttribute Cart cart, Errors result, Model model){
+            int mengeInCart = cart.getQuantity(produkt).getAmount().intValue();
+            int anzahlNeu = anzahl <= 0 || anzahl+mengeInCart > shopManagement.getQuantity(produkt) ? 0 : anzahl;
+            // if(anzahl+mengeInCart <= shopManagement.getQuantity(produkt)){
+                  // result.reject("mengeZuHoch");
+                  // model.addAttribute("moeglicheMenge", shopManagement.getQuantity(produkt)-mengeInCart);
+                  // return "shop_detail";
+                  // anzahlNeu = 0
+            // }
+            cart.addOrUpdateItem(produkt, Quantity.of(anzahlNeu));
+		return returnToWarenkorb;
 	}
+
 	@PostMapping("/warenkorbplus")
-	public String addFromCart(@RequestParam("produktID") Produkt produkt, @RequestParam("anzahl") int anzahl, @ModelAttribute Cart cart){
-
-		int anzahl_neu = anzahl < -1 || anzahl > 1 ? 0 : anzahl;
-
-		cart.addOrUpdateItem(produkt, Quantity.of(anzahl_neu));
-
+	public String addFromCart(@RequestParam("produktID") Produkt produkt, @RequestParam("anzahl") int anzahl,
+                  @ModelAttribute Cart cart){
+            // wenn anzahl gleich -1, dann kann man immer cart.adOrUpdateItem() ausführen,
+            // wenn aber anzahl gleich 1 und die verfügbare Menge des Produktes schon im Warenkorb liegt, so würde 
+            // durch cart.addOrUpdateItem() die Menge im Warenkorb die verfügbare Menge im Inventar übersteigen
+            if(anzahl == -1 || anzahl == 1 && cart.getQuantity(produkt).getAmount().intValue()//
+                        < shopManagement.getQuantity(produkt)){
+                  cart.addOrUpdateItem(produkt, Quantity.of(anzahl));
+            }
 		return "redirect:/warenkorb";
 	}
 
