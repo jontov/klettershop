@@ -14,11 +14,11 @@
                   <a class="item" href="warenkorb.html" th:href="@{/warenkorb}" sec:authorize="hasRole('MITGLIED')">Warenkorb</a>
 
                   <div class="right menu">
+                        <a class="item" th:href="@{/register}" sec:authorize="!isAuthenticated()">Registrieren</a>
                         <a class="item" th:href="@{/login}" sec:authorize="!isAuthenticated()">Login</a>
                         <form class="item" sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
                               <button type="submit" class="ui button">Logout</button>
                         </form>
-                      <a class="item" href="register.html" th:href="@{/register}" sec:authorize="!isAuthenticated()">Register</a>
                   </div>
             </div>
             <br/>
