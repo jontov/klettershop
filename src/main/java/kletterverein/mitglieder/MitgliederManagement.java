@@ -92,6 +92,7 @@ public class MitgliederManagement {
 		userAccount.setFirstname(firstName);
 		userAccount.setLastname(lastName);
             userAccount.setEmail(registrationForm.getEmail());
+            userAccounts.save(userAccount);
 
 		// Create Mitglied
 		Mitglied mitglied = new Mitglied(userAccount, dateOfBirth, registrationForm.getAdresse());
