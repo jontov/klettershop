@@ -9,13 +9,13 @@
 <body>
     <nav th:insert="~{navigation :: navigation}"></nav>
     <header>
-      <h1>Fehler bei Kauf</h1>
+      <h1>Registrierung erfolgreich!</h1>
   </header>
       <p>Du wurdest erfolgreich registriert, sobald dich ein Mitarbeiter freigeschaltet hat, kannst du dich anmelden.</p>
       <p>Bitte schreibe dir die folgenden Daten auf, sonst kannst du dich nicht einloggen</p>
       <br>
-            <p th:text="Dein Nutzername lautet: ${username}">Nutzername</p>
-            <p th:text="Dein Startpasswort lautet: ${password}">Startpasswort</p>
+            <p th:text="'Dein Nutzername lautet: '+${username}">Nutzername</p>
+            <p th:text="'Dein Startpasswort lautet: '+${password}">Startpasswort</p>
     </div>
 </body>
 </html>
