@@ -1,22 +1,13 @@
 package kletterverein.mitglieder;
 
-import io.github.wimdeblauwe.htmx.spring.boot.mvc.HtmxResponse;
-import io.github.wimdeblauwe.htmx.spring.boot.mvc.HxRequest;
-import kletterverein.group.GroupForm;
-import kletterverein.group.GroupMember;
+import jakarta.validation.Valid;
 import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
-
-import io.github.wimdeblauwe.htmx.spring.boot.mvc.HtmxResponse;
-import io.github.wimdeblauwe.htmx.spring.boot.mvc.HxRequest;
-
 import java.util.*;
-import java.util.stream.Collectors;
-
-import static io.github.wimdeblauwe.htmx.spring.boot.mvc.HtmxResponse.*;
 
 @Controller
 public class MitgliedController {
@@ -35,15 +26,18 @@ public class MitgliedController {
 	}
 
 	@GetMapping("/register")
-	public String showRegistrationForm(Model model) {
-		model.addAttribute("registrationForm", new RegistrationFormImpl());
+	public String showRegistrationForm(Model model, RegistrationForm registrationForm) {
+		// model.addAttribute("registrationForm", new RegistrationForm());
 		return "register";
 	}
 
 	@PostMapping("/register")
-	public String register(@ModelAttribute RegistrationFormImpl registrationForm) {
-		mitgliederManagement.createCustomer(registrationForm);
-		return "redirect:/login";
+	public String register(@Valid RegistrationForm registrationForm, BindingResult result) {
+		if(result.hasErrors()){
+                  return "register";
+            }
+            mitgliederManagement.createMitglied(registrationForm);
+		return "registerSucess";
 	}
 
 	@GetMapping("/admin/staff/roles")
@@ -51,11 +45,11 @@ public class MitgliedController {
 		Mitglied mitglied = mitgliederManagement.findById(userId);
 
 		List<Role> roles = Arrays.asList(
-			MitgliederManagement.MITGLIED_ROLE,
-			MitgliederManagement.ADMIN_ROLE,
-			MitgliederManagement.SHOPMANAGER_ROLE,
-			MitgliederManagement.VERLEIHMANAGER_ROLE,
-			MitgliederManagement.GESCHAEFTSFUEHRUNG_ROLE
+			MitgliederManagement.MITGLIED_Role,
+			MitgliederManagement.ADMIN_Role,
+			MitgliederManagement.SHOP_Role,
+			MitgliederManagement.VERLEIH_Role,
+			MitgliederManagement.GESCHAEFTSFUEHRUNG_Role
 			// Add other roles as needed
 		);
 
@@ -69,16 +63,14 @@ public class MitgliedController {
 								   @RequestParam("newRolle") String newRolle) {
 		Mitglied mitglied = mitgliederManagement.findById(userId);
 
-
 		Role newRole = Role.of(newRolle);
-
 
 		UserAccount userAccount = mitglied.getUserAccount();
 		userAccount.getRoles().forEach(userAccount::remove);
 		userAccount.add(newRole);
 
 
-		mitgliederManagement.save(mitglied);
+		// mitgliederManagement.save(mitglied);
 
 		return "redirect:/admin/staff";
 	}
@@ -106,11 +98,4 @@ public class MitgliedController {
 		model.addAttribute("mitglied", mitglied);
 		return "profile";
 	}
-
-
-
-
-
-
-
 }
