@@ -5,94 +5,58 @@ import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToOne;
 import java.io.Serializable;
-import java.util.Objects;
+import java.time.LocalDate;
 import java.util.UUID;
 import org.jmolecules.ddd.types.Identifier;
 import org.salespointframework.core.AbstractAggregateRoot;
-import org.salespointframework.useraccount.Password.UnencryptedPassword;
-import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 
 @Entity
-public class Mitglied extends AbstractAggregateRoot<Mitglied.CustomerIdentifier> {
-
+public class Mitglied extends AbstractAggregateRoot<Mitglied.Mitgliedsnummer> {
 
 	@EmbeddedId
-	private CustomerIdentifier customerIdentifier = new CustomerIdentifier();
-
-	private String username;
+	private Mitgliedsnummer mitgliedsnummer;
+      @OneToOne
+	private UserAccount userAccount;
 	private String address;
-	private String firstName;
-	private String lastName;
 	private String iban;
-	private String email;
+      private LocalDate dateOfBirth;
+      private Mitgliedsstatus mitgliedsstatus = Mitgliedsstatus.UNBESTAETIGT;
+	
 
-	public String getIban() {
+	public Mitglied(UserAccount userAccount, LocalDate dateOfBirth, String address, String iban) {
+		this.userAccount = userAccount;
+		this.address = address;
+            if(iban != null){
+                  this.iban = iban;
+            }
+            this.mitgliedsnummer = new Mitgliedsnummer();
+            this.dateOfBirth = dateOfBirth;
+	}
+
+      public Mitglied(UserAccount userAccount, LocalDate dateOfBirth, String address){
+            this(userAccount, dateOfBirth, address, null);
+      }
+
+	public Mitglied() {
+	}
+
+	@Override
+	public Mitgliedsnummer getId() {
+		return mitgliedsnummer;
+	}
+
+      public UserAccount getUserAccount() {
+	      return userAccount;
+      }
+
+      public String getIban() {
 		return iban;
 	}
 
 	public void setIban(String iban) {
 		this.iban = iban;
 	}
-	public String getEmail() {
-		return email;
-	}
-
-	public void setEmail(String email) {
-		this.email = email;
-	}
-	public String getFirstName() {
-		return firstName;
-	}
-
-	public void setFirstName(String firstName) {
-		this.firstName = firstName;
-	}
-
-	public String getLastName() {
-		return lastName;
-	}
-
-	public void setLastName(String lastName) {
-		this.lastName = lastName;
-	}
-
-
-	@OneToOne
-	private UserAccount userAccount;
-
-	public Mitglied(UserAccount userAccount, String username, String address, String firstName, String lastName, String iban, String email) {
-		this.userAccount = userAccount;
-		this.username = username;
-		this.address = address;
-		this.firstName = firstName;
-		this.lastName = lastName;
-		this.iban = iban;
-		this.email = email;
-
-	}
-
-	public Mitglied() {
-
-	}
-
-	@Override
-	public CustomerIdentifier getId() {
-		return customerIdentifier;
-	}
-
-	public String getUsername() {
-		return username;
-	}
-
-	public void setUsername(String username) {
-		this.username = username;
-	}
-
-	public String getFullName() {
-		return firstName + " " + lastName;
-	}
-
 
 	public String getAddress() {
 		return address;
@@ -102,16 +66,24 @@ public class Mitglied extends AbstractAggregateRoot<Mitglied.CustomerIdentifier>
 		this.address = address;
 	}
 
+      public Mitgliedsstatus getMitgliedsstatus(){
+            return mitgliedsstatus;
+      }
 
+      public void setMitgliedsstatus(Mitgliedsstatus mitgliedsstatus){
+            this.mitgliedsstatus = mitgliedsstatus;
+      }
+      
+      public LocalDate getDateOfBirth() {
+            return dateOfBirth;
+      }
 
-
-	public UserAccount getUserAccount() {
-	return  userAccount;}
-
-
+      public void setDateOfBirth(LocalDate dateOfBirth) {
+            this.dateOfBirth = dateOfBirth;
+      }
 
 	@Embeddable
-	public static final class CustomerIdentifier implements Identifier, Serializable {
+	public static final class Mitgliedsnummer implements Identifier, Serializable {
 
 		private static final long serialVersionUID = 7740660930809051850L;
 		private final @SuppressWarnings("unused") UUID identifier;
@@ -119,7 +91,7 @@ public class Mitglied extends AbstractAggregateRoot<Mitglied.CustomerIdentifier>
 		/**
 		 * Creates a new unique identifier for {@link Mitglied}s.
 		 */
-		CustomerIdentifier() {
+		Mitgliedsnummer() {
 			this(UUID.randomUUID());
 		}
 
@@ -128,7 +100,7 @@ public class Mitglied extends AbstractAggregateRoot<Mitglied.CustomerIdentifier>
 		 *
 		 * @param identifier The string representation of the identifier.
 		 */
-		CustomerIdentifier(UUID identifier) {
+		Mitgliedsnummer(UUID identifier) {
 			this.identifier = identifier;
 		}
 
@@ -160,7 +132,7 @@ public class Mitglied extends AbstractAggregateRoot<Mitglied.CustomerIdentifier>
 				return true;
 			}
 
-			if (!(obj instanceof CustomerIdentifier that)) {
+			if (!(obj instanceof Mitgliedsnummer that)) {
 				return false;
 			}
 
