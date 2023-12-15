@@ -8,6 +8,7 @@ import org.salespointframework.time.Interval;
 import org.springframework.web.bind.support.SessionStatus;
 
 import java.lang.reflect.Member;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -80,6 +81,41 @@ public class GroupUnitTest {
 	public void testName(){
 		group.setName("this_name");
 		assertThat(group.getName()).isEqualTo("this_name");
+	}
+
+	@Test
+	public void testCreationDate(){
+		LocalDateTime date1 = LocalDateTime.now();
+		List<GroupMember> l = new ArrayList<>();
+		l.add(Mockito.mock(GroupMember.class));
+		Group g1 = new Group("group", l);
+		LocalDateTime date3 = LocalDateTime.now();
+		//testet minuten
+		if (date1.getMinute()==date3.getMinute()){
+			assertThat(g1.getCreationDate().getMinute()).isEqualTo(date1.getMinute());
+		} else if (date1.getMinute() != g1.getCreationDate().getMinute()) {
+			assertThat(g1.getCreationDate().getMinute()).isEqualTo(date3.getMinute());
+		} else {
+			System.out.println("Das hat einfach 2 Minuten gedauert ...");
+		}
+		//testet Stunden
+		if (date1.getHour()==date3.getHour()){
+			assertThat(g1.getCreationDate().getHour()).isEqualTo(date1.getHour());
+		} else if (date1.getHour() != g1.getCreationDate().getHour()) {
+			assertThat(g1.getCreationDate().getHour()).isEqualTo(date3.getHour());
+		}
+		//testet Tage
+		if (date1.getDayOfYear()==date3.getDayOfYear()){
+			assertThat(g1.getCreationDate().getDayOfYear()).isEqualTo(date1.getDayOfYear());
+		} else if (date1.getDayOfYear() != g1.getCreationDate().getDayOfYear()) {
+			assertThat(g1.getCreationDate().getDayOfYear()).isEqualTo(date3.getDayOfYear());
+		}
+		//testet Jahre
+		if (date1.getYear()==date3.getYear()){
+			assertThat(g1.getCreationDate().getYear()).isEqualTo(date1.getYear());
+		} else if (date1.getYear() != g1.getCreationDate().getYear()) {
+			assertThat(g1.getCreationDate().getYear()).isEqualTo(date3.getYear());
+		}
 	}
 
 }
