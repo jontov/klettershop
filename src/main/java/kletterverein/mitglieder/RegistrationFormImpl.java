@@ -11,6 +11,7 @@ public class RegistrationFormImpl implements RegistrationForm {
 	private String iban;
 	private String address;
 	private Role role;
+	private String email;
 
 
 
@@ -49,6 +50,11 @@ public class RegistrationFormImpl implements RegistrationForm {
 		return role;
 	}
 
+	@Override
+	public String getEmail() {
+		return email;
+	}
+
 
 
 	public void setUsername(String username) {
@@ -77,5 +83,8 @@ public class RegistrationFormImpl implements RegistrationForm {
 
 	public void setRole(Role role) {
 		this.role = role;
+	}
+	public void setEmail(String email) {
+		this.email = email;
 	}
 }

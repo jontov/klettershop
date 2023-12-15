@@ -57,13 +57,14 @@ public class MitgliederManagement {
 		this.userAccounts = userAccounts;
 	}
 
-	public Mitglied createCustomer(RegistrationForm registrationForm) {
+	public void createCustomer(RegistrationForm registrationForm) {
 		Assert.notNull(registrationForm, "RegistrationForm must not be null");
 
 		String firstName = registrationForm.getFirstName();
 		String lastName = registrationForm.getLastName();
 		String username = registrationForm.getUsername();
 		String pwd = registrationForm.getPassword();
+		String iban = registrationForm.getIban();
 
 		Assert.hasText(firstName, "First name must not be empty or null");
 		Assert.hasText(lastName, "Last name must not be empty or null");
@@ -74,14 +75,22 @@ public class MitgliederManagement {
 		var password = UnencryptedPassword.of(pwd);
 		Role role = determineDefaultRole(registrationForm);
 
-
+		// Create UserAccount
 		var userAccount = userAccounts.create(username, password, role);
 		userAccount.setFirstname(firstName);
 		userAccount.setLastname(lastName);
 
-		// Save the Mitglied with the created UserAccount
-		return customers.save(new Mitglied(userAccount, username, registrationForm.getAddress()));
+		// Create Mitglied
+		var mitglied = new Mitglied(userAccount, username, registrationForm.getAddress(),
+			registrationForm.getFirstName(), registrationForm.getLastName(), registrationForm.getIban(), registrationForm.getEmail());
+		mitglied.setFirstName(firstName);
+		mitglied.setLastName(lastName);
+		mitglied.setIban(iban);
+
+		// Save Mitglied
+		customers.save(mitglied);
 	}
+
 
 
 	public Streamable<Mitglied> findAll() {

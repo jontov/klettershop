@@ -63,24 +63,24 @@ class MitgliederInitialisierer implements DataInitializer {
 
 		String password = "123";
 
-		customerManagement.createCustomer(createRegistrationForm("admin1", password, "test 1", "User", "Admin Address"));
-		customerManagement.createCustomer(createRegistrationForm("verleih", password, "Verleih", "User", "Verleih Address"));
-		customerManagement.createCustomer(createRegistrationForm("shop", password, "Shop", "User", "Shop Address"));
-		customerManagement.createCustomer(createRegistrationForm("gruppen", password, "Gruppen", "User", "Gruppen Address"));
-		customerManagement.createCustomer(createRegistrationForm("mitglied1", password, "Mitglied", "One", "Address1"));
-		customerManagement.createCustomer(createRegistrationForm("mitglied2", password, "Mitglied", "Two", "Address2"));
-		customerManagement.createCustomer(createRegistrationForm("mitglied3", password, "Mitglied", "Three", "Address3"));
-		customerManagement.createCustomer(createRegistrationForm("ehrenamt", password, "Ehrenamt", "User", "Ehrenamt Address"));
-	}
+		customerManagement.createCustomer(createRegistrationForm("admin1", password, "test 1", "User", "Admin Address", "DE89370400440532013000"));
+		customerManagement.createCustomer(createRegistrationForm("verleih", password, "Verleih", "User", "Verleih Address", "DE89370400440532013001"));
+		customerManagement.createCustomer(createRegistrationForm("shop", password, "Shop", "User", "Shop Address", "DE89370400440532013002"));
+		customerManagement.createCustomer(createRegistrationForm("gruppen", password, "Gruppen", "User", "Gruppen Address", "DE89370400440532013003"));
+		customerManagement.createCustomer(createRegistrationForm("mitglied1", password, "Mitglied", "One", "Address1", "DE89370400440532013004"));
+		customerManagement.createCustomer(createRegistrationForm("mitglied2", password, "Mitglied", "Two", "Address2", "DE89370400440532013005"));
+		customerManagement.createCustomer(createRegistrationForm("mitglied3", password, "Mitglied", "Three", "Address3", "DE89370400440532013006"));
+		customerManagement.createCustomer(createRegistrationForm("ehrenamt", password, "Ehrenamt", "User", "Ehrenamt Address", "DE89370400440532013007"));}
 
 	private RegistrationForm createRegistrationForm(String username, String password, String firstName,
-													String lastName, String address) {
+													String lastName, String address,String iban) {
 		RegistrationFormImpl registrationForm = new RegistrationFormImpl();
 		registrationForm.setUsername(username);
 		registrationForm.setPassword(password);
 		registrationForm.setFirstName(firstName);
 		registrationForm.setLastName(lastName);
 		registrationForm.setAddress(address);
+		registrationForm.setIban(iban);
 		registrationForm.setRole(MitgliederManagement.MITGLIED_ROLE); // default role
 
 		return registrationForm;

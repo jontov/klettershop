@@ -10,4 +10,5 @@ public interface RegistrationForm {
 	String getAddress();
 	String getUsername();
 	Role getRole();
+	String getEmail();
 }

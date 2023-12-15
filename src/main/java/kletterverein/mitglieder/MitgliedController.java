@@ -42,7 +42,7 @@ public class MitgliedController {
 
 	@PostMapping("/register")
 	public String register(@ModelAttribute RegistrationFormImpl registrationForm) {
-		Mitglied newMitglied = mitgliederManagement.createCustomer(registrationForm);
+		mitgliederManagement.createCustomer(registrationForm);
 		return "redirect:/login";
 	}
 
@@ -85,11 +85,30 @@ public class MitgliedController {
 
 	@PostMapping("/delete-user")
 	public String deleteUser(@RequestParam("userId") UserAccount.UserAccountIdentifier userId) {
-		mitgliederManagement.deleteUser(userId);
+		try {
+			mitgliederManagement.deleteUser(userId);
+			return "redirect:/admin/staff";
+		} catch (Exception e) {
 
-		// hier habe ich etwas falsh gemacht
-		return "redirect:/admin/staff";
+			return "redirect:/admin/staff";
+		}
 	}
+
+	@GetMapping("/admin/members")
+	public String showMembers(Model model) {
+		model.addAttribute("mitglieder", mitgliederManagement.findAll());
+		return "member-list";
+	}
+
+	@GetMapping("/admin/profile/{userId}")
+	public String showProfile(@PathVariable("userId") UserAccount.UserAccountIdentifier userId, Model model) {
+		Mitglied mitglied = mitgliederManagement.findById(userId);
+		model.addAttribute("mitglied", mitglied);
+		return "profile";
+	}
+
+
+
 
 
 

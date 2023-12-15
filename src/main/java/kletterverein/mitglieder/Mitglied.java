@@ -22,14 +22,53 @@ public class Mitglied extends AbstractAggregateRoot<Mitglied.CustomerIdentifier>
 
 	private String username;
 	private String address;
+	private String firstName;
+	private String lastName;
+	private String iban;
+	private String email;
+
+	public String getIban() {
+		return iban;
+	}
+
+	public void setIban(String iban) {
+		this.iban = iban;
+	}
+	public String getEmail() {
+		return email;
+	}
+
+	public void setEmail(String email) {
+		this.email = email;
+	}
+	public String getFirstName() {
+		return firstName;
+	}
+
+	public void setFirstName(String firstName) {
+		this.firstName = firstName;
+	}
+
+	public String getLastName() {
+		return lastName;
+	}
+
+	public void setLastName(String lastName) {
+		this.lastName = lastName;
+	}
+
 
 	@OneToOne
 	private UserAccount userAccount;
 
-	public Mitglied(UserAccount userAccount, String username, String address) {
+	public Mitglied(UserAccount userAccount, String username, String address, String firstName, String lastName, String iban, String email) {
 		this.userAccount = userAccount;
 		this.username = username;
 		this.address = address;
+		this.firstName = firstName;
+		this.lastName = lastName;
+		this.iban = iban;
+		this.email = email;
 
 	}
 
@@ -51,7 +90,7 @@ public class Mitglied extends AbstractAggregateRoot<Mitglied.CustomerIdentifier>
 	}
 
 	public String getFullName() {
-		return userAccount.getFirstname() + " " + userAccount.getLastname();
+		return firstName + " " + lastName;
 	}
 
 
@@ -63,45 +102,69 @@ public class Mitglied extends AbstractAggregateRoot<Mitglied.CustomerIdentifier>
 		this.address = address;
 	}
 
-	// New method to get the email
-	public String getEmail() {
-		return userAccount.getEmail();
-	}
+
+
 
 	public UserAccount getUserAccount() {
 	return  userAccount;}
+
+
 
 	@Embeddable
 	public static final class CustomerIdentifier implements Identifier, Serializable {
 
 		private static final long serialVersionUID = 7740660930809051850L;
-		private final UUID identifier;
+		private final @SuppressWarnings("unused") UUID identifier;
 
+		/**
+		 * Creates a new unique identifier for {@link Mitglied}s.
+		 */
 		CustomerIdentifier() {
 			this(UUID.randomUUID());
 		}
 
+		/**
+		 * Only needed for property editor, shouldn't be used otherwise.
+		 *
+		 * @param identifier The string representation of the identifier.
+		 */
 		CustomerIdentifier(UUID identifier) {
 			this.identifier = identifier;
 		}
 
+		/*
+		 * (non-Javadoc)
+		 *
+		 * @see java.lang.Object#hashCode()
+		 */
 		@Override
 		public int hashCode() {
-			return Objects.hash(identifier);
+
+			final int prime = 31;
+			int result = 1;
+
+			result = prime * result + (identifier == null ? 0 : identifier.hashCode());
+
+			return result;
 		}
 
+		/*
+		 * (non-Javadoc)
+		 *
+		 * @see java.lang.Object#equals(java.lang.Object)
+		 */
 		@Override
 		public boolean equals(Object obj) {
-			if (this == obj) {
+
+			if (obj == this) {
 				return true;
 			}
 
-			if (!(obj instanceof CustomerIdentifier)) {
+			if (!(obj instanceof CustomerIdentifier that)) {
 				return false;
 			}
 
-			CustomerIdentifier that = (CustomerIdentifier) obj;
-			return Objects.equals(identifier, that.identifier);
+			return this.identifier.equals(that.identifier);
 		}
 	}
 }
