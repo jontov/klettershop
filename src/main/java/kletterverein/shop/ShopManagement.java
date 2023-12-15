@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.javamoney.moneta.Money;
+import org.salespointframework.catalog.Product;
 import org.salespointframework.catalog.Product.ProductIdentifier;
 import org.salespointframework.order.Cart;
 import org.salespointframework.order.CartItem;
@@ -103,5 +104,18 @@ public class ShopManagement {
 
       public void increaseQuantity(UniqueShopInventarItem item, int anzahl){
             item.increaseQuantity(Quantity.of(anzahl));
+      }
+
+      public int getQuantity(Product product){
+            Assert.notNull(product, "Product darf nicht null sein");
+            Optional<UniqueShopInventarItem> optItem = shopInventar.findByProduct(product);
+            if(optItem.isPresent()){
+                  return optItem.get().getQuantity().getAmount().intValue();
+            }
+            return 0;
+      }
+
+      public Streamable<Produkt> findAllInKatalog(){
+            return shopKatalog.findAll();
       }
 }

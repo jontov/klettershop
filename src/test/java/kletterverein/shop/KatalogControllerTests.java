@@ -27,7 +27,7 @@ class KatalogControllerTests {
 
       @BeforeAll
       public void setUp(){
-            controller = new KatalogController(katalog);
+            controller = new KatalogController(management);
       }
 
       @Test
@@ -38,7 +38,7 @@ class KatalogControllerTests {
             // Test Attribute
             // Test für "catalog"
             Streamable<Produkt> catalog = (Streamable<Produkt>) model.getAttribute("catalog");
-            assertEquals(katalog.findAll().toList(), catalog.toList());
+            assertEquals(management.findAllInKatalog().toList(), catalog.toList());
 
             // Test für "reihenListe"
             int i = 0;
