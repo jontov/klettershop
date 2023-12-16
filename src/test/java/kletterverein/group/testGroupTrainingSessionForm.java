@@ -1,13 +1,11 @@
 package kletterverein.group;
 
-import kletterverein.group.GroupTrainingSessionForm;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.salespointframework.time.Interval;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 
 import static java.lang.Math.floor;
 import static java.lang.Math.sqrt;
