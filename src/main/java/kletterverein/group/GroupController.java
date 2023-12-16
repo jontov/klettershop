@@ -561,7 +561,9 @@ class GroupController {
       }
 
       GroupTrainingSessionInvoice invoice = new GroupTrainingSessionInvoice(group, sessionsThatWereNotYetAccounted);
-      groupTrainingSessionInvoiceRepository.save(invoice);
+      if (invoice.getTotalTrainingMinutesToPay() > 0) {
+        groupTrainingSessionInvoiceRepository.save(invoice);
+      }
     }
     return "redirect:/admin/invoices?groupId=all";
   }

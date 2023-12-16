@@ -12,6 +12,7 @@ import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 
 @Entity
@@ -23,9 +24,9 @@ public class GroupTrainingSessionInvoice {
   private final LocalDateTime invoiceDate;
   private final LocalDateTime invoiceStartDate;
   private final LocalDateTime invoiceEndDate;
-  @OneToOne(orphanRemoval = false, cascade = CascadeType.DETACH)
+  @ManyToOne(cascade = CascadeType.DETACH)
   private final Group group;
-  @OneToOne(orphanRemoval = false, cascade = CascadeType.DETACH)
+  @ManyToOne(cascade = CascadeType.DETACH)
   private final GroupMember groupLeaderToTimeOfCreation;
   private final Money totalPay;
   private final List<Long> sessionIds;
