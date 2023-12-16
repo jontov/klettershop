@@ -16,6 +16,7 @@
 package kletterverein.mitglieder;
 
 import org.salespointframework.useraccount.Password.UnencryptedPassword;
+import org.salespointframework.useraccount.UserAccount.UserAccountIdentifier;
 import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
@@ -24,9 +25,13 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.Assert;
 
+import kletterverein.mitglieder.Mitglied.MitgliedIdentifier;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
 import java.util.SortedSet;
 import java.util.TreeSet;
@@ -52,6 +57,8 @@ public class MitgliederManagement {
 
       private double nextFreeId = 23000000001.0;
       private SortedSet<Double> listOfHoles = new TreeSet<>();
+
+      private final Map<UserAccount.UserAccountIdentifier, Mitglied.MitgliedIdentifier> idDatabase = new HashMap<>();
 
 	private final MitgliederRepository mitglieder;
 	private final UserAccountManagement userAccounts;
@@ -107,6 +114,8 @@ public class MitgliederManagement {
             // muss später aktiviert werden, damit nicht jedes neue Mitglied sich sofort anmelden kann
             // userAccounts.disable(userAccount.getId());
 
+            idDatabase.put(userAccount.getId(), mitglied.getId());
+
             return new UsernameAndPassword(username, pwd);
 	}
 
@@ -114,8 +123,9 @@ public class MitgliederManagement {
 		return mitglieder.findAll();
 	}
 
-	public Mitglied findById(UserAccount.UserAccountIdentifier userId) {
-		return mitglieder.findById(userId).orElseThrow(() -> new IllegalArgumentException("Member not found"));
+	public Optional<Mitglied> findById(MitgliedIdentifier id) {
+            Assert.notNull(id, "MitgliederIdentifier darf nicht null sein");
+		return mitglieder.findById(id);
 	}
 
 	// private Role determineDefaultRole(RegistrationForm registrationForm) {
@@ -125,16 +135,21 @@ public class MitgliederManagement {
 	// }
 
 	public void deleteUser(UserAccount.UserAccountIdentifier userId) {
-		Optional<Mitglied> optMitglied = mitglieder.findById(userId);
-
+            MitgliedIdentifier mitgliedId = idDatabase.get(userId);
+            if(mitgliedId == null){
+                  // später darf das nicht mehr auftreten, aber jetzt haben Admin, ... ein Useraccount, aber kein Mitgliedsaccount
+                  return;
+            }
+		Optional<Mitglied> optMitglied = mitglieder.findById(mitgliedId);
 		if (optMitglied.isPresent()) {
                   String username = optMitglied.get().getUserAccount().getUsername();
                   double tmpDouble = Double.parseDouble(username);
-                  mitglieder.deleteById(userId);
+                  mitglieder.deleteById(mitgliedId);
                   listOfHoles.add(tmpDouble);
-		} else {
-			throw new IllegalStateException("User with ID " + userId + " was not found.");
-		}
+                  idDatabase.remove(userId);
+		 }// else {
+		// 	throw new IllegalStateException("User with ID " + userId + " was not found.");
+		// }
 	}
 
       private String getFirstFreeId(){
@@ -147,7 +162,7 @@ public class MitgliederManagement {
       }
 
       public void bestaetigeMitglied(UserAccount.UserAccountIdentifier userAccountIdentifier){
-            Optional<Mitglied> optMitglied = mitglieder.findById(userAccountIdentifier);
+            Optional<Mitglied> optMitglied = mitglieder.findById(idDatabase.get(userAccountIdentifier));
             if(optMitglied.isPresent()){
                   optMitglied.get().setMitgliedsstatus(Mitgliedsstatus.STARTPASSWORT);
                   userAccounts.enable(userAccountIdentifier);
@@ -155,7 +170,7 @@ public class MitgliederManagement {
       }
 
       public void beantrageLoeschung(UserAccount.UserAccountIdentifier userAccountIdentifier){
-             Optional<Mitglied> optMitglied = mitglieder.findById(userAccountIdentifier);
+            Optional<Mitglied> optMitglied = mitglieder.findById(idDatabase.get(userAccountIdentifier));
             if(optMitglied.isPresent()){
                   optMitglied.get().setMitgliedsstatus(Mitgliedsstatus.WILLLOESCHEN);
             }
@@ -172,6 +187,11 @@ public class MitgliederManagement {
             return result;
       }
 
+      public Optional<Mitglied> findMitgliedByUserId(UserAccountIdentifier id){
+            Assert.notNull(id, "UserAccountIdentifier darf nicht null sein");
+            return mitglieder.findById(idDatabase.get(id));
+      }
+
       public class UsernameAndPassword{
             private String username;
             private String password;
@@ -184,6 +204,7 @@ public class MitgliederManagement {
             public String getUsername() {
                   return username;
             }
+            
             public String getPassword() {
                   return password;
             }
