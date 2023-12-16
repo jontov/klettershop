@@ -12,7 +12,7 @@ import static java.lang.Math.sqrt;
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.spy;
 
-public class testGroupTrainingSessionForm {
+public class GroupTrainingSessionFormUnitTest {
 	Long groupId;
 	String groupName;
 	GroupTrainingSessionForm form;

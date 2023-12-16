@@ -12,7 +12,7 @@ import java.util.Locale;
 import static java.lang.Math.floor;
 import static java.lang.Math.sqrt;
 import static org.assertj.core.api.Assertions.*;
-public class testGroupTrainingSession {
+public class GroupTrainingSessionUnitTest {
 	Interval interval;
 	LocalDateTime start;
 	LocalDateTime end;
