@@ -2,7 +2,7 @@ package kletterverein.mitglieder;
 
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.util.Streamable;
-import org.salespointframework.useraccount.UserAccount.UserAccountIdentifier;
+import org.springframework.stereotype.Repository;
 
 /**
  * A repository interface to manage {@link Mitglied} instances.
@@ -10,7 +10,9 @@ import org.salespointframework.useraccount.UserAccount.UserAccountIdentifier;
  * @author Paul Henke
  * @author Oliver Gierke
  */
-interface MitgliederRepository extends CrudRepository<Mitglied, UserAccountIdentifier> {
+
+@Repository 
+interface MitgliederRepository extends CrudRepository<Mitglied, Mitglied.MitgliedIdentifier> {
 
 	/**
 	 * Re-declared {@link CrudRepository#findAll()} to return a {@link Streamable} instead of {@link Iterable}.
