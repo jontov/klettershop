@@ -103,7 +103,9 @@ public class GroupCreateEditFormUnitTest {
 		form.setMembers(members);
 		Group group1 = new Group(name,members);
 		Group group2 = form.toNewEntry();
-		assertThat(group1.toString()).isEqualTo(group2.toString());
-		//hir kann es passieren, dass durch das Erstelldatum ein Sekundenunterschied entsteht
+		assertThat(group1.getAttendees()).isEqualTo(group2.getAttendees());
+		assertThat(group1.getGroupLeader()).isEqualTo(group2.getGroupLeader());
+		assertThat(group1.getName()).isEqualTo(group2.getName());
+		assertThat(group1.getSessions()).isEqualTo(group2.getSessions());
 	}
 }
