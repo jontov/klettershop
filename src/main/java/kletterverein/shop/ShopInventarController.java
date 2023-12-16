@@ -86,7 +86,7 @@ public class ShopInventarController {
                   if(shopManagement.findItemAusInventar(productIdentifier) != null){
                         model.addAttribute("id", productIdentifier);
                         model.addAttribute("anzahl", 0);
-                        model.addAttribute("price", "0.00 EUR");
+                        model.addAttribute("price", "0.00");
                         return "shop_nachbestellen";
                   }
             } 
@@ -100,7 +100,7 @@ public class ShopInventarController {
                   Optional<Produkt> optProdukt = shopManagement.findProduktAusKatalog(productIdentifier);
                   if(optProdukt.isPresent()){
                         model.addAttribute("id", productIdentifier);
-                        model.addAttribute("price", optProdukt.get().getPreisvalue()*0.5*anzahl);
+                        model.addAttribute("price", Math.round(optProdukt.get().getPreisvalue()*50*anzahl)*0.01);
                         model.addAttribute("anzahl", anzahl);
                         return "shop_nachbestellen";
                   }

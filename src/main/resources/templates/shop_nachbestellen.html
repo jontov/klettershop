@@ -18,7 +18,7 @@
 
             <div class="ui horizontal statistic">
                   <div class="label">INSGESAMT   </div>
-                  <div class="value"><span th:text="${{price}}">???</span></div>
+                  <div class="value"><span th:text="${{price}}+' EUR'">???</span></div>
             </div>
       </form>
       <button name="checkout" th:text="Bestellen" class="ui button" th:onclick="|window.location.href='@{/nachbestellenCheckout/{id}/{anzahl}(id=${id}, anzahl=${anzahl})}'|">Nachbestellen</button>
