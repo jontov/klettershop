@@ -115,8 +115,6 @@ public class GroupUnitTest {
 		} else if (date1.getYear() != g1.getCreationDate().getYear()) {
 			assertThat(g1.getCreationDate().getYear()).isEqualTo(date3.getYear());
 		}
-		Mockito.verify(gm, Mockito.times(0));
-		//wird ausgeführt, damit CI build den Test akzeptiert
 	}
 
 	@Test
