@@ -7,8 +7,6 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDateTime;
 
@@ -16,11 +14,11 @@ import java.time.LocalDateTime;
 public class Ausleihe {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO) 
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
-    private LocalDateTime rueckgabeDatum; 
-    private LocalDateTime ausleihDatum; 
+    private LocalDateTime rueckgabeDatum;
+    private LocalDateTime ausleihDatum;
     private int quantity; // quantity of borrowed item
     @ManyToOne
     private UserAccount userAccount;
@@ -28,9 +26,6 @@ public class Ausleihe {
     private Item item;
 
     public Ausleihe() {
-    }
-
-    public Ausleihe(String string, String string2, Item sampleItem, int i) {
     }
 
     public Ausleihe(LocalDateTime ausleihDatum, LocalDateTime rueckgabeDatum, Item item, int quantity) {

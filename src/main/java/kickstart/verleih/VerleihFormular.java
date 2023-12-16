@@ -1,11 +1,6 @@
 package kickstart.verleih;
 
-
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.NotNull;
-
 public class VerleihFormular {
-
 
 	private final String name;
 	private final String description;
@@ -13,7 +8,7 @@ public class VerleihFormular {
 	private final String image;
 
 	public VerleihFormular(String name, String description, int availableQuantity, String image) {
-		if (availableQuantity == 0 || availableQuantity < 0 ) {
+		if (availableQuantity == 0 || availableQuantity < 0) {
 			throw new IllegalArgumentException("Quantity cannot be negative");
 		}
 		if (image == null || image.isEmpty()) {

@@ -1,44 +1,107 @@
 package kickstart.verleih;
 
+import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 import org.salespointframework.catalog.Product.ProductIdentifier;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
 import org.salespointframework.quantity.Quantity;
+import org.salespointframework.useraccount.UserAccount;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
-
-import com.mysema.commons.lang.Assert;
 
 @Service
 public class ItemManagement {
 
-    
     private final VerleihKatalog verleihKatalog;
     private final UniqueInventory<UniqueInventoryItem> inventory;
-  
+    private final AusleihenRepository ausleihenRepository;
 
-    public ItemManagement(VerleihKatalog verleihKatalog, UniqueInventory<UniqueInventoryItem> inventory) {
-        Assert.notNull(verleihKatalog, "Verleihkatalog must not be null!");
-        Assert.notNull(inventory, "Inventory must not be null!");
+    public ItemManagement(VerleihKatalog verleihKatalog,
+            UniqueInventory<UniqueInventoryItem> inventory,
+            AusleihenRepository ausleihenRepository) {
         this.verleihKatalog = verleihKatalog;
         this.inventory = inventory;
+        this.ausleihenRepository = ausleihenRepository;
+    }
+
+    public boolean borrowItem(ProductIdentifier itemId, int quantity, UserAccount userAccount) {
+        if (!canBorrowMoreItems(userAccount)) {
+            return false;
+        }
+        if (quantity <= 0) {
+            throw new IllegalArgumentException("Quantity must be positive.");
+        }
+
+        Optional<Item> itemOptional = verleihKatalog.findById(itemId);
+        if (itemOptional.isPresent() && quantity > 0) {
+            Item item = itemOptional.get();
+            Optional<UniqueInventoryItem> inventoryItem = inventory.findByProduct(item);
+            if (inventoryItem.isPresent()
+                    && inventoryItem.get().getQuantity().isGreaterThanOrEqualTo(Quantity.of(quantity))) {
+                inventoryItem.get().decreaseQuantity(Quantity.of(quantity));
+                inventory.save(inventoryItem.get());
+
+                item.setAvailableQuantity(item.getAvailableQuantity() - quantity);
+                verleihKatalog.save(item);
+
+                Ausleihe ausleihe = new Ausleihe(LocalDateTime.now(), null, item, quantity);
+                ausleihe.setUserAccount(userAccount);
+                ausleihenRepository.save(ausleihe);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean returnItem(Long ausleiheId, UserAccount userAccount) {
+        Optional<Ausleihe> ausleiheOptional = ausleihenRepository.findById(ausleiheId);
+        if (ausleiheOptional.isPresent()) {
+            Ausleihe ausleihe = ausleiheOptional.get();
+            if (ausleihe.getRueckgabeDatum() == null) {
+                Item item = ausleihe.getItem();
+                int quantity = ausleihe.getQuantity();
+
+                Optional<UniqueInventoryItem> inventoryItem = inventory.findByProduct(item);
+                if (inventoryItem.isPresent()) {
+                    inventoryItem.get().increaseQuantity(Quantity.of(quantity));
+                    inventory.save(inventoryItem.get());
+
+                    item.setAvailableQuantity(item.getAvailableQuantity() + quantity);
+                    verleihKatalog.save(item);
+
+                    ausleihe.setRueckgabeDatum(LocalDateTime.now());
+                    ausleihenRepository.save(ausleihe);
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static final int MAX_DIFFERENT_ITEMS_PER_USER = 2;
+
+    public boolean canBorrowMoreItems(UserAccount userAccount) {
+        List<Ausleihe> currentLoans = ausleihenRepository.findByUserAccount(userAccount);
+        long countActiveLoans = currentLoans.stream()
+                .filter(ausleihe -> ausleihe.getRueckgabeDatum() == null)
+                .count();
+        return countActiveLoans < MAX_DIFFERENT_ITEMS_PER_USER;
     }
 
     public String addItem(Item item) {
         if (!verleihKatalog.existsByName(item.getName())) {
-            // Speichern des Artikels im Katalog.
             verleihKatalog.save(item);
 
             UniqueInventoryItem inventoryItem = new UniqueInventoryItem(item, Quantity.of(item.getAvailableQuantity()));
             inventory.save(inventoryItem);
-    
+
             return "success";
-    } else {
-        return "exists";
+        } else {
+            return "exists";
+        }
     }
-    }
-    
 
     public void deleteItem(ProductIdentifier productId) {
         Optional<Item> product = verleihKatalog.findById(productId);
@@ -57,20 +120,21 @@ public class ItemManagement {
         }
     }
 
-    public void updateItem(ProductIdentifier productId, String name, String description, String image, int availableQuantity) {
+    public void updateItem(ProductIdentifier productId, String name, String description, String image,
+            int availableQuantity) {
         Optional<Item> existingItem = verleihKatalog.findById(productId);
 
         if (existingItem.isPresent()) {
             Item item = existingItem.get();
-    
+
             item.setName(name);
             item.setDescription(description);
             item.setImage(image);
-    
+
             int currentQuantityInCatalog = item.getAvailableQuantity();
             item.setAvailableQuantity(availableQuantity);
             verleihKatalog.save(item);
-    
+
             Optional<UniqueInventoryItem> inventoryItemOpt = inventory.findByProduct(item);
             if (inventoryItemOpt.isPresent()) {
                 UniqueInventoryItem inventoryItem = inventoryItemOpt.get();
@@ -87,15 +151,13 @@ public class ItemManagement {
             throw new IllegalStateException("Product with ID " + productId + " was not found.");
         }
     }
-    
 
-     public Streamable<UniqueInventoryItem> findAllInInventory(){
-            return inventory.findAll();
-      }
+    public Streamable<UniqueInventoryItem> findAllInInventory() {
+        return inventory.findAll();
+    }
 
-      public Optional<Item> findProduktAusKatalog(ProductIdentifier id){
+    public Optional<Item> findProduktAusKatalog(ProductIdentifier id) {
         return verleihKatalog.findById(id);
-  }
-  
+    }
 
 }
