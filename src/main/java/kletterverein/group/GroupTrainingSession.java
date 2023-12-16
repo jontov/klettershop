@@ -30,8 +30,7 @@ public class GroupTrainingSession {
   }
 
   public Interval setTrainingSessionInterval(LocalDateTime start, LocalDateTime end) {
-    Interval newInterval = Interval.from(start).to(end);
-    trainingSessionInterval = newInterval;
+    trainingSessionInterval = Interval.from(start).to(end);
     return trainingSessionInterval;
   }
 
