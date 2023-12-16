@@ -75,18 +75,21 @@ public class CartController {
 
       @PostMapping("/kaufen")
       String kaufen(@ModelAttribute Cart cart, Model model, @LoggedIn UserAccount userAccount){
-            List<String> message = shopManagement.validateAndGenerateString(cart);
-            if(message.isEmpty()){
-                  Order order = cart.createOrderFor(userAccount.getId());
-                  order.setPaymentMethod(Cash.CASH);
-                  orderManagement.payOrder(order);
-                  orderManagement.completeOrder(order);
-                  cart.clear();
-                  return "redirect:/";            
-            } else{
-                  model.addAttribute("messages", message);
-                  return "shop_error_kaufen";
-            }  
+            if(!cart.isEmpty()){
+                  List<String> message = shopManagement.validateAndGenerateString(cart);
+                  if(message.isEmpty()){
+                        Order order = cart.createOrderFor(userAccount.getId());
+                        order.setPaymentMethod(Cash.CASH);
+                        orderManagement.payOrder(order);
+                        orderManagement.completeOrder(order);
+                        cart.clear();
+                        return "redirect:/";            
+                  } else{
+                        model.addAttribute("messages", message);
+                        return "shop_error_kaufen";
+                  } 
+            }
+            return returnToWarenkorb; 
       }
 
       @PreAuthorize("hasAnyRole('ADMIN', 'CEO', 'SHOPMANAGER')")
