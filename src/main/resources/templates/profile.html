@@ -1,12 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" th:include="layouts/admin-layout :: html">
-
-<head th:replace="layouts/admin-layout :: head">
-    <title>Profile</title>
-
-</head>
-
-<body th:replace="layouts/admin-layout :: body">
+<html xmlns:th="http://www.thymeleaf.org">
 
 <div class="container-fluid">
 
@@ -16,10 +9,7 @@
     <p>Username: <span th:text="${mitglied.username}"></span></p>
     <p>Full Name: <span th:text="${mitglied.getFullName()}"></span></p>
     <p>Address: <span th:text="${mitglied.address}"></span></p>
-    <p>Email: <span th:text="${mitglied.email}"></span></p>
     <p>IBAN: <span th:text="${mitglied.iban}"></span></p>
-
-
 
 </div>
 
