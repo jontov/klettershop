@@ -1,10 +1,8 @@
 package kletterverein.shop;
 
 import java.util.List;
-import org.salespointframework.order.Cart;
-import org.salespointframework.order.Order;
-import org.salespointframework.order.OrderManagement;
-import org.salespointframework.order.OrderStatus;
+
+import org.salespointframework.order.*;
 import org.salespointframework.payment.Cash;
 import org.salespointframework.quantity.Quantity;
 import org.salespointframework.useraccount.UserAccount;
@@ -67,6 +65,11 @@ public class CartController {
                         < shopManagement.getQuantity(produkt)){
                   cart.addOrUpdateItem(produkt, Quantity.of(anzahl));
             }
+		return "redirect:/warenkorb";
+	}
+	@PostMapping("/warenkorbloeschen")
+	public String deleteCartItem(@RequestParam("produktID") String produkt, @ModelAttribute Cart cart) {
+		cart.removeItem(produkt);
 		return "redirect:/warenkorb";
 	}
 
