@@ -1,6 +1,8 @@
 package kletterverein.mitglieder;
 
 import jakarta.validation.Valid;
+import kletterverein.mitglieder.Mitglied.MitgliedIdentifier;
+
 import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.springframework.stereotype.Controller;
@@ -27,7 +29,6 @@ public class MitgliedController {
 
 	@GetMapping("/register")
 	public String showRegistrationForm(Model model, RegistrationForm registrationForm) {
-		// model.addAttribute("registrationForm", new RegistrationForm());
 		return "register";
 	}
 
@@ -45,7 +46,7 @@ public class MitgliedController {
 
 	@GetMapping("/admin/staff/roles")
 	public String showRoleEditModal(@RequestParam("userId") UserAccount.UserAccountIdentifier userId, Model model) {
-		Mitglied mitglied = mitgliederManagement.findById(userId);
+		Optional<Mitglied> mitglied = mitgliederManagement.findMitgliedByUserId(userId);
 
 		List<Role> roles = Arrays.asList(
 			MitgliederManagement.MITGLIED_Role,
@@ -56,7 +57,7 @@ public class MitgliedController {
 			// Add other roles as needed
 		);
 
-		model.addAttribute("mitglied", mitglied);
+		model.addAttribute("mitglied", mitglied.get());
 		model.addAttribute("roles", roles);
 		return "mitglieder :: #changeRolleModal";
 	}
@@ -64,11 +65,11 @@ public class MitgliedController {
 	@PostMapping("/admin/staff/roles")
 	public String handleRoleUpdate(@RequestParam("userId") UserAccount.UserAccountIdentifier userId,
 								   @RequestParam("newRolle") String newRolle) {
-		Mitglied mitglied = mitgliederManagement.findById(userId);
+		Optional<Mitglied> mitglied = mitgliederManagement.findMitgliedByUserId(userId);
 
 		Role newRole = Role.of(newRolle);
 
-		UserAccount userAccount = mitglied.getUserAccount();
+		UserAccount userAccount = mitglied.get().getUserAccount();
 		userAccount.getRoles().forEach(userAccount::remove);
 		userAccount.add(newRole);
 
@@ -96,9 +97,15 @@ public class MitgliedController {
 	}
 
 	@GetMapping("/admin/profile/{userId}")
-	public String showProfile(@PathVariable("userId") UserAccount.UserAccountIdentifier userId, Model model) {
-		Mitglied mitglied = mitgliederManagement.findById(userId);
-		model.addAttribute("mitglied", mitglied);
-		return "profile";
+	public String showProfile(@PathVariable("userId") UserAccount.UserAccountIdentifier optId, Model model) {
+
+            // if(optId.isPresent()){
+                  Optional<Mitglied> optMitglied = mitgliederManagement.findMitgliedByUserId(optId);
+                  if(optMitglied.isPresent()){
+                        model.addAttribute("mitglied", optMitglied.get());
+                        return "profile";
+                  }
+            // }
+            return "redirect:/";
 	}
 }
