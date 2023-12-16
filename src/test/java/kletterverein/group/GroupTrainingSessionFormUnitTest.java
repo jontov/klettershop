@@ -45,7 +45,6 @@ public class GroupTrainingSessionFormUnitTest {
 		assertThat(form1.getTrainingSessionIntervals()).isEqualTo(interval);
 		assertThat(form1.getStart()).isEqualTo(start.toString());
 		assertThat(form1.getEnd()).isEqualTo(end.toString());
-		Mockito.verify(form1,Mockito.times(3));
 	}
 	@Test
 	public void testToNewEntry(){
