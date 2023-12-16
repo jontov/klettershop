@@ -17,6 +17,7 @@
                     <th>Name</th>
                     <th>Anzahl</th>
                     <th>Preis</th>
+                    <th></th>
                 </tr>
             </thead>
             <tbody>
@@ -40,6 +41,12 @@
                         </div>
                     </td>
                     <td th:text="${item.price}"></td>
+                    <td>
+                        <form th:action="@{/warenkorbloeschen}" method="post" >
+                            <input type="hidden" name="produktID" th:value="${item.getId()}">
+                            <button type="submit">Löschen</button>
+                        </form>
+                    </td>
                 </tr>
             </tbody>
         </table>

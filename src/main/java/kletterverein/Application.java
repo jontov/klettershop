@@ -44,7 +44,7 @@ public class Application {
 	}
 
       @Configuration
-	  static class VideoShopWebConfiguration implements WebMvcConfigurer{
+	static class VideoShopWebConfiguration implements WebMvcConfigurer{
 
 		/**
 		 * We configure {@code /login} to be directly routed to the {@code login} template without any controller

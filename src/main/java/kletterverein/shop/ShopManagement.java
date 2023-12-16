@@ -2,10 +2,16 @@ package kletterverein.shop;
 
 import static org.salespointframework.core.Currencies.EURO;
 
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Optional;
 
 import org.javamoney.moneta.Money;
+import org.salespointframework.catalog.Product;
 import org.salespointframework.catalog.Product.ProductIdentifier;
+import org.salespointframework.order.Cart;
+import org.salespointframework.order.CartItem;
 import org.salespointframework.quantity.Quantity;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
@@ -70,7 +76,46 @@ public class ShopManagement {
             return shopKatalog.findById(id);
       }
 
-      public Optional<UniqueShopInventarItem> findItemAusInventar(ProductIdentifier id){
-            return shopInventar.findByProductIdentifier(id);
+      public UniqueShopInventarItem findItemAusInventar(ProductIdentifier id){
+            Optional<UniqueShopInventarItem> opt = shopInventar.findByProductIdentifier(id);
+            if(opt.isPresent()){
+                  return opt.get();
+            }
+            return null;
+      }
+
+      public List<String> validateAndGenerateString(Cart cart){
+            Assert.notNull(cart, "cart darf nicht null sein");
+            List<String> result = new LinkedList<>(); 
+            Iterator<CartItem> iter = cart.iterator();
+            while(iter.hasNext()){
+                  CartItem cartItem = iter.next();
+                  Optional<UniqueShopInventarItem> tmp = shopInventar.findByProduct(cartItem.getProduct());
+                  if(tmp.isPresent()){
+                        UniqueShopInventarItem item = tmp.get();
+                        if(item.getQuantity().isLessThan(cartItem.getQuantity())){
+                              result.add(item.getProduct().getName()+ ": ("+//
+                                    cartItem.getQuantity()+") -> ("+item.getQuantity()+")\n");
+                        }
+                  }
+            }
+            return result;
+      }
+
+      public void increaseQuantity(UniqueShopInventarItem item, int anzahl){
+            item.increaseQuantity(Quantity.of(anzahl));
+      }
+
+      public int getQuantity(Product product){
+            Assert.notNull(product, "Product darf nicht null sein");
+            Optional<UniqueShopInventarItem> optItem = shopInventar.findByProduct(product);
+            if(optItem.isPresent()){
+                  return optItem.get().getQuantity().getAmount().intValue();
+            }
+            return 0;
+      }
+
+      public Streamable<Produkt> findAllInKatalog(){
+            return shopKatalog.findAll();
       }
 }

@@ -28,7 +28,8 @@
                     <td th:text="${item.product.name}">Item-Name</td>
                     <td th:text="${item.product.id}">Item-ID</td>
                     <td th:text="${item.quantity}">Item-Anzahl</td>
-                    <td><a th:href="@{/changeProdukt/{id}(id=${item.product.id})}">Produkt bearbeiten</a></td>
+                    <td><a th:href="@{/changeProdukt/{id}(id=${item.product.id})}">Produkt bearbeiten</a>
+                  <a th:href="@{/nachbestellen/{id}(id=${item.product.id})}">Nachbestellen</a></td>
                 </tr>
                 </tbody>
             </table>
