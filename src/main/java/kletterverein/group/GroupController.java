@@ -15,14 +15,12 @@
  */
 package kletterverein.group;
 
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.validation.Valid;
-import javassist.bytecode.Descriptor.Iterator;
 import kletterverein.mitglieder.Mitglied;
 import kletterverein.mitglieder.MitgliederManagement;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
 
@@ -41,6 +39,7 @@ import org.springframework.web.bind.support.SessionStatus;
 import io.github.wimdeblauwe.htmx.spring.boot.mvc.HtmxResponse;
 import io.github.wimdeblauwe.htmx.spring.boot.mvc.HxRequest;
 
+import org.hsqldb.persist.Log;
 import org.salespointframework.time.Interval;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
@@ -52,8 +51,9 @@ import org.slf4j.LoggerFactory;
 class GroupController {
 
   private final GroupRepository groups;
-  private final GroupTrainingInvoiceRepository groupTrainingInvoiceRepository;
+  private final GroupTrainingSessionInvoiceRepository groupTrainingSessionInvoiceRepository;
   private final MitgliederManagement customerManagement;
+  private final Logger LOG = LoggerFactory.getLogger(GroupController.class);
 
   @ModelAttribute("form")
   public GroupCreateEditForm initForm() {
@@ -65,13 +65,11 @@ class GroupController {
     return new GroupTrainingSessionForm();
   }
 
-  private static final Logger LOG = LoggerFactory.getLogger(GroupController.class);
-
   GroupController(GroupRepository groups, MitgliederManagement customerManagement,
-      GroupTrainingInvoiceRepository groupTrainingInvoiceRepository) {
+      GroupTrainingSessionInvoiceRepository groupTrainingSessionInvoiceRepository) {
     this.groups = groups;
     this.customerManagement = customerManagement;
-    this.groupTrainingInvoiceRepository = groupTrainingInvoiceRepository;
+    this.groupTrainingSessionInvoiceRepository = groupTrainingSessionInvoiceRepository;
   }
 
   @PreAuthorize("hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER', 'EHRENAMT')")
@@ -88,7 +86,7 @@ class GroupController {
         }
       }
     }
-    model.addAttribute("groups", groups.findAll());
+    model.addAttribute("groups", myGroups);
     return "my-groups";
   }
 
@@ -105,18 +103,18 @@ class GroupController {
   @PreAuthorize("hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER')")
   @PostMapping(path = "/create-group")
   String createGroup(SessionStatus status, @ModelAttribute("form") GroupCreateEditForm form, Model model) {
-    System.out.println("createGroup");
+    LOG.info("createGroup");
     status.setComplete();
     Group group = groups.save(new Group(
         form.getName(),
         form.getMembers().toList()));
-    System.out.println(group.getName());
+    LOG.info(group.getName());
     Iterable<GroupMember> it = group.getAttendees();
     List<GroupMember> members = new ArrayList<>();
     it.forEach(members::add);
 
-    System.out.println(group.getAttendees());
-    System.out.println(members.size());
+    LOG.info(group.getAttendees().toString());
+    LOG.info(members.size() + "");
     model.addAttribute("group", group);
     model.addAttribute("index", groups.count());
 
@@ -135,7 +133,7 @@ class GroupController {
   @DeleteMapping(path = "/create-group-one")
   HtmxResponse deleteGroupOne(SessionStatus status) {
     status.setComplete();
-    System.out.println("deleteGroupOne");
+    LOG.info("deleteGroupOne");
 
     return new HtmxResponse.Builder().build();
 
@@ -144,7 +142,7 @@ class GroupController {
   @HxRequest
   @PostMapping(path = "/create-group-two")
   HtmxResponse createGroupTwo(Model model, @ModelAttribute("form") GroupCreateEditForm form) {
-    System.out.println("createGroupOne");
+    LOG.info("createGroupOne");
     model.addAttribute("form", form);
     model.addAttribute("customers", new ArrayList<>());
     return new HtmxResponse.Builder().view("admin_groups_create_modal_two :: modal-two").build();
@@ -155,7 +153,7 @@ class GroupController {
     if (q == null || q.equals("")) {
       return matches;
     }
-    System.out.println(array.size());
+    LOG.info(array.size() + "");
 
     for (Mitglied customer : array) {
       StringBuilder searchString = new StringBuilder();
@@ -181,7 +179,7 @@ class GroupController {
   @GetMapping(path = "/search-members")
   HtmxResponse searchMembers(@RequestParam(name = "q") String query, Model model,
       @ModelAttribute("form") GroupCreateEditForm form) {
-    System.out.println("searchMembers" + " " + form);
+    LOG.info("searchMembers" + " " + form);
 
     List<Mitglied> customers = customerManagement.findAll().toList();
     List<Mitglied> filteredCustomers = fuzzySearch(query, customers);
@@ -189,7 +187,7 @@ class GroupController {
     filteredCustomers.removeIf(
         c -> existingMembers.stream().anyMatch(m -> m.getUserAccount().getId().equals(c.getUserAccount().getId())));
     model.addAttribute("customers", filteredCustomers);
-    System.out.println("while search" + " " + form.getMembers().toList().size());
+    LOG.info("while search" + " " + form.getMembers().toList().size());
 
     model.addAttribute("form", form);
 
@@ -200,7 +198,7 @@ class GroupController {
   @DeleteMapping(path = "/remove-member")
   HtmxResponse removeMember(@RequestParam(name = "memberId") String memberId, Model model,
       @ModelAttribute("form") GroupCreateEditForm form) {
-    System.out.println("before adding" + " " + form.getMembers().toList().size());
+    LOG.info("before adding" + " " + form.getMembers().toList().size());
 
     form.removeMember(form.getMembers().toList().stream()
         .filter(m -> m.getUserAccount().getId().toString().equals(memberId)).findFirst()
@@ -213,7 +211,7 @@ class GroupController {
   @PostMapping(path = "/make-leader")
   HtmxResponse makeLeader(@RequestParam(name = "memberId") String memberId, Model model,
       @ModelAttribute("form") GroupCreateEditForm form) {
-    System.out.println("before adding" + " " + form.getMembers().toList().size());
+    LOG.info("before adding" + " " + form.getMembers().toList().size());
 
     List<GroupMember> members = form.getMembers().toList();
     Optional<GroupMember> member = members.stream().filter(m -> m.getUserAccount().getId().toString().equals(memberId))
@@ -235,7 +233,7 @@ class GroupController {
   @PostMapping(path = "/add-member")
   HtmxResponse addMember(@RequestParam(name = "memberId") String memberId, Model model,
       @ModelAttribute("form") GroupCreateEditForm form) {
-    System.out.println("before adding" + " " + form.getMembers().toList().size());
+    LOG.info("before adding" + " " + form.getMembers().toList().size());
 
     List<Mitglied> customers = customerManagement.findAll().toList();
     Optional<Mitglied> customer = customers.stream().filter(c -> c.getId().toString().equals(memberId))
@@ -244,7 +242,7 @@ class GroupController {
     if (form.getMembers().toList().size() == 1) {
       form.getMembers().toList().get(0).setGroupLeader(true);
     }
-    System.out.println("while adding" + " " + form.getMembers().toList().size());
+    LOG.info("while adding" + " " + form.getMembers().toList().size());
     model.addAttribute("form", form);
     model.addAttribute("customers", new ArrayList<>());
 
@@ -275,7 +273,7 @@ class GroupController {
   HtmxResponse editGroup(
       @RequestParam(name = "groupId") String groupId,
       Model model) {
-    System.out.println("editGroup");
+    LOG.info("editGroup");
     Group group = groups.findById(Long.parseLong(groupId)).get();
     List<GroupMember> members = new ArrayList<>();
     group.getAttendees().forEach(members::add);
@@ -283,9 +281,10 @@ class GroupController {
     form.setMembers(members);
     form.setName(group.getName());
     form.setId(group.getId());
-    System.out.println(form.getName());
-    System.out.println(form.getId());
-    System.out.println("/edit-group-modal " + form);
+
+    LOG.info(form.getName());
+    LOG.info(form.getId().toString());
+    LOG.info("/edit-group-modal " + form);
     model.addAttribute("form", form);
     model.addAttribute("customers", new ArrayList<>());
     return new HtmxResponse.Builder().view("admin_groups_edit_modal :: modal-three").build();
@@ -297,7 +296,7 @@ class GroupController {
   HtmxResponse editGroupName(@RequestParam(name = "name") String name,
       Model model, @ModelAttribute("form") GroupCreateEditForm form) {
     form.setName(name);
-    System.out.println("/edit-group-name " + form);
+    LOG.info("/edit-group-name " + form);
     model.addAttribute("form", form);
     return new HtmxResponse.Builder().view("admin_groups_edit_modal :: modal-three").build();
   }
@@ -318,7 +317,7 @@ class GroupController {
   @GetMapping(path = "/search-members-edit")
   HtmxResponse searchMembersEdit(@RequestParam(name = "q") String query, Model model,
       @ModelAttribute("form") GroupCreateEditForm form) {
-    System.out.println("/search-members-edit " + " " + form);
+    LOG.info("/search-members-edit " + " " + form);
 
     List<Mitglied> customers = customerManagement.findAll().toList();
     List<Mitglied> filteredCustomers = fuzzySearch(query, customers);
@@ -326,7 +325,7 @@ class GroupController {
     filteredCustomers.removeIf(
         c -> existingMembers.stream().anyMatch(m -> m.getUserAccount().getId().equals(c.getUserAccount().getId())));
     model.addAttribute("customers", filteredCustomers);
-    System.out.println("while search" + " " + form.getMembers().toList().size());
+    LOG.info("while search" + " " + form.getMembers().toList().size());
 
     model.addAttribute("form", form);
 
@@ -337,7 +336,7 @@ class GroupController {
   @PostMapping(path = "/toggle-member-active-edit")
   HtmxResponse removeMemberEdit(@RequestParam(name = "memberId") String memberId, Model model,
       @ModelAttribute("form") GroupCreateEditForm form) {
-    System.out.println("/toggle-member-active-edit " + " " + form);
+    LOG.info("/toggle-member-active-edit " + " " + form);
 
     List<GroupMember> members = form.getMembers().toList();
     Optional<GroupMember> member = members.stream().filter(m -> m.getUserAccount().getId().toString().equals(memberId))
@@ -356,7 +355,7 @@ class GroupController {
   @PostMapping(path = "/make-leader-edit")
   HtmxResponse makeLeaderEdit(@RequestParam(name = "memberId") String memberId, Model model,
       @ModelAttribute("form") GroupCreateEditForm form) {
-    System.out.println("/make-leader-edit " + " " + form);
+    LOG.info("/make-leader-edit " + " " + form);
 
     List<GroupMember> members = form.getMembers().toList();
     Optional<GroupMember> member = members.stream().filter(m -> m.getUserAccount().getId().toString().equals(memberId))
@@ -378,7 +377,7 @@ class GroupController {
   @PostMapping(path = "/add-member-edit")
   HtmxResponse addMemberEdit(@RequestParam(name = "memberId") String memberId, Model model,
       @ModelAttribute("form") GroupCreateEditForm form) {
-    System.out.println("/add-member-edit " + " " + form);
+    LOG.info("/add-member-edit " + " " + form);
 
     List<Mitglied> customers = customerManagement.findAll().toList();
     Optional<Mitglied> customer = customers.stream().filter(c -> c.getId().toString().equals(memberId))
@@ -387,7 +386,7 @@ class GroupController {
     if (form.getMembers().toList().size() == 1) {
       form.getMembers().toList().get(0).setGroupLeader(true);
     }
-    System.out.println("while adding" + " " + form.getMembers().toList().size());
+    LOG.info("while adding" + " " + form.getMembers().toList().size());
     model.addAttribute("form", form);
     model.addAttribute("customers", new ArrayList<>());
 
@@ -400,10 +399,10 @@ class GroupController {
   HtmxResponse timeTracking(
       @RequestParam(name = "groupId") String groupId,
       Model model) {
-    System.out.println("timeTracking");
+    LOG.info("timeTracking");
     Group group = groups.findById(Long.parseLong(groupId)).get();
     GroupTrainingSessionForm form = new GroupTrainingSessionForm(group.getId(), group.getName());
-    System.out.println("/edit-group-modal " + form);
+    LOG.info("/edit-group-modal " + form);
     model.addAttribute("form", form);
     model.addAttribute("sessions", group.getSessionsSorted());
     return new HtmxResponse.Builder().view("admin_groups_time_tracking_modal :: time-tracking-modal").build();
@@ -422,11 +421,11 @@ class GroupController {
     // convert start to LocalDateTime
     // convert end to LocalDateTime
     LocalDateTime startDateTime = LocalDateTime.parse(start);
-    System.out.println("startDateTime " + startDateTime);
+    LOG.info("startDateTime " + startDateTime);
 
     LocalDateTime endDateTime = LocalDateTime.parse(end);
 
-    System.out.println("addSession");
+    LOG.info("addSession");
     Group group = groups.findById(Long.parseLong(groupId)).get();
     Interval newInterval = Interval.from(startDateTime).to(endDateTime);
     group.addSession(new GroupTrainingSession(newInterval));
@@ -436,7 +435,7 @@ class GroupController {
     model.addAttribute("form", newForm);
     model.addAttribute("sessions", group.getSessionsSorted());
 
-    group.getSessions().forEach(s -> System.out.println(s.getTrainingSessionInterval().getStart()));
+    group.getSessions().forEach(s -> LOG.info(s.getTrainingSessionInterval().getStart().toString()));
     return new HtmxResponse.Builder().view("admin_groups_time_tracking_modal :: time-tracking-modal").build();
   }
 
@@ -447,13 +446,13 @@ class GroupController {
       @RequestParam(name = "groupId") String groupId,
       @RequestParam(name = "sessionId") String sessionId,
       Model model) {
-    System.out.println("removeSession");
+    LOG.info("removeSession");
     Group group = groups.findById(Long.parseLong(groupId)).get();
     GroupTrainingSessionForm newForm = new GroupTrainingSessionForm(group.getId(), group.getName());
 
     group.removeSession(group.getSessionById(Long.parseLong(sessionId)));
     groups.save(group);
-    System.out.println("/remove-session " + newForm);
+    LOG.info("/remove-session " + newForm);
     model.addAttribute("form", newForm);
     model.addAttribute("sessions", group.getSessionsSorted());
 
@@ -461,23 +460,92 @@ class GroupController {
   }
 
   @PreAuthorize("hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER')")
-  @HxRequest
+  @GetMapping(path = "/admin/invoices")
+  String invoices(Model model) {
+    System.out.println("invoices");
+    Iterator<GroupTrainingSessionInvoice> it = groupTrainingSessionInvoiceRepository.findAll().iterator();
+    List<GroupTrainingSessionInvoice> invoices = new ArrayList<>();
+    // add sorted by creation date descending
+    while (it.hasNext()) {
+      invoices.add(it.next());
+    }
+    invoices.sort((i1, i2) -> i2.getInvoiceDate().compareTo(i1.getInvoiceDate()));
+    System.out.println("invoices " + invoices.size());
+
+    model.addAttribute("invoices", invoices);
+    return "admin-groups-invoices";
+  }
+
+  @PreAuthorize("hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER')")
   @PostMapping(path = "/generate-invoice")
-  HtmxResponse generateInvoice(
+  String generateInvoice(
       @RequestParam(name = "groupId") String groupId,
       Model model) {
     System.out.println("generateInvoice");
     Group group = groups.findById(Long.parseLong(groupId)).get();
-    ArrayList<GroupTrainingSession> sessionsNotOlderThanHalfYear = new ArrayList<>();
-    group.getSessions().forEach(s -> {
-      if (s.getTrainingSessionInterval().getStart().isAfter(LocalDateTime.now().minusMonths(6))) {
-        sessionsNotOlderThanHalfYear.add(s);
+    Iterable<GroupTrainingSessionInvoice> allInvoices = groupTrainingSessionInvoiceRepository.findAll();
+    ArrayList<GroupTrainingSessionInvoice> invoicesForGroup = new ArrayList<>();
+    for (GroupTrainingSessionInvoice invoice : allInvoices) {
+      if (invoice.getGroup().getId() == group.getId()) {
+        invoicesForGroup.add(invoice);
       }
-    });
-    GroupTrainingInvoice invoice = new GroupTrainingInvoice(group.getGroupLeader(), group.getId(),
-        sessionsNotOlderThanHalfYear);
-    groupTrainingInvoiceRepository.save(invoice);
-    return new HtmxResponse.Builder().build();
+    }
+
+    Iterable<GroupTrainingSession> allSessions = group.getSessions();
+    ArrayList<GroupTrainingSession> sessionsThatWereNotYetAccounted = new ArrayList<>();
+    for (GroupTrainingSession session : allSessions) {
+      boolean sessionWasAccounted = false;
+      for (GroupTrainingSessionInvoice invoice : invoicesForGroup) {
+        if (invoice.isSessionIdContained(session.getId())) {
+          sessionWasAccounted = true;
+        }
+      }
+      if (!sessionWasAccounted) {
+        sessionsThatWereNotYetAccounted.add(session);
+      }
+    }
+    if (sessionsThatWereNotYetAccounted.size() == 0) {
+      return "redirect:/admin/invoices";
+    }
+
+    GroupTrainingSessionInvoice invoice = new GroupTrainingSessionInvoice(group, sessionsThatWereNotYetAccounted);
+    groupTrainingSessionInvoiceRepository.save(invoice);
+    return "redirect:/admin/invoices";
+  }
+
+  @PreAuthorize("hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER')")
+  @PostMapping(path = "/generate-all-invoices")
+  String generateAllInvoices(
+      Model model) {
+    LOG.info("generateInvoice");
+    Iterable<Group> allGroups = groups.findAll();
+    for (Group group : allGroups) {
+      Iterable<GroupTrainingSessionInvoice> allInvoices = groupTrainingSessionInvoiceRepository.findAll();
+      ArrayList<GroupTrainingSessionInvoice> invoicesForGroup = new ArrayList<>();
+      for (GroupTrainingSessionInvoice invoice : allInvoices) {
+        if (invoice.getGroup().getId() == group.getId()) {
+          invoicesForGroup.add(invoice);
+        }
+      }
+
+      Iterable<GroupTrainingSession> allSessions = group.getSessions();
+      ArrayList<GroupTrainingSession> sessionsThatWereNotYetAccounted = new ArrayList<>();
+      for (GroupTrainingSession session : allSessions) {
+        boolean sessionWasAccounted = false;
+        for (GroupTrainingSessionInvoice invoice : invoicesForGroup) {
+          if (invoice.isSessionIdContained(session.getId())) {
+            sessionWasAccounted = true;
+          }
+        }
+        if (!sessionWasAccounted) {
+          sessionsThatWereNotYetAccounted.add(session);
+        }
+      }
+
+      GroupTrainingSessionInvoice invoice = new GroupTrainingSessionInvoice(group, sessionsThatWereNotYetAccounted);
+      groupTrainingSessionInvoiceRepository.save(invoice);
+    }
+    return "redirect:/admin/invoices";
   }
 
 }

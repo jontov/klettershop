@@ -15,10 +15,12 @@
  */
 package kletterverein.group;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Iterator;
 
 import org.salespointframework.core.DataInitializer;
+import org.salespointframework.time.Interval;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.Order;
@@ -44,13 +46,17 @@ class GroupDataInitializer implements DataInitializer {
 
   private final GroupRepository groupRepository;
   private final MitgliederManagement customerManagement;
+  private final GroupTrainingSessionInvoiceRepository groupTrainingSessionInvoiceRepository;
 
-  GroupDataInitializer(GroupRepository groupRepository, MitgliederManagement customerManagement) {
+  GroupDataInitializer(GroupRepository groupRepository, MitgliederManagement customerManagement,
+      GroupTrainingSessionInvoiceRepository groupTrainingSessionInvoiceRepository) {
 
     Assert.notNull(groupRepository, "groupRepository must not be null!");
 
     this.groupRepository = groupRepository;
     this.customerManagement = customerManagement;
+    this.groupTrainingSessionInvoiceRepository = groupTrainingSessionInvoiceRepository;
+
   }
 
   /*
@@ -75,8 +81,17 @@ class GroupDataInitializer implements DataInitializer {
     members.add(gm1);
     members.add(gm2);
     members.add(gm3);
+
     Group group1 = new Group("Group 1", members);
+    GroupTrainingSession session1 = new GroupTrainingSession(
+        Interval.from(LocalDateTime.now()).to(LocalDateTime.now().plusHours(1)));
+    GroupTrainingSession session2 = new GroupTrainingSession(
+        Interval.from(LocalDateTime.now().plusHours(2)).to(LocalDateTime.now().plusHours(3)));
+    group1.addSession(session1);
+    group1.addSession(session2);
     groupRepository.save(group1);
+    GroupTrainingSessionInvoice invoice1 = new GroupTrainingSessionInvoice(group1, group1.getSessions());
+    groupTrainingSessionInvoiceRepository.save(invoice1);
     LOG.info("Created default catalog entries.");
   }
 }
