@@ -14,6 +14,7 @@
                   <a class="item" href="verleihstock.html" th:href="@{/verleihstock}" sec:authorize="hasAnyRole('ADMIN','VERLEIHMANAGER')">Verleihlager</a>
                   <a class="item" href="ausgelieheneArtikel.html" th:href="@{/ausgeliehene-artikel}" sec:authorize="hasAnyRole('ADMIN','VERLEIHMANAGER', 'EHRENAMT')">Ausgeliehene Artikel</a>
                   <a class="item" href="shop_warenkorb.html" th:href="@{/warenkorb}" sec:authorize="hasRole('MITGLIED')">Warenkorb</a>
+                  <a class="item" href="admin/all-groups.html" th:href="@{/admin/all-groups}" sec:authorize="hasRole('ADMIN')">Gruppenübersicht</a>
 
                   <div class="right menu">
                         <a class="item" th:href="@{/login}" sec:authorize="!isAuthenticated()">Login</a>
