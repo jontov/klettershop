@@ -7,7 +7,8 @@
 </head>
 
 <body>
-  <div layout:fragment="content">
+  <div layout:fragment="content" id="content">
+
     <div class="d-flex align-items-center">
       <div class="rounded-pill overflow-hidden border shadow-sm" style="aspect-ratio: 1;">
         <img style="width: 40px;"
@@ -40,90 +41,10 @@
         <div class="position-relative">
           <div class="position-absolute d-flex align-items-center w-100 justify-content-end"
             style="top: 5px; left: 0px; padding-left: 300px; gap: 28px">
-            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#exampleModal">Gruppe
+            <button class="btn btn-primary btn-sm" hx-get="/create-group-one" hx-target="#content"
+              hx-swap="beforeend">Gruppe
               erstellen</button>
             <button class="btn btn-secondary btn-sm">Übungsstunden abrechnen</button>
-
-          </div>
-          <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
-            aria-hidden="true">
-            <div class="modal-dialog">
-              <div class="modal-content">
-                <div class="modal-header">
-                  <h5 class="modal-title" id="exampleModalLabel">Gruppe erstellen</h5>
-                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                  <form>
-                    <div class="mb-4">
-                      <label for="exampleInputEmail1" class="form-label">Titel</label>
-                      <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
-                    </div>
-                    <div>
-                      <label for="membersSelect" class="form-label">
-                        Mitglieder
-                      </label>
-                      <ul class="list-group mb-3">
-                        <li class="list-group-item position-relative">
-                          <span class="badge rounded-pill bg-primary"
-                            style="position:absolute; top: 50%; transform: translateY(-50%)">Leiter</span>
-                          <span style="margin-left: 85px;">Gruppenleiter Name</span>
-                        </li>
-                        <li class="list-group-item position-relative">
-                          <span class="badge rounded-pill bg-secondary"
-                            style="position:absolute; top: 50%; transform: translateY(-50%); cursor: pointer;">Leiter</span>
-
-                          <span style="margin-left: 85px;">Mitglied Name</span>
-                          <span class="badge bg-success float-end" style="cursor: pointer;">Aktiv</span>
-                        </li>
-
-                        <li class="list-group-item position-relative">
-                          <span class="badge rounded-pill bg-secondary"
-                            style="position:absolute; top: 50%; transform: translateY(-50%); cursor: pointer;">Leiter</span>
-                          <span style="margin-left: 85px;">Mitglied Name</span>
-                          <span class="badge bg-secondary  float-end" style="cursor: pointer;">Inaktiv</span>
-                        </li>
-                      </ul>
-
-                    </div>
-                    <div>
-                      <label for="membersSelect" class="form-label">
-                        Mitglieder hinzufügen
-                      </label>
-                      <ul class="list-group mb-3">
-                        <li class="list-group-item position-relative">
-                          <span class="badge rounded-pill bg-secondary"
-                            style="position:absolute; top: 50%; transform: translateY(-50%); cursor: pointer;">320-00-xxxxxx</span>
-                          <span style="margin-left: 150px;">Mitglied Name</span>
-                          <span class="badge bg-primary  float-end" style="cursor: pointer;">Hinzufügen</span>
-                        </li>
-                        <li class="list-group-item position-relative">
-                          <span class="badge rounded-pill bg-secondary"
-                            style="position:absolute; top: 50%; transform: translateY(-50%); cursor: pointer;">320-00-xxxxxx</span>
-                          <span style="margin-left: 150px;">Mitglied Name</span>
-
-                          <span class="badge bg-primary  float-end" style="cursor: pointer;">Hinzufügen</span>
-                        </li>
-
-                        <li class="list-group-item position-relative">
-                          <span class="badge rounded-pill bg-secondary"
-                            style="position:absolute; top: 50%; transform: translateY(-50%); cursor: pointer;">320-00-xxxxxx</span>
-                          <span style="margin-left: 150px;">Mitglied Name</span>
-                          <span class="badge bg-primary  float-end" style="cursor: pointer;">Hinzufügen</span>
-                        </li>
-                      </ul>
-
-                    </div>
-                  </form>
-
-
-                  <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
-                    <button type="button" class="btn btn-primary">Bestätigen</button>
-                  </div>
-                </div>
-              </div>
-            </div>
 
           </div>
           <ul class="nav nav-tabs" id="myTab" role="tablist">
@@ -134,16 +55,62 @@
             <li class="nav-item" role="presentation">
               <a class="nav-link active" aria-current="page" href="/admin/my-groups">Meine Gruppen</a>
             </li>
+            <li class="nav-item" role="presentation">
+              <a class="nav-link" aria-current="page" href="/admin/invoices">Abrechnungen</a>
+            </li>
 
           </ul>
         </div>
+
         <div class="tab-content bg-white border-start border-end  border-bottom " id="myTabContent">
-          <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">...</div>
-          <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">...</div>
+          <div class="tab-pane fade show active p-2" role="tabpanel" aria-labelledby="home-tab" id="groups-list"
+            style="display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: auto; gap: 10px; max-height: 50vh; overflow-y: auto;">
+            <div th:each="group, it : ${groups}" th:with="index = ${it.count}" th:fragment="groups-list">
+              <div class="card" th:fragment="group" th:id="group+${group.id}">
+                <div class="card-header position-relative">
+                  <form th:method="delete" th:action="@{/groups/{id}(id=${group.id})}" class="position-absolute"
+                    th:attr="data-group-id=${group.id}" style="right: 5px; top: 0px">
+                    <button class="btn btn-sm p-0 m-0" hx:delete="@{/groups/{id}(id=${group.id})}"
+                      hx:target="'#groups-list'">
+                      <div style="transform: rotate(-0.13turn); font-size: 1.5rem; ">+</div>
+                    </button>
+                  </form>
+                  <h5 th:text="${index} + '. ' + ${group.name}" class="mb-0">
+                  </h5>
+                </div>
+
+                <div class="card-body">
+                  <b>Leiter</b>: <span th:text="${group.getGroupLeader().getUserAccount().getUsername()}"></span>
+                  <br />
+                  <b>Anzahl Mitglieder</b>: <span>
+                    <span th:text="${group.getAttendees().size()}"></span>
+                    <br />
+                    <b>Dauer</b>: 32 Std.
+                    <br />
+                    <div class="d-flex" style="gap: 10px">
+                      <form>
+                        <input type="hidden" id="groupId" name="groupId" th:name="groupId"
+                          th:value="${group.getId()}" />
+                        <button class="btn btn-primary btn-sm" hx-params="*" hx-post="/edit-group-modal" type="submit"
+                          hx-target="body" hx-trigger="click" hx-swap="beforeend">Bearbeiten</button>
+                      </form>
+                      <form>
+                        <input type="hidden" id="groupId" name="groupId" th:name="groupId"
+                          th:value="${group.getId()}" />
+                        <button class="btn btn-secondary btn-sm" hx-params="*" hx-post="/time-tracking-modal"
+                          type="submit" hx-target="body" hx-trigger="click" hx-swap="beforeend">Zeiterfassung</button>
+                      </form>
+                    </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
+  </div>
+
 </body>
 
 </html>

@@ -136,4 +136,30 @@ public class Group {
     return null;
   }
 
+  public String calculateTotalTrainingHoursAndMinutesToPay() {
+    long fullHours = 0;
+
+    for (GroupTrainingSession session : sessions) {
+      fullHours += session.getTrainingSessionInterval().getDuration().toHours();
+    }
+
+    System.out.println("Full hours: " + fullHours);
+
+    long minutes = 0;
+    for (GroupTrainingSession session : sessions) {
+      minutes += session.getTrainingSessionInterval().getDuration().toMinutes();
+    }
+
+    minutes = minutes - (fullHours * 60);
+    StringBuilder sb = new StringBuilder();
+
+    sb.append(fullHours + " Std. ");
+
+    if (minutes > 0) {
+      sb.append(minutes + " Minuten");
+    }
+
+    return sb.toString();
+  }
+
 }

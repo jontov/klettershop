@@ -43,8 +43,8 @@
           </div>
           <div>
 
-            <form hx-post="/add-session" hx-target="#time-tracking-modal" hx-swap="outerHTML"><label for="membersSelect"
-                class="form-label">
+            <form hx-post="/add-session" hx-target="#time-tracking-modal" hx-swap="outerHTML" class="mb-2">
+              <label for="membersSelect" class="form-label ">
                 Übungsstunde hinzufügen
               </label>
               <div class="d-flex mb-2" style="gap:10px">
@@ -55,7 +55,10 @@
               </div>
               <button type="submit" class="btn btn-primary btn-sm w-100">Hinzufügen</button>
             </form>
-
+            <form method="post" th:action="@{/generate-invoice}">
+              <input type="hidden" id="groupId" name="groupId" th:name="groupId" th:value="${form.getGroupId()}" />
+              <button type="submit" class="btn btn-secondary btn-sm w-100">Abrechnung erstellen</button>
+            </form>
           </div>
           <!-- <div class="modal-footer">
             <button class="btn btn-secondary" hx-delete="/create-group-one" hx-target="#modal"

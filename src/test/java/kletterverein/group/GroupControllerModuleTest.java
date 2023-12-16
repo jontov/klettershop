@@ -28,13 +28,13 @@ public class GroupControllerModuleTest {
 	Model model;
 	GroupCreateEditForm form;
 	MitgliederManagement customerManagement;
-	GroupTrainingInvoiceRepository groupTrainingInvoiceRepository;
+	GroupTrainingSessionInvoiceRepository groupTrainingInvoiceRepository;
 
 	@BeforeEach
 	public void setUp() {
 		groups = Mockito.mock(GroupRepository.class);
 		customerManagement = Mockito.mock(MitgliederManagement.class);
-		groupTrainingInvoiceRepository = Mockito.mock(GroupTrainingInvoiceRepository.class);
+		groupTrainingInvoiceRepository = Mockito.mock(GroupTrainingSessionInvoiceRepository.class);
 		controller = new GroupController(groups, customerManagement, groupTrainingInvoiceRepository);
 		model = Mockito.mock(Model.class);
 		form = Mockito.mock(GroupCreateEditForm.class);
@@ -87,7 +87,6 @@ public class GroupControllerModuleTest {
 		controller.createGroup(sessionStatus, form, model);
 		Mockito.verify(groups, Mockito.times(1)).save(group);
 	}
-
 
 	// testet, ob model.addAttribute abgefragt wird
 	@Disabled

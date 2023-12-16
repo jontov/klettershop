@@ -1,7 +1,7 @@
 package kletterverein.group;
 
 import kletterverein.group.GroupMember;
-import kletterverein.group.GroupTrainingInvoice;
+import kletterverein.group.GroupTrainingSessionInvoiceRepository;
 import kletterverein.group.GroupTrainingSession;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
@@ -14,10 +14,11 @@ import static org.assertj.core.api.Assertions.*;
 
 public class GroupTrainingInvoiceUnitTest {
 	@Test
-	public void testGetTotalHours(){
+	public void testGetTotalHours() {
 		GroupMember trainer = Mockito.mock(GroupMember.class);
-		Long id = (long)2;
-		ArrayList<GroupTrainingSession> sessions= new ArrayList<>();
+		Long id = (long) 2;
+		Group group = Mockito.mock(Group.class);
+		ArrayList<GroupTrainingSession> sessions = new ArrayList<>();
 		LocalDateTime t1 = LocalDateTime.now();
 		LocalDateTime t2 = LocalDateTime.now();
 		LocalDateTime t3 = LocalDateTime.now();
@@ -27,8 +28,8 @@ public class GroupTrainingInvoiceUnitTest {
 		sessions.add(new GroupTrainingSession(i1));
 		sessions.add(new GroupTrainingSession(i2));
 
-		GroupTrainingInvoice invoice = new GroupTrainingInvoice(trainer,id,sessions);
+		GroupTrainingSessionInvoice invoice = new GroupTrainingSessionInvoice(group, sessions);
 		long time = i1.getDuration().toHours() + i2.getDuration().toHours();
-		assertThat(invoice.getTotalHours()).isEqualTo(time);
+		assertThat(invoice.getTotalTrainingMinutesToPay()).isEqualTo(time);
 	}
 }
