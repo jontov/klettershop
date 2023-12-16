@@ -18,12 +18,14 @@ package kletterverein.group;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.List;
 
 import org.salespointframework.core.DataInitializer;
 import org.salespointframework.time.Interval;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.Order;
+import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Component;
 import org.springframework.util.Assert;
 
@@ -73,14 +75,25 @@ class GroupDataInitializer implements DataInitializer {
 
     LOG.info("Creating default catalog entries.");
 
-    Iterator<Mitglied> m1 = customerManagement.findAll().iterator();
-    GroupMember gm1 = new GroupMember(GroupMember.GroupMemberStatus.ACTIVE, true, m1.next());
-    GroupMember gm2 = new GroupMember(GroupMember.GroupMemberStatus.ACTIVE, false, m1.next());
-    GroupMember gm3 = new GroupMember(GroupMember.GroupMemberStatus.ACTIVE, false, m1.next());
+    List<Mitglied> m1 = customerManagement.findAll().toList();
+    // GroupMember gm1 = new GroupMember(GroupMember.GroupMemberStatus.ACTIVE, true,
+    // m1.next());
+    // GroupMember gm2 = new GroupMember(GroupMember.GroupMemberStatus.ACTIVE,
+    // false, m1.next());
+    // GroupMember gm3 = new GroupMember(GroupMember.GroupMemberStatus.ACTIVE,
+    // false, m1.next());
     ArrayList<GroupMember> members = new ArrayList<>();
-    members.add(gm1);
-    members.add(gm2);
-    members.add(gm3);
+    // add three random members to the group
+    for (int i = 0; i < 3; i++) {
+      members.add(new GroupMember(GroupMember.GroupMemberStatus.ACTIVE, false, m1.get(i)));
+    }
+    members.get(0).setGroupLeader(true);
+    ArrayList<GroupMember> members2 = new ArrayList<>();
+    // add three random members to the group
+    for (int i = 3; i < 6; i++) {
+      members2.add(new GroupMember(GroupMember.GroupMemberStatus.ACTIVE, false, m1.get(i)));
+    }
+    members2.get(0).setGroupLeader(true);
 
     Group group1 = new Group("Group 1", members);
     GroupTrainingSession session1 = new GroupTrainingSession(
@@ -89,7 +102,17 @@ class GroupDataInitializer implements DataInitializer {
         Interval.from(LocalDateTime.now().plusHours(2)).to(LocalDateTime.now().plusHours(3)));
     group1.addSession(session1);
     group1.addSession(session2);
+
+    Group group2 = new Group("Group 2", members2);
+    GroupTrainingSession session3 = new GroupTrainingSession(
+        Interval.from(LocalDateTime.now()).to(LocalDateTime.now().plusHours(1)));
+    GroupTrainingSession session4 = new GroupTrainingSession(
+        Interval.from(LocalDateTime.now().plusHours(2)).to(LocalDateTime.now().plusHours(3)));
+    group2.addSession(session3);
+    group2.addSession(session4);
+
     groupRepository.save(group1);
+    groupRepository.save(group2);
     GroupTrainingSessionInvoice invoice1 = new GroupTrainingSessionInvoice(group1, group1.getSessions());
     groupTrainingSessionInvoiceRepository.save(invoice1);
     LOG.info("Created default catalog entries.");

@@ -461,19 +461,37 @@ class GroupController {
 
   @PreAuthorize("hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER')")
   @GetMapping(path = "/admin/invoices")
-  String invoices(Model model) {
+  String invoices(@RequestParam(name = "groupId", required = false) Optional<String> groupId, Model model) {
     System.out.println("invoices");
     Iterator<GroupTrainingSessionInvoice> it = groupTrainingSessionInvoiceRepository.findAll().iterator();
     List<GroupTrainingSessionInvoice> invoices = new ArrayList<>();
-    // add sorted by creation date descending
     while (it.hasNext()) {
       invoices.add(it.next());
     }
     invoices.sort((i1, i2) -> i2.getInvoiceDate().compareTo(i1.getInvoiceDate()));
     System.out.println("invoices " + invoices.size());
+    Iterable<Group> allGroups = groups.findAll();
 
-    model.addAttribute("invoices", invoices);
-    return "admin-groups-invoices";
+    if (!groupId.isPresent() || groupId.get().equals("all")) {
+      model.addAttribute("groups", allGroups);
+      model.addAttribute("invoices", invoices);
+      model.addAttribute("selectedGroup", null);
+      return "admin-groups-invoices";
+    } else {
+      Group group = groups.findById(Long.parseLong(groupId.get())).get();
+      Iterable<GroupTrainingSessionInvoice> allInvoices = groupTrainingSessionInvoiceRepository.findAll();
+      ArrayList<GroupTrainingSessionInvoice> invoicesForGroup = new ArrayList<>();
+      for (GroupTrainingSessionInvoice invoice : allInvoices) {
+        if (invoice.getGroup().getId() == group.getId()) {
+          invoicesForGroup.add(invoice);
+        }
+      }
+      model.addAttribute("invoices", invoicesForGroup);
+      model.addAttribute("selectedGroup", group);
+      model.addAttribute("groups", allGroups);
+      return "admin-groups-invoices";
+    }
+
   }
 
   @PreAuthorize("hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER')")
@@ -505,12 +523,12 @@ class GroupController {
       }
     }
     if (sessionsThatWereNotYetAccounted.size() == 0) {
-      return "redirect:/admin/invoices";
+      return "redirect:/admin/invoices?groupId=all";
     }
 
     GroupTrainingSessionInvoice invoice = new GroupTrainingSessionInvoice(group, sessionsThatWereNotYetAccounted);
     groupTrainingSessionInvoiceRepository.save(invoice);
-    return "redirect:/admin/invoices";
+    return "redirect:/admin/invoices?groupId=all";
   }
 
   @PreAuthorize("hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER')")
@@ -545,7 +563,7 @@ class GroupController {
       GroupTrainingSessionInvoice invoice = new GroupTrainingSessionInvoice(group, sessionsThatWereNotYetAccounted);
       groupTrainingSessionInvoiceRepository.save(invoice);
     }
-    return "redirect:/admin/invoices";
+    return "redirect:/admin/invoices?groupId=all";
   }
 
 }
