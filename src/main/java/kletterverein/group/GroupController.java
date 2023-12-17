@@ -90,7 +90,7 @@ class GroupController {
     return "my-groups";
   }
 
-  @PreAuthorize("hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER', 'EHRENAMT')")
+  @PreAuthorize("hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER')")
   @GetMapping("/admin/all-groups")
   String allGroups(SessionStatus status, Model model) {
     status.setComplete();
