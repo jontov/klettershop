@@ -33,9 +33,9 @@ public class ShopInventarController {
 
       @GetMapping("/shopNewProdukt")
       String neuesProdukt(Model model, ShopFormular formular){
-            formular.setTitel("Standardtitel");
-    formular.setBeschreibung("Standardbeschreibung");
-    formular.setBild("standardbild.jpg");
+            formular.setTitel("Kletterseil 100m");
+    formular.setBeschreibung("Ein Kletterseil mit 100m Länge");
+    formular.setBild("kletterseil.jpg");
     formular.setPreis(9.99);
     formular.setQuantity(1);
 
