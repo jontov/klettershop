@@ -49,7 +49,7 @@ public class MitgliederManagement {
 	public static final Role MITGLIED_Role = Role.of("MITGLIED");
 	public static final Role ADMIN_Role = Role.of("ADMIN");
 	public static final Role SHOP_Role = Role.of("SHOPMANAGER");
-	public static final Role VERLEIH_Role = Role.of("VERLEIHMANAGER");
+	public static final Role VERLEIHMANAGER_Role = Role.of("VERLEIHMANAGER");
 	public static final Role EHRENAMT_Role = Role.of("EHRENAMT");
 	public static final Role GESCHAEFTSFUEHRUNG_Role = Role.of("GESCHAEFTSFUEHRUNG");
 	public static final Role GRUPPEN_Role = Role.of("GRUPPENMANAGER");

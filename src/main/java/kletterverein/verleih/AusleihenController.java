@@ -67,13 +67,13 @@ public class AusleihenController {
     public String viewBorrowedItems(@LoggedIn Optional<UserAccount> userAccount, Model model) {
         return userAccount.map(account -> {
             model.addAttribute("ausleihen",
-                    (account.hasRole(MitgliederManagement.VERLEIHMANAGER_ROLE)) ? ausleihenRepository.findAll()
+                    (account.hasRole(MitgliederManagement.VERLEIHMANAGER_Role)) ? ausleihenRepository.findAll()
                             : ausleihenRepository.findByUserAccount(account));
             return "ausgelieheneArtikel";
         }).orElse("redirect:/login");
     }
 
-    @PreAuthorize("hasRole('ROLE_VERLEIHMANAGER')")
+    @PreAuthorize("hasRole('ROLE_VERLEIHMANAGER') or hasRole('ADMIN')")
     @PostMapping("/delete-ausgeliehene-artikel")
     public String deleteBorrowedItem(@RequestParam("ausleiheId") Long ausleiheId) {
         Optional<Ausleihe> ausleiheOptional = ausleihenRepository.findById(ausleiheId);

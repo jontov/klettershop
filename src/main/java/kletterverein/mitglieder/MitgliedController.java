@@ -52,7 +52,7 @@ public class MitgliedController {
 			MitgliederManagement.MITGLIED_Role,
 			MitgliederManagement.ADMIN_Role,
 			MitgliederManagement.SHOP_Role,
-			MitgliederManagement.VERLEIH_Role,
+			MitgliederManagement.VERLEIHMANAGER_Role,
 			MitgliederManagement.GESCHAEFTSFUEHRUNG_Role
 			// Add other roles as needed
 		);

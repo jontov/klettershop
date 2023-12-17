@@ -42,7 +42,7 @@
                         </form>
                     </td>
                     <td th:if="${ausleihe.rueckgabeDatum != null}">
-                        <div sec:authorize="hasRole('ROLE_VERLEIHMANAGER')">
+                        <div sec:authorize="hasRole('ROLE_VERLEIHMANAGER') or hasRole('ADMIN')">
                             <form th:action="@{/delete-borrowed-item}" method="post">
                                 <input type="hidden" name="ausleiheId" th:value="${ausleihe.id}" />
                                 <button type="submit" class="btn btn-danger" onclick="return confirm('Möchten Sie diesen Eintrag unwiderruflich löschen?');">Löschen</button>

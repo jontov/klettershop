@@ -33,6 +33,13 @@ public class ShopInventarController {
 
       @GetMapping("/shopNewProdukt")
       String neuesProdukt(Model model, ShopFormular formular){
+            formular.setTitel("Standardtitel");
+    formular.setBeschreibung("Standardbeschreibung");
+    formular.setBild("standardbild.jpg");
+    formular.setPreis(9.99);
+    formular.setQuantity(1);
+
+    model.addAttribute("shopFormular", formular);
             return "shop_neu";
       }
 

@@ -68,7 +68,7 @@ class MitgliederInitialisierer implements DataInitializer {
 
             userAccountManagement.create("admin", password, MitgliederManagement.ADMIN_Role, MitgliederManagement.MITGLIED_Role);
             userAccountManagement.create("shop", password, MitgliederManagement.SHOP_Role, MitgliederManagement.MITGLIED_Role);
-            userAccountManagement.create("verleih", password, MitgliederManagement.VERLEIH_Role, MitgliederManagement.MITGLIED_Role);
+            userAccountManagement.create("verleih", password, MitgliederManagement.VERLEIHMANAGER_Role, MitgliederManagement.MITGLIED_Role);
             userAccountManagement.create("gruppen", password, MitgliederManagement.GRUPPEN_Role, MitgliederManagement.MITGLIED_Role);
             userAccountManagement.create("post", password, MitgliederManagement.POST_Role, MitgliederManagement.MITGLIED_Role);
             userAccountManagement.create("ehrenamt", password, MitgliederManagement.EHRENAMT_Role, MitgliederManagement.MITGLIED_Role);

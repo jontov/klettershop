@@ -90,10 +90,7 @@ class GroupDataInitializer implements DataInitializer {
     members.get(0).setGroupLeader(true);
     ArrayList<GroupMember> members2 = new ArrayList<>();
     // add three random members to the group
-    for (int i = 3; i < 6; i++) {
-      members2.add(new GroupMember(GroupMember.GroupMemberStatus.ACTIVE, false, m1.get(i)));
-    }
-    members2.get(0).setGroupLeader(true);
+    
 
     Group group1 = new Group("Group 1", members);
     GroupTrainingSession session1 = new GroupTrainingSession(
