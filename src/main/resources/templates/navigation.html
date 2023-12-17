@@ -22,12 +22,15 @@
                         sec:authorize="hasAnyRole('ADMIN','VERLEIHMANAGER', 'EHRENAMT')">Ausgeliehene Artikel</a>
                   <a class="item" href="shop_warenkorb.html" th:href="@{/warenkorb}"
                         sec:authorize="hasRole('MITGLIED')">Warenkorb</a>
+                  <a class="item" href="member-list" th:href="@{/admin/members}" sec:authorize="hasAnyRole('ADMIN','MITGLIEDERMANAGER')">sehe Mitglieder</a>
+                  <a class="item" href="member-list" th:href="@{/admin/staff}" sec:authorize="hasAnyRole('ADMIN','MITGLIEDERMANAGER')">sehe Mitarbeiter</a>
                   <a class="item" href="admin/all-groups.html" th:href="@{/admin/all-groups}"
                         sec:authorize="hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER')">Gruppenverwaltung</a>
                   <a class="item" href="admin/my-groups.html" th:href="@{/admin/my-groups}"
                         sec:authorize="hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER', 'EHRENAMT')">Meine Gruppen</a>
 
                   <div class="right menu">
+                        <a class="item" th:href="@{/profile}" sec:authorize="isAuthenticated()">Mein Profil</a>
                         <a class="item" th:href="@{/login}" sec:authorize="!isAuthenticated()">Login</a>
                         <form class="item" sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
                               <button type="submit" class="ui button">Logout</button>
