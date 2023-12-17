@@ -26,7 +26,8 @@
                     <th>Rückgabedatum</th>
                     <th>Ausleiher</th>
                     <th>Anzahl</th>
-                    <th th:if="${#authorization.expression('hasRole(''ROLE_VERLEIHMANAGER'')')}">Rückgabe</th>
+                    <th th:if="${#authorization.expression('hasRole(''ROLE_VERLEIHMANAGER'') or hasRole(''ROLE_ADMIN'')')}">Rückgabe</th>
+
                 </tr>
             </thead>
             <tbody>
@@ -36,7 +37,7 @@
                     <td th:text="${ausleihe.rueckgabeDatum != null ? #temporals.format(ausleihe.rueckgabeDatum, 'dd.MM.yyyy HH:mm') : 'Noch nicht zurückgegeben'}">Rückgabedatum</td>
                     <td th:text="${ausleihe.userAccount != null ? ausleihe.userAccount.username : 'Unbekannt'}">Ausleiher</td>
                     <td th:text="${ausleihe.quantity}">Anzahl</td>
-                    <td th:if="${#authorization.expression('hasRole(''ROLE_VERLEIHMANAGER'')')} and ${ausleihe.rueckgabeDatum == null}">
+                    <td th:if="${#authorization.expression('hasRole(''ROLE_VERLEIHMANAGER'') or hasRole(''ROLE_ADMIN'')')} and ${ausleihe.rueckgabeDatum == null}">
                         <form th:action="@{/return/{ausleiheId}(ausleiheId=${ausleihe.id})}" method="post">
                             <input type="submit" value="Rückgabe" />
                         </form>
