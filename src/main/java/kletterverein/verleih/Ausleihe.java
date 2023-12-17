@@ -14,11 +14,11 @@ import java.time.LocalDateTime;
 public class Ausleihe {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO) 
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
-    private LocalDateTime ausleihDatum; 
-    private LocalDateTime rueckgabeDatum; 
+    private LocalDateTime rueckgabeDatum;
+    private LocalDateTime ausleihDatum;
     private int quantity; // quantity of borrowed item
     @ManyToOne
     private UserAccount userAccount;
@@ -29,6 +29,15 @@ public class Ausleihe {
     }
 
     public Ausleihe(LocalDateTime ausleihDatum, LocalDateTime rueckgabeDatum, Item item, int quantity) {
+        if (quantity < 0) {
+            throw new IllegalArgumentException("Quantity cannot be negative");
+        }
+        if (ausleihDatum == null) {
+            throw new IllegalArgumentException("ausleihDatum cannot be null");
+        }
+        if (item == null) {
+            throw new IllegalArgumentException("item cannot be null");
+        }
         this.ausleihDatum = ausleihDatum;
         this.rueckgabeDatum = rueckgabeDatum;
         this.item = item;

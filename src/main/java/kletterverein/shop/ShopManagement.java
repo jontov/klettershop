@@ -2,12 +2,16 @@ package kletterverein.shop;
 
 import static org.salespointframework.core.Currencies.EURO;
 
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Optional;
 
 import org.javamoney.moneta.Money;
+import org.salespointframework.catalog.Product;
 import org.salespointframework.catalog.Product.ProductIdentifier;
-import org.salespointframework.inventory.UniqueInventory;
-import org.salespointframework.inventory.UniqueInventoryItem;
+import org.salespointframework.order.Cart;
+import org.salespointframework.order.CartItem;
 import org.salespointframework.quantity.Quantity;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
@@ -18,9 +22,9 @@ import org.springframework.util.Assert;
 @Transactional
 public class ShopManagement {
       private final ShopKatalog shopKatalog;
-      private final UniqueInventory<UniqueInventoryItem> shopInventar;
+      private final ShopInventar shopInventar;
       
-      public ShopManagement(ShopKatalog shopKatalog, UniqueInventory<UniqueInventoryItem> shopInventar) {
+      public ShopManagement(ShopKatalog shopKatalog, ShopInventar shopInventar) {
             Assert.notNull(shopKatalog, "ShopKatalog must not be null!");
             Assert.notNull(shopInventar, "ShopInventar must not be null!");
             this.shopKatalog = shopKatalog;
@@ -28,13 +32,14 @@ public class ShopManagement {
       }
 
       public void createProdukt(ShopFormular shopFormular){
-            Produkt newProdukt = shopKatalog.save(new Produkt(Money.of(shopFormular.getPreis(), EURO), shopFormular.getTitel(), shopFormular.getBeschreibung(), shopFormular.getBild()));
-            shopInventar.save(new UniqueInventoryItem(newProdukt, Quantity.of(shopFormular.getQuantity())));
+            Produkt newProdukt = shopKatalog.save(new Produkt(Money.of(shopFormular.getPreis(), EURO),//
+                  shopFormular.getTitel(), shopFormular.getBeschreibung(), shopFormular.getBild()));
+            shopInventar.save(new UniqueShopInventarItem(newProdukt, Quantity.of(shopFormular.getQuantity())));
       }
 
       public void deleteProdukt(ProductIdentifier productId){
             Assert.notNull(productId, "die ID des zu löschenden Produktes darf nicht Null sein");
-            Optional<UniqueInventoryItem> ergebnisInventar = shopInventar.findByProductIdentifier(productId);
+            Optional<UniqueShopInventarItem> ergebnisInventar = shopInventar.findByProductIdentifier(productId);
 
             // XOR Operation, falls richtig, dann ist Item in Katalog aber nicht in Inventar oder andersherum
             if(ergebnisInventar.isPresent() ^ shopKatalog.findById(productId).isPresent()){
@@ -63,15 +68,54 @@ public class ShopManagement {
             }
       }
 
-      public Streamable<UniqueInventoryItem> findAllInInventory(){
-            return shopInventar.findAll();
+      public Streamable<UniqueShopInventarItem> findInInventorySortedByMenge(boolean descending){
+            return shopInventar.findSortedByMenge(descending);
       }
 
       public Optional<Produkt> findProduktAusKatalog(ProductIdentifier id){
             return shopKatalog.findById(id);
       }
 
-      public Optional<UniqueInventoryItem> findItemAusInventar(ProductIdentifier id){
-            return shopInventar.findByProductIdentifier(id);
+      public UniqueShopInventarItem findItemAusInventar(ProductIdentifier id){
+            Optional<UniqueShopInventarItem> opt = shopInventar.findByProductIdentifier(id);
+            if(opt.isPresent()){
+                  return opt.get();
+            }
+            return null;
+      }
+
+      public List<String> validateAndGenerateString(Cart cart){
+            Assert.notNull(cart, "cart darf nicht null sein");
+            List<String> result = new LinkedList<>(); 
+            Iterator<CartItem> iter = cart.iterator();
+            while(iter.hasNext()){
+                  CartItem cartItem = iter.next();
+                  Optional<UniqueShopInventarItem> tmp = shopInventar.findByProduct(cartItem.getProduct());
+                  if(tmp.isPresent()){
+                        UniqueShopInventarItem item = tmp.get();
+                        if(item.getQuantity().isLessThan(cartItem.getQuantity())){
+                              result.add(item.getProduct().getName()+ ": ("+//
+                                    cartItem.getQuantity()+") -> ("+item.getQuantity()+")\n");
+                        }
+                  }
+            }
+            return result;
+      }
+
+      public void increaseQuantity(UniqueShopInventarItem item, int anzahl){
+            item.increaseQuantity(Quantity.of(anzahl));
+      }
+
+      public int getQuantity(Product product){
+            Assert.notNull(product, "Product darf nicht null sein");
+            Optional<UniqueShopInventarItem> optItem = shopInventar.findByProduct(product);
+            if(optItem.isPresent()){
+                  return optItem.get().getQuantity().getAmount().intValue();
+            }
+            return 0;
+      }
+
+      public Streamable<Produkt> findAllInKatalog(){
+            return shopKatalog.findAll();
       }
 }

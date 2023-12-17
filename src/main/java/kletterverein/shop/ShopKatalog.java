@@ -1,7 +1,17 @@
 package kletterverein.shop;
 
 import org.salespointframework.catalog.Catalog;
+import org.springframework.data.util.Streamable;
 
 public interface ShopKatalog extends Catalog<Produkt> {
-	//public Iterable getKatalog();
+      default Streamable<Produkt> findSortedByPreis(boolean descending){
+            if(descending){
+                  return findByOrderByPreisvalueDesc();
+            }
+            return findByOrderByPreisvalueAsc();
+      }
+
+      Streamable<Produkt> findByOrderByPreisvalueDesc();
+
+      Streamable<Produkt> findByOrderByPreisvalueAsc();
 }

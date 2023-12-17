@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{admin-layout.html}">
+
+<head>
+</head>
+
+<body>
+  <div layout:fragment="content" id="content">
+
+    <div class="d-flex align-items-center">
+      <div class="rounded-pill overflow-hidden border shadow-sm" style="aspect-ratio: 1;">
+        <img style="width: 40px;"
+          src="https://connectkaro.org/wp-content/uploads/2019/03/placeholder-profile-male-500x500.png" />
+      </div>
+
+      <h3 class="mb-0 ms-3">Max Mustermann</h3>
+      <span class="ms-2">(Admin)</span>
+      <button class="btn btn-outline-primary ms-5">Profil ansehen</button>
+    </div>
+    <div class="w-100 row" style="padding-top: 70px">
+      <div class="col-12 col-sm-5 col-md-4 border-end py-3 pe-3">
+        <ul class="list-group m-0 p-0 mb-3">
+          <a class="list-group-item" href="/shopInventar">Verkauf</a>
+        </ul>
+        <ul class="list-group m-0 p-0 mb-3">
+          <a class="list-group-item" href="/verleihstock">Ausleihe</a>
+        </ul>
+        <ul class="list-group m-0 p-0 mb-3">
+          <a class="list-group-item" href="/index">News verwalten</a>
+        </ul>
+        <ul class="list-group m-0 p-0 mb-3">
+          <a class="list-group-item" href="/admin/staff">Personal verwalten</a>
+        </ul>
+        <ul class="list-group m-0 p-0">
+          <a class="list-group-item active" href="/admin/all-groups">Gruppen verwalten</a>
+        </ul>
+      </div>
+      <div class="col-12 col-sm-7 col-md-8 border-end  pt-5" style="overflow: auto;">
+        <div class="position-relative">
+          <div class="position-absolute d-flex align-items-center w-100 justify-content-end"
+            style="top: 0px; left: 0px; padding-left: 300px; gap: 28px">
+            <form method="get" th:action="@{/admin/invoices}" class="d-flex">
+              <select name="groupId" id="groupId" class="form-select">
+                <option value="all" th:selected="${selectedGroup == null}">Alle Gruppen</option>
+                <option th:each="group, it : ${groups}" th:value="${group.getId()}" th:text="${group.getName()}"
+                  th:selected="${selectedGroup != null && selectedGroup.getId() == group.getId()}">
+                  >
+                </option>
+              </select>
+              <button class="btn btn-primary ms-1">Filtern</button>
+            </form>
+
+          </div>
+          <ul class="nav nav-tabs" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+              <a class="nav-link" aria-current="page" href="/admin/all-groups">Alle Gruppen</a>
+            </li>
+
+            <li class="nav-item" role="presentation">
+              <a class="nav-link" aria-current="page" href="/admin/my-groups">Meine Gruppen</a>
+            </li>
+            <li class="nav-item" role="presentation">
+              <a class="nav-link active" aria-current="page" href="/admin/invoices">Abrechnungen</a>
+            </li>
+
+
+          </ul>
+        </div>
+
+        <div class="tab-content bg-white border-start border-end  border-bottom " id="myTabContent">
+          <div class="tab-pane fade show active p-2" role="tabpanel" aria-labelledby="home-tab" id="invoices-list"
+            style="display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-rows: auto; gap: 10px; max-height: 50vh; overflow-y: auto;">
+            <div th:each="invoice, it : ${invoices}" th:with="index = ${it.count}" th:fragment="invoices-list">
+              <div class="card" th:fragment="invoice" th:id="invoice+${invoice.getId()}">
+                <div class="card-header position-relative">
+
+                  <h5 th:text="${index} + '. ' + ${invoice.getInvoiceTitle()}" class="mb-0">
+                  </h5>
+                </div>
+
+                <div class="card-body">
+                  <b>Leiter</b>: <span
+                    th:text="${invoice.getGroup().getGroupLeader().getUserAccount().getUsername()}"></span>
+                  <br />
+                  <b>Anzahl Mitglieder</b>: <span>
+                    <span th:text="${invoice.getGroup().getAttendees().size()}"></span>
+                    <br />
+                    <b>Stunden Abgerechnet</b>: <span th:text="${invoice.getTotalTrainingTimeToPayString()}"></span>
+                    <br />
+                    <b>Abrechnungsbetrag</b>: <span th:text="${invoice.getTotalPayString()}"></span>
+                    <br />
+                    <b>Abrechnungsdatum</b>: <span th:text="${invoice.getFormattedInvoiceDate()}"></span>
+                    <br />
+                    <b>Start</b>: <span th:text="${invoice.getFormattedInvoiceStartDate()}"></span>
+                    <br />
+                    <b>Ende</b>: <span th:text="${invoice.getFormattedInvoiceEndDate()}"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+</body>
+
+</html>

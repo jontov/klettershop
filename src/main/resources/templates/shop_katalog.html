@@ -5,7 +5,6 @@
 <head>
 
 <meta charset="UTF-8">
-<title>Kletterverein Verleihshop</title>
 <link rel="stylesheet" type="text/css" href="/css/style.css">
 <style>
     body {
@@ -58,6 +57,11 @@
 
 
 </style>
+    <title>Katalog</title>
+
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
+
 </head>
 <body>
 <header>
@@ -79,7 +83,9 @@
                     <td th:each="produkt : ${reihe}">
                         <div class="produkt-karte">
                             <div class="bild">
-                                <img  src="https://gidsha.com/assets/uploads/product2.png" th:hreflang="@{/produktseite/{id}(id=${produkt.id})}" alt="Produktbild" >
+                                <a th:href="@{/produktseite/{id}(id=${produkt.id})}">
+                                    <img  src="https://gidsha.com/assets/uploads/product2.png"  alt="Produktbild" >
+                                </a>
                             </div>
                             <div class="produktname" >
                                 <a class="titel"  th:href="@{/produktseite/{id}(id=${produkt.id})}" th:text="${produkt.name}">Produktname</a>

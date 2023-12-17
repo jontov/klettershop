@@ -1,0 +1,56 @@
+= Protokoll Gruppe 11
+
+Treffen am 01.11.2023
+
+Ort:      SLUB 0.66 +
+Beginn:   11:10 Uhr +
+Ende:     12:40 Uhr
+
+__Schriftführer: Noah Göpel__
+
+*Nächstes Treffen:* +
+08.11.2023, 11:10 Uhr, SLUB 0.47
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Wagner, Arndt-Christian (Kunde und Betreuer)
+- Wickramasinghe, Benasha Tharanga
+- Stehniy, Stanislav
+- Göpel, Noah
+- Viehweger, Lukas
+- Kochs, Florentin
+- Kraikruan, Orawee
+- Vorderbrügge, Jona
+
+== Bemerkungen
+* keine besonderen Vorkommnisse
+
+== Retrospektive des letzten Sprints
+*Issue referenziert die Issue ID von GitHub*
+// Wie ist der Status der im letzten Sprint erstellten Issues/veteilten Aufgaben?
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Aufgabe |Status |Bemerkung
+|#1   |Pflichtenheft     | in Bearbeitung      | muss noch weiter ausgearbeitet werden
+|#2   |Analysediagramm    |ferit | in Pflichtenheft eingearbeitet
+|#3   |Use-Case-Diagramm  |fertig  |in Pflichtenheft eingearbeitet
+|===
+
+
+== Aktueller Stand
+Pflichtenheft muss noch weiter ausgearbeitet werden. VideoShop Erweiterung wurde von allen Teilnehmern erfolgreich durchgeführt.
+
+== Planung des nächsten Sprints
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Titel |Beschreibung |Verantwortlicher |Status
+|#16   |Package Diagramm| Package Diagramm für Entwickler-Dokumentation erstellen    |alle        | offen
+|#16   |Entwickler-Dokumentation| Dokumentation schreiben  |alle   | offen
+|#15   |Anwendungsprototyp| Ersten Entwurf erstellen  |alle   | offen
+|===

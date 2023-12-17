@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Warenkorb</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+</head>
+<body>
+    <header>
+        <h1>Warenkorb</h1>
+    </header>
+    <nav th:insert="~{navigation :: navigation}"></nav>
+        <table class="ui celled table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Anzahl</th>
+                    <th>Preis</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="item : ${cart}">
+                    <td> <a th:href="@{/produktseite/{id}(id=${item.product.id})}" th:text="${item.productName}">Produktname</a> </td>
+                    <td>
+                        <p th:text="${item.quantity}">10</p>
+                        <!-- <p  th:if="${#fields.hasErrors()}"> -->
+                              <!-- invalid Menge</p> -->
+                        <div>
+                            <form th:action="@{/warenkorbplus}" method="post" >
+                                <input type="hidden" name="produktID" th:value="${item.product.id}">
+                                <input type="hidden" name="anzahl" value="1">
+                                <button type="submit">+</button>
+                            </form>
+                            <form th:action="@{/warenkorbplus}" method="post" >
+                                <input type="hidden" name="produktID" th:value="${item.product.id}">
+                                <input type="hidden" name="anzahl" value="-1">
+                                <button type="submit">-</button>
+                            </form>
+                        </div>
+                    </td>
+                    <td th:text="${item.price}"></td>
+                    <td>
+                        <form th:action="@{/warenkorbloeschen}" method="post" >
+                            <input type="hidden" name="produktID" th:value="${item.getId()}">
+                            <button type="submit">Löschen</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="ui horizontal statistic">
+            <div class="label">INSGESAMT   </div>
+            <div class="value"><span th:text="${{cart.price}}">???</span></div>
+        </div>
+
+        <form class="ui form" role="form" th:action="@{/kaufen}" method="post">
+            <div class="form-group">
+                  <button type="submit" th:text="Kaufen" class="ui button">Kaufen</button>     
+            </div>
+        </form>
+</body>
+</html>

@@ -138,3 +138,4 @@ class ProduktTests {
             assertNotEquals(produkt2.hashCode(), produkt3.hashCode(), "hashCodes müssen unterschiedlich sein");
       }
 }
+

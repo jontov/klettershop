@@ -1,9 +1,7 @@
 package kletterverein.shop;
 
 import java.util.Optional;
-
 import org.salespointframework.catalog.Product.ProductIdentifier;
-import org.salespointframework.inventory.UniqueInventoryItem;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -11,12 +9,15 @@ import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-
 import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.RequestParam;
 
+
+@PreAuthorize("hasAnyRole('ADMIN', 'SHOPMANAGER')")
 @Controller
 public class ShopInventarController {
       private static String returnToInventar = "redirect:/shopInventar";
+      private static String returnToIndex = "redirect:/";
       private final ShopManagement shopManagement;
       
       ShopInventarController(ShopManagement shopManagement){
@@ -24,15 +25,13 @@ public class ShopInventarController {
       }
 
       @GetMapping("/shopInventar")
-      @PreAuthorize("hasAnyRole('ADMIN', 'SHOPMANAGER')")
-	  public String lager(Model model){
-            model.addAttribute("inventar", shopManagement.findAllInInventory());
+	public String lager(Model model){
+            model.addAttribute("inventar", shopManagement.findInInventorySortedByMenge(true));
 
             return "shop_inventar";
       }
 
       @GetMapping("/shopNewProdukt")
-      @PreAuthorize("hasAnyRole('ADMIN', 'SHOPMANAGER')")
       String neuesProdukt(Model model, ShopFormular formular){
             return "shop_neu";
       }
@@ -46,7 +45,6 @@ public class ShopInventarController {
             return returnToInventar;
       }
 
-      @PreAuthorize("hasAnyRole('ADMIN', 'SHOPMANAGER')")
       @GetMapping("/deleteProdukt/{id}")
       String entferneProdukt(@PathVariable Optional<ProductIdentifier> id){
             if(id.isPresent()){
@@ -55,15 +53,14 @@ public class ShopInventarController {
             return returnToInventar;
       }
 
-      @PreAuthorize("hasAnyRole('ADMIN', 'SHOPMANAGER')")
       @GetMapping("/changeProdukt/{id}")
       String aendereProdukt(@PathVariable Optional<ProductIdentifier> id, Model model){
             if(id.isPresent()){
                   Optional<Produkt> ergebnisInKatalog = shopManagement.findProduktAusKatalog(id.get());
-                  Optional<UniqueInventoryItem> ergebnisInInventar = shopManagement.findItemAusInventar(id.get());
-                  if(ergebnisInKatalog.isPresent() && ergebnisInInventar.isPresent()){
+                  UniqueShopInventarItem ergebnisInInventar = shopManagement.findItemAusInventar(id.get());
+                  if(ergebnisInKatalog.isPresent() && ergebnisInInventar != null){
                         Produkt tmpProdukt = ergebnisInKatalog.get();
-                        UniqueInventoryItem tmpItem = ergebnisInInventar.get();
+                        UniqueShopInventarItem tmpItem = ergebnisInInventar;
                         ShopFormular formular = new ShopFormular(tmpProdukt.getTitel(), tmpProdukt.getBeschreibung(),tmpProdukt//
                               .getBild(), tmpProdukt.getPrice().getNumber(), tmpItem.getQuantity().getAmount().intValue());
                         model.addAttribute("shopFormular", formular);
@@ -81,4 +78,52 @@ public class ShopInventarController {
             }
             return returnToInventar;
       }
+
+      @GetMapping("/nachbestellen/{optId}")
+      public String nachbestellenAnzeigen(@PathVariable Optional<ProductIdentifier> optId, Model model) {
+            if(optId.isPresent()){
+                  ProductIdentifier productIdentifier = optId.get();
+                  if(shopManagement.findItemAusInventar(productIdentifier) != null){
+                        model.addAttribute("id", productIdentifier);
+                        model.addAttribute("anzahl", 0);
+                        model.addAttribute("price", "0.00");
+                        return "shop_nachbestellen";
+                  }
+            } 
+            return returnToIndex;
+      }
+
+      @PostMapping("/nachbestellen/{optId}")
+      public String nachbestellenAktualisieren(@RequestParam Integer anzahl, Model model, @PathVariable Optional<ProductIdentifier> optId) {
+            if(optId.isPresent()){
+                  ProductIdentifier productIdentifier = optId.get();
+                  Optional<Produkt> optProdukt = shopManagement.findProduktAusKatalog(productIdentifier);
+                  if(optProdukt.isPresent()){
+                        model.addAttribute("id", productIdentifier);
+                        model.addAttribute("price", Math.round(optProdukt.get().getPreisvalue()*50*anzahl)*0.01);
+                        model.addAttribute("anzahl", anzahl);
+                        return "shop_nachbestellen";
+                  }
+            }
+            return returnToIndex;
+      }
+
+      @GetMapping("/nachbestellenCheckout/{optId}/{anzahl}")
+      public String nachbestellenAbschliessen(@PathVariable Integer anzahl, @PathVariable Optional<ProductIdentifier> optId){
+            if(optId.isPresent()){
+                  ProductIdentifier id = optId.get();
+                  UniqueShopInventarItem item = shopManagement.findItemAusInventar(id);
+                  if(item != null){
+                        shopManagement.increaseQuantity(item, anzahl);
+                        /* vorher stand hier: shopManagement.findItemAusInventar(id).increaseQuantity(Quantity.of(anzahl));
+                         * dann musste der Befehl: shopManagement.findItemAusInventar(id); kommen,
+                         * sonst ging die Erweiterung des Inventars nicht
+                         * nach der Auslagerung auf ShopManagement, geht es aber auch ohne den Befehl
+                         */ 
+                        return returnToInventar;
+                  }
+                  return "redirect:/shopKatalog";
+            }
+            return returnToIndex;
+      }    
 }

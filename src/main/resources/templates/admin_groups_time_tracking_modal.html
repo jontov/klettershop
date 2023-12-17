@@ -1,0 +1,79 @@
+<div th:fragment="time-tracking-modal" id="time-tracking-modal">
+  <div class="modal-backdrop fade show"></div>
+  <div class="modal fade show" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+    style="display: block;" aria-modal="true" role="dialog">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Zeiterfassung verwalten</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+            hx-delete="/create-group-one" hx-target="#time-tracking-modal" hx-swap="outerHTML"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-4">
+            <label for="name" class="form-label">Gruppe</label>
+            <input class="form-control" readonly="true" disabled="true" type="text" id="name" name="name" th:name="name"
+              th:value="${form.getGroupName()}" />
+          </div>
+          <div>
+            <label for="time-tracks-list" class="form-label">
+              Alle Übungsstunden
+            </label>
+            <ul class="list-group mb-3" id="time-tracks-list" th:fragment="time-tracks-list">
+              <li th:each="s, it : ${sessions}" th:with="index = ${it.count}"
+                class="list-group-item position-relative d-flex align-items-center">
+
+
+                <div class="d-flex">
+                  <span th:text="${s.getFormattedStart()}"></span>
+                  <span class="mx-2">-</span>
+                  <span th:text="${s.getFormattedEnd()}"></span>
+                </div>
+
+                <form>
+                  <input type="hidden" id="groupId" name="groupId" th:name="groupId" th:value="${form.getGroupId()}" />
+                  <input type="hidden" id="sessionId" name="sessionId" th:name="sessionId" th:value="${s.getId()}" />
+                  <button class="btn btn-sm btn-danger" hx-delete="/remove-session" hx-target="#time-tracking-modal"
+                    hx-swap="outerHTML">X</button>
+                </form>
+
+              </li>
+            </ul>
+
+          </div>
+          <div>
+
+            <form hx-post="/add-session" hx-target="#time-tracking-modal" hx-swap="outerHTML" class="mb-2"
+              sec:authorize="hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER', 'EHRENAMT')">
+              <label for="membersSelect" class="form-label ">
+                Übungsstunde hinzufügen
+              </label>
+              <div class="d-flex mb-2" style="gap:10px">
+                <input type="hidden" id="groupId" name="groupId" th:name="groupId" th:value="${form.getGroupId()}" />
+                <input type="datetime-local" required="true" class="form-control" id="start" name="start"
+                  th:name="start" />
+                <input type="datetime-local" required="true" class="form-control" id="end" name="end" th:name="end" />
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm w-100">Hinzufügen</button>
+            </form>
+            <form method="post" th:action="@{/generate-invoice}"
+              sec:authorize="hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER')">
+              <input type="hidden" id="groupId" name="groupId" th:name="groupId" th:value="${form.getGroupId()}" />
+              <button type="submit" class="btn btn-secondary btn-sm w-100">Abrechnung erstellen</button>
+            </form>
+          </div>
+          <!-- <div class="modal-footer">
+            <button class="btn btn-secondary" hx-delete="/create-group-one" hx-target="#modal"
+              hx-swap="outerHTML">Zurück</button>
+            <button th:if="${form.getMembers().toList().size() == 0}" disabled="true" class="btn btn-primary"
+              data-bs-dismiss="modal">Bestätigen</button>
+            <button th:if="${form.getMembers().toList().size() > 0}" class="btn btn-primary" hx-post="/edit-group"
+              hx-target="body" hx-trigger="click" data-bs-dismiss="modal">Bestätigen</button>
+          </div> -->
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

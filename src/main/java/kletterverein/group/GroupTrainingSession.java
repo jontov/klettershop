@@ -1,16 +1,14 @@
 package kletterverein.group;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 
 import org.salespointframework.time.Interval;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
 
 @Entity
 public class GroupTrainingSession {
@@ -18,13 +16,12 @@ public class GroupTrainingSession {
   @GeneratedValue
   private long id;
 
-  public GroupTrainingSession(Interval trainingSessionInterval, List<GroupMember> trainingSessionAttendees) {
-    this.trainingSessionInterval = trainingSessionInterval;
-    this.trainingSessionAttendees = trainingSessionAttendees;
+  public GroupTrainingSession() {
   }
 
-  @OneToMany(cascade = CascadeType.ALL)
-  private List<GroupMember> trainingSessionAttendees = new ArrayList<>();
+  public GroupTrainingSession(Interval trainingSessionInterval) {
+    this.trainingSessionInterval = trainingSessionInterval;
+  }
 
   private Interval trainingSessionInterval;
 
@@ -32,19 +29,25 @@ public class GroupTrainingSession {
     return trainingSessionInterval;
   }
 
-  public Iterable<GroupMember> getTrainingSessionAttendees() {
-    return trainingSessionAttendees;
-  }
-
   public Interval setTrainingSessionInterval(LocalDateTime start, LocalDateTime end) {
-    Interval newInterval = Interval.from(start).to(end);
-    trainingSessionInterval = newInterval;
+    trainingSessionInterval = Interval.from(start).to(end);
     return trainingSessionInterval;
   }
 
-  public Iterable<GroupMember> setTrainingSessionAttendees(List<GroupMember> newAttendees) {
-    trainingSessionAttendees = newAttendees;
-    return trainingSessionAttendees;
+  public Long getId() {
+    return id;
+  }
+
+  public String getFormattedStart() {
+    DateTimeFormatter germanFormatter = DateTimeFormatter.ofPattern("dd. MMMM yyyy, HH:mm:ss", Locale.GERMANY);
+
+    return trainingSessionInterval.getStart().format(germanFormatter);
+  }
+
+  public String getFormattedEnd() {
+    DateTimeFormatter germanFormatter = DateTimeFormatter.ofPattern("dd. MMMM yyyy, HH:mm:ss", Locale.GERMANY);
+
+    return trainingSessionInterval.getEnd().format(germanFormatter);
   }
 
 }
