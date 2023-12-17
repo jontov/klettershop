@@ -145,6 +145,7 @@ public class MitgliederManagement {
                   String username = optMitglied.get().getUserAccount().getUsername();
                   double tmpDouble = Double.parseDouble(username);
                   mitglieder.deleteById(mitgliedId);
+                  userAccounts.delete(optMitglied.get().getUserAccount());
                   listOfHoles.add(tmpDouble);
                   idDatabase.remove(userId);
 		}

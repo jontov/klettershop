@@ -11,6 +11,9 @@ import org.springframework.validation.BindingResult;
 import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.*;
 import java.util.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 
 @Controller
@@ -156,7 +159,7 @@ public class MitgliedController {
             Set<Mitgliedsstatus> set = new HashSet<>();
             set.add(Mitgliedsstatus.WILLLOESCHEN);
             model.addAttribute("mitglieder", mitgliederManagement.findMitgliederByStatus(set));
-            return "mitglieder_neu";
+            return "mitglieder";
       }
 
       @GetMapping("/mitglieder/neu")
@@ -172,4 +175,11 @@ public class MitgliedController {
             mitgliederManagement.bestaetigeMitglied(id);
             return "redirect:/mitglieder/neu";
       }
+
+      @GetMapping("/willloeschen")
+      public String loeschenBeantragen(@LoggedIn UserAccount user) {
+          mitgliederManagement.beantrageLoeschung(user.getId());
+          return returnToIndex;
+      }
+      
 }
