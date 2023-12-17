@@ -1,12 +1,22 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{admin-layout.html}">
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 
 <head>
+      <meta charset="UTF-8">
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
+      <link rel="stylesheet" th:href="@{/resources/css/style.css}">
 
 </head>
 
 <body>
+
+      <nav th:insert="~{navigation :: navigation}"></nav>
+      
+      <a class="item" href="mitglieder.html" th:href="@{/admin/staff}">alle Mitglieder</a> <br>          
+      <a class="item" href="mitglieder_neu.html" th:href="@{/mitglieder/neu}">neu registrierte Mitglieder</a><br>
+      <a class="item" href="mitglieder.html" th:href="@{/mitglieder/loeschen}">Mitglieder, die Löschen beantragt haben</a>
+    
 <div layout:fragment="content">
 
     <h2>Personal Verwalten</h2>
@@ -47,46 +57,11 @@
                 </div>
             </td>
             <td>
-                <button type="button" class="btn btn-danger" data-bs-toggle="modal"
-                        data-bs-target="#deleteMitgliedModal">
-                    Mitglied löschen
-                </button>
+                  <a th:href="@{/delete-user/{id}(id=${mitglied.getUserAccount().id})}">Löschen</button>
             </td>
         </tr>
         </tbody>
     </table>
-
-    <!-- Delete Mitglied Confirmation Modal -->
-    <div class="modal fade" id="deleteMitgliedModal" tabindex="-1" role="dialog"
-         aria-labelledby="deleteMitgliedModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="deleteMitgliedModalLabel">Mitglied löschen</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <p>Are you sure you want to delete this Mitglied?</p>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
-                    <button type="button" class="btn btn-danger" onclick="deleteUser('${mitglied.userAccount.id}')">Löschen</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script th:inline="javascript">
-        /*<![CDATA[*/
-
-        // Updated JavaScript function to match the endpoint
-        function deleteUser(userId) {
-            // Redirect to the delete endpoint
-            window.location.href = '/delete-user?userId=' + userId;
-        }
-
-        /*]]>*/
-    </script>
 
 </div>
 

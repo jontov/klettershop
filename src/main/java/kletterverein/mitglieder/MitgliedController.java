@@ -12,6 +12,7 @@ import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.*;
 import java.util.*;
 
+
 @Controller
 public class MitgliedController {
 
@@ -81,8 +82,8 @@ public class MitgliedController {
 		return "redirect:/admin/staff";
 	}
 
-	@PostMapping("/delete-user")
-	public String deleteUser(@RequestParam("userId") UserAccount.UserAccountIdentifier userId) {
+	@GetMapping("/delete-user/{userId}")
+	public String deleteUser(@PathVariable UserAccount.UserAccountIdentifier userId) {
 		try {
 			mitgliederManagement.deleteUser(userId);
 			return "redirect:/admin/staff";
@@ -148,5 +149,27 @@ public class MitgliedController {
 
             mitgliederManagement.aenderePasswort(useraccount.get(), passwortFormular);
             return "mitglied_passwordChangeSuccess";
+      }
+
+      @GetMapping("/mitglieder/loeschen")
+      public String zuLoeschendeMitgliederAnzeigen(Model model) {
+            Set<Mitgliedsstatus> set = new HashSet<>();
+            set.add(Mitgliedsstatus.WILLLOESCHEN);
+            model.addAttribute("mitglieder", mitgliederManagement.findMitgliederByStatus(set));
+            return "mitglieder_neu";
+      }
+
+      @GetMapping("/mitglieder/neu")
+      public String neueMitgliederAnzeigen(Model model) {
+            Set<Mitgliedsstatus> set = new HashSet<>();
+            set.add(Mitgliedsstatus.UNBESTAETIGT);
+            model.addAttribute("mitglieder", mitgliederManagement.findMitgliederByStatus(set));
+            return "mitglieder_neu";
+      }
+
+      @GetMapping("/accept-user/{id}")
+      public String getMethodName(@PathVariable UserAccount.UserAccountIdentifier id) {
+            mitgliederManagement.bestaetigeMitglied(id);
+            return "redirect:/mitglieder/neu";
       }
 }

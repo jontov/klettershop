@@ -31,6 +31,9 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -101,9 +104,11 @@ public class MitgliederManagement {
 		userAccount.setLastname(lastName);
             userAccount.setEmail(registrationForm.getEmail());
             userAccounts.save(userAccount);
+            userAccounts.disable(userAccount.getId());
 
 		// Create Mitglied
 		Mitglied mitglied = new Mitglied(userAccount, dateOfBirth, registrationForm.getAdresse());
+            mitglied.setMitgliedsstatus(Mitgliedsstatus.UNBESTAETIGT);
 
             if(iban != null){
                   mitglied.setIban(iban);
@@ -158,7 +163,7 @@ public class MitgliederManagement {
             Optional<Mitglied> optMitglied = mitglieder.findById(idDatabase.get(userAccountIdentifier));
             if(optMitglied.isPresent()){
                   optMitglied.get().setMitgliedsstatus(Mitgliedsstatus.STARTPASSWORT);
-                  userAccounts.enable(userAccountIdentifier);
+                  optMitglied.get().getUserAccount().setEnabled(true);
             }
       }
 
@@ -169,14 +174,16 @@ public class MitgliederManagement {
             }
       }
 
-      public Streamable<Mitglied> findMitgliederByStatus(Set<Mitgliedsstatus> mitgliedsstatus){
+      public List<Mitglied> findMitgliederByStatus(Set<Mitgliedsstatus> mitgliedsstatus){
             Streamable<Mitglied> all = mitglieder.findAll();
-            Streamable<Mitglied> result = Streamable.empty();
-            all.forEach(mitglied ->{
-                  if (mitgliedsstatus.contains(mitglied.getMitgliedsstatus())){
-                        result.and(mitglied);
+            List<Mitglied> result = new LinkedList<>();
+            Iterator<Mitglied> iter = all.iterator();
+            while(iter.hasNext()){
+                  Mitglied tmp = iter.next();
+                  if(mitgliedsstatus.contains(tmp.getMitgliedsstatus())){
+                        result.add(tmp);
                   }
-            });
+            }
             return result;
       }
 
