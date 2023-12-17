@@ -1,69 +1,61 @@
-/*
- * Copyright 2013-2019 the original author or authors.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package kletterverein.mitglieder;
 
 import jakarta.persistence.Embeddable;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToOne;
-import kletterverein.mitglieder.Mitglied.CustomerIdentifier;
-
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.util.UUID;
-
 import org.jmolecules.ddd.types.Identifier;
 import org.salespointframework.core.AbstractAggregateRoot;
 import org.salespointframework.useraccount.UserAccount;
 
-// (｡◕‿◕｡)
-// Salespoint bietet nur eine UserAccount Verwaltung, für weitere Attribute sollte eine extra
-// Klasse geschrieben werden. Unser Kunde hat noch eine Adresse, das bietet der UserAccount nicht.
-// Um den Customer in die Datenbank zu bekommen, schreiben wir ein CustomerRepository.
-
 @Entity
-public class Mitglied extends AbstractAggregateRoot<CustomerIdentifier> {
+public class Mitglied extends AbstractAggregateRoot<Mitglied.MitgliedIdentifier> {
 
-	private @EmbeddedId CustomerIdentifier id = new CustomerIdentifier();
-
-	private String address;
-
-	// (｡◕‿◕｡)
-	// Jedem Customer ist genau ein UserAccount zugeordnet, um später über den
-	// UserAccount an den
-	// Customer zu kommen, speichern wir den hier
-	@OneToOne //
+	@EmbeddedId
+	private MitgliedIdentifier mitgliedIdentifier;
+      @OneToOne
 	private UserAccount userAccount;
+	private String address;
+	private String iban;
+      private LocalDate dateOfBirth;
+      private Mitgliedsstatus mitgliedsstatus = Mitgliedsstatus.UNBESTAETIGT;
+	
 
-	@SuppressWarnings("unused")
-	private Mitglied() {
-	}
-
-	public Mitglied(UserAccount userAccount, String address) {
+	public Mitglied(UserAccount userAccount, LocalDate dateOfBirth, String address, String iban) {
 		this.userAccount = userAccount;
 		this.address = address;
+            if(iban != null){
+                  this.iban = iban;
+            }
+            this.mitgliedIdentifier = new MitgliedIdentifier();
+            this.dateOfBirth = dateOfBirth;
 	}
 
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see org.springframework.data.domain.Persistable#getId()
-	 */
+      public Mitglied(UserAccount userAccount, LocalDate dateOfBirth, String address){
+            this(userAccount, dateOfBirth, address, null);
+      }
+
+	public Mitglied() {
+	}
+
 	@Override
-	public CustomerIdentifier getId() {
-		return id;
+	public MitgliedIdentifier getId() {
+		return mitgliedIdentifier;
+	}
+
+      public UserAccount getUserAccount() {
+	      return userAccount;
+      }
+
+      public String getIban() {
+		return iban;
+	}
+
+	public void setIban(String iban) {
+		this.iban = iban;
 	}
 
 	public String getAddress() {
@@ -74,12 +66,32 @@ public class Mitglied extends AbstractAggregateRoot<CustomerIdentifier> {
 		this.address = address;
 	}
 
-	public UserAccount getUserAccount() {
-		return userAccount;
-	}
+      public Mitgliedsstatus getMitgliedsstatus(){
+            return mitgliedsstatus;
+      }
+
+      public void setMitgliedsstatus(Mitgliedsstatus mitgliedsstatus){
+            this.mitgliedsstatus = mitgliedsstatus;
+      }
+      
+      public LocalDate getDateOfBirth() {
+            return dateOfBirth;
+      }
+
+      public void setDateOfBirth(LocalDate dateOfBirth) {
+            this.dateOfBirth = dateOfBirth;
+      }
+
+      public String getUsername(){
+            return userAccount.getUsername();
+      }
+
+      public String getFullName(){
+            return userAccount.getFirstname()+" "+userAccount.getLastname();
+      }
 
 	@Embeddable
-	public static final class CustomerIdentifier implements Identifier, Serializable {
+	public static final class MitgliedIdentifier implements Identifier, Serializable {
 
 		private static final long serialVersionUID = 7740660930809051850L;
 		private final @SuppressWarnings("unused") UUID identifier;
@@ -87,7 +99,7 @@ public class Mitglied extends AbstractAggregateRoot<CustomerIdentifier> {
 		/**
 		 * Creates a new unique identifier for {@link Mitglied}s.
 		 */
-		CustomerIdentifier() {
+		MitgliedIdentifier() {
 			this(UUID.randomUUID());
 		}
 
@@ -96,13 +108,13 @@ public class Mitglied extends AbstractAggregateRoot<CustomerIdentifier> {
 		 *
 		 * @param identifier The string representation of the identifier.
 		 */
-		CustomerIdentifier(UUID identifier) {
+		MitgliedIdentifier(UUID identifier) {
 			this.identifier = identifier;
 		}
 
 		/*
 		 * (non-Javadoc)
-		 * 
+		 *
 		 * @see java.lang.Object#hashCode()
 		 */
 		@Override
@@ -118,7 +130,7 @@ public class Mitglied extends AbstractAggregateRoot<CustomerIdentifier> {
 
 		/*
 		 * (non-Javadoc)
-		 * 
+		 *
 		 * @see java.lang.Object#equals(java.lang.Object)
 		 */
 		@Override
@@ -128,7 +140,7 @@ public class Mitglied extends AbstractAggregateRoot<CustomerIdentifier> {
 				return true;
 			}
 
-			if (!(obj instanceof CustomerIdentifier that)) {
+			if (!(obj instanceof MitgliedIdentifier that)) {
 				return false;
 			}
 

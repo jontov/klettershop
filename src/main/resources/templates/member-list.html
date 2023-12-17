@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{admin-layout.html}">
+
+<head>
+
+</head>
+
+<body>
+
+<div layout:fragment="content" class="mb-5">
+    <h2>Mitglieder Verwalten</h2>
+
+
+    <div class="input-group mb-3">
+        <input type="text" class="form-control" placeholder="Search by name" aria-label="Recipient's username"
+               aria-describedby="button-addon2" id="searchInput">
+        <button class="btn btn-primary" type="button" onclick="searchMembers()">Suchen</button>
+    </div>
+
+
+    <table class="table table-bordered" id="mitgliederTable">
+        <thead>
+        <tr>
+            <th>Username</th>
+            <!-- <th>Vorname</th> -->
+            <!-- <th>Name</th> -->
+            <th>Address</th>
+
+            <th>IBAN</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+
+        <tr th:each="member : ${mitglieder}">
+            <td th:text="${member.username}"></td>
+            <!--<td th:text="${member.getFirstName()}"></td>
+            <td th:text="${member.getLastName()}"></td> -->
+            <!-- <td th:text="$member.getFullName()"></td> -->
+            <td th:text="${member.getAddress()}"></td>
+
+            <td th:text="${member.getIban()}"></td>
+            <td>
+
+                <a th:href="@{/admin/profile/{id}(id = ${member.userAccount.id})}" class="btn btn-secondary">Profil Ansehen</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+
+</body>
+
+</html>

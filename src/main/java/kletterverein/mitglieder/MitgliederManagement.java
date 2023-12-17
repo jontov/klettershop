@@ -16,64 +16,197 @@
 package kletterverein.mitglieder;
 
 import org.salespointframework.useraccount.Password.UnencryptedPassword;
+import org.salespointframework.useraccount.UserAccount.UserAccountIdentifier;
 import org.salespointframework.useraccount.Role;
+import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.Assert;
 
+import kletterverein.mitglieder.Mitglied.MitgliedIdentifier;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
+import java.util.SortedSet;
+import java.util.TreeSet;
+
 /**
  * Implementation of business logic related to {@link Mitglied}s.
  *
  * @author Oliver Gierke
  */
+
 @Service
 @Transactional
 public class MitgliederManagement {
 
-	public static final Role MITGLIEDER_ROLE = Role.of("MITGLIED");
-	public static final Role ADMIN_ROLE = Role.of("ADMIN");
-	public static final Role SHOPMANAGER_ROLE = Role.of("SHOPMANAGER");
-	public static final Role VERLEIHMANAGER_ROLE = Role.of("VERLEIHMANAGER");
-	public static final Role EHRENAMT_ROLE = Role.of("EHRENAMT");
-	public static final Role GESCHAEFTSFUEHRUNG_ROLE = Role.of("GESCHAEFTSFUEHRUNG");
-	public static final Role GRUPPENMANAGER_ROLE = Role.of("GRUPPENMANAGER");
+	public static final Role MITGLIED_Role = Role.of("MITGLIED");
+	public static final Role ADMIN_Role = Role.of("ADMIN");
+	public static final Role SHOP_Role = Role.of("SHOPMANAGER");
+	public static final Role VERLEIH_Role = Role.of("VERLEIHMANAGER");
+	public static final Role EHRENAMT_Role = Role.of("EHRENAMT");
+	public static final Role GESCHAEFTSFUEHRUNG_Role = Role.of("GESCHAEFTSFUEHRUNG");
+	public static final Role GRUPPEN_Role = Role.of("GRUPPENMANAGER");
+      public static final Role POST_Role = Role.of("POSTMANAGER");
 
-	private final MitgliederRepository customers;
+      private double nextFreeId = 23000000001.0;
+      private SortedSet<Double> listOfHoles = new TreeSet<>();
+
+      private final Map<UserAccount.UserAccountIdentifier, Mitglied.MitgliedIdentifier> idDatabase = new HashMap<>();
+
+	private final MitgliederRepository mitglieder;
 	private final UserAccountManagement userAccounts;
 
-	/**
-	 * Creates a new {@link MitgliederManagement} with the given
-	 * {@link MitgliederRepository} and
-	 * {@link UserAccountManagement}.
-	 *
-	 * @param customers    must not be {@literal null}.
-	 * @param userAccounts must not be {@literal null}.
-	 */
-	MitgliederManagement(MitgliederRepository customers, UserAccountManagement userAccounts) {
-
-		Assert.notNull(customers, "CustomerRepository must not be null!");
+	// @Autowired
+	public MitgliederManagement(MitgliederRepository mitglieder, UserAccountManagement userAccounts) {
+		Assert.notNull(mitglieder, "MitgliederRepository must not be null!");
 		Assert.notNull(userAccounts, "UserAccountManagement must not be null!");
 
-		this.customers = customers;
+		this.mitglieder = mitglieder;
 		this.userAccounts = userAccounts;
 	}
 
-	public Mitglied createCustomer(String name, String pwd, Role... rollen) {
+	public UsernameAndPassword createMitglied(RegistrationForm registrationForm) {
+		Assert.notNull(registrationForm, "RegistrationForm must not be null");
 
-		var password = UnencryptedPassword.of(pwd);
-		var userAccount = userAccounts.create(name, password, rollen);
+		String firstName = registrationForm.getFirstName();
+		String lastName = registrationForm.getLastName();
+            String iban = registrationForm.getIban();
+            // String adresse = registrationForm.getAdresse();
+            LocalDate dateOfBirth = registrationForm.getDateOfBirth();
+            // String email = registrationForm.getEmail();
+		// String iban = registrationForm.getIban();
 
-		return customers.save(new Mitglied(userAccount, "adresse"));
+		// Assert.hasText(firstName, "First name must not be empty or null");
+		// Assert.hasText(lastName, "Last name must not be empty or null");
+		// Assert.hasText(username, "Username must not be empty or null");
+
+            String pwd = "Start"+lastName+firstName+dateOfBirth.format(DateTimeFormatter.ofPattern("yyyyMMdd"));
+		// String fullName = firstName + " " + lastName;
+		UnencryptedPassword password = UnencryptedPassword.of(pwd);
+		// Role role = MITGLIED_Role;
+
+            String username = getFirstFreeId();
+
+		// Create UserAccount
+		UserAccount userAccount = userAccounts.create(username, password, MITGLIED_Role);
+		userAccount.setFirstname(firstName);
+		userAccount.setLastname(lastName);
+            userAccount.setEmail(registrationForm.getEmail());
+            userAccounts.save(userAccount);
+
+		// Create Mitglied
+		Mitglied mitglied = new Mitglied(userAccount, dateOfBirth, registrationForm.getAdresse());
+
+            if(iban != null){
+                  mitglied.setIban(iban);
+            }
+
+		// Save Mitglied
+		mitglieder.save(mitglied);
+            
+            // muss später aktiviert werden, damit nicht jedes neue Mitglied sich sofort anmelden kann
+            // userAccounts.disable(userAccount.getId());
+
+            idDatabase.put(userAccount.getId(), mitglied.getId());
+
+            return new UsernameAndPassword(username, pwd);
 	}
 
-	/**
-	 * Returns all {@link Mitglied}s currently available in the system.
-	 *
-	 * @return all {@link Mitglied} entities.
-	 */
 	public Streamable<Mitglied> findAll() {
-		return customers.findAll();
+		return mitglieder.findAll();
 	}
+
+	public Optional<Mitglied> findById(MitgliedIdentifier id) {
+            Assert.notNull(id, "MitgliederIdentifier darf nicht null sein");
+		return mitglieder.findById(id);
+	}
+
+	// private Role determineDefaultRole(RegistrationForm registrationForm) {
+	// 	// You can implement custom logic to determine the default role based on conditions.
+	// 	// For now, returning MITGLIED_Role as the default.
+	// 	return MITGLIED_Role;
+	// }
+
+	public void deleteUser(UserAccount.UserAccountIdentifier userId) {
+            MitgliedIdentifier mitgliedId = idDatabase.get(userId);
+            if(mitgliedId == null){
+                  // später darf das nicht mehr auftreten, aber jetzt haben Admin, ... ein Useraccount, aber kein Mitgliedsaccount
+                  return;
+            }
+		Optional<Mitglied> optMitglied = mitglieder.findById(mitgliedId);
+		if (optMitglied.isPresent()) {
+                  String username = optMitglied.get().getUserAccount().getUsername();
+                  double tmpDouble = Double.parseDouble(username);
+                  mitglieder.deleteById(mitgliedId);
+                  listOfHoles.add(tmpDouble);
+                  idDatabase.remove(userId);
+		 }// else {
+		// 	throw new IllegalStateException("User with ID " + userId + " was not found.");
+		// }
+	}
+
+      private String getFirstFreeId(){
+            if(listOfHoles.isEmpty()){
+                  nextFreeId+=1;
+                  return BigDecimal.valueOf(nextFreeId-1).toString();
+            }
+            return BigDecimal.valueOf(listOfHoles.first()).toString();
+            // return String.valueOf(firstFreeId).split("\\.")[0];
+      }
+
+      public void bestaetigeMitglied(UserAccount.UserAccountIdentifier userAccountIdentifier){
+            Optional<Mitglied> optMitglied = mitglieder.findById(idDatabase.get(userAccountIdentifier));
+            if(optMitglied.isPresent()){
+                  optMitglied.get().setMitgliedsstatus(Mitgliedsstatus.STARTPASSWORT);
+                  userAccounts.enable(userAccountIdentifier);
+            }
+      }
+
+      public void beantrageLoeschung(UserAccount.UserAccountIdentifier userAccountIdentifier){
+            Optional<Mitglied> optMitglied = mitglieder.findById(idDatabase.get(userAccountIdentifier));
+            if(optMitglied.isPresent()){
+                  optMitglied.get().setMitgliedsstatus(Mitgliedsstatus.WILLLOESCHEN);
+            }
+      }
+
+      public Streamable<Mitglied> findMitgliederByStatus(Mitgliedsstatus mitgliedsstatus){
+            Streamable<Mitglied> all = mitglieder.findAll();
+            Streamable<Mitglied> result = Streamable.empty();
+            all.forEach(mitglied ->{
+                  if (mitglied.getMitgliedsstatus().equals(mitgliedsstatus)){
+                        result.and(mitglied);
+                  }
+            });
+            return result;
+      }
+
+      public Optional<Mitglied> findMitgliedByUserId(UserAccountIdentifier id){
+            Assert.notNull(id, "UserAccountIdentifier darf nicht null sein");
+            return mitglieder.findById(idDatabase.get(id));
+      }
+
+      public class UsernameAndPassword{
+            private String username;
+            private String password;
+            
+            public UsernameAndPassword(String username, String password) {
+                  this.username = username;
+                  this.password = password;
+            }
+
+            public String getUsername() {
+                  return username;
+            }
+            
+            public String getPassword() {
+                  return password;
+            }
+      }
 }

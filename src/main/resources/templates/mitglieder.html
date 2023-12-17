@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{admin-layout.html}">
+
+<head>
+
+</head>
+
+<body>
+<div layout:fragment="content">
+
+    <h2>Personal Verwalten</h2>
+
+    <button type="button" class="btn btn-primary" hx-trigger="click">
+        Mitglied Hinzufügen
+    </button>
+
+    <br>
+
+    <table class="table table-bordered" id="mitgliederTable">
+        <thead>
+        <tr>
+            <th>Username</th>
+            <th>Mitglied Name</th>
+            <th>Rolle</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="mitglied : ${mitglieder}">
+            <td th:text="${mitglied.getUsername()}"></td>
+            <td th:text="${mitglied.getFullName()}"></td>
+            <td>
+                <div class="dropdown">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" id="rolleDropdown"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                        <!-- Display the current role -->
+                        <span th:text="${mitglied.userAccount.roles.toList()[0].name}"></span>
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="rolleDropdown">
+                        <!-- Add options for each role -->
+                        <li th:each="role : ${roles}">
+                            <a class="dropdown-item" href="#"
+                               th:data-role="${role.name}">${role.name}</a>
+                        </li>
+                    </ul>
+                </div>
+            </td>
+            <td>
+                <button type="button" class="btn btn-danger" data-bs-toggle="modal"
+                        data-bs-target="#deleteMitgliedModal">
+                    Mitglied löschen
+                </button>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <!-- Delete Mitglied Confirmation Modal -->
+    <div class="modal fade" id="deleteMitgliedModal" tabindex="-1" role="dialog"
+         aria-labelledby="deleteMitgliedModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="deleteMitgliedModalLabel">Mitglied löschen</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Are you sure you want to delete this Mitglied?</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+                    <button type="button" class="btn btn-danger" onclick="deleteUser('${mitglied.userAccount.id}')">Löschen</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script th:inline="javascript">
+        /*<![CDATA[*/
+
+        // Updated JavaScript function to match the endpoint
+        function deleteUser(userId) {
+            // Redirect to the delete endpoint
+            window.location.href = '/delete-user?userId=' + userId;
+        }
+
+        /*]]>*/
+    </script>
+
+</div>
+
+</body>
+
+</html>
