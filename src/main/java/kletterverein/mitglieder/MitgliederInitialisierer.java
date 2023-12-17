@@ -1,24 +1,11 @@
-/*
-q * Copyright 2017-2019 the original author or authors.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package kletterverein.mitglieder;
 
+
+import java.time.LocalDate;
+
 import org.salespointframework.core.DataInitializer;
-import org.salespointframework.useraccount.Password.UnencryptedPassword;
-import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccountManagement;
+import org.salespointframework.useraccount.Password.UnencryptedPassword;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.Order;
@@ -29,8 +16,7 @@ import org.springframework.util.Assert;
  * Initializes default user accounts and customers. The following are created:
  * <ul>
  * <li>An admin user named "boss".</li>
- * <li>The customers "hans", "dextermorgan", "earlhickey", "mclovinfogell"
- * backed by user accounts with the same
+ * <li>The customers "hans", "dextermorgan", "earlhickey", "mclovinfogell" backed by user accounts with the same
  * name.</li>
  * </ul>
  *
@@ -40,60 +26,58 @@ import org.springframework.util.Assert;
 @Order(10)
 class MitgliederInitialisierer implements DataInitializer {
 
-	private static final Logger LOG = LoggerFactory.getLogger(MitgliederInitialisierer.class);
 
-	public static final Role MITGLIEDER_ROLE = Role.of("MITGLIED");
-	public static final Role ADMIN_ROLE = Role.of("ADMIN");
-	public static final Role SHOPMANAGER_ROLE = Role.of("SHOPMANAGER");
-	public static final Role VERLEIHMANAGER_ROLE = Role.of("VERLEIHMANAGER");
-	public static final Role EHRENAMT_ROLE = Role.of("EHRENAMT");
-	public static final Role GESCHAEFTSFUEHRUNG_ROLE = Role.of("GESCHAEFTSFUEHRUNG");
-	public static final Role GRUPPENMANAGER_ROLE = Role.of("GRUPPENMANAGER");
 
 	private final UserAccountManagement userAccountManagement;
-	private final MitgliederManagement customerManagement;
+	private final MitgliederManagement mitgliederManagement;
+	private static final Logger LOG = LoggerFactory.getLogger(MitgliederInitialisierer.class);
+
+
 
 	/**
-	 * Creates a new {@link MitgliederInitialisierer} with the given
-	 * {@link UserAccountManagement} and
+	 * Creates a new {@link MitgliederInitialisierer} with the given {@link UserAccountManagement} and
 	 * {@link MitgliederRepository}.
 	 *
 	 * @param userAccountManagement must not be {@literal null}.
-	 * @param customerManagement    must not be {@literal null}.
+	 * @param mitgliederManagement must not be {@literal null}.
 	 */
-	MitgliederInitialisierer(UserAccountManagement userAccountManagement, MitgliederManagement customerManagement) {
-
+	MitgliederInitialisierer(UserAccountManagement userAccountManagement, MitgliederManagement mitgliederManagement) {
 		Assert.notNull(userAccountManagement, "UserAccountManagement must not be null!");
-		Assert.notNull(customerManagement, "CustomerRepository must not be null!");
+		Assert.notNull(mitgliederManagement, "MitgliederManagement must not be null!");
 
 		this.userAccountManagement = userAccountManagement;
-		this.customerManagement = customerManagement;
+		this.mitgliederManagement = mitgliederManagement;
 	}
 
 	/*
 	 * (non-Javadoc)
-	 * 
 	 * @see org.salespointframework.core.DataInitializer#initialize()
 	 */
 	@Override
 	public void initialize() {
 
-		// Skip creation if database was already populated
+		// Skip creation if the database was already populated
 		if (userAccountManagement.findByUsername("admin").isPresent()) {
 			return;
 		}
 
-		LOG.info("Erzeuge dummy-Mitglieder");
+            LOG.info("Erzeuge dummy-Mitglieder");
+            UnencryptedPassword password = UnencryptedPassword.of("123");
 
-		String password = "123";
+            userAccountManagement.create("admin", password, MitgliederManagement.ADMIN_Role, MitgliederManagement.MITGLIED_Role);
+            userAccountManagement.create("shop", password, MitgliederManagement.SHOP_Role, MitgliederManagement.MITGLIED_Role);
+            userAccountManagement.create("verleih", password, MitgliederManagement.VERLEIH_Role, MitgliederManagement.MITGLIED_Role);
+            userAccountManagement.create("gruppen", password, MitgliederManagement.GRUPPEN_Role, MitgliederManagement.MITGLIED_Role);
+            userAccountManagement.create("post", password, MitgliederManagement.POST_Role, MitgliederManagement.MITGLIED_Role);
+            userAccountManagement.create("ehrenamt", password, MitgliederManagement.EHRENAMT_Role, MitgliederManagement.MITGLIED_Role);
 
-		customerManagement.createCustomer("admin", password, MITGLIEDER_ROLE, ADMIN_ROLE);
-		customerManagement.createCustomer("verleih", password, MITGLIEDER_ROLE, VERLEIHMANAGER_ROLE);
-		customerManagement.createCustomer("shop", password, MITGLIEDER_ROLE, SHOPMANAGER_ROLE);
-		customerManagement.createCustomer("gruppen", password, MITGLIEDER_ROLE, GRUPPENMANAGER_ROLE);
-		customerManagement.createCustomer("mitglied1", password, MITGLIEDER_ROLE);
-		customerManagement.createCustomer("mitglied2", password, MITGLIEDER_ROLE);
-		customerManagement.createCustomer("mitglied3", password, MITGLIEDER_ROLE);
-		customerManagement.createCustomer("ehrenamt", password, MITGLIEDER_ROLE, EHRENAMT_ROLE);
-	}
+		mitgliederManagement.createMitglied(new RegistrationForm("Hans", "Meier", "Musterstrasse 1 01111 Dresden",
+                  LocalDate.of(2000, 1, 1), "muster@mail.com", "DE933445334453"));
+            mitgliederManagement.createMitglied(new RegistrationForm("Malte", "Malteson", "Musterstrasse 2 01111 Dresden",
+                  LocalDate.of(2000, 4, 5), "muster3@mail.com", "DE933443434453"));
+            mitgliederManagement.createMitglied(new RegistrationForm("Jochen", "Jürgeson", "Musterstrasse 3 01111 Dresden",
+                  LocalDate.of(2000, 11, 23), "muster34@mail.com", ""));
+            mitgliederManagement.createMitglied(new RegistrationForm("Ulrike", "Mehr", "Musterstrasse 4 01111 Dresden",
+                  LocalDate.of(2000, 10, 10), "muster43@mail.com", ""));
+      }
 }

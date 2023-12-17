@@ -67,7 +67,7 @@ public class AusleihenController {
     public String viewBorrowedItems(@LoggedIn Optional<UserAccount> userAccount, Model model) {
         return userAccount.map(account -> {
             model.addAttribute("ausleihen",
-                    (account.hasRole(MitgliederManagement.VERLEIHMANAGER_ROLE)) ? ausleihenRepository.findAll()
+                    (account.hasRole(MitgliederManagement.VERLEIH_Role)) ? ausleihenRepository.findAll()
                             : ausleihenRepository.findByUserAccount(account));
             return "ausgelieheneArtikel";
         }).orElse("redirect:/login");
