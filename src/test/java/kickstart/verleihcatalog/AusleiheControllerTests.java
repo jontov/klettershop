@@ -13,6 +13,7 @@ import org.salespointframework.catalog.Product.ProductIdentifier;
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
 import org.salespointframework.useraccount.UserAccount;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.ui.Model;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -56,6 +57,7 @@ public class AusleiheControllerTests {
 	}
 
 	@Test
+	@WithMockUser(roles = {"VERLEIHMANAGER"})
 	void returnItemTest() {
 		Long ausleiheId = 1L;
 		when(itemManagement.returnItem(ausleiheId, userAccount.get())).thenReturn(true);
@@ -65,6 +67,7 @@ public class AusleiheControllerTests {
 	}
 
 	@Test
+	@WithMockUser (roles = {"VERLEIHMANAGER"})
 	void deleteBorrowedItemTest() {
 		Long ausleiheId = 1L;
 		when(ausleihenRepository.findById(ausleiheId)).thenReturn(Optional.of(new Ausleihe()));
@@ -74,6 +77,7 @@ public class AusleiheControllerTests {
 	}
 
 	@Test
+	@WithMockUser(roles = {"EHRENAMT","VERLEIHMANAGER"})
 	void viewBorrowedItemsTest() {
 		Model model = mock(Model.class);
 		List<Ausleihe> ausleiheList = Collections.singletonList(new Ausleihe());
