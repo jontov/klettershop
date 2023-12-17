@@ -9,7 +9,7 @@
             <div class="ui menu">
                   <a class="item" href="welcome.html" th:href="@{/index}">Startseite</a>
                   <a class="item" href="shopInventar.html" th:href="@{/shopInventar}"
-                        sec:authorize="hasAnyRole('ADMIN', 'CEO', 'SHOPMANAGER')">Lager</a>
+                        sec:authorize="hasAnyRole('ADMIN', 'CEO', 'SHOPMANAGER')">Shop Lager</a>
                   <a class="item" href="shopKatalog.html" th:href="@{/shopKatalog}"
                         sec:authorize="hasRole('MITGLIED')">Shop Katalog</a>
                   <a class="item" href="bestellungen" th:href="@{/bestellungen}"
