@@ -42,6 +42,7 @@ public class itemManagementTests {
 	void setUp() {
 		mockVerleihKatalog = mock(VerleihKatalog.class);
 		mockAusleihenRepository = mock(AusleihenRepository.class);
+		mockVerleihInventory = mock(UniqueInventory.class);
 		mockUserAccount = mock(UserAccount.class);
 		itemManagement = new ItemManagement(mockVerleihKatalog, mockVerleihInventory, mockAusleihenRepository);
 	}
