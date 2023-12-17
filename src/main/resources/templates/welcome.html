@@ -1,39 +1,46 @@
 <!DOCTYPE html>
 <html lang="de">
-	<head>
-		<meta charset="utf-8">
-		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
-            <link rel="stylesheet" th:href="@{/resources/css/style.css}">
-		<title th:text="#{welcome.title}">Welcome!</title>
-	</head>
-	<body>
-            <nav th:insert="~{navigation :: navigation}"></nav>
 
-		<h1 th:text="#{welcome.title}">Welcome!</h1>
-		<p th:text="#{welcome.text}"></p>
+<head>
+	<meta charset="utf-8">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
+	<link rel="stylesheet" th:href="@{/resources/css/style.css}">
+	<title th:text="#{welcome.title}">Welcome!</title>
+</head>
 
+<body>
+	<nav th:insert="~{navigation :: navigation}"></nav>
 
-            <div id="entries" class="mx-auto">			
-			<div th:each="post : ${posts}" th:fragment="posts">
-				<div class="card" th:fragment="post" th:id="post+${post.id}">
-					<div class="card-header">
-						<form th:method="delete" th:action="@{/deletePost/{id}(id=${post.id})}" th:attr="data-entry-id=${post.id}" sec:authorize="hasAnyRole('ADMIN', 'POSTMANAGER')">
-							<button th:title="#{post.delete}" class="btn btn-sm float-right"
-							        hx:delete="@{/deletePost/{id}(id=${post.id})}"
-							        hx:target="'#entries'">
-								<span class="fas fa-times"></span>
-							</button>
-						</form>
-						<h4 th:text="${post.Titel}" class="card-title">1. Posting</h4>
-					</div>
-					<div class="card-body">
-						<blockquote class="entrytext" th:text="${post.Inhalt}"></blockquote>
-					</div>
-					<div class="card-footer">
-						<footer class="date" th:text="${post.getDatumAsString}">Datum</footer>
-					</div>
+	<h1 th:text="#{welcome.title}">Welcome!</h1>
+	<p th:text="#{welcome.text}"></p>
+
+	<div id="entries" class="mx-auto">
+		<button class="ui button" onclick="window.location.href='/newPost'"
+			sec:authorize="hasAnyRole('ADMIN', 'POSTMANAGER')" id="post_new">neuer Post</button>
+		<br>
+		<br>
+		<div th:each="post : ${posts}" th:fragment="posts">
+			<div class="card" th:fragment="post" th:id="post+${post.id}">
+				<div class="card-header">
+					<form th:method="delete" th:action="@{/deletePost/{id}(id=${post.id})}" th:attr="data-entry-id=${post.id}"
+						sec:authorize="hasAnyRole('ADMIN', 'POSTMANAGER')">
+						<button class="ui button" hx:delete="@{/deletePost/{id}(id=${post.id})}" hx:target="'#entries'">
+							Post löschen
+						</button>
+					</form>
+					<h4 th:text="${post.Titel}" class="card-title">1. Posting</h4>
+				</div>
+				<div class="card-body">
+					<blockquote class="entrytext" th:text="${post.Inhalt}"></blockquote>
+				</div>
+				<div class="card-footer">
+					<footer class="date" th:text="${post.getDatumAsString}">Datum</footer>
 				</div>
 			</div>
+			<br><br><br>
 		</div>
-	</body>
+
+	</div>
+</body>
+
 </html>
