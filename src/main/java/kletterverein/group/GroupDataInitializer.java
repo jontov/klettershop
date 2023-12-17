@@ -88,10 +88,7 @@ class GroupDataInitializer implements DataInitializer {
       members.add(new GroupMember(GroupMember.GroupMemberStatus.ACTIVE, false, m1.get(i)));
     }
     members.get(0).setGroupLeader(true);
-    ArrayList<GroupMember> members2 = new ArrayList<>();
-    // add three random members to the group
-    
-
+  
     Group group1 = new Group("Group 1", members);
     GroupTrainingSession session1 = new GroupTrainingSession(
         Interval.from(LocalDateTime.now()).to(LocalDateTime.now().plusHours(1)));
@@ -100,16 +97,9 @@ class GroupDataInitializer implements DataInitializer {
     group1.addSession(session1);
     group1.addSession(session2);
 
-    Group group2 = new Group("Group 2", members2);
-    GroupTrainingSession session3 = new GroupTrainingSession(
-        Interval.from(LocalDateTime.now()).to(LocalDateTime.now().plusHours(1)));
-    GroupTrainingSession session4 = new GroupTrainingSession(
-        Interval.from(LocalDateTime.now().plusHours(2)).to(LocalDateTime.now().plusHours(3)));
-    group2.addSession(session3);
-    group2.addSession(session4);
+  
 
     groupRepository.save(group1);
-    groupRepository.save(group2);
     GroupTrainingSessionInvoice invoice1 = new GroupTrainingSessionInvoice(group1, group1.getSessions());
     groupTrainingSessionInvoiceRepository.save(invoice1);
     LOG.info("Created default catalog entries.");
