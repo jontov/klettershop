@@ -1,15 +1,30 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{admin-layout.html}">
 
-<div class="container-fluid">
+<head>
 
-    <h2>User Profile</h2>
+</head>
 
+<body>
 
-    <p>Username: <span th:text="${mitglied.username}"></span></p>
-    <p>Full Name: <span th:text="${mitglied.getFullName()}"></span></p>
-    <p>Address: <span th:text="${mitglied.address}"></span></p>
-    <p>IBAN: <span th:text="${mitglied.iban}"></span></p>
+<div layout:fragment="content" class="mb-5">
+    <h2 th:text="${mitglied.getFullName()}"></h2>
+
+    <div class="card mb-3">
+        <div class="card-header">
+
+            <small>
+                <span th:each="role : ${mitglied.userAccount.roles}" th:text="${role.getName()}" >,</span>
+            </small>
+        </div>
+        <div class="card-body">
+            <p class="card-text">Username: <span th:text="${mitglied.getUsername()}"></span></p>
+            <p class="card-text">Full Name: <span th:text="${mitglied.getFullName()}"></span></p>
+            <p class="card-text">Address: <span th:text="${mitglied.getAddress()}"></span></p>
+            <p class="card-text">IBAN: <span th:text="${mitglied.getIban()}"></span></p>
+        </div>
+    </div>
 
 </div>
 
