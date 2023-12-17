@@ -1,168 +1,172 @@
 <!DOCTYPE html>
 <html lang="de" xmlns:th="http://www.thymeleaf.org">
+
 <head>
-    <meta charset="UTF-8">
-    <title>Kletterverein Verleihshop</title>
-     <!-- Bootstrap CSS -->
-     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
-     integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-     <!-- Semantic UI CSS -->
-     <link th:href="@{/webjars/Semantic-UI/semantic.min.css}" rel="stylesheet"
-     href="http://cdn.jsdelivr.net/semantic-ui/2.2.10/semantic.min.css" type="text/css" />
+  <meta charset="UTF-8" />
+  <title>Kletterverein Verleihshop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
+  <link th:href="@{/webjars/Semantic-UI/semantic.min.css}" rel="stylesheet"
+    href="http://cdn.jsdelivr.net/semantic-ui/2.2.10/semantic.min.css" type="text/css" />
 
-     <style>
-        /* Basic styling for the entire page */
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 0;
-        }
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
 
-        /* Style for the main page header */
-        h1 {
-            background-color: #232f3e;
-            color: #ffffff;
-            padding: 20px;
-            text-align: center;
-        }
+    h1 {
+      background-color: #232f3e;
+      color: #ffffff;
+      padding: 20px;
+      text-align: center;
+    }
 
-        /* Style for the table displaying the items */
-        table {
-            width: 60%;
-            margin: 20px auto;
-            border-collapse: collapse;
-            box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
-        }
+    table {
+      width: 60%;
+      margin: 20px auto;
+      border-collapse: collapse;
+      box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+    }
 
-        /* Style for table headers and cells */
-        th, td {
-            padding: 12px 15px;
-            text-align: center;
-            border-bottom: 1px solid #ddd;
-        }
+    th,
+    td {
+      padding: 12px 15px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
 
-        /* Style for table header row */
-        th {
-            background-color: #232f3e;
-            color: white;
-        }
+    th {
+      background-color: #232f3e;
+      color: white;
+    }
 
-        /* Style for highlighting a row on hover */
-        tr:hover {
-            background-color: #f5f5f5;
-        }
+    tr:hover {
+      background-color: #f5f5f5;
+    }
 
-        /* Style for images in the table */
-        img {
-            max-width: 100px;
-            max-height: 100px;
-        }
+    img {
+      max-width: 100px;
+      max-height: 100px;
+    }
 
-        /* Style for the 'Details' button */
-        .details-button {
-            background-color: #4CAF50;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            text-align: center;
-            text-decoration: none;
-            display: inline-block;
-            font-size: 16px;
-            margin: 4px 2px;
-            cursor: pointer;
-            border-radius: 4px;
-        }
+    .details-button {
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 16px;
+      margin: 4px 2px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
 
-         /* Style for the 'Borrow' button */
-         .ausleih-button {
-            background-color: #007BFF;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            text-align: center;
-            text-decoration: none;
-            display: inline-block;
-            font-size: 16px;
-            margin: 4px 2px;
-            cursor: pointer;
-            border-radius: 4px;
-        }
+    .ausleih-button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 16px;
+      margin: 4px 2px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
 
-       
+    .search-form {
+      text-align: center;
+      margin: 20px;
+    }
 
-        /* Style for the search form */
-        .search-form {
-            text-align: center;
-            margin: 20px;
-        }
+    .search-input {
+      padding: 10px;
+      width: 300px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
 
-        /* Style for the search input field */
-        .search-input {
-            padding: 10px;
-            width: 300px;
-            border-radius: 4px;
-            border: 1px solid #ccc;
-            font-size: 16px;
-        }
-
-        /* Style for the search button */
-        .search-button {
-            background-color: #007BFF;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            text-align: center;
-            text-decoration: none;
-            display: inline-block;
-            font-size: 16px;
-            margin: 4px 2px;
-            cursor: pointer;
-            border-radius: 4px;
-        }
-
-    </style>
-
+    .search-button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 16px;
+      margin: 4px 2px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+  </style>
 </head>
+
 <body>
-    <h1>Verleih</h1>
+  <h1>Verleih</h1>
 
-    <nav th:insert="~{navigation :: navigation}"></nav>
-    
-    <!-- Search form for finding articles -->
-    <form th:action="@{/search}" method="get" class="search-form">
-        <input type="text" name="query" placeholder="Suche nach Artikeln" class="search-input">
-        <button type="submit" class="search-button">Suchen</button>
-    </form>
-     
-    <table>
-        <div th:if="${borrowLimitReached}">
-            <p>Sie haben die maximale Anzahl von ausleihbaren Artikeln erreicht.</p>
-        </div>
-        
-        <tbody>
-            <tr th:each="item : ${page.content}">
-                <td><a th:href="@{'/verleih/' + ${item.id}}" th:text="${item.name}">Artikelname</a></td>
-                <td th:text="${item.description}"></td>
-                <td th:text="${item.availableQuantity}"></td>
-                <td><img th:src="${item.image}" alt="Bild des Artikels" /></td>
-                <td>
-                    <!-- Quantity control and borrow button -->
-                    <form th:action="@{/borrow/{itemId}(itemId=${item.id})}" method="post">
-                        <input type="number" name="quantity" min="1" max="3" value="1" required />
-                        <button type="submit" class="ausleih-button"onclick="return confirm('Möchten Sie diesen Artikel wirklich ausleihen?');">Ausleihen</button>
+  <nav th:insert="~{navigation :: navigation}"></nav>
 
-                    </form>
-                </td>
-            </tr>
-        </tbody>
-    </table>
+  <form th:action="@{/search}" method="get" class="search-form">
+    <input type="text" name="query" placeholder="Suche nach Artikeln" class="search-input" />
+    <button type="submit" class="search-button">Suchen</button>
+  </form>
 
-    <div>
-        <a th:if="${page.hasPrevious()}" th:href="@{/verleih(page=${page.number - 1})}">Vorherige</a>
-        <span>Seite [[${page.number + 1}]] von [[${page.totalPages}]]</span>	
-        <a th:if="${page.hasNext()}" th:href="@{/verleih(page=${page.number + 1})}">Nächste</a>
+  <table>
+    <div th:if="${borrowLimitReached}">
+      <p>Sie haben die maximale Anzahl von ausleihbaren Artikeln erreicht.</p>
     </div>
 
+    <tbody>
+      <tr th:each="item : ${page.content}">
+        <td><a th:href="@{'/verleih/' + ${item.id}}" th:text="${item.name}">Artikelname</a></td>
+        <td th:text="${item.description}"></td>
+        <td th:text="${item.availableQuantity}"></td>
+        <td><img th:src="${item.image}" alt="Bild des Artikels" /></td>
+        <td>
+          <form th:action="@{/borrow/{itemId}(itemId=${item.id})}" method="post">
+            <input type="number" name="quantity" min="1" max="3" value="1" required />
+            <button type="submit" class="ausleih-button"
+              onclick="return confirm('Möchten Sie diesen Artikel wirklich ausleihen?');">Ausleihen</button>
+
+            <table>
+              <div th:if="${borrowLimitReached}">
+                <p>Sie haben die maximale Anzahl von ausleihbaren Artikeln erreicht.</p>
+              </div>
+
+              <tbody>
+                <tr th:each="item : ${page.content}">
+                  <td>
+                    <a th:href="@{'/verleih/' + ${item.id}}" th:text="${item.name}">Artikelname</a>
+                  </td>
+                  <td th:text="${item.description}"></td>
+                  <td th:text="${item.availableQuantity}"></td>
+                  <td><img th:src="${item.image}" alt="Bild des Artikels" /></td>
+                  <td>
+                    <form th:action="@{/borrow/{itemId}(itemId=${item.id})}" method="post">
+                      <input type="number" name="quantity" min="1" max="3" value="1" required />
+                      <button type="submit" class="ausleih-button"
+                        onclick="return confirm('Möchten Sie diesen Artiekl wirklich ausleihen?');">
+                        Ausleihen
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div>
+              <a th:if="${page.hasPrevious()}" th:href="@{/verleih(page=${page.number - 1})}">Vorherige</a>
+              <span>Seite [[${page.number + 1}]] von [[${page.totalPages}]]</span>
+              <a th:if="${page.hasNext()}" th:href="@{/verleih(page=${page.number + 1})}">Nächste</a>
+            </div>
 </body>
+
 </html>
