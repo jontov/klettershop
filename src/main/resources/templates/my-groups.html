@@ -44,12 +44,14 @@
             <button class="btn btn-primary btn-sm" hx-get="/create-group-one" hx-target="#content"
               hx-swap="beforeend">Gruppe
               erstellen</button>
-            <button class="btn btn-secondary btn-sm">Übungsstunden abrechnen</button>
+            <form method="post" th:action="@{/generate-all-invoices}">
+              <button type="submit" class="btn btn-secondary btn-sm">Übungsstunden abrechnen</button>
+            </form>
 
           </div>
           <ul class="nav nav-tabs" id="myTab" role="tablist">
             <li class="nav-item" role="presentation">
-              <a class="nav-link" aria-current="page" href="/admin/all-groups">Alle Gruppen</a>
+              <a class="nav-link " aria-current="page" href="/admin/all-groups">Alle Gruppen</a>
             </li>
 
             <li class="nav-item" role="presentation">
@@ -85,7 +87,7 @@
                   <b>Anzahl Mitglieder</b>: <span>
                     <span th:text="${group.getAttendees().size()}"></span>
                     <br />
-                    <b>Dauer</b>: 32 Std.
+                    <b>Dauer</b>: <span th:text="${group.calculateTotalTrainingHoursAndMinutesToPay()}"></span>
                     <br />
                     <div class="d-flex" style="gap: 10px">
                       <form>

@@ -253,9 +253,17 @@ class GroupController {
   @HxRequest
   @DeleteMapping(path = "/groups/{entry}")
   HtmxResponse removeEntryHtmx(@PathVariable Optional<Group> entry, Model model) {
-
+    Iterable<GroupTrainingSessionInvoice> allInvoices = groupTrainingSessionInvoiceRepository.findAll();
     return entry.map(it -> {
-
+      List<GroupTrainingSessionInvoice> invoicesToDelete = new ArrayList<>();
+      for (GroupTrainingSessionInvoice invoice : allInvoices) {
+        if (invoice.getGroup().getId() == it.getId()) {
+          invoicesToDelete.add(invoice);
+        }
+      }
+      for (GroupTrainingSessionInvoice invoice : invoicesToDelete) {
+        groupTrainingSessionInvoiceRepository.delete(invoice);
+      }
       groups.delete(it);
 
       model.addAttribute("groups", groups.findAll());
