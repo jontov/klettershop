@@ -33,6 +33,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.SortedSet;
 import java.util.TreeSet;
 
@@ -128,12 +129,6 @@ public class MitgliederManagement {
 		return mitglieder.findById(id);
 	}
 
-	// private Role determineDefaultRole(RegistrationForm registrationForm) {
-	// 	// You can implement custom logic to determine the default role based on conditions.
-	// 	// For now, returning MITGLIED_Role as the default.
-	// 	return MITGLIED_Role;
-	// }
-
 	public void deleteUser(UserAccount.UserAccountIdentifier userId) {
             MitgliedIdentifier mitgliedId = idDatabase.get(userId);
             if(mitgliedId == null){
@@ -147,9 +142,7 @@ public class MitgliederManagement {
                   mitglieder.deleteById(mitgliedId);
                   listOfHoles.add(tmpDouble);
                   idDatabase.remove(userId);
-		 }// else {
-		// 	throw new IllegalStateException("User with ID " + userId + " was not found.");
-		// }
+		}
 	}
 
       private String getFirstFreeId(){
@@ -176,11 +169,11 @@ public class MitgliederManagement {
             }
       }
 
-      public Streamable<Mitglied> findMitgliederByStatus(Mitgliedsstatus mitgliedsstatus){
+      public Streamable<Mitglied> findMitgliederByStatus(Set<Mitgliedsstatus> mitgliedsstatus){
             Streamable<Mitglied> all = mitglieder.findAll();
             Streamable<Mitglied> result = Streamable.empty();
             all.forEach(mitglied ->{
-                  if (mitglied.getMitgliedsstatus().equals(mitgliedsstatus)){
+                  if (mitgliedsstatus.contains(mitglied.getMitgliedsstatus())){
                         result.and(mitglied);
                   }
             });
@@ -190,6 +183,20 @@ public class MitgliederManagement {
       public Optional<Mitglied> findMitgliedByUserId(UserAccountIdentifier id){
             Assert.notNull(id, "UserAccountIdentifier darf nicht null sein");
             return mitglieder.findById(idDatabase.get(id));
+      }
+
+      public void aenderePasswort(UserAccount userAccount, PasswortFormular passwortFormular){
+            Optional<Mitglied> optMitglied = mitglieder.findById(idDatabase.get(userAccount.getId()));
+            if(optMitglied.isPresent()){
+                  Mitglied mitglied = optMitglied.get();
+                  if(mitglied.getMitgliedsstatus().equals(Mitgliedsstatus.STARTPASSWORT)){
+                        mitglied.setMitgliedsstatus(Mitgliedsstatus.BESTAETIGT);
+                        mitglieder.save(mitglied);
+                  }
+            }
+            if(passwortFormular.getPassword().equals(passwortFormular.getMatchingPassword())){
+                  userAccounts.changePassword(userAccount, UnencryptedPassword.of(passwortFormular.getPassword()));
+            }
       }
 
       public class UsernameAndPassword{

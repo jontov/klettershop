@@ -1,13 +1,14 @@
 package kletterverein.mitglieder;
 
 import jakarta.validation.Valid;
-import kletterverein.mitglieder.Mitglied.MitgliedIdentifier;
-
 import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
+import org.salespointframework.useraccount.web.LoggedIn;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
+import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.*;
 import java.util.*;
 
@@ -15,6 +16,7 @@ import java.util.*;
 public class MitgliedController {
 
 	private final MitgliederManagement mitgliederManagement;
+      private final String returnToIndex = "redirect:/";
 
 
 	public MitgliedController(MitgliederManagement mitgliederManagement) {
@@ -108,4 +110,43 @@ public class MitgliedController {
             // }
             return "redirect:/";
 	}
+
+      @PreAuthorize("isAuthenticated()")
+      @GetMapping("/profile")
+      String showProfile(@LoggedIn UserAccount useraccount, Model model){
+            Optional<Mitglied> optMitglied = mitgliederManagement.findMitgliedByUserId(useraccount.getId());
+            if(optMitglied.isPresent()){
+                  model.addAttribute("mitglied", optMitglied.get());
+                  return "mitglied_profile_self";     
+            }
+            return "redirect:/";
+      }
+
+      @PreAuthorize("isAuthenticated()")
+      @GetMapping("/loeschenBeantragen")
+      String beantrageLoeschen(@LoggedIn UserAccount user){
+            if(user != null){
+                  mitgliederManagement.beantrageLoeschung(user.getId());
+            }
+            return returnToIndex;
+      }
+
+      @GetMapping("/changePassword")
+      String initalizeChange(Model model, PasswortFormular passwortFormular){
+            return "changePassword";
+      }
+
+      @PostMapping("/changePassword")
+      String finalizeChange(@Valid PasswortFormular passwortFormular, Errors result, @LoggedIn Optional<UserAccount> useraccount, Model model){
+            if (useraccount.isEmpty()) {
+			return "redirect:/";
+		}
+            passwortFormular.validate(result);
+            if(result.hasErrors()){
+                  return "changePassword";
+            }
+
+            mitgliederManagement.aenderePasswort(useraccount.get(), passwortFormular);
+            return "mitglied_passwordChangeSuccess";
+      }
 }
