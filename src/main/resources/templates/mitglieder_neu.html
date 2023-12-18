@@ -14,7 +14,7 @@
 
 <div layout:fragment="content">
 
-    <h2>Mitglieder Verwalten</h2>
+    <h2>Neue Mitglieder</h2>
 
     <br>
 
@@ -33,7 +33,10 @@
                 <a th:href="@{/admin/profile/{id}(id=${mitglied.getUserAccount().id})}" class="btn btn-secondary">Profil Ansehen</a>
             </td>
             <td>
-                <button class="btn btn-success" disabled>Bestätigen</button>
+                <form th:action="@{/admin/mitglieder/bestaetigen}" method="post">
+                    <input type="hidden" name="mitgliedId" th:value="${mitglied.id}" />
+                    <button type="submit" class="btn btn-success">Bestätigen</button>
+                </form>
             </td>
         </tr>
         </tbody>
