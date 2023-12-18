@@ -100,6 +100,32 @@ class GroupController {
     return "all-groups";
   }
 
+  @HxRequest
+  @GetMapping(path = "/refresh-my-groups")
+  HtmxResponse refreshMyGroups(SessionStatus status, @LoggedIn UserAccount me, Model model) {
+
+    Iterable<Group> allGroups = groups.findAll();
+    List<Group> myGroups = new ArrayList<>();
+    for (Group group : allGroups) {
+      for (GroupMember member : group.getAttendees()) {
+        if (member.getUserAccount().getId().equals(me.getId())) {
+          myGroups.add(group);
+        }
+      }
+    }
+    model.addAttribute("groups", myGroups);
+    return new HtmxResponse.Builder().view("my-groups :: groups-list").build();
+  }
+
+  @HxRequest
+  @GetMapping(path = "/refresh-all-groups")
+  HtmxResponse refreshAllGroups(SessionStatus status, Model model) {
+
+    model.addAttribute("groups", groups.findAll());
+
+    return new HtmxResponse.Builder().view("all-groups :: groups-list").build();
+  }
+
   @PreAuthorize("hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER')")
   @PostMapping(path = "/create-group")
   String createGroup(SessionStatus status, @ModelAttribute("form") GroupCreateEditForm form, Model model) {

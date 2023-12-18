@@ -9,6 +9,8 @@ import org.salespointframework.useraccount.UserAccount;
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
+import java.time.LocalDate;
+
 public class GroupMemberUnitTest {
 	GroupMember gm;
 	UserAccount userAccount;
@@ -17,7 +19,7 @@ public class GroupMemberUnitTest {
 	@BeforeEach
 	void setUp(){
 		userAccount = Mockito.mock(UserAccount.class);
-		member = Mockito.mock(Mitglied.class);
+		member = new Mitglied(userAccount, LocalDate.of(2000, 1, 1), "1");
 		gm = new GroupMember(GroupMember.GroupMemberStatus.ACTIVE,false,member);
 	}
 	@Test
