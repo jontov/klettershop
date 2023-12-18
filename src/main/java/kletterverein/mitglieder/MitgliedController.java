@@ -5,20 +5,24 @@ import kletterverein.mitglieder.Mitglied.MitgliedIdentifier;
 
 import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
+import org.salespointframework.useraccount.web.LoggedIn;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
+import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.*;
 import java.util.*;
 import java.util.stream.Collectors;
+
+
 
 @Controller
 public class MitgliedController {
 
 	private final MitgliederManagement mitgliederManagement;
-	@Autowired
-	private MitgliederRepository mitgliederRepository;
+	private final String returnToIndex = "redirect:/";
 
 	public MitgliedController(MitgliederManagement mitgliederManagement) {
 		this.mitgliederManagement = mitgliederManagement;
@@ -118,5 +122,72 @@ public class MitgliedController {
 		}
 		// }
 		return "redirect:/";
+	}
+
+	@PreAuthorize("isAuthenticated()")
+	@GetMapping("/profile")
+	String showProfile(@LoggedIn UserAccount useraccount, Model model){
+		Optional<Mitglied> optMitglied = mitgliederManagement.findMitgliedByUserId(useraccount.getId());
+		if(optMitglied.isPresent()){
+			model.addAttribute("mitglied", optMitglied.get());
+			return "mitglied_profile_self";
+		}
+		return "redirect:/";
+	}
+
+	@PreAuthorize("isAuthenticated()")
+	@GetMapping("/loeschenBeantragen")
+	String beantrageLoeschen(@LoggedIn UserAccount user){
+		if(user != null){
+			mitgliederManagement.beantrageLoeschung(user.getId());
+		}
+		return returnToIndex;
+	}
+
+	@GetMapping("/changePassword")
+	String initalizeChange(Model model, PasswortFormular passwortFormular){
+		return "changePassword";
+	}
+
+	@PostMapping("/changePassword")
+	String finalizeChange(@Valid PasswortFormular passwortFormular, Errors result, @LoggedIn Optional<UserAccount> useraccount, Model model){
+		if (useraccount.isEmpty()) {
+			return "redirect:/";
+		}
+		passwortFormular.validate(result);
+		if(result.hasErrors()){
+			return "changePassword";
+		}
+
+		mitgliederManagement.aenderePasswort(useraccount.get(), passwortFormular);
+		return "mitglied_passwordChangeSuccess";
+	}
+
+	@GetMapping("/mitglieder/loeschen")
+	public String zuLoeschendeMitgliederAnzeigen(Model model) {
+		Set<Mitgliedsstatus> set = new HashSet<>();
+		set.add(Mitgliedsstatus.WILLLOESCHEN);
+		model.addAttribute("mitglieder", mitgliederManagement.findMitgliederByStatus(set));
+		return "mitglieder";
+	}
+
+	@GetMapping("/mitglieder/neu")
+	public String neueMitgliederAnzeigen(Model model) {
+		Set<Mitgliedsstatus> set = new HashSet<>();
+		set.add(Mitgliedsstatus.UNBESTAETIGT);
+		model.addAttribute("mitglieder", mitgliederManagement.findMitgliederByStatus(set));
+		return "mitglieder_neu";
+	}
+
+	@GetMapping("/accept-user/{id}")
+	public String getMethodName(@PathVariable UserAccount.UserAccountIdentifier id) {
+		mitgliederManagement.bestaetigeMitglied(id);
+		return "redirect:/mitglieder/neu";
+	}
+
+	@GetMapping("/willloeschen")
+	public String loeschenBeantragen(@LoggedIn UserAccount user) {
+		mitgliederManagement.beantrageLoeschung(user.getId());
+		return returnToIndex;
 	}
 }

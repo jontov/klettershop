@@ -33,14 +33,7 @@ import kletterverein.mitglieder.Mitglied.MitgliedIdentifier;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Optional;
-import java.util.Set;
-import java.util.SortedSet;
-import java.util.TreeSet;
-import java.util.UUID;
-import java.util.stream.Collectors;
+import java.util.*;
 
 /**
  * Implementation of business logic related to {@link Mitglied}s.
@@ -207,13 +200,13 @@ public class MitgliederManagement {
             // return String.valueOf(firstFreeId).split("\\.")[0];
       }
 
-      public void bestaetigeMitglied(UserAccount.UserAccountIdentifier userAccountIdentifier){
-            Optional<Mitglied> optMitglied = mitglieder.findById(idDatabase.get(userAccountIdentifier));
-            if(optMitglied.isPresent()){
-                  optMitglied.get().setMitgliedsstatus(Mitgliedsstatus.STARTPASSWORT);
-                  userAccounts.enable(userAccountIdentifier);
-            }
-      }
+	public void bestaetigeMitglied(UserAccount.UserAccountIdentifier userAccountIdentifier){
+		Optional<Mitglied> optMitglied = mitglieder.findById(idDatabase.get(userAccountIdentifier));
+		if(optMitglied.isPresent()){
+			optMitglied.get().setMitgliedsstatus(Mitgliedsstatus.STARTPASSWORT);
+			optMitglied.get().getUserAccount().setEnabled(true);
+		}
+	}
 
       public void beantrageLoeschung(UserAccount.UserAccountIdentifier userAccountIdentifier){
             Optional<Mitglied> optMitglied = mitglieder.findById(idDatabase.get(userAccountIdentifier));
@@ -222,21 +215,37 @@ public class MitgliederManagement {
             }
       }
 
-      public Streamable<Mitglied> findMitgliederByStatus(Mitgliedsstatus mitgliedsstatus){
-            Streamable<Mitglied> all = mitglieder.findAll();
-            Streamable<Mitglied> result = Streamable.empty();
-            all.forEach(mitglied ->{
-                  if (mitglied.getMitgliedsstatus().equals(mitgliedsstatus)){
-                        result.and(mitglied);
-                  }
-            });
-            return result;
-      }
+      public List<Mitglied> findMitgliederByStatus(Set<Mitgliedsstatus> mitgliedsstatus){
+		Streamable<Mitglied> all = mitglieder.findAll();
+		List<Mitglied> result = new LinkedList<>();
+		Iterator<Mitglied> iter = all.iterator();
+		while(iter.hasNext()){
+			Mitglied tmp = iter.next();
+			if(mitgliedsstatus.contains(tmp.getMitgliedsstatus())){
+				result.add(tmp);
+			}
+		}
+		return result;
+	}
 
       public Optional<Mitglied> findMitgliedByUserId(UserAccountIdentifier id){
             Assert.notNull(id, "UserAccountIdentifier darf nicht null sein");
             return mitglieder.findById(idDatabase.get(id));
       }
+
+	public void aenderePasswort(UserAccount userAccount, PasswortFormular passwortFormular){
+		Optional<Mitglied> optMitglied = mitglieder.findById(idDatabase.get(userAccount.getId()));
+		if(optMitglied.isPresent()){
+			Mitglied mitglied = optMitglied.get();
+			if(mitglied.getMitgliedsstatus().equals(Mitgliedsstatus.STARTPASSWORT)){
+				mitglied.setMitgliedsstatus(Mitgliedsstatus.BESTAETIGT);
+				mitglieder.save(mitglied);
+			}
+		}
+		if(passwortFormular.getPassword().equals(passwortFormular.getMatchingPassword())){
+			userAccounts.changePassword(userAccount, UnencryptedPassword.of(passwortFormular.getPassword()));
+		}
+	}
 
       public class UsernameAndPassword{
             private String username;
