@@ -171,7 +171,7 @@ public class MitgliedController {
 		return "mitglieder";
 	}
 
-	@GetMapping("/mitglieder/neu")
+	@GetMapping("/admin/mitglieder/neu")
 	public String neueMitgliederAnzeigen(Model model) {
 		Set<Mitgliedsstatus> set = new HashSet<>();
 		set.add(Mitgliedsstatus.UNBESTAETIGT);
@@ -179,11 +179,11 @@ public class MitgliedController {
 		return "mitglieder_neu";
 	}
 
-	@GetMapping("/accept-user/{id}")
+	/*@GetMapping("/accept-user/{id}")
 	public String getMethodName(@PathVariable UserAccount.UserAccountIdentifier id) {
 		mitgliederManagement.bestaetigeMitglied(id);
 		return "redirect:/mitglieder/neu";
-	}
+	}*/
 
 	@GetMapping("/willloeschen")
 	public String loeschenBeantragen(@LoggedIn UserAccount user) {
