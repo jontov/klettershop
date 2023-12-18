@@ -15,7 +15,6 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 @Controller
-@PreAuthorize("hasRole('MITGLIED')")
 public class KatalogController {
 	private final ShopManagement management;
 

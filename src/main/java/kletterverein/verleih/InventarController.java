@@ -44,7 +44,7 @@ public class InventarController {
     }
 
     @GetMapping("/add-item-form")
-    @PreAuthorize("hasRole('VERLEIHMANAGER')")
+    @PreAuthorize("hasRole('VERLEIHMANAGER') || hasRole('ADMIN')")
     public String showAddItemForm() {
         return "verleihformular";
     }

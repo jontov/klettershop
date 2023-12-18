@@ -20,25 +20,20 @@ import org.salespointframework.useraccount.UserAccount.UserAccountIdentifier;
 import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.Assert;
+
+
 
 import kletterverein.mitglieder.Mitglied.MitgliedIdentifier;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.Set;
-import java.util.SortedSet;
-import java.util.TreeSet;
+import java.util.*;
 
 /**
  * Implementation of business logic related to {@link Mitglied}s.
@@ -53,7 +48,7 @@ public class MitgliederManagement {
 	public static final Role MITGLIED_Role = Role.of("MITGLIED");
 	public static final Role ADMIN_Role = Role.of("ADMIN");
 	public static final Role SHOP_Role = Role.of("SHOPMANAGER");
-	public static final Role VERLEIH_Role = Role.of("VERLEIHMANAGER");
+	public static final Role VERLEIHMANAGER_Role = Role.of("VERLEIHMANAGER");
 	public static final Role EHRENAMT_Role = Role.of("EHRENAMT");
 	public static final Role GESCHAEFTSFUEHRUNG_Role = Role.of("GESCHAEFTSFUEHRUNG");
 	public static final Role GRUPPEN_Role = Role.of("GRUPPENMANAGER");
@@ -65,7 +60,9 @@ public class MitgliederManagement {
       private final Map<UserAccount.UserAccountIdentifier, Mitglied.MitgliedIdentifier> idDatabase = new HashMap<>();
 
 	private final MitgliederRepository mitglieder;
-	private final UserAccountManagement userAccounts;
+	@Autowired
+      private final UserAccountManagement userAccounts;
+      
 
 	// @Autowired
 	public MitgliederManagement(MitgliederRepository mitglieder, UserAccountManagement userAccounts) {
@@ -104,11 +101,9 @@ public class MitgliederManagement {
 		userAccount.setLastname(lastName);
             userAccount.setEmail(registrationForm.getEmail());
             userAccounts.save(userAccount);
-            userAccounts.disable(userAccount.getId());
 
 		// Create Mitglied
 		Mitglied mitglied = new Mitglied(userAccount, dateOfBirth, registrationForm.getAdresse());
-            mitglied.setMitgliedsstatus(Mitgliedsstatus.UNBESTAETIGT);
 
             if(iban != null){
                   mitglied.setIban(iban);
@@ -134,6 +129,50 @@ public class MitgliederManagement {
 		return mitglieder.findById(id);
 	}
 
+	// private Role determineDefaultRole(RegistrationForm registrationForm) {
+	// 	// You can implement custom logic to determine the default role based on conditions.
+	// 	// For now, returning MITGLIED_Role as the default.
+	// 	return MITGLIED_Role;
+	// }
+
+      public void deleteMitgliedByUsername(String username) {
+            Optional<Mitglied> mitglied = mitglieder.findByUserAccountUsername(username);
+            mitglied.ifPresent(mitglieder::delete);
+        }
+
+      
+        public void assignRole(UserAccount.UserAccountIdentifier userId, String roleName) {
+            Optional<Mitglied> optMitglied = mitglieder.findById(idDatabase.get(userId));
+            if (optMitglied.isPresent()) {
+                Mitglied mitglied = optMitglied.get();
+                UserAccount userAccount = mitglied.getUserAccount();
+                
+                Role newRole = Role.of(roleName);
+        
+                // Fügen Sie die neue Rolle direkt zum UserAccount hinzu
+                userAccount.add(newRole);
+                userAccounts.save(userAccount);
+            }
+        }
+        
+
+        public void removeRole(UserAccount.UserAccountIdentifier userId, String roleName) {
+            Optional<Mitglied> optMitglied = mitglieder.findById(idDatabase.get(userId));
+            if (optMitglied.isPresent()) {
+                Mitglied mitglied = optMitglied.get();
+                UserAccount userAccount = mitglied.getUserAccount();
+                userAccount.remove(Role.of(roleName));
+                userAccounts.save(userAccount);
+            }
+        }
+        
+         
+        
+        
+      
+
+
+
 	public void deleteUser(UserAccount.UserAccountIdentifier userId) {
             MitgliedIdentifier mitgliedId = idDatabase.get(userId);
             if(mitgliedId == null){
@@ -145,10 +184,11 @@ public class MitgliederManagement {
                   String username = optMitglied.get().getUserAccount().getUsername();
                   double tmpDouble = Double.parseDouble(username);
                   mitglieder.deleteById(mitgliedId);
-                  userAccounts.delete(optMitglied.get().getUserAccount());
                   listOfHoles.add(tmpDouble);
                   idDatabase.remove(userId);
-		}
+		 }// else {
+		// 	throw new IllegalStateException("User with ID " + userId + " was not found.");
+		// }
 	}
 
       private String getFirstFreeId(){
@@ -160,13 +200,13 @@ public class MitgliederManagement {
             // return String.valueOf(firstFreeId).split("\\.")[0];
       }
 
-      public void bestaetigeMitglied(UserAccount.UserAccountIdentifier userAccountIdentifier){
-            Optional<Mitglied> optMitglied = mitglieder.findById(idDatabase.get(userAccountIdentifier));
-            if(optMitglied.isPresent()){
-                  optMitglied.get().setMitgliedsstatus(Mitgliedsstatus.STARTPASSWORT);
-                  optMitglied.get().getUserAccount().setEnabled(true);
-            }
-      }
+	public void bestaetigeMitglied(UserAccount.UserAccountIdentifier userAccountIdentifier){
+		Optional<Mitglied> optMitglied = mitglieder.findById(idDatabase.get(userAccountIdentifier));
+		if(optMitglied.isPresent()){
+			optMitglied.get().setMitgliedsstatus(Mitgliedsstatus.STARTPASSWORT);
+			optMitglied.get().getUserAccount().setEnabled(true);
+		}
+	}
 
       public void beantrageLoeschung(UserAccount.UserAccountIdentifier userAccountIdentifier){
             Optional<Mitglied> optMitglied = mitglieder.findById(idDatabase.get(userAccountIdentifier));
@@ -176,36 +216,36 @@ public class MitgliederManagement {
       }
 
       public List<Mitglied> findMitgliederByStatus(Set<Mitgliedsstatus> mitgliedsstatus){
-            Streamable<Mitglied> all = mitglieder.findAll();
-            List<Mitglied> result = new LinkedList<>();
-            Iterator<Mitglied> iter = all.iterator();
-            while(iter.hasNext()){
-                  Mitglied tmp = iter.next();
-                  if(mitgliedsstatus.contains(tmp.getMitgliedsstatus())){
-                        result.add(tmp);
-                  }
-            }
-            return result;
-      }
+		Streamable<Mitglied> all = mitglieder.findAll();
+		List<Mitglied> result = new LinkedList<>();
+		Iterator<Mitglied> iter = all.iterator();
+		while(iter.hasNext()){
+			Mitglied tmp = iter.next();
+			if(mitgliedsstatus.contains(tmp.getMitgliedsstatus())){
+				result.add(tmp);
+			}
+		}
+		return result;
+	}
 
       public Optional<Mitglied> findMitgliedByUserId(UserAccountIdentifier id){
             Assert.notNull(id, "UserAccountIdentifier darf nicht null sein");
             return mitglieder.findById(idDatabase.get(id));
       }
 
-      public void aenderePasswort(UserAccount userAccount, PasswortFormular passwortFormular){
-            Optional<Mitglied> optMitglied = mitglieder.findById(idDatabase.get(userAccount.getId()));
-            if(optMitglied.isPresent()){
-                  Mitglied mitglied = optMitglied.get();
-                  if(mitglied.getMitgliedsstatus().equals(Mitgliedsstatus.STARTPASSWORT)){
-                        mitglied.setMitgliedsstatus(Mitgliedsstatus.BESTAETIGT);
-                        mitglieder.save(mitglied);
-                  }
-            }
-            if(passwortFormular.getPassword().equals(passwortFormular.getMatchingPassword())){
-                  userAccounts.changePassword(userAccount, UnencryptedPassword.of(passwortFormular.getPassword()));
-            }
-      }
+	public void aenderePasswort(UserAccount userAccount, PasswortFormular passwortFormular){
+		Optional<Mitglied> optMitglied = mitglieder.findById(idDatabase.get(userAccount.getId()));
+		if(optMitglied.isPresent()){
+			Mitglied mitglied = optMitglied.get();
+			if(mitglied.getMitgliedsstatus().equals(Mitgliedsstatus.STARTPASSWORT)){
+				mitglied.setMitgliedsstatus(Mitgliedsstatus.BESTAETIGT);
+				mitglieder.save(mitglied);
+			}
+		}
+		if(passwortFormular.getPassword().equals(passwortFormular.getMatchingPassword())){
+			userAccounts.changePassword(userAccount, UnencryptedPassword.of(passwortFormular.getPassword()));
+		}
+	}
 
       public class UsernameAndPassword{
             private String username;

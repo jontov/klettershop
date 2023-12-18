@@ -16,7 +16,12 @@
         <input type="text" class="form-control" placeholder="Search by name" aria-label="Recipient's username"
                aria-describedby="button-addon2" id="searchInput">
         <button class="btn btn-primary" type="button" onclick="searchMembers()">Suchen</button>
+
+
     </div>
+    <form th:action="@{/admin/mitglieder/neu}" method="get">
+        <button class="btn btn-success" type="submit">Mitglieder Bestätigen</button>
+    </form>
 
 
     <table class="table table-bordered" id="mitgliederTable">
@@ -24,7 +29,7 @@
         <tr>
             <th>Username</th>
             <!-- <th>Vorname</th> -->
-            <!-- <th>Name</th> -->
+             <th>Name</th>
             <th>Address</th>
 
             <th>IBAN</th>
@@ -37,7 +42,7 @@
             <td th:text="${member.username}"></td>
             <!--<td th:text="${member.getFirstName()}"></td>
             <td th:text="${member.getLastName()}"></td> -->
-            <!-- <td th:text="$member.getFullName()"></td> -->
+          <td th:text="${member.getFullName()}"></td>
             <td th:text="${member.getAddress()}"></td>
 
             <td th:text="${member.getIban()}"></td>

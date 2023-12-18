@@ -16,7 +16,8 @@ import org.springframework.util.Assert;
  * Initializes default user accounts and customers. The following are created:
  * <ul>
  * <li>An admin user named "boss".</li>
- * <li>The customers "hans", "dextermorgan", "earlhickey", "mclovinfogell" backed by user accounts with the same
+ * <li>The customers "hans", "dextermorgan", "earlhickey", "mclovinfogell"
+ * backed by user accounts with the same
  * name.</li>
  * </ul>
  *
@@ -27,7 +28,6 @@ import org.springframework.util.Assert;
 class MitgliederInitialisierer implements DataInitializer {
 
 
-
 	private final UserAccountManagement userAccountManagement;
 	private final MitgliederManagement mitgliederManagement;
 	private static final Logger LOG = LoggerFactory.getLogger(MitgliederInitialisierer.class);
@@ -35,7 +35,8 @@ class MitgliederInitialisierer implements DataInitializer {
 
 
 	/**
-	 * Creates a new {@link MitgliederInitialisierer} with the given {@link UserAccountManagement} and
+	 * Creates a new {@link MitgliederInitialisierer} with the given
+	 * {@link UserAccountManagement} and
 	 * {@link MitgliederRepository}.
 	 *
 	 * @param userAccountManagement must not be {@literal null}.
@@ -51,6 +52,7 @@ class MitgliederInitialisierer implements DataInitializer {
 
 	/*
 	 * (non-Javadoc)
+	 * 
 	 * @see org.salespointframework.core.DataInitializer#initialize()
 	 */
 	@Override
@@ -66,7 +68,7 @@ class MitgliederInitialisierer implements DataInitializer {
 
             userAccountManagement.create("admin", password, MitgliederManagement.ADMIN_Role, MitgliederManagement.MITGLIED_Role);
             userAccountManagement.create("shop", password, MitgliederManagement.SHOP_Role, MitgliederManagement.MITGLIED_Role);
-            userAccountManagement.create("verleih", password, MitgliederManagement.VERLEIH_Role, MitgliederManagement.MITGLIED_Role);
+            userAccountManagement.create("verleih", password, MitgliederManagement.VERLEIHMANAGER_Role, MitgliederManagement.MITGLIED_Role);
             userAccountManagement.create("gruppen", password, MitgliederManagement.GRUPPEN_Role, MitgliederManagement.MITGLIED_Role);
             userAccountManagement.create("post", password, MitgliederManagement.POST_Role, MitgliederManagement.MITGLIED_Role);
             userAccountManagement.create("ehrenamt", password, MitgliederManagement.EHRENAMT_Role, MitgliederManagement.MITGLIED_Role);

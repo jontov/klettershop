@@ -33,6 +33,13 @@ public class ShopInventarController {
 
       @GetMapping("/shopNewProdukt")
       String neuesProdukt(Model model, ShopFormular formular){
+            formular.setTitel("Kletterseil 100m");
+    formular.setBeschreibung("Ein Kletterseil mit 100m Länge");
+    formular.setBild("kletterseil.jpg");
+    formular.setPreis(9.99);
+    formular.setQuantity(1);
+
+    model.addAttribute("shopFormular", formular);
             return "shop_neu";
       }
 
