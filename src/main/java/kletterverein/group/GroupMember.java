@@ -4,9 +4,14 @@ import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccount.UserAccountIdentifier;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 import kletterverein.mitglieder.Mitglied;
 
 @Entity
@@ -15,8 +20,11 @@ public class GroupMember {
   @GeneratedValue
   private long id;
 
-  @OneToOne
+  @ManyToOne
   private final Mitglied mitglied;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  private Group group;
 
   public GroupMember() {
     this.mitglied = null;
@@ -26,6 +34,14 @@ public class GroupMember {
     this.statusInGroup = statusInGroup;
     this.isGroupLeader = isGroupLeader;
     this.mitglied = mitglied;
+  }
+
+  public Group getGroup() {
+    return group;
+  }
+
+  public void setGroup(Group group) {
+    this.group = group;
   }
 
   public static enum GroupMemberStatus {
