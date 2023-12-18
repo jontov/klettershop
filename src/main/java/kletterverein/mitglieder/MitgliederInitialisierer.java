@@ -79,5 +79,13 @@ class MitgliederInitialisierer implements DataInitializer {
                   LocalDate.of(2000, 11, 23), "muster34@mail.com", ""));
             mitgliederManagement.createMitglied(new RegistrationForm("Ulrike", "Mehr", "Musterstrasse 4 01111 Dresden",
                   LocalDate.of(2000, 10, 10), "muster43@mail.com", ""));
+            mitgliederManagement.createMitglied(new RegistrationForm("Hands", "Merier", "Musterstrasse 1 01111 Dresden",
+                  LocalDate.of(2000, 1, 1), "musteddr@mail.com", "DE933445334453"));
+            mitgliederManagement.createMitglied(new RegistrationForm("Madlte", "Maltreson", "Musterstrasse 2 01111 Dresden",
+                  LocalDate.of(2000, 4, 5), "mustser3@mail.com", "DE933443434453"));
+            mitgliederManagement.createMitglied(new RegistrationForm("Jocdhen", "Jürgreson", "Musterstrasse 3 01111 Dresden",
+                  LocalDate.of(2000, 11, 23), "musdter34@mail.com", ""));
+            mitgliederManagement.createMitglied(new RegistrationForm("Ulrdike", "Merhr", "Musterstrasse 4 01111 Dresden",
+                  LocalDate.of(2000, 10, 10), "musdter43@mail.com", ""));
       }
 }
