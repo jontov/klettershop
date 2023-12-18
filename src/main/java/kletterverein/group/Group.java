@@ -84,7 +84,15 @@ public class Group {
   }
 
   public GroupMember addMember(Mitglied member) {
+    // Check if the member is already part of this group
+    for (GroupMember groupMember : attendees) {
+      if (groupMember.getMitglied().equals(member)) {
+        throw new IllegalArgumentException("Member already in this group");
+      }
+    }
+
     GroupMember newMember = new GroupMember(GroupMember.GroupMemberStatus.ACTIVE, false, member);
+    newMember.setGroup(this);
     attendees.add(newMember);
     return newMember;
   }
