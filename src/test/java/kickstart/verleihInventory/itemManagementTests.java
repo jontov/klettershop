@@ -189,4 +189,14 @@ public class itemManagementTests {
 		assertFalse(canBorrow, "Benutzer sollte keine weiteren Artikel ausleihen können, da das Limit erreicht ist");
 	}
 
+	@Test
+	void findProductInCatalogTest() {
+		ProductIdentifier itemId = sampleItem.getId();
+		when(mockVerleihKatalog.findById(itemId)).thenReturn(Optional.of(sampleItem));
+		Optional<Item> result = itemManagement.findProductInCatalog(itemId);
+
+		assertEquals(sampleItem,result.get());
+
+	}
+
 }
