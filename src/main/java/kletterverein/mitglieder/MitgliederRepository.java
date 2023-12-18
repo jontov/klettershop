@@ -17,8 +17,7 @@ import org.springframework.stereotype.Repository;
 interface MitgliederRepository extends CrudRepository<Mitglied, Mitglied.MitgliedIdentifier> {
 
 	/**
-	 * Re-declared {@link CrudRepository#findAll()} to return a {@link Streamable}
-	 * instead of {@link Iterable}.
+	 * Re-declared {@link CrudRepository#findAll()} to return a {@link Streamable} instead of {@link Iterable}.
 	 */
 	@Override
 	Streamable<Mitglied> findAll();

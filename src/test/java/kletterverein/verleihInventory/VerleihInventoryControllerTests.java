@@ -40,7 +40,7 @@ public class VerleihInventoryControllerTests {
 		inventarController = new InventarController(inventory,verleihKatalog,itemManagement);
 	}
 	@Test
-	@WithMockUser(username = "verleih, admin1" , roles = "VERLEIHMANAGER, ADMIN")
+	@WithMockUser(username = "verleih" , roles = {"VERLEIHMANAGER", "ADMIN"})
 	void stockTest() {
 		UniqueInventoryItem uniqueItem1 = new UniqueInventoryItem(item1, Quantity.of(item1.getAvailableQuantity()));
 		UniqueInventoryItem uniqueItem2 = new UniqueInventoryItem(item2, Quantity.of(item2.getAvailableQuantity()));
@@ -111,7 +111,5 @@ public class VerleihInventoryControllerTests {
 
 		assertEquals("redirect:/verleihstock", viewEditForm);
 	}
-
-
 
 }

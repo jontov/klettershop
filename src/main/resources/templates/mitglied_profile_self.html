@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<head>
+      <meta charset="UTF-8">
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
+      <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+</head>
+
+<body>
+      <nav th:insert="~{navigation :: navigation}"></nav>
+
+
+<div layout:fragment="content" class="mb-5">
+    <h2 th:text="${mitglied.getFullName()}"></h2>
+
+    <div class="card mb-3">
+        <div class="card-header">
+
+        </div>
+        <div class="card-body">
+            <p class="card-text">Username: <span th:text="${mitglied.getUsername()}"></span></p>
+            <p class="card-text">Full Name: <span th:text="${mitglied.getFullName()}"></span></p>
+            <p class="card-text">Address: <span th:text="${mitglied.getAddress()}"></span></p>
+            <p class="card-text">IBAN: <span th:text="${mitglied.getIban()}"></span></p>
+        </div>
+    </div>
+
+    <a class="item" href="changePassword.html" th:href="@{/changePassword}">Passwort ändern</a>
+    <a class="item" th:href="@{/willloeschen}">Löschen beantragen</a>
+</div>
+
+</body>
+
+</html>
