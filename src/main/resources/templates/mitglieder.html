@@ -1,12 +1,7 @@
 <!DOCTYPE html>
-<html
-  xmlns:th="http://www.thymeleaf.org"
-  xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-  layout:decorate="~{admin-layout.html}"
->
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{admin-layout.html}">
   <head> </head>
-
   <body>
     <div layout:fragment="content">
       <h2>Personal Verwalten</h2>
@@ -31,75 +26,97 @@
             <td th:text="${mitglied.getUsername()}"></td>
             <td th:text="${mitglied.getFullName()}"></td>
             <td>
-              <div class="dropdown">
-                <button
-                  class="btn btn-secondary dropdown-toggle"
-                  type="button"
-                  id="rolleDropdown"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <!-- Display the current role -->
-                  <span
-                    th:text="${mitglied.userAccount.roles.toList()[0].name}"
-                  ></span>
+              <div th:each="role : ${mitglied.getUserAccount().getRoles()}">
+                <span th:text="${role}"></span>
+                <button type="button" class="btn btn-sm btn-danger" 
+                        th:if="${role != 'MITGLIED'}" 
+                        th:attr="onclick=|removeRole('${mitglied.getUserAccount().getId()}', '${role}')|">
+                  Rolle löschen
                 </button>
-                <ul class="dropdown-menu" aria-labelledby="rolleDropdown">
-                  <!-- Add options for each role -->
-                  <li th:each="role : ${roles}">
-                    <a
-                      class="dropdown-item"
-                      href="#"
-                      th:data-role="${role.name}"
-                      >${role.name}</a
-                    >
-                  </li>
-                </ul>
+                <br>
               </div>
             </td>
+            
+            
+            
             <td>
-                <td>
-                    <button type="button" class="btn btn-danger" data-bs-toggle="modal"
-        data-bs-target="#deleteMitgliedModal" th:attr="onclick=|prepareModalForDelete('${mitglied.getUsername()}')|">
-    Mitglied löschen
-</button>
+              <button type="button" class="btn btn-danger" data-bs-toggle="modal"
+                data-bs-target="#deleteMitgliedModal" th:attr="onclick=|prepareModalForDelete('${mitglied.getUsername()}')|">
+                Mitglied löschen
+              </button>
+              </button>
+              <form th:action="@{/assign-role}" method="post">
+    <input type="hidden" name="userId" th:value="${mitglied.getUserAccount().getId()}" />
+    <select name="role">
+        <option value="MITGLIED">Mitglied</option>
+        <option value="ADMIN">Admin</option>
+        <option value="SHOPMANAGER">Shop Manager</option>
+        <option value="VERLEIHMANAGER">Verleih Manager</option>
+        <option value="EHRENAMT">Ehrenamt</option>
+        <option value="GESCHAEFTSFUEHRUNG">Geschäftsführung</option>
+        <option value="GRUPPENMANAGER">Gruppen Manager</option>
+        <option value="POSTMANAGER">Post Manager</option>
+        <!-- Fügen Sie hier weitere Rollenoptionen hinzu -->
+    </select>
+    <button type="submit">Rolle zuweisen</button>
+</form>
 
-
-                </td>                
             </td>
           </tr>
         </tbody>
       </table>
 
       <!-- Delete Mitglied Confirmation Modal -->
- 
-<div class="modal fade" id="deleteMitgliedModal" tabindex="-1" role="dialog" aria-labelledby="deleteMitgliedModalLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
+      <div class="modal fade" id="deleteMitgliedModal" tabindex="-1" role="dialog" aria-labelledby="deleteMitgliedModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="deleteMitgliedModalLabel">Mitglied löschen</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              <h5 class="modal-title" id="deleteMitgliedModalLabel">Mitglied löschen</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <p>Are you sure you want to delete this Mitglied?</p>
+              <p>Are you sure you want to delete this Mitglied?</p>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
-                <form id="deleteMitgliedForm" th:action="@{/admin/deleteMitglied}" method="post">
-                    <input type="hidden" name="username" id="usernameToDelete" />
-                    <button type="submit" class="btn btn-danger">Löschen</button>
-                </form>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+              <form id="deleteMitgliedForm" th:action="@{/admin/deleteMitglied}" method="post">
+                <input type="hidden" name="username" id="usernameToDelete" />
+                <button type="submit" class="btn btn-danger">Löschen</button>
+              </form>
             </div>
+          </div>
         </div>
-    </div>
-</div>
-
+      </div>
 
       <script th:inline="javascript">
-       function prepareModalForDelete(username) {
-    document.getElementById('usernameToDelete').value = username;
-}
+        function prepareModalForDelete(username) {
+          document.getElementById('usernameToDelete').value = username;
+        }
       </script>
+
+<script th:inline="javascript">
+  function removeRole(userId, role) {
+    fetch('/remove-role', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      body: 'userId=' + userId + '&role=' + encodeURIComponent(role)
+    })
+    .then(response => {
+      if(response.ok) {
+        window.location.reload(); // Reload the page to update the roles
+      } else {
+        alert('Fehler beim Entfernen der Rolle');
+      }
+    })
+    .catch(error => {
+      console.error('Fehler beim Senden der Anfrage', error);
+    });
+  }
+</script>
+
     </div>
   </body>
 </html>

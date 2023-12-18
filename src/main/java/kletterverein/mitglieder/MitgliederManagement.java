@@ -20,10 +20,13 @@ import org.salespointframework.useraccount.UserAccount.UserAccountIdentifier;
 import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccountManagement;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.Assert;
+
+
 
 import kletterverein.mitglieder.Mitglied.MitgliedIdentifier;
 
@@ -33,9 +36,11 @@ import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.SortedSet;
 import java.util.TreeSet;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 /**
  * Implementation of business logic related to {@link Mitglied}s.
@@ -62,7 +67,9 @@ public class MitgliederManagement {
       private final Map<UserAccount.UserAccountIdentifier, Mitglied.MitgliedIdentifier> idDatabase = new HashMap<>();
 
 	private final MitgliederRepository mitglieder;
-	private final UserAccountManagement userAccounts;
+	@Autowired
+      private final UserAccountManagement userAccounts;
+      
 
 	// @Autowired
 	public MitgliederManagement(MitgliederRepository mitglieder, UserAccountManagement userAccounts) {
@@ -139,6 +146,35 @@ public class MitgliederManagement {
             Optional<Mitglied> mitglied = mitglieder.findByUserAccountUsername(username);
             mitglied.ifPresent(mitglieder::delete);
         }
+
+      
+        public void assignRole(UserAccount.UserAccountIdentifier userId, String roleName) {
+            Optional<Mitglied> optMitglied = mitglieder.findById(idDatabase.get(userId));
+            if (optMitglied.isPresent()) {
+                Mitglied mitglied = optMitglied.get();
+                UserAccount userAccount = mitglied.getUserAccount();
+                
+                Role newRole = Role.of(roleName);
+        
+                // Fügen Sie die neue Rolle direkt zum UserAccount hinzu
+                userAccount.add(newRole);
+                userAccounts.save(userAccount);
+            }
+        }
+        
+
+        public void removeRole(UserAccount.UserAccountIdentifier userId, String roleName) {
+            Optional<Mitglied> optMitglied = mitglieder.findById(idDatabase.get(userId));
+            if (optMitglied.isPresent()) {
+                Mitglied mitglied = optMitglied.get();
+                UserAccount userAccount = mitglied.getUserAccount();
+                userAccount.remove(Role.of(roleName));
+                userAccounts.save(userAccount);
+            }
+        }
+        
+         
+        
         
       
 

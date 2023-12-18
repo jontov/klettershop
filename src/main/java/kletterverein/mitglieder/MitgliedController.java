@@ -5,16 +5,20 @@ import kletterverein.mitglieder.Mitglied.MitgliedIdentifier;
 
 import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Controller
 public class MitgliedController {
 
 	private final MitgliederManagement mitgliederManagement;
+	@Autowired
+	private MitgliederRepository mitgliederRepository;
 
 	public MitgliedController(MitgliederManagement mitgliederManagement) {
 		this.mitgliederManagement = mitgliederManagement;
@@ -53,29 +57,16 @@ public class MitgliedController {
 				MitgliederManagement.ADMIN_Role,
 				MitgliederManagement.SHOP_Role,
 				MitgliederManagement.VERLEIHMANAGER_Role,
-				MitgliederManagement.GESCHAEFTSFUEHRUNG_Role
-		// Add other roles as needed
+				MitgliederManagement.EHRENAMT_Role,
+				MitgliederManagement.GESCHAEFTSFUEHRUNG_Role,
+				MitgliederManagement.GRUPPEN_Role,
+				MitgliederManagement.POST_Role
+		// Fügen Sie hier weitere Rollen hinzu, die Sie haben
 		);
 
 		model.addAttribute("mitglied", mitglied.get());
 		model.addAttribute("roles", roles);
 		return "mitglieder :: #changeRolleModal";
-	}
-
-	@PostMapping("/admin/staff/roles")
-	public String handleRoleUpdate(@RequestParam("userId") UserAccount.UserAccountIdentifier userId,
-			@RequestParam("newRolle") String newRolle) {
-		Optional<Mitglied> mitglied = mitgliederManagement.findMitgliedByUserId(userId);
-
-		Role newRole = Role.of(newRolle);
-
-		UserAccount userAccount = mitglied.get().getUserAccount();
-		userAccount.getRoles().forEach(userAccount::remove);
-		userAccount.add(newRole);
-
-		// mitgliederManagement.save(mitglied);
-
-		return "redirect:/admin/staff";
 	}
 
 	@PostMapping("/delete-user")
@@ -90,13 +81,25 @@ public class MitgliedController {
 	}
 
 	@PostMapping("/admin/deleteMitglied")
-public String deleteMitglied(@RequestParam("username") String username) {
-    mitgliederManagement.deleteMitgliedByUsername(username);
-    return "redirect:/admin/staff";
-}
+	public String deleteMitglied(@RequestParam("username") String username) {
+		mitgliederManagement.deleteMitgliedByUsername(username);
+		return "redirect:/admin/staff";
+	}
 
+	@PostMapping("/assign-role")
+	public String assignRole(
+			@RequestParam("userId") UserAccount.UserAccountIdentifier userId,
+			@RequestParam("role") String roleName) {
+		mitgliederManagement.assignRole(userId, roleName);
+		return "redirect:/admin/staff";
+	}
 
-
+	@PostMapping("/remove-role")
+	public String removeRole(@RequestParam("userId") UserAccount.UserAccountIdentifier userId,
+			@RequestParam("role") String role) {
+		mitgliederManagement.removeRole(userId, role);
+		return "redirect:/admin/staff";
+	}
 
 	@GetMapping("/admin/members")
 	public String showMembers(Model model) {
