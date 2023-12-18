@@ -35,6 +35,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.SortedSet;
 import java.util.TreeSet;
+import java.util.UUID;
 
 /**
  * Implementation of business logic related to {@link Mitglied}s.
@@ -133,6 +134,15 @@ public class MitgliederManagement {
 	// 	// For now, returning MITGLIED_Role as the default.
 	// 	return MITGLIED_Role;
 	// }
+
+      public void deleteMitgliedByUsername(String username) {
+            Optional<Mitglied> mitglied = mitglieder.findByUserAccountUsername(username);
+            mitglied.ifPresent(mitglieder::delete);
+        }
+        
+      
+
+
 
 	public void deleteUser(UserAccount.UserAccountIdentifier userId) {
             MitgliedIdentifier mitgliedId = idDatabase.get(userId);

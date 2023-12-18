@@ -16,7 +16,6 @@ public class MitgliedController {
 
 	private final MitgliederManagement mitgliederManagement;
 
-
 	public MitgliedController(MitgliederManagement mitgliederManagement) {
 		this.mitgliederManagement = mitgliederManagement;
 	}
@@ -34,13 +33,14 @@ public class MitgliedController {
 
 	@PostMapping("/register")
 	public String register(@Valid RegistrationForm registrationForm, BindingResult result, Model model) {
-		if(result.hasErrors()){
-                  return "register";
-            }
+		if (result.hasErrors()) {
+			return "register";
+		}
 
-            MitgliederManagement.UsernameAndPassword usernameAndPassword = mitgliederManagement.createMitglied(registrationForm);
-            model.addAttribute("username", usernameAndPassword.getUsername());
-            model.addAttribute("password", usernameAndPassword.getPassword());
+		MitgliederManagement.UsernameAndPassword usernameAndPassword = mitgliederManagement
+				.createMitglied(registrationForm);
+		model.addAttribute("username", usernameAndPassword.getUsername());
+		model.addAttribute("password", usernameAndPassword.getPassword());
 		return "mitglied_registerSuccess";
 	}
 
@@ -49,12 +49,12 @@ public class MitgliedController {
 		Optional<Mitglied> mitglied = mitgliederManagement.findMitgliedByUserId(userId);
 
 		List<Role> roles = Arrays.asList(
-			MitgliederManagement.MITGLIED_Role,
-			MitgliederManagement.ADMIN_Role,
-			MitgliederManagement.SHOP_Role,
-			MitgliederManagement.VERLEIHMANAGER_Role,
-			MitgliederManagement.GESCHAEFTSFUEHRUNG_Role
-			// Add other roles as needed
+				MitgliederManagement.MITGLIED_Role,
+				MitgliederManagement.ADMIN_Role,
+				MitgliederManagement.SHOP_Role,
+				MitgliederManagement.VERLEIHMANAGER_Role,
+				MitgliederManagement.GESCHAEFTSFUEHRUNG_Role
+		// Add other roles as needed
 		);
 
 		model.addAttribute("mitglied", mitglied.get());
@@ -64,7 +64,7 @@ public class MitgliedController {
 
 	@PostMapping("/admin/staff/roles")
 	public String handleRoleUpdate(@RequestParam("userId") UserAccount.UserAccountIdentifier userId,
-								   @RequestParam("newRolle") String newRolle) {
+			@RequestParam("newRolle") String newRolle) {
 		Optional<Mitglied> mitglied = mitgliederManagement.findMitgliedByUserId(userId);
 
 		Role newRole = Role.of(newRolle);
@@ -72,7 +72,6 @@ public class MitgliedController {
 		UserAccount userAccount = mitglied.get().getUserAccount();
 		userAccount.getRoles().forEach(userAccount::remove);
 		userAccount.add(newRole);
-
 
 		// mitgliederManagement.save(mitglied);
 
@@ -90,6 +89,15 @@ public class MitgliedController {
 		}
 	}
 
+	@PostMapping("/admin/deleteMitglied")
+public String deleteMitglied(@RequestParam("username") String username) {
+    mitgliederManagement.deleteMitgliedByUsername(username);
+    return "redirect:/admin/staff";
+}
+
+
+
+
 	@GetMapping("/admin/members")
 	public String showMembers(Model model) {
 		model.addAttribute("mitglieder", mitgliederManagement.findAll());
@@ -99,13 +107,13 @@ public class MitgliedController {
 	@GetMapping("/admin/profile/{userId}")
 	public String showProfile(@PathVariable("userId") UserAccount.UserAccountIdentifier optId, Model model) {
 
-            // if(optId.isPresent()){
-                  Optional<Mitglied> optMitglied = mitgliederManagement.findMitgliedByUserId(optId);
-                  if(optMitglied.isPresent()){
-                        model.addAttribute("mitglied", optMitglied.get());
-                        return "profile";
-                  }
-            // }
-            return "redirect:/";
+		// if(optId.isPresent()){
+		Optional<Mitglied> optMitglied = mitgliederManagement.findMitgliedByUserId(optId);
+		if (optMitglied.isPresent()) {
+			model.addAttribute("mitglied", optMitglied.get());
+			return "profile";
+		}
+		// }
+		return "redirect:/";
 	}
 }

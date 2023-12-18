@@ -1,5 +1,7 @@
 package kletterverein.mitglieder;
 
+import java.util.Optional;
+
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Repository;
@@ -20,6 +22,8 @@ interface MitgliederRepository extends CrudRepository<Mitglied, Mitglied.Mitglie
 	 */
 	@Override
 	Streamable<Mitglied> findAll();
+
+	Optional<Mitglied> findByUserAccountUsername(String username);
 
 
 
