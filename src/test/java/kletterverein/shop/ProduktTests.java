@@ -11,7 +11,7 @@ import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.Test;
 
 class ProduktTests {
-      
+
       @Test
       void KonstruktorTest(){
             Produkt produkt = new Produkt(Money.of(1, EURO), "<titel>", "<beschreibung>", "<bild>");

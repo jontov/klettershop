@@ -15,6 +15,7 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 @Controller
+@PreAuthorize("isAuthenticated()")
 public class KatalogController {
 	private final ShopManagement management;
 
