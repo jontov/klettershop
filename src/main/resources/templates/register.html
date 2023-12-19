@@ -8,25 +8,25 @@
 
 <h2>Registration</h2>
 
-<form th:action="@{/register}" method="post">
+<form th:action="@{/register}" method="post" th:object="${registrationForm}">
 
     <label for="firstName">First Name:</label>
-    <input type="text" id="firstName" name="firstName" th:value="${registrationForm.firstName != null ? registrationForm.firstName : 'Max'}" required/><br/>
+    <input type="text" id="firstName" name="firstName" th:field="*{firstName}" required/><br/>
 
     <label for="lastName">Last Name:</label>
-    <input type="text" id="lastName" name="lastName" th:value="${registrationForm.lastName != null ? registrationForm.lastName : 'Mustermann'}" required/><br/>
+    <input type="text" id="lastName" name="lastName" th:field="*{lastName}" required/><br/>
 
     <label for="adresse">Address:</label>
-    <input type="text" id="adresse" name="adresse" th:value="${registrationForm.adresse != null ? registrationForm.adresse : 'Musterstraße 1'}" required/><br/>
+    <input type="text" id="adresse" name="adresse" th::field="*{adresse}" required/><br/>
 
     <label for="dateOfBirth">Geburtsdatum:</label>
-    <input type="date" id="dateOfBirth" name="dateOfBirth" th:value="${registrationForm.dateOfBirth != null ? registrationForm.dateOfBirth : '1990-01-01'}" required><br/>
+    <input type="date" id="dateOfBirth" name="dateOfBirth" th:field="*{dateOfBirth}" required><br/>
 
     <label for="email">Email:</label>
-    <input type="text" id="email" name="email" th:value="${registrationForm.email != null ? registrationForm.email : 'max@example.com'}" required/><br/>
+    <input type="text" id="email" name="email" th:field="*{email}" required/><br/>
 
     <label for="iban">IBAN:</label>
-    <input type="text" id="iban" name="iban" th:value="${registrationForm.iban != null ? registrationForm.iban : 'DE89370400440532013000'}"/><br/>
+    <input type="text" id="iban" name="iban" th::field="*{iban}"/><br/>
 
     <input type="submit" value="Register"/>
 </form>
