@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.salespointframework.time.Interval;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -166,5 +167,46 @@ public class GroupUnitTest {
 		}
 		assertThat(size1).isEqualTo(1);
 		assertThat(member).isEqualTo(member2);
+	}
+
+	@Test
+	public void testCalculateTotalTrainingHoursAndMinutesToPay(){
+		LocalDateTime start1 = LocalDateTime.of(2000,1,1,12,0,0,0);
+		LocalDateTime end1 = LocalDateTime.of(2000,1,1,13,0,0,0);
+		Interval session1 = Interval.from(start1).to(end1);
+		GroupTrainingSession hour1 = new GroupTrainingSession(session1);
+		LocalDateTime startMinute1 = LocalDateTime.of(2000,1,1,13,0,0,0);
+		LocalDateTime endMinute1 = LocalDateTime.of(2000,1,1,13,1,0,0);
+		Interval intervalMinute1 = Interval.from(startMinute1).to(endMinute1);
+		GroupTrainingSession minute1 = new GroupTrainingSession(intervalMinute1);
+
+		LocalDateTime start2 = LocalDateTime.of(2000,1,2,12,0,0,0);
+		LocalDateTime end2 = LocalDateTime.of(2000,1,2,13,0,0,0);
+		Interval session2 = Interval.from(start2).to(end2);
+		GroupTrainingSession hour2 = new GroupTrainingSession(session2);
+		LocalDateTime startMinute2 = LocalDateTime.of(2000,1,1,13,0,0,0);
+		LocalDateTime endMinute2 = LocalDateTime.of(2000,1,1,13,1,0,0);
+		Interval intervalMinute2 = Interval.from(startMinute2).to(endMinute2);
+		GroupTrainingSession minute2 = new GroupTrainingSession(intervalMinute2);
+
+		group.addSession(hour1);
+		group.addSession(minute1);
+		group.addSession(hour2);
+		group.addSession(minute2);
+
+		assertThat(group.calculateTotalTrainingHoursAndMinutesToPay()).isEqualTo("2 Std. 2 Minuten");
+
+		group.removeSession(minute1);
+		group.removeSession(minute2);
+
+		assertThat(group.calculateTotalTrainingHoursAndMinutesToPay()).isEqualTo("2 Std. ");
+
+		group.removeSession(hour1);
+		group.addSession(minute1);
+		group.removeSession(hour2);
+		group.addSession(minute2);
+
+		assertThat(group.calculateTotalTrainingHoursAndMinutesToPay()).isEqualTo("0 Std. 2 Minuten");
+
 	}
 }
