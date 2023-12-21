@@ -1,7 +1,7 @@
 package kickstart.verleihcatalog;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.any;;
+import static org.mockito.ArgumentMatchers.any;
 
 import static org.mockito.Mockito.*;
 import org.springframework.boot.test.context.SpringBootTest;
