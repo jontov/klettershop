@@ -45,7 +45,7 @@ public class AusleiheControllerTests {
 	}
 
 	@Test
-	void borrowItemTest() {
+	void borrowItemSuccessTest() {
 		ProductIdentifier itemId = mock(ProductIdentifier.class);
 		int quantity = 1;
 
@@ -57,8 +57,38 @@ public class AusleiheControllerTests {
 	}
 
 	@Test
+	void borrowItemWhenUserIsNotLoggedIn() {
+		ProductIdentifier itemId = mock(ProductIdentifier.class);
+
+		when(itemManagement.canBorrowMoreItems(any())).thenReturn(true);
+		String result = controller.borrowItem(itemId,1,Optional.empty(),redirectAttributes);
+
+		assertEquals("redirect:/login", result);
+	}
+
+	@Test
+	void borrowItemWhenReachedLimit() {
+		ProductIdentifier itemId = mock(ProductIdentifier.class);
+
+		when(itemManagement.canBorrowMoreItems(any())).thenReturn(false);
+		String result = controller.borrowItem(itemId,1,userAccount,redirectAttributes);
+
+		assertEquals("redirect:/verleih",result);
+	}
+
+	@Test
+	void borrowItemFail() {
+		ProductIdentifier itemId = mock(ProductIdentifier.class);
+
+		when(itemManagement.borrowItem(any(),anyInt(),any())).thenReturn(false);
+		String result = controller.borrowItem(itemId,1,userAccount,redirectAttributes);
+
+		assertEquals("redirect:/verleih", result);
+	}
+
+	@Test
 	@WithMockUser(roles = {"VERLEIHMANAGER"})
-	void returnItemTest() {
+	void returnItemSuccessTest() {
 		Long ausleiheId = 1L;
 		when(itemManagement.returnItem(ausleiheId, userAccount.get())).thenReturn(true);
 
@@ -68,13 +98,34 @@ public class AusleiheControllerTests {
 
 	@Test
 	@WithMockUser (roles = {"VERLEIHMANAGER"})
-	void deleteBorrowedItemTest() {
+	void deleteBorrowedItemSuccessTest() {
 		Long ausleiheId = 1L;
 		when(ausleihenRepository.findById(ausleiheId)).thenReturn(Optional.of(new Ausleihe()));
 
 		String result = controller.deleteBorrowedItem(ausleiheId);
 		assertEquals("redirect:/ausgeliehene-artikel?error=notReturned", result);
 	}
+
+	@Test
+	@WithMockUser(roles = {"VERLEIHMANAGER"})
+	void deleteItemFail() {
+		Long ausleiheId = 1L;
+		when(ausleihenRepository.findById(ausleiheId)).thenReturn(Optional.of(new Ausleihe()));
+
+		String result = controller.deleteBorrowedItem(ausleiheId);
+		assertEquals("redirect:/ausgeliehene-artikel?error=notReturned", result);
+	}
+
+	@Test
+	@WithMockUser(roles = {"VERLEIHMANAGER"})
+	void deleteNonExistingBorrowedItem() {
+		Long ausleiheId = 1L;
+		when(ausleihenRepository.findById(ausleiheId)).thenReturn(Optional.empty());
+
+		String result = controller.deleteBorrowedItem(ausleiheId);
+		assertEquals("redirect:/ausgeliehene-artikel?error=notReturned", result);
+	}
+
 
 	@Test
 	@WithMockUser(roles = {"EHRENAMT","VERLEIHMANAGER"})

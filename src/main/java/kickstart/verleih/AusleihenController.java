@@ -46,7 +46,7 @@ public class AusleihenController {
         return "redirect:/ausgeliehene-artikel?success";
     }
 
-    @PreAuthorize("hasRole('ROLE_VERLEIHMANAGER')")
+    @PreAuthorize("hasRole('VERLEIHMANAGER')")
     @PostMapping("/return/{ausleiheId}")
     public String returnItem(@PathVariable Long ausleiheId, @LoggedIn Optional<UserAccount> userAccount,
             RedirectAttributes redirectAttributes) {
@@ -70,7 +70,7 @@ public class AusleihenController {
         }).orElse("redirect:/login");
     }
 
-    @PreAuthorize("hasRole('ROLE_VERLEIHMANAGER')")
+    @PreAuthorize("hasRole('VERLEIHMANAGER')")
     @PostMapping("/delete-ausgeliehene-artikel")
     public String deleteBorrowedItem(@RequestParam("ausleiheId") Long ausleiheId) {
         Optional<Ausleihe> ausleiheOptional = ausleihenRepository.findById(ausleiheId);

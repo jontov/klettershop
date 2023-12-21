@@ -54,6 +54,7 @@ public class VerleihKatalogController {
             return "verleihitemdetail";
         }
         return "redirect:/verleih";
+
     }
 
 }
