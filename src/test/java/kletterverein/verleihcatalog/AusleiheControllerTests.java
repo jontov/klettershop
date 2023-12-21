@@ -87,7 +87,17 @@ public class AusleiheControllerTests {
 	}
 
 	@Test
-	@WithMockUser(roles = {"VERLEIHMANAGER"})
+	@WithMockUser(roles = {"VERLEIHMANAGER","ADMIN"})
+	void returnItemWhenUserIsNotLoggedIn() {
+		Long ausleiheId = 1L;
+		when(itemManagement.returnItem(ausleiheId, userAccount.get())).thenReturn(true);
+
+		String result = controller.returnItem(ausleiheId, Optional.empty(), redirectAttributes);
+		assertEquals("redirect:/ausgeliehene-artikel", result);
+	}
+
+	@Test
+	@WithMockUser(roles = {"VERLEIHMANAGER","ADMIN"})
 	void returnItemSuccessTest() {
 		Long ausleiheId = 1L;
 		when(itemManagement.returnItem(ausleiheId, userAccount.get())).thenReturn(true);
@@ -97,7 +107,7 @@ public class AusleiheControllerTests {
 	}
 
 	@Test
-	@WithMockUser (roles = {"VERLEIHMANAGER"})
+	@WithMockUser (roles = {"VERLEIHMANAGER","ADMIN"})
 	void deleteBorrowedItemSuccessTest() {
 		Long ausleiheId = 1L;
 		when(ausleihenRepository.findById(ausleiheId)).thenReturn(Optional.of(new Ausleihe()));
@@ -107,7 +117,7 @@ public class AusleiheControllerTests {
 	}
 
 	@Test
-	@WithMockUser(roles = {"VERLEIHMANAGER"})
+	@WithMockUser (roles = {"VERLEIHMANAGER","ADMIN"})
 	void deleteItemFail() {
 		Long ausleiheId = 1L;
 		when(ausleihenRepository.findById(ausleiheId)).thenReturn(Optional.of(new Ausleihe()));
@@ -117,7 +127,7 @@ public class AusleiheControllerTests {
 	}
 
 	@Test
-	@WithMockUser(roles = {"VERLEIHMANAGER"})
+	@WithMockUser (roles = {"VERLEIHMANAGER","ADMIN"})
 	void deleteNonExistingBorrowedItem() {
 		Long ausleiheId = 1L;
 		when(ausleihenRepository.findById(ausleiheId)).thenReturn(Optional.empty());
@@ -127,7 +137,7 @@ public class AusleiheControllerTests {
 	}
 
 	@Test
-	@WithMockUser(roles = {"EHRENAMT","VERLEIHMANAGER"})
+	@WithMockUser(roles = {"EHRENAMT","VERLEIHMANAGER","ADMIN"})
 	void viewBorrowedItemsTest() {
 		Model model = mock(Model.class);
 		List<Ausleihe> ausleiheList = Collections.singletonList(new Ausleihe());
