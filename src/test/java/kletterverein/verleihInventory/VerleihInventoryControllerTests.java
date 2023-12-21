@@ -1,4 +1,4 @@
-package kickstart.verleihInventory;
+package kletterverein.verleihInventory;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -16,10 +16,10 @@ import org.springframework.data.util.Streamable;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.ui.Model;
 
-import kickstart.verleih.Item;
-import kickstart.verleih.VerleihKatalog;
-import kickstart.verleih.ItemManagement;
-import kickstart.verleih.InventarController;
+import kletterverein.verleih.Item;
+import kletterverein.verleih.VerleihKatalog;
+import kletterverein.verleih.ItemManagement;
+import kletterverein.verleih.InventarController;
 
 import java.util.*;
 

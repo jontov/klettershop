@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+    <head>
+      <meta charset="UTF-8">
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
+      <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+    </head>
+    <body>
+      <nav th:insert="~{navigation :: navigation}"></nav>
+      <br>
+
+      <section layout:fragment="content">
+            <h2>Abgeschlossene Bestellungen</h2>
+            <table class="ui celled table">
+                <thead>
+                <tr>
+                    <th>Datum und Zeit</th>
+                    <th>Mitglieds-Id</th>
+                    <th>Bestellwert</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="order : ${bestellungen}">
+                    <td th:text="${#temporals.format(order.dateCreated, 'yyyyMMdd HH:mm')}">Zeit</td>
+                    <td th:text="${order.userAccountIdentifier}">Account-ID</td>
+                    <td th:text="${order.total}">Item-Anzahl</td>
+                </tr>
+                </tbody>
+            </table>
+      </section>
+    </body>
+</html>

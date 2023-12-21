@@ -22,51 +22,61 @@
     <div class="w-100 row" style="padding-top: 70px">
       <div class="col-12 col-sm-5 col-md-4 border-end py-3 pe-3">
         <ul class="list-group m-0 p-0 mb-3">
-          <a class="list-group-item" href="/admin/sales">Varkauf</a>
+          <a class="list-group-item" href="/shopInventar">Verkauf</a>
         </ul>
         <ul class="list-group m-0 p-0 mb-3">
-          <a class="list-group-item" href="/admin/rental">Ausleihe</a>
+          <a class="list-group-item" href="/verleihstock">Ausleihe</a>
         </ul>
         <ul class="list-group m-0 p-0 mb-3">
-          <a class="list-group-item" href="/admin/news">News verwalten</a>
+          <a class="list-group-item" href="/index">News verwalten</a>
         </ul>
         <ul class="list-group m-0 p-0 mb-3">
           <a class="list-group-item" href="/admin/staff">Personal verwalten</a>
         </ul>
         <ul class="list-group m-0 p-0">
-          <a class="list-group-item active" href="/">Gruppen verwalten</a>
+          <a class="list-group-item active" href="/admin/all-groups">Gruppen verwalten</a>
         </ul>
       </div>
       <div class="col-12 col-sm-7 col-md-8 border-end  pt-5" style="overflow: auto;">
         <div class="position-relative">
           <div class="position-absolute d-flex align-items-center w-100 justify-content-end"
             style="top: 5px; left: 0px; padding-left: 300px; gap: 28px">
-            <button class="btn btn-primary btn-sm" hx-get="/create-group-one" hx-target="#content"
-              hx-swap="beforeend">Gruppe
+            <button class="btn btn-primary btn-sm" hx-get="/create-group-one" hx-target="#content" hx-swap="beforeend"
+              sec:authorize="hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER')">Gruppe
               erstellen</button>
-            <button class="btn btn-secondary btn-sm">Übungsstunden abrechnen</button>
+            <form method="post" th:action="@{/generate-all-invoices}"
+              sec:authorize="hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER')">
+              <button type="submit" class="btn btn-secondary btn-sm">Übungsstunden abrechnen</button>
+            </form>
 
           </div>
           <ul class="nav nav-tabs" id="myTab" role="tablist">
-            <li class="nav-item" role="presentation">
+            <li class="nav-item" role="presentation" sec:authorize="hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER')">
               <a class="nav-link active" aria-current="page" href="/admin/all-groups">Alle Gruppen</a>
             </li>
 
-            <li class="nav-item" role="presentation">
+            <li class="nav-item" role="presentation"
+              sec:authorize="hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER', 'EHRENAMT')">
               <a class="nav-link" aria-current="page" href="/admin/my-groups">Meine Gruppen</a>
+            </li>
+            <li class="nav-item" role="presentation" sec:authorize="hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER')">
+              <a class="nav-link" aria-current="page" href="/admin/invoices">Abrechnungen</a>
             </li>
 
           </ul>
         </div>
 
         <div class="tab-content bg-white border-start border-end  border-bottom " id="myTabContent">
-          <div class="tab-pane fade show active p-2" role="tabpanel" aria-labelledby="home-tab" id="groups-list"
+          <div hx-get="/refresh-all-groups" hx-swap="outerHTML" hx-trigger="every 1s"
+            class="tab-pane fade show active p-2" role="tabpanel" aria-labelledby="home-tab" id="groups-list"
+            th:fragment="groups-list"
             style="display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: auto; gap: 10px; max-height: 50vh; overflow-y: auto;">
             <div th:each="group, it : ${groups}" th:with="index = ${it.count}" th:fragment="groups-list">
               <div class="card" th:fragment="group" th:id="group+${group.id}">
                 <div class="card-header position-relative">
                   <form th:method="delete" th:action="@{/groups/{id}(id=${group.id})}" class="position-absolute"
-                    th:attr="data-group-id=${group.id}" style="right: 5px; top: 0px">
+                    sec:authorize="hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER')" th:attr="data-group-id=${group.id}"
+                    style="right: 5px; top: 0px">
                     <button class="btn btn-sm p-0 m-0" hx:delete="@{/groups/{id}(id=${group.id})}"
                       hx:target="'#groups-list'">
                       <div style="transform: rotate(-0.13turn); font-size: 1.5rem; ">+</div>
@@ -82,13 +92,22 @@
                   <b>Anzahl Mitglieder</b>: <span>
                     <span th:text="${group.getAttendees().size()}"></span>
                     <br />
-                    <b>Dauer</b>: 32 Std.
+                    <b>Dauer</b>: <span th:text="${group.calculateTotalTrainingHoursAndMinutesToPay()}"></span>
                     <br />
-                    <form>
-                      <input type="hidden" id="groupId" name="groupId" th:name="groupId" th:value="${group.getId()}" />
-                      <button class="btn btn-primary btn-sm" hx-params="*" hx-post="/edit-group-modal" type="submit"
-                        hx-target="body" hx-trigger="click" hx-swap="beforeend">Bearbeiten</button>
-                    </form>
+                    <div class="d-flex" style="gap: 10px">
+                      <form sec:authorize="hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER', 'EHRENAMT')">
+                        <input type="hidden" id="groupId" name="groupId" th:name="groupId"
+                          th:value="${group.getId()}" />
+                        <button class="btn btn-primary btn-sm" hx-params="*" hx-post="/edit-group-modal" type="submit"
+                          hx-target="body" hx-trigger="click" hx-swap="beforeend">Bearbeiten</button>
+                      </form>
+                      <form>
+                        <input type="hidden" id="groupId" name="groupId" th:name="groupId"
+                          th:value="${group.getId()}" />
+                        <button class="btn btn-secondary btn-sm" hx-params="*" hx-post="/time-tracking-modal"
+                          type="submit" hx-target="body" hx-trigger="click" hx-swap="beforeend">Zeiterfassung</button>
+                      </form>
+                    </div>
                 </div>
               </div>
             </div>

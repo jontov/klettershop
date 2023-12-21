@@ -65,14 +65,6 @@
 
     <nav th:insert="~{navigation :: navigation}"></nav>
 
-    <!-- <nav th:fragment="navigation">
-        <div class="nav-div">
-            <a class="nav-option" href="catalog.html" th:href="@{/catalog}" >Lager</a>
-            <a class="nav-option" href="catalog.html" th:href="@{/catalog}" >Zeug</a>
-            <a class="nav-option" href="cart.html" th:href="@{/cart}" >Cart</a>
-        </div>
-    </nav> -->
-
     <div class="detailkarte">
 
         <div class="inhalt">
@@ -81,7 +73,7 @@
             <!-- if orderable? -->
             <form method="post" th:action="@{/warenkorb}">
                 <input type="hidden" name="produktID" value="0" th:value="${produkt.id}">
-                <input type="number" name="anzahl" min="0" max="10" step="1">
+                <input type="number" name="anzahl" min="0" th:max=${obergrenze} step="1">
                 <button type="submit">
                      <i class="add to cart icon"></i><span> Hinzufügen</span>
                 </button>

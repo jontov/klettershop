@@ -17,7 +17,7 @@ import org.junit.jupiter.api.Test;
 
 @SpringBootTest
 @AutoConfigureMockMvc
-class CatalogControllerIntegrationTests{
+class KatalogControllerIntegrationTests{
       @Autowired KatalogController controller;
 
       @Autowired MockMvc mvc;
@@ -43,5 +43,5 @@ class CatalogControllerIntegrationTests{
 
             assertThat(object).hasSize(13);
       }     
-      
+
 }

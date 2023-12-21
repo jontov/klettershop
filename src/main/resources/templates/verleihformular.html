@@ -9,13 +9,11 @@
       integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
       crossorigin="anonymous"
     />
-    <!-- Font Awesome icons -->
     <link
       th:href="@{/webjars/font-awesome/css/all.css}"
       rel="stylesheet"
       type="text/css"
     />
-    <!-- Semantic UI CSS for additional styling -->
     <link
       th:href="@{/webjars/Semantic-UI/semantic.min.css}"
       rel="stylesheet"
@@ -23,9 +21,7 @@
       type="text/css"
     />
 
-    <!-- Internal CSS for specific styling -->
     <style>
-      /* Styles for the body of the page */
       body {
         font-family: Arial, Helvetica, sans-serif;
         background-color: #f4f4f4;
@@ -33,7 +29,6 @@
         padding: 0;
       }
 
-      /* Style for the main heading */
       h1 {
         background-color: #232f3e;
         color: #ffffff;
@@ -41,7 +36,6 @@
         text-align: center;
       }
 
-      /* Style for the form */
       form {
         width: 80%;
         margin: 20px auto;
@@ -49,7 +43,6 @@
         padding: 20px;
       }
 
-      /* Style for text and number input fields */
       input[type="text"],
       input[type="number"] {
         width: 100%;
@@ -60,7 +53,6 @@
         font-size: 16px;
       }
 
-      /* Style for the submit button */
       button[type="submit"] {
         background-color: #007bff;
         color: white;
@@ -77,50 +69,17 @@
     </style>
   </head>
   <body>
-    <!-- Dynamic heading text based on the item's existence -->
-    <h1 th:text="${item != null ? 'Artikel bearbeiten' : 'Artikel hinzufügen'}">
-      Artikel hinzufügen
-    </h1>
-
+   
+    <h1 th:text="${item != null ? 'Artikel bearbeiten' : 'Artikel hinzufügen'}">Artikel hinzufügen</h1>
+    
     <form th:action="${item != null ? '/edititem' : '/additem'}" method="post">
-      <input
-        type="hidden"
-        name="productId"
-        th:value="${item != null ? item.id : ''}"
-      />
-      <input
-        type="text"
-        name="name"
-        th:attr="value=${item != null ? item.name : 'Kletterseil'}"
-        placeholder="Artikelname"
-        required
-      /><br />
-      <input
-        type="text"
-        name="description"
-        th:attr="value=${item != null ? item.description : 'Kletterseil'}"
-        placeholder="Beschreibung"
-      /><br />
-      <input
-        type="text"
-        name="image"
-        th:attr="value=${item != null ? item.image : 'standardbild.jpg'}"
-        placeholder="Bild-URL"
-      /><br />
-      <input
-        type="number"
-        name="availableQuantity"
-        th:attr="value=${item != null ? item.availableQuantity : '10'}"
-        placeholder="Verfügbare Menge"
-        required
-        min="1"
-      /><br />
-      <button
-        type="submit"
-        th:text="${item != null ? 'Artikel aktualisieren' : 'Artikel hinzufügen'}"
-      ></button>
+        <input type="hidden" name="productId" th:value="${item != null ? item.id : ''}" />
+        <input type="text" name="name" th:value="${item != null ? item.name : 'Kletterseil'}" placeholder="Artikelname" required><br>
+        <input type="text" name="description" th:value="${item != null ? item.description : 'Kletterseil'}" placeholder="Beschreibung"><br>
+        <input type="text" name="image" th:value="${item != null ? item.image : 'image'}" placeholder="Bild-URL"><br>
+        <input type="number" name="availableQuantity" th:value="${item != null ? item.availableQuantity : '10'}" placeholder="Verfügbare Menge" required min="1"><br>
+        <button type="submit" th:text="${item != null ? 'Artikel aktualisieren' : 'Artikel hinzufügen'}"></button>
     </form>
-  </body>
 
   <div th:if="${addItemStatus == 'success'}">
     <p>Artikel erfolgreich hinzugefügt.</p>

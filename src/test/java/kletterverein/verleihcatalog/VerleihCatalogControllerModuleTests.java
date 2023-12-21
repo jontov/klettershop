@@ -1,8 +1,8 @@
-package kickstart.verleihcatalog;
+package kletterverein.verleihcatalog;
 
-import kickstart.verleih.VerleihKatalog;
-import kickstart.verleih.VerleihKatalogController;
-import kickstart.verleih.Item;
+import kletterverein.verleih.VerleihKatalog;
+import kletterverein.verleih.VerleihKatalogController;
+import kletterverein.verleih.Item;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

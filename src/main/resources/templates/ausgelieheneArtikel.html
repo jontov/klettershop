@@ -5,9 +5,7 @@
     <title>Artikel hinzufügen</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
           integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-    <!-- Font Awesome icons -->
     <link th:href="@{/webjars/font-awesome/css/all.css}" rel="stylesheet" type="text/css" />
-    <!-- Semantic UI CSS for additional styling -->
     <link th:href="@{/webjars/Semantic-UI/semantic.min.css}" rel="stylesheet"
           href="http://cdn.jsdelivr.net/semantic-ui/2.2.10/semantic.min.css" type="text/css" />
     <title>Meine Ausleihen</title>
@@ -28,23 +26,24 @@
                     <th>Rückgabedatum</th>
                     <th>Ausleiher</th>
                     <th>Anzahl</th>
-                    <th th:if="${#authorization.expression('hasRole(''ROLE_VERLEIHMANAGER'')')}">Rückgabe</th>
+                    <th th:if="${#authorization.expression('hasRole(''ROLE_VERLEIHMANAGER'') or hasRole(''ROLE_ADMIN'')')}">Rückgabe</th>
+
                 </tr>
             </thead>
-            <tbody>  
+            <tbody>
                 <tr th:each="ausleihe : ${ausleihen}">
                     <td th:text="${ausleihe.item != null ? ausleihe.item.name : 'Unbekannt'}">Artikelname</td>
                     <td th:text="${#temporals.format(ausleihe.ausleihDatum, 'dd.MM.yyyy HH:mm')}">Ausleihdatum</td>
                     <td th:text="${ausleihe.rueckgabeDatum != null ? #temporals.format(ausleihe.rueckgabeDatum, 'dd.MM.yyyy HH:mm') : 'Noch nicht zurückgegeben'}">Rückgabedatum</td>
                     <td th:text="${ausleihe.userAccount != null ? ausleihe.userAccount.username : 'Unbekannt'}">Ausleiher</td>
                     <td th:text="${ausleihe.quantity}">Anzahl</td>
-                    <td th:if="${#authorization.expression('hasRole(''ROLE_VERLEIHMANAGER'')')} and ${ausleihe.rueckgabeDatum == null}">
+                    <td th:if="${#authorization.expression('hasRole(''ROLE_VERLEIHMANAGER'') or hasRole(''ROLE_ADMIN'')')} and ${ausleihe.rueckgabeDatum == null}">
                         <form th:action="@{/return/{ausleiheId}(ausleiheId=${ausleihe.id})}" method="post">
                             <input type="submit" value="Rückgabe" />
                         </form>
                     </td>
                     <td th:if="${ausleihe.rueckgabeDatum != null}">
-                        <div sec:authorize="hasRole('ROLE_VERLEIHMANAGER')">
+                        <div sec:authorize="hasRole('ROLE_VERLEIHMANAGER') or hasRole('ADMIN')">
                             <form th:action="@{/delete-borrowed-item}" method="post">
                                 <input type="hidden" name="ausleiheId" th:value="${ausleihe.id}" />
                                 <button type="submit" class="btn btn-danger" onclick="return confirm('Möchten Sie diesen Eintrag unwiderruflich löschen?');">Löschen</button>

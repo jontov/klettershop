@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 import java.util.Optional;
 
 @Component
-@Order(30) // Stellen Sie sicher, dass dies nach anderen Initialisierern ausgeführt wird
+@Order(30)
 public class AusleiheInitialisierer implements DataInitializer {
 
     private final AusleihenRepository ausleihenRepository;
@@ -32,13 +32,13 @@ public class AusleiheInitialisierer implements DataInitializer {
 
     @Override
     public void initialize() {
-        Optional<UserAccount> ehrenamt1 = userAccountManagement.findByUsername("ehrenamt1");
+        Optional<UserAccount> ehrenamt1 = userAccountManagement.findByUsername("ehrenamt");
         if (ehrenamt1.isEmpty()) {
             return; 
         }
         UserAccount ehrenamtAccount1 = ehrenamt1.get();
 
-        Optional<UserAccount> ehrenamt2 = userAccountManagement.findByUsername("ehrenamt2");
+        Optional<UserAccount> ehrenamt2 = userAccountManagement.findByUsername("ehrenamt");
         if (ehrenamt2.isEmpty()) {
             return; 
         }
@@ -53,7 +53,6 @@ public class AusleiheInitialisierer implements DataInitializer {
         } else {
             throw new IllegalStateException("Artikel 'Kletterseil 40m' nicht im Verleihkatalog gefunden.");
         }
-        // weiter artikel ausleihen
         Optional<Item> kletterseil60m = verleihKatalog.findByName("Kletterseil 60m").get().findFirst();
         if (kletterseil60m.isPresent()) {
             Ausleihe ausleihe2 = new Ausleihe(LocalDateTime.now(), null, kletterseil60m.get(), 3);

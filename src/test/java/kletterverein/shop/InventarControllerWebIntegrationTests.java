@@ -4,8 +4,6 @@ import static org.hamcrest.CoreMatchers.endsWith;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-
-
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,7 +15,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
 @AutoConfigureMockMvc
-public class InventarControllerWebIntegrationTests {
+class InventarControllerWebIntegrationTests {
 	@Autowired MockMvc mvc;
 	@Autowired ShopInventarController controller;
 
@@ -117,6 +115,7 @@ public class InventarControllerWebIntegrationTests {
 			.andExpect(model().attributeExists("shopFormular", "id"));
 
 	}
+      
 	@Test
 	@Disabled
 	@WithMockUser(username = "admin", roles = "ADMIN")

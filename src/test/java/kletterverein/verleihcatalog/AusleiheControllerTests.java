@@ -1,12 +1,12 @@
-package kickstart.verleihcatalog;
+package kletterverein.verleihcatalog;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.any;;
+import static org.mockito.ArgumentMatchers.any;
 
 import static org.mockito.Mockito.*;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import kickstart.verleih.*;
+import kletterverein.verleih.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.salespointframework.catalog.Product.ProductIdentifier;

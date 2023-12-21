@@ -53,6 +53,12 @@ public class Group {
     return sessions;
   }
 
+  public Iterable<GroupTrainingSession> getSessionsSorted() {
+    sessions.sort(
+        (s1, s2) -> s1.getTrainingSessionInterval().getStart().compareTo(s2.getTrainingSessionInterval().getStart()));
+    return sessions;
+  }
+
   public GroupMember getGroupLeader() {
     for (GroupMember member : attendees) {
       if (member.isGroupLeader()) {
@@ -78,7 +84,15 @@ public class Group {
   }
 
   public GroupMember addMember(Mitglied member) {
+    // Check if the member is already part of this group
+    for (GroupMember groupMember : attendees) {
+      if (groupMember.getMitglied().equals(member)) {
+        throw new IllegalArgumentException("Member already in this group");
+      }
+    }
+
     GroupMember newMember = new GroupMember(GroupMember.GroupMemberStatus.ACTIVE, false, member);
+    newMember.setGroup(this);
     attendees.add(newMember);
     return newMember;
   }
@@ -111,6 +125,49 @@ public class Group {
 
   public String toString() {
     return "Group: " + name + " with " + attendees.size() + " members. Created on " + creationDate.toString();
+  }
+
+  public void addSession(GroupTrainingSession session) {
+    sessions.add(session);
+  }
+
+  public void removeSession(GroupTrainingSession session) {
+    sessions.remove(session);
+  }
+
+  public GroupTrainingSession getSessionById(Long sessionId) {
+    for (GroupTrainingSession session : sessions) {
+      if (session.getId() == sessionId) {
+        return session;
+      }
+    }
+    return null;
+  }
+
+  public String calculateTotalTrainingHoursAndMinutesToPay() {
+    long fullHours = 0;
+
+    for (GroupTrainingSession session : sessions) {
+      fullHours += session.getTrainingSessionInterval().getDuration().toHours();
+    }
+
+    System.out.println("Full hours: " + fullHours);
+
+    long minutes = 0;
+    for (GroupTrainingSession session : sessions) {
+      minutes += session.getTrainingSessionInterval().getDuration().toMinutes();
+    }
+
+    minutes = minutes - (fullHours * 60);
+    StringBuilder sb = new StringBuilder();
+
+    sb.append(fullHours + " Std. ");
+
+    if (minutes > 0) {
+      sb.append(minutes + " Minuten");
+    }
+
+    return sb.toString();
   }
 
 }

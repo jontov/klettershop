@@ -6,8 +6,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Disabled;
-import org.salespointframework.inventory.UniqueInventory;
-import org.salespointframework.inventory.UniqueInventoryItem;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import static org.mockito.Mockito.mock;
@@ -16,7 +14,7 @@ import static org.salespointframework.core.Currencies.EURO;
 // @SpringBootTest
 public class ShopManagementUnitTests {
 	private ShopKatalog mockShopKatalog;
-	private UniqueInventory<UniqueInventoryItem> mockInventory;
+	private ShopInventar mockInventory;
 	private ShopManagement shopManagement;
 	private Produkt produkt1;
 	private Produkt produkt2;
@@ -24,7 +22,7 @@ public class ShopManagementUnitTests {
 	@BeforeAll
 	void setup() {
 		mockShopKatalog  = mock(ShopKatalog.class);
-		mockInventory = mock(UniqueInventory.class);
+		mockInventory = mock(ShopInventar.class);
 		shopManagement = new ShopManagement(mockShopKatalog, mockInventory);
 
 		produkt1 = new Produkt(Money.of(3.33, EURO),"titel1","beschreibung1", "bild1");
@@ -34,7 +32,7 @@ public class ShopManagementUnitTests {
 
 	// @Test
 	void constructorTest() {
-		assertEquals(shopManagement.findAllInInventory(), mockInventory.findAll());//???
+		assertEquals(shopManagement.findInInventorySortedByMenge(false), mockInventory.findSortedByMenge(false));//???
 	}
 
 	/*@Test

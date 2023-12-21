@@ -49,7 +49,7 @@ public class AusleihenController {
         return "redirect:/ausgeliehene-artikel?success";
     }
 
-    @PreAuthorize("hasRole('VERLEIHMANAGER')")
+    @PreAuthorize("hasRole('ROLE_VERLEIHMANAGER') or hasRole('ADMIN')")
     @PostMapping("/return/{ausleiheId}")
     public String returnItem(@PathVariable Long ausleiheId, @LoggedIn Optional<UserAccount> userAccount,
             RedirectAttributes redirectAttributes) {
@@ -62,18 +62,21 @@ public class AusleihenController {
         return "redirect:/ausgeliehene-artikel?success";
     }
 
-    @PreAuthorize("hasRole('EHRENAMT') or hasRole('VERLEIHMANAGER')")
+    @PreAuthorize("hasRole('EHRENAMT') or hasRole('VERLEIHMANAGER') or hasRole('ADMIN')")
     @GetMapping("/ausgeliehene-artikel")
     public String viewBorrowedItems(@LoggedIn Optional<UserAccount> userAccount, Model model) {
         return userAccount.map(account -> {
+            boolean hasManagerOrAdminRole = account.hasRole(MitgliederManagement.VERLEIHMANAGER_Role)
+                    || account.hasRole(MitgliederManagement.ADMIN_Role);
             model.addAttribute("ausleihen",
-                    (account.hasRole(MitgliederManagement.VERLEIHMANAGER_ROLE)) ? ausleihenRepository.findAll()
+                    hasManagerOrAdminRole ? ausleihenRepository.findAll()
                             : ausleihenRepository.findByUserAccount(account));
+
             return "ausgelieheneArtikel";
         }).orElse("redirect:/login");
     }
 
-    @PreAuthorize("hasRole('VERLEIHMANAGER')")
+    @PreAuthorize("hasRole('ROLE_VERLEIHMANAGER') or hasRole('ADMIN')")
     @PostMapping("/delete-ausgeliehene-artikel")
     public String deleteBorrowedItem(@RequestParam("ausleiheId") Long ausleiheId) {
         Optional<Ausleihe> ausleiheOptional = ausleihenRepository.findById(ausleiheId);

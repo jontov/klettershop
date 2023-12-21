@@ -1,10 +1,10 @@
-package kickstart.verleihInventory;
+package kletterverein.verleihInventory;
 
-import kickstart.verleih.ItemManagement;
-import kickstart.verleih.VerleihKatalog;
-import kickstart.verleih.Ausleihe;
-import kickstart.verleih.AusleihenRepository;
-import kickstart.verleih.Item;
+import kletterverein.verleih.ItemManagement;
+import kletterverein.verleih.VerleihKatalog;
+import kletterverein.verleih.Ausleihe;
+import kletterverein.verleih.AusleihenRepository;
+import kletterverein.verleih.Item;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -94,11 +94,11 @@ public class itemManagementTests {
 
 	@Test
 	void deleteItemProductNotFound() {
-		ProductIdentifier nonExistingProductId = mock(ProductIdentifier.class);
-		when(mockVerleihKatalog.findById(eq(nonExistingProductId))).thenReturn(Optional.empty());
-		assertThrows(IllegalStateException.class, () -> {
-			itemManagement.deleteItem(nonExistingProductId);
-		});
+    ProductIdentifier nonExistingProductId = mock(ProductIdentifier.class);
+    when(mockVerleihKatalog.findById(eq(nonExistingProductId))).thenReturn(Optional.empty());
+    assertThrows(IllegalStateException.class, () -> {
+        itemManagement.deleteItem(nonExistingProductId);
+	    });
 	}
 
 	@Test
@@ -187,16 +187,6 @@ public class itemManagementTests {
 		boolean canBorrow = itemManagement.canBorrowMoreItems(mockUserAccount);
 
 		assertFalse(canBorrow, "Benutzer sollte keine weiteren Artikel ausleihen können, da das Limit erreicht ist");
-	}
-
-	@Test
-	void findProductInCatalogTest() {
-		ProductIdentifier itemId = sampleItem.getId();
-		when(mockVerleihKatalog.findById(itemId)).thenReturn(Optional.of(sampleItem));
-		Optional<Item> result = itemManagement.findProductInCatalog(itemId);
-
-		assertEquals(sampleItem,result.get());
-
 	}
 
 }

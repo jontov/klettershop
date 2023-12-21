@@ -11,7 +11,7 @@ import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.Test;
 
 class ProduktTests {
-      
+
       @Test
       void KonstruktorTest(){
             Produkt produkt = new Produkt(Money.of(1, EURO), "<titel>", "<beschreibung>", "<bild>");
@@ -35,7 +35,7 @@ class ProduktTests {
                   fail("titel darf nicht null sein");
             }
             catch (IllegalArgumentException e){
-                  assertEquals("Name must not be null or empty!", e.getMessage());
+                  assertEquals("titel darf nicht null oder leer sein", e.getMessage());
             }
             // Test für leer
             try{
@@ -43,7 +43,7 @@ class ProduktTests {
                   fail("titel darf nicht leer sein");
             }
             catch (IllegalArgumentException e){
-                  assertEquals("Name must not be null or empty!", e.getMessage());
+                  assertEquals("titel darf nicht null oder leer sein", e.getMessage());
             }
       }
 
@@ -94,7 +94,7 @@ class ProduktTests {
                   fail("preis darf nicht null sein");
             }
             catch (IllegalArgumentException e){
-                  assertEquals("Price must not be null!", e.getMessage());
+                  assertEquals("preis darf nicht null sein", e.getMessage());
             }
       }
 
