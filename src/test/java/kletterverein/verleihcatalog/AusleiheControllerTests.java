@@ -126,7 +126,6 @@ public class AusleiheControllerTests {
 		assertEquals("redirect:/ausgeliehene-artikel?error=notReturned", result);
 	}
 
-
 	@Test
 	@WithMockUser(roles = {"EHRENAMT","VERLEIHMANAGER"})
 	void viewBorrowedItemsTest() {
