@@ -1,4 +1,4 @@
-package kickstart.verleih;
+package kletterverein.verleih;
 
 import org.salespointframework.core.DataInitializer;
 import org.salespointframework.useraccount.UserAccount;
