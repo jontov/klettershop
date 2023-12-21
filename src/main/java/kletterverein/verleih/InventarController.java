@@ -17,32 +17,32 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.ui.Model;
 
 @Controller
-class InventarController {
+public class InventarController {
     private final UniqueInventory<UniqueInventoryItem> inventory;
-    private final VerleihKatalog verleihKatalog; 
+    private final VerleihKatalog verleihKatalog;
     @Autowired
-    private ItemManagement itemManagement; 
-    
-    InventarController(UniqueInventory<UniqueInventoryItem> inventory, VerleihKatalog verleihKatalog) {
+    private ItemManagement itemManagement;
+
+    public InventarController(UniqueInventory<UniqueInventoryItem> inventory, VerleihKatalog verleihKatalog,
+            ItemManagement itemManagement) {
         this.inventory = inventory;
         this.verleihKatalog = verleihKatalog;
+        this.itemManagement = itemManagement;
     }
 
-    
     @GetMapping("/verleihstock")
-	@PreAuthorize("hasRole('VERLEIHMANAGER') || hasRole('ADMIN')")
+    @PreAuthorize("hasRole('VERLEIHMANAGER') || hasRole('ADMIN')")
 
     public String stock(Model model) {
         List<UniqueInventoryItem> verleihItems = inventory.findAll().stream()
-        .filter(inventoryItem -> inventoryItem.getProduct() instanceof Item 
-            && ((Item) inventoryItem.getProduct()).isVerleihItem())
-        .collect(Collectors.toList());
+                .filter(inventoryItem -> inventoryItem.getProduct() instanceof Item
+                        && ((Item) inventoryItem.getProduct()).isVerleihItem())
+                .collect(Collectors.toList());
 
         model.addAttribute("verleihstock", verleihItems);
         return "verleihstock";
     }
 
-    
     @GetMapping("/add-item-form")
     @PreAuthorize("hasRole('VERLEIHMANAGER')")
     public String showAddItemForm() {
@@ -54,17 +54,15 @@ class InventarController {
             @RequestParam String image, @RequestParam int availableQuantity, Model model) {
         String result = itemManagement.addItem(new Item(name, description, image, availableQuantity));
         model.addAttribute("addItemStatus", result);
-        return "verleihformular"; 
+        return "verleihformular";
     }
 
-    
     @PostMapping("/deleteitem")
     public String deleteItem(@RequestParam("productId") ProductIdentifier productId) {
         itemManagement.deleteItem(productId);
         return "redirect:/verleihstock";
     }
 
-    
     @PostMapping("/edititem")
     public String editItem(@RequestParam("productId") ProductIdentifier productId,
             @RequestParam String name,
@@ -75,7 +73,6 @@ class InventarController {
         return "redirect:/verleihstock";
     }
 
-    
     @GetMapping("/edit-item-form/{productId}")
     public String showEditItemForm(@PathVariable ProductIdentifier productId, Model model) {
         Optional<Item> item = verleihKatalog.findById(productId);
@@ -87,8 +84,4 @@ class InventarController {
         }
     }
 
-    
-
 }
-
-
