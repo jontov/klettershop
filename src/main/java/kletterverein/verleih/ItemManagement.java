@@ -156,8 +156,4 @@ public class ItemManagement {
         return inventory.findAll();
     }
 
-    public Optional<Item> findProductInCatalog(ProductIdentifier id) {
-        return verleihKatalog.findById(id);
-    }
-
 }
