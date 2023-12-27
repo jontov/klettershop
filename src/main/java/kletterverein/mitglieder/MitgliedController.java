@@ -145,22 +145,42 @@ public class MitgliedController {
 	}
 
 	@GetMapping("/changePassword")
-	String initalizeChange(Model model, PasswortFormular passwortFormular){
-		return "changePassword";
-	}
-
-	@PostMapping("/changePassword")
-	String finalizeChange(@Valid PasswortFormular passwortFormular, Errors result, @LoggedIn Optional<UserAccount> useraccount, Model model){
+	String initializeChange(Model model, @LoggedIn Optional<UserAccount> useraccount) {
 		if (useraccount.isEmpty()) {
 			return "redirect:/";
 		}
-		passwortFormular.validate(result);
-		if(result.hasErrors()){
+
+
+		Optional<Mitglied> optMitglied = mitgliederManagement.findMitgliedByUserId(useraccount.get().getId());
+
+
+		if (optMitglied.isPresent()) {
+
+			model.addAttribute("mitglied", optMitglied.get());
+			model.addAttribute("passwortFormular", new PasswortFormular("", ""));
 			return "changePassword";
 		}
 
-		mitgliederManagement.aenderePasswort(useraccount.get(), passwortFormular);
-		return "mitglied_passwordChangeSuccess";
+
+		return  "redirect:/";
+	}
+	@PostMapping("/changePassword")
+	String finalizeChange(@ModelAttribute("passwortFormular") @Valid PasswortFormular passwortFormular,
+						  BindingResult result, @LoggedIn UserAccount useraccount, Model model) {
+
+		if (result.hasErrors()) {
+			model.addAttribute("mitglied", mitgliederManagement.findMitgliedByUserId(useraccount.getId()).orElse(null));
+			return "changePassword";
+		}
+
+
+		Mitglied mitglied = mitgliederManagement.findMitgliedByUserId(useraccount.getId()).orElse(null);
+		if (mitglied != null) {
+			mitgliederManagement.aenderePasswort(useraccount, passwortFormular);
+		}
+
+
+		 return "redirect:/mitglied_passwordChangeSuccess";
 	}
 
 	@GetMapping("/mitglieder/loeschen")
