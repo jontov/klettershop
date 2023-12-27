@@ -126,7 +126,7 @@ public class MitgliedController {
 
 	@PreAuthorize("isAuthenticated()")
 	@GetMapping("/profile")
-	String showProfile(@LoggedIn UserAccount useraccount, Model model){
+	String showMyProfile(@LoggedIn UserAccount useraccount, Model model){
 		Optional<Mitglied> optMitglied = mitgliederManagement.findMitgliedByUserId(useraccount.getId());
 		if(optMitglied.isPresent()){
 			model.addAttribute("mitglied", optMitglied.get());

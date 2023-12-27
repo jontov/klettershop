@@ -34,6 +34,10 @@
                   <div class="right menu">
                         <a class="item" th:href="@{/register}" sec:authorize="!isAuthenticated()">Registrieren</a>
                         <a class="item" th:href="@{/login}" sec:authorize="!isAuthenticated()">Login</a>
+                      <a class="item" th:href="@{/profile}"
+                         sec:authorize="isAuthenticated()">
+                          <button class="ui button">Mein Profil</button>
+                      </a>
                         <form class="item" sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
                               <button type="submit" class="ui button">Logout</button>
                         </form>
