@@ -74,16 +74,7 @@ public class MitgliedController {
 		return "member-list";
 	}
 
-	@PostMapping("/delete-user")
-	public String deleteUser(@RequestParam("userId") UserAccount.UserAccountIdentifier userId) {
-		try {
-			mitgliederManagement.deleteUser(userId);
-			return "redirect:/admin/staff";
-		} catch (Exception e) {
 
-			return "redirect:/admin/staff";
-		}
-	}
 
 	@PostMapping("/admin/deleteMitglied")
 	public String deleteMitglied(@RequestParam("username") String username) {
