@@ -44,10 +44,7 @@
             
             
             <td>
-              <button type="button" class="btn btn-danger" data-bs-toggle="modal"
-                data-bs-target="#deleteMitgliedModal" th:attr="onclick=|prepareModalForDelete('${mitglied.getUsername()}')|">
-                Mitglied löschen
-              </button>
+
               </button>
               <form th:action="@{/assign-role}" method="post">
     <input type="hidden" name="userId" th:value="${mitglied.getUserAccount().getId()}" />
