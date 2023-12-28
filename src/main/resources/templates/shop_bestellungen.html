@@ -17,15 +17,17 @@
                 <thead>
                 <tr>
                     <th>Datum und Zeit</th>
-                    <th>Mitglieds-Id</th>
+                    <th>Mitgliedsname</th>
                     <th>Bestellwert</th>
+                    <th>Bezahlmethode</th>
                 </tr>
                 </thead>
                 <tbody>
                 <tr th:each="order : ${bestellungen}">
-                    <td th:text="${#temporals.format(order.dateCreated, 'yyyyMMdd HH:mm')}">Zeit</td>
-                    <td th:text="${order.userAccountIdentifier}">Account-ID</td>
-                    <td th:text="${order.total}">Item-Anzahl</td>
+                    <td th:text="${#temporals.format(order.localDateTime, 'dd.MM.yyyy HH:mm')}">Zeit</td>
+                    <td th:text="${order.userName}">User-Name</td>
+                    <td th:text="${order.amount}">Wert Bestellung</td>
+                    <td th:text="${order.payMethod}">Methode</td>
                 </tr>
                 </tbody>
             </table>
