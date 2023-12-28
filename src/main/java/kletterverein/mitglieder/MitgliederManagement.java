@@ -238,6 +238,20 @@ public class MitgliederManagement {
             return mitglieder.findById(idDatabase.get(id));
       }
 
+	public List<Mitglied> findMitgliederByRole(String roleName) {
+		Role role = Role.of(roleName);
+		return mitglieder.findAll()
+			.filter(m -> m.getUserAccount().hasRole(role))
+			.toList();
+	}
+	public List<Mitglied> findMitgliederByRoleNotMitglied() {
+		Role mitgliedRole = Role.of("MITGLIED");
+
+		return mitglieder.findAll()
+			.filter(m -> m.getUserAccount().getRoles().stream().anyMatch(role -> !role.equals(mitgliedRole)))
+			.toList();
+	}
+
 	public void aenderePasswort(UserAccount userAccount, PasswortFormular passwortFormular){
 		Optional<Mitglied> optMitglied = mitglieder.findById(idDatabase.get(userAccount.getId()));
 		if(optMitglied.isPresent()){

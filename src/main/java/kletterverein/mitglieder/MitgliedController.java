@@ -28,11 +28,7 @@ public class MitgliedController {
 		this.mitgliederManagement = mitgliederManagement;
 	}
 
-	@GetMapping("/admin/staff")
-	public String showMitglieder(Model model) {
-		model.addAttribute("mitglieder", mitgliederManagement.findAll());
-		return "mitglieder";
-	}
+
 
 	@GetMapping("/register")
 	public String showRegistrationForm(Model model, RegistrationForm registrationForm) {
@@ -72,6 +68,11 @@ public class MitgliedController {
 		model.addAttribute("roles", roles);
 		return "mitglieder :: #changeRolleModal";
 	}
+	@GetMapping("/admin/members")
+	public String showMembers(Model model) {
+		model.addAttribute("mitglieder", mitgliederManagement.findAll());
+		return "member-list";
+	}
 
 	@PostMapping("/delete-user")
 	public String deleteUser(@RequestParam("userId") UserAccount.UserAccountIdentifier userId) {
@@ -105,10 +106,17 @@ public class MitgliedController {
 		return "redirect:/admin/staff";
 	}
 
-	@GetMapping("/admin/members")
-	public String showMembers(Model model) {
-		model.addAttribute("mitglieder", mitgliederManagement.findAll());
-		return "member-list";
+	@GetMapping("/admin/staff")
+	public String showManagement(Model model) {
+		List<Mitglied> personalMembers = mitgliederManagement.findMitgliederByRoleNotMitglied();
+		List<Mitglied> restlicheMembers = mitgliederManagement.findAll().stream()
+			.filter(member -> !personalMembers.contains(member))
+			.collect(Collectors.toList());
+
+		model.addAttribute("personalMembers", personalMembers);
+		model.addAttribute("restlicheMembers", restlicheMembers);
+
+		return "mitglieder";
 	}
 
 	@GetMapping("/admin/profile/{userId}")
@@ -210,6 +218,14 @@ public class MitgliedController {
 		mitgliederManagement.beantrageLoeschung(user.getId());
 		return returnToIndex;
 	}
+
+
+
+
+
+
+
+
 
 
 }
