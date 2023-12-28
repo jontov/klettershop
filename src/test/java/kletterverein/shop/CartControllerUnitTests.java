@@ -2,6 +2,8 @@ package kletterverein.shop;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.util.Optional;
+
 import javax.money.MonetaryAmount;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
@@ -25,7 +27,7 @@ class CartControllerUnitTests {
       @Test
       void showCartTest(){
             model = new ExtendedModelMap();
-            String returnedView = controller.showCart(management.findAll().iterator().next().getUserAccount(), model);
+            String returnedView = controller.showCart(Optional.of(management.findAll().iterator().next().getUserAccount()), model);
             // muss man Cart testen? ist ja aus Salespoint
             assertEquals("shop_warenkorb", returnedView);
       }
