@@ -8,6 +8,8 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Disabled;
 import org.springframework.boot.test.context.SpringBootTest;
 
+import kletterverein.mitglieder.MitgliederManagement;
+
 import static org.mockito.Mockito.mock;
 import static org.salespointframework.core.Currencies.EURO;
 
@@ -16,6 +18,7 @@ public class ShopManagementUnitTests {
 	private ShopKatalog mockShopKatalog;
 	private ShopInventar mockInventory;
 	private ShopManagement shopManagement;
+      private MitgliederManagement mockMitglieder;
 	private Produkt produkt1;
 	private Produkt produkt2;
 
@@ -23,7 +26,8 @@ public class ShopManagementUnitTests {
 	void setup() {
 		mockShopKatalog  = mock(ShopKatalog.class);
 		mockInventory = mock(ShopInventar.class);
-		shopManagement = new ShopManagement(mockShopKatalog, mockInventory);
+            mockMitglieder = mock(MitgliederManagement.class);
+		shopManagement = new ShopManagement(mockShopKatalog, mockInventory, mockMitglieder);
 
 		produkt1 = new Produkt(Money.of(3.33, EURO),"titel1","beschreibung1", "bild1");
 		produkt2 = new Produkt(Money.of(4.33, EURO),"titel2","beschreibung2", "bild2");
