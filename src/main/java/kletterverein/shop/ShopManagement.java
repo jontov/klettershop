@@ -13,22 +13,29 @@ import org.salespointframework.catalog.Product.ProductIdentifier;
 import org.salespointframework.order.Cart;
 import org.salespointframework.order.CartItem;
 import org.salespointframework.quantity.Quantity;
+import org.salespointframework.useraccount.UserAccount;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.Assert;
+
+import kletterverein.mitglieder.Mitglied;
+import kletterverein.mitglieder.MitgliederManagement;
 
 @Service
 @Transactional
 public class ShopManagement {
       private final ShopKatalog shopKatalog;
       private final ShopInventar shopInventar;
+      private final MitgliederManagement mitglieder;
       
-      public ShopManagement(ShopKatalog shopKatalog, ShopInventar shopInventar) {
+      public ShopManagement(ShopKatalog shopKatalog, ShopInventar shopInventar, MitgliederManagement mitglieder) {
             Assert.notNull(shopKatalog, "ShopKatalog must not be null!");
             Assert.notNull(shopInventar, "ShopInventar must not be null!");
+            Assert.notNull(mitglieder, "MitgliederManagement darf nicht null sein!");
             this.shopKatalog = shopKatalog;
             this.shopInventar = shopInventar;
+            this.mitglieder = mitglieder;
       }
 
       public void createProdukt(ShopFormular shopFormular){
@@ -117,5 +124,24 @@ public class ShopManagement {
 
       public Streamable<Produkt> findAllInKatalog(){
             return shopKatalog.findAll();
+      }
+
+      public String getIban(UserAccount userAccount){
+            Assert.notNull(userAccount, "UserAccount darf nicht null sein!");
+            Optional<Mitglied> optMitglied = mitglieder.findMitgliedByUserId(userAccount.getId());
+            if(optMitglied.isPresent()){
+                  String result = optMitglied.get().getIban();
+                  return result == null ? "" : result;
+            }
+            return null;
+      }
+
+      public void setIban(UserAccount userAccount, String iban){
+            Assert.notNull(userAccount, "UserAccount darf nicht null sein!");
+            Assert.hasText(iban, "Iban darf nicht null oder leer sein!");
+            Optional<Mitglied> optMitglied = mitglieder.findMitgliedByUserId(userAccount.getId());
+            if(optMitglied.isPresent()){
+                  optMitglied.get().setIban(iban);
+            }
       }
 }
