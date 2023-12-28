@@ -15,7 +15,7 @@
                   <a class="item" href="bestellungen" th:href="@{/bestellungen}"
                         sec:authorize="hasAnyRole('ADMIN', 'CEO', 'SHOPMANAGER')">Bestellungen</a>
                   <a class="item" href="verleihkatatlog.html" th:href="@{/verleih}"
-                        sec:authorize="isAuthenticated()">Verleih Katalog</a>
+                        sec:authorize="hasAnyRole('ADMIN','VERLEIHMANAGER', 'EHRENAMT')">Verleih Katalog</a>
                   <a class="item" href="verleihstock.html" th:href="@{/verleihstock}"
                         sec:authorize="hasAnyRole('ADMIN','VERLEIHMANAGER')">Verleihlager</a>
                   <a class="item" href="ausgelieheneArtikel.html" th:href="@{/ausgeliehene-artikel}"
