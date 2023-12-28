@@ -200,15 +200,20 @@ public class MitgliederManagement {
             // return String.valueOf(firstFreeId).split("\\.")[0];
       }
 
-	public void bestaetigeMitglied(UserAccount.UserAccountIdentifier userAccountIdentifier){
+	public void bestaetigeMitglied(UserAccount.UserAccountIdentifier userAccountIdentifier) {
 		Optional<Mitglied> optMitglied = mitglieder.findById(idDatabase.get(userAccountIdentifier));
-		if(optMitglied.isPresent()){
-			optMitglied.get().setMitgliedsstatus(Mitgliedsstatus.STARTPASSWORT);
-			optMitglied.get().getUserAccount().setEnabled(true);
+
+		if (optMitglied.isPresent()) {
+			Mitglied member = optMitglied.get();
+			member.setMitgliedsstatus(Mitgliedsstatus.BESTAETIGT);
+			member.getUserAccount().setEnabled(true);
+		} else {
+			throw new IllegalArgumentException("Mitglied nicht gefunden für die Benutzerkontokennung: " + userAccountIdentifier);
 		}
 	}
 
-      public void beantrageLoeschung(UserAccount.UserAccountIdentifier userAccountIdentifier){
+
+	public void beantrageLoeschung(UserAccount.UserAccountIdentifier userAccountIdentifier){
             Optional<Mitglied> optMitglied = mitglieder.findById(idDatabase.get(userAccountIdentifier));
             if(optMitglied.isPresent()){
                   optMitglied.get().setMitgliedsstatus(Mitgliedsstatus.WILLLOESCHEN);

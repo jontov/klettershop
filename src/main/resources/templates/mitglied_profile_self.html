@@ -21,15 +21,15 @@
         </div>
         <div class="card-body">
             <p class="card-text">Username: <span th:text="${mitglied.getUsername()}"></span></p>
-            <p class="card-text">Full Name: <span th:text="${mitglied.getFullName()}"></span></p>
-            <p class="card-text">Address: <span th:text="${mitglied.getAddress()}"></span></p>
+            <p class="card-text">Voll Name: <span th:text="${mitglied.getFullName()}"></span></p>
+            <p class="card-text">Addresse: <span th:text="${mitglied.getAddress()}"></span></p>
             <p class="card-text">IBAN: <span th:text="${mitglied.getIban()}"></span></p>
+            <p class="card-text">Status: <span th:text="${mitglied.getMitgliedsstatus()}"></span></p>
         </div>
-    </div>
-
-    <a class="item" href="changePassword.html" th:href="@{/changePassword}">Passwort ändern</a>
-    <a class="item" th:href="@{/willloeschen}">Löschen beantragen</a>
-</div>
+        <div style="margin-top: 15px;">
+            <a class="ui blue button" href="changePassword.html" th:href="@{/changePassword}">Passwort ändern</a>
+            <a class="ui red button" th:href="@{/willloeschen}">Löschen beantragen</a>
+        </div>
 
 </body>
 

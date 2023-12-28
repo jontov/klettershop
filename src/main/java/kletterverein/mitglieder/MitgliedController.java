@@ -199,11 +199,11 @@ public class MitgliedController {
 		return "mitglieder_neu";
 	}
 
-	/*@GetMapping("/accept-user/{id}")
-	public String getMethodName(@PathVariable UserAccount.UserAccountIdentifier id) {
-		mitgliederManagement.bestaetigeMitglied(id);
-		return "redirect:/mitglieder/neu";
-	}*/
+	@PostMapping("/admin/mitglieder/bestaetigen")
+	public String bestaetigeNeuesMitglied(@RequestParam("mitgliedId") UserAccount.UserAccountIdentifier userId) {
+		mitgliederManagement.bestaetigeMitglied(userId);
+		return "redirect:/admin/mitglieder/neu";
+	}
 
 	@GetMapping("/willloeschen")
 	public String loeschenBeantragen(@LoggedIn UserAccount user) {
