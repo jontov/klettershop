@@ -180,7 +180,7 @@ public class MitgliedController {
 		}
 
 
-		 return "redirect:/mitglied_passwordChangeSuccess";
+		 return "mitglied_passwordChangeSuccess";
 	}
 
 	@GetMapping("/mitglieder/loeschen")
