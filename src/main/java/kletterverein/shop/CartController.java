@@ -1,7 +1,6 @@
 package kletterverein.shop;
 
 import java.util.List;
-
 import org.salespointframework.order.*;
 import org.salespointframework.payment.Cash;
 import org.salespointframework.quantity.Quantity;
@@ -14,7 +13,6 @@ import org.springframework.util.Assert;
 import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.*;
 
-
 @Controller
 @PreAuthorize("isAuthenticated()")
 @SessionAttributes("cart")
@@ -23,7 +21,7 @@ public class CartController {
       private final OrderManagement<Order> orderManagement;
       private static String returnToWarenkorb = "redirect:/warenkorb";
 
-	CartController(ShopManagement shopManagement, OrderManagement<Order> orderManagement) {
+	CartController(ShopManagement shopManagement, OrderManagement<Order> orderManagement){
             Assert.notNull(shopManagement, "ShopManagement darf nicht null sein!");
             Assert.notNull(orderManagement, "OrderManagement darf nicht null sein!");
             this.shopManagement = shopManagement;
@@ -31,12 +29,13 @@ public class CartController {
       }
 
 	@ModelAttribute("cart")
-	Cart initializeCart() {
+	Cart initializeCart(){
 		return new Cart();
 	}
 
 	@GetMapping("/warenkorb")
-	public String showCart() {
+	public String showCart(@LoggedIn UserAccount userAccount, Model model){
+            model.addAttribute("iban", shopManagement.getIban(userAccount));
 		return "shop_warenkorb";
 	}
 
@@ -67,6 +66,7 @@ public class CartController {
             }
 		return "redirect:/warenkorb";
 	}
+
 	@PostMapping("/warenkorbloeschen")
 	public String deleteCartItem(@RequestParam("produktID") String produkt, @ModelAttribute Cart cart) {
 		cart.removeItem(produkt);
