@@ -56,19 +56,22 @@
             <div class="value"><span th:text="${{cart.price}}">Preis</span></div>
         </div>
 
-        <form th:object="${method}" method="post">
-            <label for="warenkorb.bar">Bar</label>
-            <input type="radio" th:text="Bar" value="bar" id="warenkorb.bar">
-            <label for="warenkorb.online">Online</label>
-            <input type="radio" th:text="Online" value="online" id="warenkorb.online">
-        </form>
-
-        <form class="ui form" role="form" th:action="@{/kaufen}" method="post">
+        <form class="ui form" role="form" th:action="@{/kaufen}" method="post" th:object="${shopIban}">
 
             <div class="form-group">
-                  <input type="text" name="Iban" id="warenkorb.iban" th:field="${iban}">
-                  <label for="warenkorb.iban">zuletzt gespeicherte Iban: </label>
+                  <p>Bitte wählen Sie eine Bezahlmöglichkeit aus</p>
+                  <label for="warenkorb.bar">Bar vor Ort</label>
+                  <input type="radio" name="payMethod" value="bar" id="warenkorb.bar" required>
+
+                  <label for="warenkorb.online">Online</label>
+                  <input type="radio" name="payMethod" value="online" id="warenkorb.online" required>
             </div>
+            
+            <div class="form-group">
+                  <label for="warenkorb.iban">zuletzt gespeicherte Iban: </label>
+                  <input type="text" name="iban" id="warenkorb.iban" th:field="*{iban}">
+            </div>
+
             <div class="form-group">
                   <button type="submit" th:text="Kaufen" class="ui button">Kaufen</button>     
             </div>

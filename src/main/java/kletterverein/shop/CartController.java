@@ -1,6 +1,8 @@
 package kletterverein.shop;
 
 import java.util.List;
+import java.util.Optional;
+
 import org.salespointframework.order.*;
 import org.salespointframework.payment.Cash;
 import org.salespointframework.quantity.Quantity;
@@ -12,6 +14,7 @@ import org.springframework.ui.Model;
 import org.springframework.util.Assert;
 import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 @Controller
 @PreAuthorize("isAuthenticated()")
@@ -34,9 +37,12 @@ public class CartController {
 	}
 
 	@GetMapping("/warenkorb")
-	public String showCart(@LoggedIn UserAccount userAccount, Model model){
-            model.addAttribute("iban", shopManagement.getIban(userAccount));
-		return "shop_warenkorb";
+	public String showCart(@LoggedIn Optional<UserAccount> optUserAccount, Model model){
+            if(optUserAccount.isPresent()){
+                  model.addAttribute("shopIban", new ShopIban(shopManagement.getIban(optUserAccount.get())));
+		      return "shop_warenkorb";
+            }
+            return "redirect:/";
 	}
 
 	@PostMapping("/warenkorb")
@@ -74,12 +80,22 @@ public class CartController {
 	}
 
       @PostMapping("/kaufen")
-      String kaufen(@ModelAttribute Cart cart, Model model, @LoggedIn UserAccount userAccount){
+      String kaufen(@ModelAttribute Cart cart, Model model, @Valid ShopIban shopIban, Errors result, @RequestParam("payMethod") String method, @LoggedIn UserAccount userAccount){
             if(!cart.isEmpty()){
                   List<String> message = shopManagement.validateAndGenerateString(cart);
                   if(message.isEmpty()){
                         Order order = cart.createOrderFor(userAccount.getId());
-                        order.setPaymentMethod(Cash.CASH);
+                        if(method.equals("bar")){
+                              order.setPaymentMethod(Cash.CASH);
+                        }else if (method.equals("online")){
+                              if(result.hasErrors()){
+                                    return returnToWarenkorb;
+                              }
+                              shopManagement.setIban(userAccount, shopIban.getIban());
+                              order.setPaymentMethod(shopManagement.createDebitCardFromUser(userAccount));
+                        }else{
+                              return "redirect:/";
+                        }
                         orderManagement.payOrder(order);
                         orderManagement.completeOrder(order);
                         cart.clear();
@@ -95,7 +111,7 @@ public class CartController {
       @PreAuthorize("hasAnyRole('ADMIN', 'CEO', 'SHOPMANAGER')")
       @GetMapping("/bestellungen")
       String bestellung(Model model){
-            model.addAttribute("bestellungen", orderManagement.findBy(OrderStatus.COMPLETED));
+            model.addAttribute("bestellungen", shopManagement.generateBestellungen(orderManagement.findBy(OrderStatus.COMPLETED)));
             return "shop_bestellungen";
       }
 }
