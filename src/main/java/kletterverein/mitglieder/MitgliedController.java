@@ -211,9 +211,5 @@ public class MitgliedController {
 		return returnToIndex;
 	}
 
-	@PostMapping("/admin/mitglieder/bestaetigen/{id}")
-	public String bestaetigeMitglied(@PathVariable("id") UserAccount.UserAccountIdentifier userId) {
-		mitgliederManagement.bestaetigeMitglied(userId);
-		return "redirect:/admin/mitglieder/neu";
-	}
+
 }
