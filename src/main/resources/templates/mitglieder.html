@@ -82,6 +82,7 @@
                     <br>
                 </div>
             </td>
+
             <td>
                 <form th:action="@{/assign-role}" method="post">
                     <input type="hidden" name="userId" th:value="${mitglied.getUserAccount().getId()}" />
@@ -142,5 +143,18 @@
                 body: 'userId=' + userId + '&role=' + encodeURIComponent(role)
             })
                 .then(response => {
-                    if (response.ok) {
-                        window.location.reload(); // Reload the page to update the
+                    if(response.ok) {
+                        window.location.reload(); // Reload the page to update the roles
+                    } else {
+                        alert('Fehler beim Entfernen der Rolle');
+                    }
+                })
+                .catch(error => {
+                    console.error('Fehler beim Senden der Anfrage', error);
+                });
+        }
+    </script>
+
+</div>
+</body>
+</html>
