@@ -12,8 +12,7 @@
 <div layout:fragment="content" class="mb-5">
     <h2>Mitglieder Verwalten</h2>
 
-<br>
-
+    <br>
 
     <form th:action="@{/admin/mitglieder/neu}" method="get">
         <button class="btn btn-success" type="submit">Neue Mitglieder Bestätigen</button>
@@ -22,16 +21,14 @@
     <form th:action="@{/admin/mitglieder/loeschen}" method="get">
         <button class="btn btn-danger" type="submit">Löschen Aufträge Bestätigen</button>
     </form>
-<br>
+    <br>
 
     <table class="table table-bordered" id="mitgliederTable">
         <thead>
         <tr>
             <th>Username</th>
-
-             <th>Name</th>
+            <th>Name</th>
             <th>Address</th>
-
             <th>IBAN</th>
             <th>Action</th>
         </tr>
@@ -42,18 +39,48 @@
             <td th:text="${member.username}"></td>
             <td th:text="${member.getFullName()}"></td>
             <td th:text="${member.getAddress()}"></td>
-
             <td th:text="${member.getIban()}"></td>
             <td>
-
                 <a th:href="@{/admin/profile/{id}(id = ${member.userAccount.id})}" class="btn btn-secondary">Profil Ansehen</a>
-                <button class="btn btn-danger">Löschen</button>
+                <button type="button" class="btn btn-danger" data-bs-toggle="modal"
+                        data-bs-target="#deleteMitgliedModal" th:attr="onclick=|prepareModalForDelete('${member.username}')|">
+                    Mitglied löschen
+                </button>
+
             </td>
         </tr>
         </tbody>
     </table>
-</div>
 
+    <div class="modal fade" id="deleteMitgliedModal" tabindex="-1" role="dialog" aria-labelledby="deleteMitgliedModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="deleteMitgliedModalLabel">Mitglied löschen</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Are you sure you want to delete this Mitglied?</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+                    <form id="deleteMitgliedForm" th:action="@{/admin/deleteMitglied}" method="post">
+                        <input type="hidden" name="username" id="usernameToDelete" />
+                        <button type="submit" class="btn btn-danger">Löschen</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script th:inline="javascript">
+        function prepareModalForDelete(username) {
+            document.getElementById('usernameToDelete').value = username;
+        }
+    </script>
+
+</div>
 
 </body>
 

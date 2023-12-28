@@ -79,7 +79,7 @@ public class MitgliedController {
 	@PostMapping("/admin/deleteMitglied")
 	public String deleteMitglied(@RequestParam("username") String username) {
 		mitgliederManagement.deleteMitgliedByUsername(username);
-		return "redirect:/admin/staff";
+		return "redirect:/admin/members";
 	}
 
 	@PostMapping("/assign-role")
