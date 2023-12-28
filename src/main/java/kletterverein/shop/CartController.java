@@ -23,6 +23,7 @@ public class CartController {
       private final ShopManagement shopManagement;
       private final OrderManagement<Order> orderManagement;
       private static String returnToWarenkorb = "redirect:/warenkorb";
+      private static String returnToIndex = "redirect:/";
 
 	CartController(ShopManagement shopManagement, OrderManagement<Order> orderManagement){
             Assert.notNull(shopManagement, "ShopManagement darf nicht null sein!");
@@ -42,7 +43,7 @@ public class CartController {
                   model.addAttribute("shopIban", new ShopIban(shopManagement.getIban(optUserAccount.get())));
 		      return "shop_warenkorb";
             }
-            return "redirect:/";
+            return returnToIndex;
 	}
 
 	@PostMapping("/warenkorb")
@@ -70,13 +71,13 @@ public class CartController {
                         < shopManagement.getQuantity(produkt)){
                   cart.addOrUpdateItem(produkt, Quantity.of(anzahl));
             }
-		return "redirect:/warenkorb";
+		return returnToWarenkorb;
 	}
 
 	@PostMapping("/warenkorbloeschen")
 	public String deleteCartItem(@RequestParam("produktID") String produkt, @ModelAttribute Cart cart) {
 		cart.removeItem(produkt);
-		return "redirect:/warenkorb";
+		return returnToWarenkorb;
 	}
 
       @PostMapping("/kaufen")
@@ -94,12 +95,12 @@ public class CartController {
                               shopManagement.setIban(userAccount, shopIban.getIban());
                               order.setPaymentMethod(shopManagement.createDebitCardFromUser(userAccount));
                         }else{
-                              return "redirect:/";
+                              return returnToIndex;
                         }
                         orderManagement.payOrder(order);
                         orderManagement.completeOrder(order);
                         cart.clear();
-                        return "redirect:/";            
+                        return returnToIndex;            
                   } else{
                         model.addAttribute("messages", message);
                         return "shop_error_kaufen";
