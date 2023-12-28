@@ -53,10 +53,22 @@
 
         <div class="ui horizontal statistic">
             <div class="label">INSGESAMT   </div>
-            <div class="value"><span th:text="${{cart.price}}">???</span></div>
+            <div class="value"><span th:text="${{cart.price}}">Preis</span></div>
         </div>
 
+        <form th:object="${method}" method="post">
+            <label for="warenkorb.bar">Bar</label>
+            <input type="radio" th:text="Bar" value="bar" id="warenkorb.bar">
+            <label for="warenkorb.online">Online</label>
+            <input type="radio" th:text="Online" value="online" id="warenkorb.online">
+        </form>
+
         <form class="ui form" role="form" th:action="@{/kaufen}" method="post">
+
+            <div class="form-group">
+                  <input type="text" name="Iban" id="warenkorb.iban" th:field="${iban}">
+                  <label for="warenkorb.iban">IBan: </label>
+            </div>
             <div class="form-group">
                   <button type="submit" th:text="Kaufen" class="ui button">Kaufen</button>     
             </div>
