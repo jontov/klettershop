@@ -34,7 +34,7 @@
             </td>
             <td>
                 <form th:action="@{/admin/mitglieder/bestaetigen}" method="post">
-                    <input type="hidden" name="mitgliedId" th:value="${mitglied.id}" />
+                    <input type="hidden" name="mitgliedId" th:value="${mitglied.getUserAccount().id}" />
                     <button type="submit" class="btn btn-success">Bestätigen</button>
                 </form>
             </td>
