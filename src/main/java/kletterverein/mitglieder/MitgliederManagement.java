@@ -200,15 +200,20 @@ public class MitgliederManagement {
             // return String.valueOf(firstFreeId).split("\\.")[0];
       }
 
-	public void bestaetigeMitglied(UserAccount.UserAccountIdentifier userAccountIdentifier){
+	public void bestaetigeMitglied(UserAccount.UserAccountIdentifier userAccountIdentifier) {
 		Optional<Mitglied> optMitglied = mitglieder.findById(idDatabase.get(userAccountIdentifier));
-		if(optMitglied.isPresent()){
-			optMitglied.get().setMitgliedsstatus(Mitgliedsstatus.STARTPASSWORT);
-			optMitglied.get().getUserAccount().setEnabled(true);
+
+		if (optMitglied.isPresent()) {
+			Mitglied member = optMitglied.get();
+			member.setMitgliedsstatus(Mitgliedsstatus.BESTAETIGT);
+			member.getUserAccount().setEnabled(true);
+		} else {
+			throw new IllegalArgumentException("Mitglied nicht gefunden für die Benutzerkontokennung: " + userAccountIdentifier);
 		}
 	}
 
-      public void beantrageLoeschung(UserAccount.UserAccountIdentifier userAccountIdentifier){
+
+	public void beantrageLoeschung(UserAccount.UserAccountIdentifier userAccountIdentifier){
             Optional<Mitglied> optMitglied = mitglieder.findById(idDatabase.get(userAccountIdentifier));
             if(optMitglied.isPresent()){
                   optMitglied.get().setMitgliedsstatus(Mitgliedsstatus.WILLLOESCHEN);
@@ -232,6 +237,20 @@ public class MitgliederManagement {
             Assert.notNull(id, "UserAccountIdentifier darf nicht null sein");
             return mitglieder.findById(idDatabase.get(id));
       }
+
+	public List<Mitglied> findMitgliederByRole(String roleName) {
+		Role role = Role.of(roleName);
+		return mitglieder.findAll()
+			.filter(m -> m.getUserAccount().hasRole(role))
+			.toList();
+	}
+	public List<Mitglied> findMitgliederByRoleNotMitglied() {
+		Role mitgliedRole = Role.of("MITGLIED");
+
+		return mitglieder.findAll()
+			.filter(m -> m.getUserAccount().getRoles().stream().anyMatch(role -> !role.equals(mitgliedRole)))
+			.toList();
+	}
 
 	public void aenderePasswort(UserAccount userAccount, PasswortFormular passwortFormular){
 		Optional<Mitglied> optMitglied = mitglieder.findById(idDatabase.get(userAccount.getId()));
