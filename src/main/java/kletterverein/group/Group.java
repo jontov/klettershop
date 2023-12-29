@@ -151,8 +151,6 @@ public class Group {
       fullHours += session.getTrainingSessionInterval().getDuration().toHours();
     }
 
-    System.out.println("Full hours: " + fullHours);
-
     long minutes = 0;
     for (GroupTrainingSession session : sessions) {
       minutes += session.getTrainingSessionInterval().getDuration().toMinutes();

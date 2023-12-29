@@ -1,8 +1,5 @@
 package kletterverein.group;
 
-import kletterverein.group.GroupMember;
-import kletterverein.group.GroupTrainingSessionInvoiceRepository;
-import kletterverein.group.GroupTrainingSession;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.salespointframework.time.Interval;
@@ -15,8 +12,6 @@ import static org.assertj.core.api.Assertions.*;
 public class GroupTrainingInvoiceUnitTest {
 	@Test
 	public void testGetTotalHours() {
-		GroupMember trainer = Mockito.mock(GroupMember.class);
-		Long id = (long) 2;
 		Group group = Mockito.mock(Group.class);
 		ArrayList<GroupTrainingSession> sessions = new ArrayList<>();
 		LocalDateTime t1 = LocalDateTime.now();

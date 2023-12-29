@@ -2,7 +2,6 @@ package kletterverein.group;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 import org.salespointframework.time.Interval;
 
 import java.time.LocalDateTime;
@@ -16,28 +15,28 @@ public class GroupTrainingSessionFormUnitTest {
 	Long groupId;
 	String groupName;
 	GroupTrainingSessionForm form;
+
 	@BeforeEach
-	void setUp(){
-		groupId = (long)1;
+	void setUp() {
+		groupId = (long) 1;
 		groupName = "Name";
-		form = new GroupTrainingSessionForm(groupId,groupName);
+		form = new GroupTrainingSessionForm(groupId, groupName);
 	}
 
 	@Test
-	public void testGetGroupId(){
+	public void testGetGroupId() {
 		assertThat(form.getGroupId()).isEqualTo(groupId);
 	}
+
 	@Test
-	public void testGetGroupName(){
+	public void testGetGroupName() {
 		assertThat(form.getGroupName()).isEqualTo(groupName);
 	}
+
 	@Test
 	public void testTrainingSessionInterval() {
 		LocalDateTime start = LocalDateTime.now();
-		for (int i=100;i!=0;i--){
-			double a = floor(sqrt(i));
-		}
-		LocalDateTime end = LocalDateTime.now();
+		LocalDateTime end = start.plusHours(1);
 		Interval interval = Interval.from(start).to(end);
 		GroupTrainingSessionForm form1 = spy(form);
 		form1.trainingSessionIntervals = interval;
@@ -46,12 +45,13 @@ public class GroupTrainingSessionFormUnitTest {
 		assertThat(form1.getStart()).isEqualTo(start.toString());
 		assertThat(form1.getEnd()).isEqualTo(end.toString());
 	}
+
 	@Test
-	public void testToNewEntry(){
+	public void testToNewEntry() {
 		LocalDateTime start = LocalDateTime.now();
 		LocalDateTime end = LocalDateTime.now();
-		Interval interval= Interval.from(start).to(end);
-        form.trainingSessionIntervals = interval;
+		Interval interval = Interval.from(start).to(end);
+		form.trainingSessionIntervals = interval;
 		GroupTrainingSession session1 = form.toNewEntry();
 		GroupTrainingSession session2 = new GroupTrainingSession(interval);
 		assertThat(session1.getTrainingSessionInterval()).isEqualTo(session2.getTrainingSessionInterval());
