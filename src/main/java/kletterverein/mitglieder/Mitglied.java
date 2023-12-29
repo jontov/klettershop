@@ -82,6 +82,8 @@ public class Mitglied extends AbstractAggregateRoot<Mitglied.MitgliedIdentifier>
             this.dateOfBirth = dateOfBirth;
       }
 
+
+
       public String getUsername(){
             return userAccount.getUsername();
       }
