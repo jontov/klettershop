@@ -210,15 +210,7 @@ public class MitgliedController {
 		return "loeschenAntragSuccess";
 	}
 
-	@GetMapping("/editMitglied/{userId}")
-	public String showEditMitgliedForm(@PathVariable("userId") UserAccount.UserAccountIdentifier userId, Model model) {
-		Optional<Mitglied> optMitglied = mitgliederManagement.findMitgliedByUserId(userId);
-		if (optMitglied.isPresent()) {
-			model.addAttribute("mitglied", optMitglied.get());
-			return "editMitglied";
-		}
-		return "redirect:/admin/members";
-	}
+
 
 	@PostMapping("/editMitglied")
 	public String editMitglied(@RequestParam("userId") UserAccount.UserAccountIdentifier userId,
@@ -231,11 +223,31 @@ public class MitgliedController {
 			Mitglied mitglied = optMitglied.get();
 			mitglied.setAddress(newAddress);
 			mitglied.setIban(newIban);
-
+			mitgliederManagement.saveMitglied(mitglied);
 		}
 
 		return "redirect:/admin/members";
 	}
+
+	@PostMapping("/editProfile")
+	public String editProfile(@RequestParam("userId") UserAccount.UserAccountIdentifier userId,
+							  @RequestParam("newAddress") String newAddress,
+							  @RequestParam("newIban") String newIban) {
+
+		Optional<Mitglied> optMitglied = mitgliederManagement.findMitgliedByUserId(userId);
+
+		if (optMitglied.isPresent()) {
+			Mitglied mitglied = optMitglied.get();
+			mitglied.setAddress(newAddress);
+			mitglied.setIban(newIban);
+			mitgliederManagement.saveMitglied(mitglied);
+		}
+
+		return "redirect:/profile";
+	}
+
+
+
 
 
 

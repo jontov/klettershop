@@ -73,6 +73,8 @@ public class MitgliederManagement {
 		this.userAccounts = userAccounts;
 	}
 
+
+
 	public UsernameAndPassword createMitglied(RegistrationForm registrationForm) {
 		Assert.notNull(registrationForm, "RegistrationForm must not be null");
 
@@ -219,6 +221,12 @@ public class MitgliederManagement {
                   optMitglied.get().setMitgliedsstatus(Mitgliedsstatus.WILLLOESCHEN);
             }
       }
+	public void saveMitglied(Mitglied mitglied) {
+		mitglieder.save(mitglied);
+	}
+
+
+
 
       public List<Mitglied> findMitgliederByStatus(Set<Mitgliedsstatus> mitgliedsstatus){
 		Streamable<Mitglied> all = mitglieder.findAll();

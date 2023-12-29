@@ -3,14 +3,13 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 
 <head>
-      <meta charset="UTF-8">
-      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
-      <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
 </head>
 
 <body>
-      <nav th:insert="~{navigation :: navigation}"></nav>
-
+<nav th:insert="~{navigation :: navigation}"></nav>
 
 <div layout:fragment="content" class="mb-5">
     <h2 th:text="${mitglied.getFullName()}"></h2>
@@ -27,9 +26,41 @@
             <p class="card-text">Status: <span th:text="${mitglied.getMitgliedsstatus()}"></span></p>
         </div>
         <div style="margin-top: 15px;">
-            <a class="ui blue button" href="changePassword.html" th:href="@{/changePassword}">Passwort ändern</a>
-            <a class="ui red button" href="loeschenAntragSuccess.html" th:href="@{/willloeschen}">Löschen beantragen</a>
+
+            <button type="button" class="ui primary button" onclick="toggleEditMode()">Bearbeiten</button>
+
+
+            <form id="editForm" th:action="@{/editProfile}" method="post" style="display: none;">
+
+                <input type="hidden" name="userId" th:value="${mitglied.userAccount.id}" />
+                <div class="ui form">
+                    <div class="field">
+                        <label for="newAddress">Adresse:</label>
+                        <input type="text" id="newAddress" name="newAddress" th:value="${mitglied.address}" />
+                    </div>
+                    <div class="field">
+                        <label for="newIban">IBAN:</label>
+                        <input type="text" id="newIban" name="newIban" th:value="${mitglied.iban}" />
+                    </div>
+                    <button type="submit" class="ui positive button">Speichern</button>
+                </div>
+            </form>
         </div>
+    </div>
+
+    <div style="margin-top: 15px;">
+        <a class="ui blue button" href="changePassword.html" th:href="@{/changePassword}">Passwort ändern</a>
+        <a class="ui red button" href="loeschenAntragSuccess.html" th:href="@{/willloeschen}">Löschen beantragen</a>
+    </div>
+</div>
+
+
+<script th:inline="javascript">
+    function toggleEditMode() {
+        var editForm = document.getElementById('editForm');
+        editForm.style.display = (editForm.style.display === 'none') ? 'block' : 'none';
+    }
+</script>
 
 </body>
 
