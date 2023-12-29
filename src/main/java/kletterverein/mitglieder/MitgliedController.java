@@ -182,12 +182,12 @@ public class MitgliedController {
 		 return "mitglied_passwordChangeSuccess";
 	}
 
-	@GetMapping("/mitglieder/loeschen")
+	@GetMapping("/admin/mitglieder/loeschen")
 	public String zuLoeschendeMitgliederAnzeigen(Model model) {
 		Set<Mitgliedsstatus> set = new HashSet<>();
 		set.add(Mitgliedsstatus.WILLLOESCHEN);
 		model.addAttribute("mitglieder", mitgliederManagement.findMitgliederByStatus(set));
-		return "mitglieder";
+		return "zuLoeschendeMitglieder";
 	}
 
 	@GetMapping("/admin/mitglieder/neu")
@@ -207,7 +207,34 @@ public class MitgliedController {
 	@GetMapping("/willloeschen")
 	public String loeschenBeantragen(@LoggedIn UserAccount user) {
 		mitgliederManagement.beantrageLoeschung(user.getId());
-		return returnToIndex;
+		return "loeschenAntragSuccess";
+	}
+
+	@GetMapping("/editMitglied/{userId}")
+	public String showEditMitgliedForm(@PathVariable("userId") UserAccount.UserAccountIdentifier userId, Model model) {
+		Optional<Mitglied> optMitglied = mitgliederManagement.findMitgliedByUserId(userId);
+		if (optMitglied.isPresent()) {
+			model.addAttribute("mitglied", optMitglied.get());
+			return "editMitglied";
+		}
+		return "redirect:/admin/members";
+	}
+
+	@PostMapping("/editMitglied")
+	public String editMitglied(@RequestParam("userId") UserAccount.UserAccountIdentifier userId,
+							   @RequestParam("newAddress") String newAddress,
+							   @RequestParam("newIban") String newIban) {
+
+		Optional<Mitglied> optMitglied = mitgliederManagement.findMitgliedByUserId(userId);
+
+		if (optMitglied.isPresent()) {
+			Mitglied mitglied = optMitglied.get();
+			mitglied.setAddress(newAddress);
+			mitglied.setIban(newIban);
+
+		}
+
+		return "redirect:/admin/members";
 	}
 
 
