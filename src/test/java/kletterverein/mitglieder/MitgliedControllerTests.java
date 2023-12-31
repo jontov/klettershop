@@ -126,6 +126,7 @@ public class MitgliedControllerTests {
 		assertEquals("changePassword", result);
 	}
 
+
 	@Test
 	void initializeChangeTestNotForLoggedInUser() {
 		Optional<UserAccount> user = Optional.of(userAccount);
