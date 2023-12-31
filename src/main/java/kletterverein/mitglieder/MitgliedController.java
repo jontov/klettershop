@@ -149,7 +149,6 @@ public class MitgliedController {
 			return "redirect:/";
 		}
 
-
 		Optional<Mitglied> optMitglied = mitgliederManagement.findMitgliedByUserId(useraccount.get().getId());
 
 
@@ -245,17 +244,6 @@ public class MitgliedController {
 
 		return "redirect:/profile";
 	}
-
-
-
-
-
-
-
-
-
-
-
 
 
 }

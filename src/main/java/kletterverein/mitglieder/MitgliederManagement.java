@@ -169,10 +169,6 @@ public class MitgliederManagement {
         }
         
          
-        
-        
-      
-
 
 
 	public void deleteUser(UserAccount.UserAccountIdentifier userId) {
@@ -274,7 +270,7 @@ public class MitgliederManagement {
 		}
 	}
 
-      public class UsernameAndPassword{
+      public static class UsernameAndPassword{
             private String username;
             private String password;
             

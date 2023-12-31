@@ -3,8 +3,6 @@ package kletterverein.mitglieder;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import
-
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
