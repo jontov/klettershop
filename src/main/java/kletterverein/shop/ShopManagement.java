@@ -2,16 +2,11 @@ package kletterverein.shop;
 
 import static org.salespointframework.core.Currencies.EURO;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
-
-import javax.swing.text.html.Option;
-
 import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.catalog.Product.ProductIdentifier;
@@ -25,7 +20,6 @@ import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.Assert;
-
 import kletterverein.mitglieder.Mitglied;
 import kletterverein.mitglieder.MitgliederManagement;
 
@@ -45,10 +39,10 @@ public class ShopManagement {
             this.mitglieder = mitglieder;
       }
 
-      public void createProdukt(ShopFormular shopFormular){
+      public UniqueShopInventarItem createProdukt(ShopFormular shopFormular){
             Produkt newProdukt = shopKatalog.save(new Produkt(Money.of(shopFormular.getPreis(), EURO),//
                   shopFormular.getTitel(), shopFormular.getBeschreibung(), shopFormular.getBild()));
-            shopInventar.save(new UniqueShopInventarItem(newProdukt, Quantity.of(shopFormular.getQuantity())));
+            return shopInventar.save(new UniqueShopInventarItem(newProdukt, Quantity.of(shopFormular.getQuantity())));
       }
 
       public void deleteProdukt(ProductIdentifier productId){
