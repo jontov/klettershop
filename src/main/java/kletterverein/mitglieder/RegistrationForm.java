@@ -20,7 +20,6 @@ public class RegistrationForm {
       private String iban;
 
       public RegistrationForm(String firstName, String lastName, String adresse, LocalDate dateOfBirth, String email, String iban) {
-		  /*
 
 		  if (firstName == null || firstName.isEmpty()) { throw new IllegalArgumentException("firstname cannot be null or empty");}
 		  if(lastName == null || lastName.isEmpty()) {throw new IllegalArgumentException("lastname cannot be null or empty");}
@@ -29,7 +28,7 @@ public class RegistrationForm {
 		  if(email == null|| email.isEmpty()) {throw new IllegalArgumentException("email cannot be null or empty");}
 		  if(iban == null || iban.isEmpty()) {throw new IllegalArgumentException("iban cannot be null or empty");}
 
-		   */
+	
             this.firstName = firstName;
             this.lastName = lastName;
             this.adresse = adresse;
