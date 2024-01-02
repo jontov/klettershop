@@ -34,17 +34,4 @@ class PasswortFormularTests {
         assertTrue(errors.hasErrors());
     }
 
-    @Test
-    void testEmptyPassword() {
-        assertThrows(IllegalArgumentException.class, () -> {
-            new PasswortFormular("", "");
-        });
-    }
-
-    @Test
-    void testNullPassword() {
-        assertThrows(IllegalArgumentException.class, () -> {
-            new PasswortFormular(null, null);
-        });
-    }
 }

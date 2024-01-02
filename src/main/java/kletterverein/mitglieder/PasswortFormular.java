@@ -12,12 +12,6 @@ class PasswortFormular {
 	private final @NotEmpty String matchingPassword;
 
 	public PasswortFormular(String password, String matchingPassword) {
-		if (password == null || password.isEmpty()) {
-			throw new IllegalArgumentException("Password must not be null or empty!");
-		}
-		if (matchingPassword == null || matchingPassword.isEmpty()) {
-			throw new IllegalArgumentException("Matching password must not be null or empty!");
-		}
 		this.password = password;
 		this.matchingPassword = matchingPassword;
 	}
