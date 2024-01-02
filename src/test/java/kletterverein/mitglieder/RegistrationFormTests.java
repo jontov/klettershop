@@ -62,4 +62,46 @@ public class RegistrationFormTests {
 		assertThrows(IllegalArgumentException.class, () -> new RegistrationForm("firstName","lastName","address",LocalDate.of(2001,1,30),"email",null),"iban cannot be null");
 	}
 
+	@Test
+	void setFirstNameTest() {
+		RegistrationForm registrationForm  = new RegistrationForm("firstName","lastName","address",LocalDate.of(2001,1,30),"email","iban");
+		registrationForm.setFirstName("firstName2");
+		assertEquals("firstName2", registrationForm.getFirstName());
+	}
+
+	@Test
+	void setLastNameTest() {
+		RegistrationForm registrationForm  = new RegistrationForm("firstName","lastName","address",LocalDate.of(2001,1,30),"email","iban");
+		registrationForm.setLastName("lastName2");
+		assertEquals("lastName2", registrationForm.getLastName());
+	}
+
+	@Test
+	void setAddressTest() {
+		RegistrationForm registrationForm  = new RegistrationForm("firstName","lastName","address",LocalDate.of(2001,1,30),"email","iban");
+		registrationForm.setAdresse("address2");
+		assertEquals("address2", registrationForm.getAdresse());
+	}
+
+	@Test
+	void setDateOfBirthTest() {
+		RegistrationForm registrationForm  = new RegistrationForm("firstName","lastName","address",LocalDate.of(2001,1,30),"email","iban");
+		registrationForm.setDateOfBirth(LocalDate.of(2002,1,30));
+		assertEquals(LocalDate.of(2002,1,30), registrationForm.getDateOfBirth());
+	}
+
+	@Test
+	void setEmailTest() {
+		RegistrationForm registrationForm  = new RegistrationForm("firstName","lastName","address",LocalDate.of(2001,1,30),"email","iban");
+		registrationForm.setEmail("email2");
+		assertEquals("email2", registrationForm.getEmail());
+	}
+
+	@Test
+	void setIbanTest() {
+		RegistrationForm registrationForm  = new RegistrationForm("firstName","lastName","address",LocalDate.of(2001,1,30),"email","iban");
+		registrationForm.setIban("iban2");
+		assertEquals("iban2", registrationForm.getIban());
+	}
+
 }
