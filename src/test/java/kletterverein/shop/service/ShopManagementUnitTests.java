@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
-import static org.mockito.ArgumentMatchers.matches;
 import static org.mockito.Mockito.when;
 import static org.salespointframework.core.Currencies.EURO;
 
@@ -38,7 +37,7 @@ import kletterverein.shop.ShopFormular;
 import kletterverein.shop.ShopInventar;
 
 @ExtendWith(MockitoExtension.class)
-class ShopManagementTests {
+class ShopManagementUnitTests {
       
       @Mock
       private ShopKatalog shopKatalog;
