@@ -17,6 +17,16 @@ public class RegistrationForm {
 
       public RegistrationForm(String firstName, String lastName, String adresse, LocalDate dateOfBirth, String email, String iban) {
 
+		  /*
+
+		  if (firstName == null || firstName.isEmpty()) { throw new IllegalArgumentException("firstname cannot be empty");}
+		  if(lastName == null || lastName.isEmpty()) {throw new IllegalArgumentException("lastname cannot be empty");}
+		  if(adresse == null || adresse.isEmpty()) {throw new IllegalArgumentException("address cannot be empty");}
+		  if(dateOfBirth == null || dateOfBirth.isAfter(LocalDate.now())) {throw new IllegalArgumentException("date of birth cannot be in the future");}
+		  if(email == null|| email.isEmpty()) {throw new IllegalArgumentException("email cannot be empty");}
+		  if(iban == null || iban.isEmpty()) {throw new IllegalArgumentException("iban cannot be empty");}
+
+		   */
 
             this.firstName = firstName;
             this.lastName = lastName;
@@ -51,40 +61,36 @@ public class RegistrationForm {
       }
 
       public void setFirstName(String firstName) {
-		  validateNotBlank(firstName, "First name cannot be null or empty");
-		  validateNotBlank(iban, "First name cannot be null or empty");
+		  validateNotBlank(firstName, "firstName cannot be empty");
 		  this.firstName = firstName;
       }
 
       public void setLastName(String lastName) {
-		  validateNotBlank(lastName, "Last name cannot be null or empty");
-		  validateNotNull(lastName, "Last name cannot be null or empty");
+		  validateNotBlank(lastName, "lastName cannot be empty");
 		  this.lastName = lastName;
       }
 
       public void setAdresse(String adresse) {
-		  validateNotBlank(adresse, "Address cannot be null or empty");
-		  validateNotNull(adresse, "Adress cannot be null or empty");
+		  validateNotBlank(adresse, "address cannot be empty");
 		  this.adresse = adresse;
       }
 
       public void setDateOfBirth(LocalDate dateOfBirth) {
-		  validateNotNull(dateOfBirth, "Date of birth cannot be null");
-		  validatePastDate(dateOfBirth, "Date of birth must be in the past");
+		  validateNotNull(dateOfBirth, "date of birth cannot be null");
+		  validatePastDate(dateOfBirth, "date of birth must be in the past");
 		  this.dateOfBirth = dateOfBirth;
       }
 
       public void setEmail(String email) {
-		  validateNotBlank(email, "Email cannot be null or empty");
-		  validateNotNull(email, "Email cannot be null or empty");
+		  validateNotBlank(email, "email cannot be empty");
 		  this.email = email;
       }
 
       public void setIban(String iban) {
-		  validateNotBlank(iban, "IBAN cannot be null or empty");
-		  validateNotNull(iban, "IBAN cannot be null or empty");
+		  validateNotBlank(iban, "iban cannot be empty");
 		  this.iban = iban;
       }
+
 	private void validateNotBlank(String value, String message) {
 		if (value == null || value.isBlank()) {
 			throw new IllegalArgumentException(message);
@@ -102,6 +108,5 @@ public class RegistrationForm {
 			throw new IllegalArgumentException(message);
 		}
 	}
-
 
 }
