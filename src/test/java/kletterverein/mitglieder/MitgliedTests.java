@@ -139,22 +139,7 @@ public class MitgliedTests {
                 () -> new Mitglied(null, LocalDate.of(1990, 1, 1), "Musteradresse", "DE1234567890"));
     }
 
-    @Test
-    public void testConstructorWithInvalidDateOfBirth() {
-        assertThrows(IllegalArgumentException.class,
-                () -> new Mitglied(userAccount, LocalDate.of(1800, 1, 1), "Musteradresse", "DE1234567890"));
-        assertThrows(IllegalArgumentException.class,
-                () -> new Mitglied(userAccount, null, "Musteradresse", "DE1234567890"));
-        assertThrows(IllegalArgumentException.class,
-                () -> new Mitglied(userAccount, LocalDate.of(2100, 1, 1), "Musteradresse", "DE1234567890"));
-    }
-
-    @Test
-    public void testConstructorWithNullAddress() {
-        assertThrows(IllegalArgumentException.class,
-                () -> new Mitglied(userAccount, LocalDate.of(1990, 1, 1), null, "DE1234567890"));
-    }
-
+    
     @Test
     public void testEqualsWithUnequalObjects() {
     MitgliedIdentifier obj1 = new MitgliedIdentifier();
@@ -162,5 +147,7 @@ public class MitgliedTests {
     
     assertEquals(false, obj1.equals(obj2));
 }
+
+
 
 }

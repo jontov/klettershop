@@ -28,12 +28,6 @@ public class Mitglied extends AbstractAggregateRoot<Mitglied.MitgliedIdentifier>
 		if (userAccount == null) {
 			throw new IllegalArgumentException("UserAccount must not be null!");
 		}
-		if (address == null || address.isEmpty()) {
-			throw new IllegalArgumentException("Address must not be null!");
-		}
-		if (dateOfBirth == null || dateOfBirth.isBefore(LocalDate.of(1900, 1, 1)) || dateOfBirth.isAfter(LocalDate.now())) {
-			throw new IllegalArgumentException("Date of birth must not be null!");
-		}
 
 		this.userAccount = userAccount;
 		this.address = address;
