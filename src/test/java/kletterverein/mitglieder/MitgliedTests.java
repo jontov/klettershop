@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
@@ -93,6 +94,7 @@ public class MitgliedTests {
         assertEquals(LocalDate.of(1990, 1, 1), mitglied.getDateOfBirth());
     }
 
+    @Test
     public void setDateOfBirthTest() {
         mitglied.setDateOfBirth(LocalDate.of(1991, 1, 1));
         assertEquals(LocalDate.of(1991, 1, 1), mitglied.getDateOfBirth());
@@ -139,15 +141,12 @@ public class MitgliedTests {
                 () -> new Mitglied(null, LocalDate.of(1990, 1, 1), "Musteradresse", "DE1234567890"));
     }
 
-    
     @Test
     public void testEqualsWithUnequalObjects() {
-    MitgliedIdentifier obj1 = new MitgliedIdentifier();
-    MitgliedIdentifier obj2 = new MitgliedIdentifier();
-    
-    assertEquals(false, obj1.equals(obj2));
-}
+        MitgliedIdentifier obj1 = new MitgliedIdentifier();
+        MitgliedIdentifier obj2 = new MitgliedIdentifier();
 
-
+        assertEquals(false, obj1.equals(obj2));
+    }
 
 }
