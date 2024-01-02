@@ -1,4 +1,4 @@
-package kletterverein.shop;
+package kletterverein.shop.controller;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -15,6 +15,9 @@ import org.springframework.ui.ExtendedModelMap;
 import org.springframework.ui.Model;
 import org.springframework.validation.Errors;
 import kletterverein.mitglieder.MitgliederManagement;
+import kletterverein.shop.CartController;
+import kletterverein.shop.Produkt;
+import kletterverein.shop.ShopKatalog;
 
 @SpringBootTest
 @WithMockUser(roles = "MITGLIED")

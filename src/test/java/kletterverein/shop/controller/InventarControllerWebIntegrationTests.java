@@ -1,4 +1,4 @@
-package kletterverein.shop;
+package kletterverein.shop.controller;
 
 import static org.hamcrest.CoreMatchers.endsWith;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -11,6 +11,9 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
+
+import kletterverein.shop.ShopInventarController;
+
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest

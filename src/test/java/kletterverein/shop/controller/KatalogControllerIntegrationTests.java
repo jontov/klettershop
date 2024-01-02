@@ -1,4 +1,4 @@
-package kletterverein.shop;
+package kletterverein.shop.controller;
 
 import static org.assertj.core.api.Assertions.*;
 import static org.hamcrest.core.StringEndsWith.endsWith;
@@ -13,6 +13,9 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.ui.ExtendedModelMap;
 import org.springframework.ui.Model;
+
+import kletterverein.shop.KatalogController;
+
 import org.junit.jupiter.api.Test;
 
 @SpringBootTest

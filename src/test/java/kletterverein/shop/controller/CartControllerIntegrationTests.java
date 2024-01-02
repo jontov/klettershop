@@ -1,4 +1,4 @@
-package kletterverein.shop;
+package kletterverein.shop.controller;
 
 import static org.hamcrest.core.StringEndsWith.endsWith;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;

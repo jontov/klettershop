@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package kletterverein.shop;
+package kletterverein.shop.repository;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.salespointframework.core.Currencies.EURO;
@@ -28,6 +28,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.util.Streamable;
 
 import jakarta.transaction.Transactional;
+import kletterverein.shop.Produkt;
+import kletterverein.shop.ShopKatalog;
 
 /**
  * Integration tests for {@link VideoCatalog}.
