@@ -2,7 +2,6 @@ package kletterverein.shop;
 
 import java.util.List;
 import java.util.Optional;
-
 import org.salespointframework.order.*;
 import org.salespointframework.payment.Cash;
 import org.salespointframework.quantity.Quantity;
@@ -33,7 +32,7 @@ public class CartController {
       }
 
 	@ModelAttribute("cart")
-	Cart initializeCart(){
+	public Cart initializeCart(){
 		return new Cart();
 	}
 

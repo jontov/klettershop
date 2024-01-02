@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.RequestParam;
 
-
 @PreAuthorize("hasAnyRole('ADMIN', 'SHOPMANAGER')")
 @Controller
 public class ShopInventarController {

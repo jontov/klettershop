@@ -1,9 +1,7 @@
 package kletterverein.shop;
 
 import java.time.LocalDateTime;
-
 import javax.money.MonetaryAmount;
-
 import org.salespointframework.order.Order;
 import org.salespointframework.payment.Cash;
 import org.salespointframework.payment.DebitCard;
