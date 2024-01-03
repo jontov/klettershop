@@ -7,6 +7,8 @@ import static org.salespointframework.core.Currencies.EURO;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Iterator;
+import java.util.List;
 import java.util.Optional;
 import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.BeforeAll;
@@ -14,14 +16,19 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.order.Cart;
+import org.salespointframework.order.Order;
+import org.salespointframework.payment.Cash;
 import org.salespointframework.payment.DebitCard;
 import org.salespointframework.quantity.Quantity;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.util.Streamable;
+
 import kletterverein.AbstractIntegrationTests;
 import kletterverein.mitglieder.Mitglied;
 import kletterverein.mitglieder.MitgliederManagement;
 import kletterverein.mitglieder.RegistrationForm;
+import kletterverein.shop.Bestellung;
 import kletterverein.shop.Produkt;
 import kletterverein.shop.ShopFormular;
 import kletterverein.shop.ShopInventar;
@@ -45,8 +52,8 @@ class ShopManagementIntegrationTests extends AbstractIntegrationTests{
 
       @BeforeAll
       void setUp(){
-            Produkt produkt = shopKatalog.save(new Produkt(Money.of(10, EURO), "10", "10", "10"));
-            shopInventar.save(new UniqueShopInventarItem(produkt, Quantity.of(10)));
+            Produkt produkt1 = shopKatalog.save(new Produkt(Money.of(10, EURO), "10", "10", "10"));
+            shopInventar.save(new UniqueShopInventarItem(produkt1, Quantity.of(10)));
             
             Produkt produkt2 = shopKatalog.save(new Produkt(Money.of(20, EURO), "20", "20", "20"));
             shopInventar.save(new UniqueShopInventarItem(produkt2, Quantity.of(20)));
@@ -57,25 +64,28 @@ class ShopManagementIntegrationTests extends AbstractIntegrationTests{
             Produkt produkt4 = shopKatalog.save(new Produkt(Money.of(40, EURO), "40", "40", "40"));
             shopInventar.save(new UniqueShopInventarItem(produkt4, Quantity.of(40)));
 
-            mitgliederManagement.createMitglied(new RegistrationForm("firstName", "lastName", "addresse", LocalDate.of(2000, 2, 2), "email", "iban"));
-            mitgliederManagement.findAll().forEach(member ->{
-                  if(member.getFullName().equals("firstName lastName")){
-                        mitglied = member;
-                  }
-            });
+            if(mitglied == null || !mitglied.getFullName().equals("firstName lastName")){
+                  mitgliederManagement.createMitglied(new RegistrationForm("firstName", "lastName", "addresse",//
+                        LocalDate.of(2000, 2, 2), "testEmail", "iban"));
+                  mitgliederManagement.findAll().forEach(member ->{
+                        if(member.getFullName().equals("firstName lastName")){
+                              mitglied = member;
+                        }
+                  });
+            }
       }
 
       @BeforeEach
       void getAvailableVariables(){
+            if(shopKatalog.count() < 3) {
+                  setUp();
+            }
             produkt = shopKatalog.findAll().iterator().next();
             Optional<UniqueShopInventarItem> optItem = shopInventar.findByProduct(produkt);
             if(optItem.isPresent()){
                   item = optItem.get();
             } else{
                   throw new IllegalStateException();
-            }
-            if(mitglied == null || mitgliederManagement.findById(mitglied.getId()).isEmpty()){
-                 mitglied = mitgliederManagement.findAll().iterator().next();
             }
       }
 
@@ -134,8 +144,10 @@ class ShopManagementIntegrationTests extends AbstractIntegrationTests{
 
       @Test
       void findInInventorySortedByMengeTest(){
-            assertEquals(shopInventar.findSortedByMenge(false).toList(), shopManagement.findInInventorySortedByMenge(false).toList());
-            assertEquals(shopInventar.findSortedByMenge(true).toList(), shopManagement.findInInventorySortedByMenge(true).toList());
+            assertEquals(shopInventar.findSortedByMenge(false).toList(),//
+                  shopManagement.findInInventorySortedByMenge(false).toList());
+            assertEquals(shopInventar.findSortedByMenge(true).toList(), //
+                  shopManagement.findInInventorySortedByMenge(true).toList());
       }
 
       @Test
@@ -160,7 +172,22 @@ class ShopManagementIntegrationTests extends AbstractIntegrationTests{
 
       @Test
       void validateAndGenerateStringTest(){
+            Cart cart = new Cart();
+            List<UniqueShopInventarItem> itemList = shopInventar.findAll().toList();
+            UniqueShopInventarItem item2 = itemList.get(1);
+            Product produkt2 = item2.getProduct();
 
+            UniqueShopInventarItem item3 = itemList.get(2);
+            Product produkt3 = item3.getProduct();
+            
+            cart.addOrUpdateItem(produkt, item.getQuantity().getAmount().intValue()+1);
+            cart.addOrUpdateItem(produkt2, item2.getQuantity().getAmount().intValue());
+            cart.addOrUpdateItem(produkt3, item3.getQuantity().getAmount().intValue()+3);
+
+            List<String> result = shopManagement.validateAndGenerateString(cart);
+            assertEquals(2, result.size());
+            assertEquals(produkt.getName()+": ("+(item.getQuantity().getAmount().intValue()+1)+") -> ("+item.getQuantity().getAmount().intValue()+")\n", result.get(0));
+            assertEquals(produkt3.getName()+": ("+(item3.getQuantity().getAmount().intValue()+3)+") -> ("+item3.getQuantity().getAmount().intValue()+")\n", result.get(1));     
       }
 
       @Test
@@ -184,24 +211,67 @@ class ShopManagementIntegrationTests extends AbstractIntegrationTests{
 
       @Test
       void getIbanTest(){
-
+            assertEquals(mitglied.getIban(), shopManagement.getIban(mitglied.getUserAccount()));
       }
 
       @Test
       void setIbanTest(){
-
+            shopManagement.setIban(mitglied.getUserAccount(), "newIban");
+            Optional<Mitglied> optMitglied = mitgliederManagement.findById(mitglied.getId());
+            if(optMitglied.isEmpty()){
+                  fail("das Mitglied müsste existieren");
+            }
+            assertEquals("newIban", optMitglied.get().getIban());
       }
 
       @Test
       void createDebitCardFromUserTest(){
+            if(mitglied.getIban().isEmpty()){
+                  fail("das Mitglied braucht eine Iban");
+            }
+            DebitCard card = shopManagement.createDebitCardFromUser(mitglied.getUserAccount());
+            assertEquals(mitglied.getFullName(), card.getNameOnCard());
+            assertEquals(mitglied.getAddress(), card.getBillingAddress());
+            assertEquals(mitglied.getIban(), card.getCardNumber());
 
+            Mitglied ohneIban = mitgliederManagement.findAll().iterator().next();
+            mitgliederManagement.createMitglied(new RegistrationForm("newFirstName", "newLastName", "newAdress", LocalDate.of(2000, 12, 31), "newestEmail", null));
+            Iterator<Mitglied> iter = mitgliederManagement.findAll().iterator();
+            while(iter.hasNext()){
+                  Mitglied tmp = iter.next();
+                  if(tmp.getIban() == null){
+                        ohneIban = tmp;
+                        break;
+                  }
+            }
+            DebitCard otherCard = shopManagement.createDebitCardFromUser(ohneIban.getUserAccount());
+            assertEquals(null, otherCard);
       }
 
       @Test
       void generateBestellungenTest(){
+            Mitglied mitglied2 = mitgliederManagement.findAll().iterator().next();
             Cart cart = new Cart();
-            DebitCard debitCard = new DebitCard("Test Bank", "iban", "nameOfOwner", "adressOfOwner", LocalDateTime.now().minusMinutes(1), LocalDateTime.now().plusMinutes(1), "verification", Money.parse("EUR 10000000"));
-            Produkt toAdd = shopKatalog.findAll().iterator().next();
-            cart.addOrUpdateItem(toAdd, 1);      
+            DebitCard debitCard = new DebitCard("Test Bank", "iban", "nameOfOwner", "adressOfOwner",//
+                  LocalDateTime.now().minusMinutes(1), LocalDateTime.now().plusMinutes(1), "verification",//
+                  Money.parse("EUR 1000000"));
+            cart.addOrUpdateItem(produkt, item.getQuantity().getAmount().intValue()-1);
+            Order order1 = cart.createOrderFor(mitglied.getUserAccount().getId());
+            order1.setPaymentMethod(debitCard);
+            cart.addOrUpdateItem(produkt, 1);
+            Order order2 = cart.createOrderFor(mitglied2.getUserAccount().getId());
+            order2.setPaymentMethod(Cash.CASH);
+            List<Bestellung> result = shopManagement.generateBestellungen(Streamable.of(order1, order2));
+            assertEquals(2, result.size());
+            Bestellung tmp1 = result.get(0);
+            Bestellung tmp2 = result.get(1);
+            assertEquals(order1.getTotal(), tmp1.getAmount());
+            assertEquals(order1.getDateCreated(), tmp1.getLocalDateTime());
+            assertEquals("IBAN: iban - nameOfOwner", tmp1.getPayMethod());
+            assertEquals(mitglied.getFullName(), tmp1.getUserName());
+            assertEquals(order2.getTotal(), tmp2.getAmount());
+            assertEquals(order2.getDateCreated(), tmp2.getLocalDateTime());
+            assertEquals("Bar", tmp2.getPayMethod());
+            assertEquals(mitglied2.getFullName(), tmp2.getUserName());
       }
 }
