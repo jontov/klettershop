@@ -94,7 +94,7 @@ public class ShopManagement {
 
       public List<String> validateAndGenerateString(Cart cart){
             Assert.notNull(cart, "cart darf nicht null sein");
-            List<String> result = new LinkedList<>(); 
+            List<String> result = new LinkedList<>();
             Iterator<CartItem> iter = cart.iterator();
             while(iter.hasNext()){
                   CartItem cartItem = iter.next();
@@ -150,9 +150,11 @@ public class ShopManagement {
             Optional<Mitglied> optMitglied = mitglieder.findMitgliedByUserId(userAccount.getId());
             if(optMitglied.isPresent()){
                   Mitglied mitglied = optMitglied.get();
-                  return new DebitCard("Deutsche Bank", mitglied.getIban(), mitglied.getFullName(), mitglied.getAddress(),//
-                        LocalDateTime.now().minusMinutes(1),LocalDateTime.now().plusMinutes(1), "aaaaaaaa",//
-                        Money.of(Integer.MAX_VALUE, EURO));
+                  if(mitglied.getIban() != null && !mitglied.getIban().isBlank()){
+                        return new DebitCard("Deutsche Bank", mitglied.getIban(), mitglied.getFullName(),//
+                              mitglied.getAddress(), LocalDateTime.now().minusMinutes(1),//
+                              LocalDateTime.now().plusMinutes(1), "aaaaaaaa",Money.of(Integer.MAX_VALUE, EURO));
+                  }
             }
             return null;
       }
