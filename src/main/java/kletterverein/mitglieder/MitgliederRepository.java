@@ -13,17 +13,16 @@ import org.springframework.stereotype.Repository;
  * @author Oliver Gierke
  */
 
-@Repository 
+@Repository
 interface MitgliederRepository extends CrudRepository<Mitglied, Mitglied.MitgliedIdentifier> {
 
 	/**
-	 * Re-declared {@link CrudRepository#findAll()} to return a {@link Streamable} instead of {@link Iterable}.
+	 * Re-declared {@link CrudRepository#findAll()} to return a {@link Streamable}
+	 * instead of {@link Iterable}.
 	 */
 	@Override
 	Streamable<Mitglied> findAll();
 
 	Optional<Mitglied> findByUserAccountUsername(String username);
-
-
 
 }

@@ -46,7 +46,7 @@ public class MitgliedControllerTests {
 	@Test
 	void showMembersTest() {
 		String result = mitgliedController.showMembers(model);
-		assertEquals("member-list",result);
+		assertEquals("member-list", result);
 	}
 
 	@Test
@@ -63,7 +63,7 @@ public class MitgliedControllerTests {
 
 		when(result.hasErrors()).thenReturn(true);
 
-		String registerFail = mitgliedController.register(registrationForm,result,model);
+		String registerFail = mitgliedController.register(registrationForm, result, model);
 		assertEquals("register", registerFail);
 	}
 
@@ -73,10 +73,11 @@ public class MitgliedControllerTests {
 		result = mock(BindingResult.class);
 
 		when(result.hasErrors()).thenReturn(false);
-		MitgliederManagement.UsernameAndPassword usernameAndPassword= new MitgliederManagement.UsernameAndPassword("username","password");
+		MitgliederManagement.UsernameAndPassword usernameAndPassword = new MitgliederManagement.UsernameAndPassword(
+				"username", "password");
 		when(mitgliederManagement.createMitglied(registrationForm)).thenReturn(usernameAndPassword);
 
-		String registerDone = mitgliedController.register(registrationForm,result,model);
+		String registerDone = mitgliedController.register(registrationForm, result, model);
 		assertEquals("mitglied_registerSuccess", registerDone);
 	}
 
@@ -85,19 +86,17 @@ public class MitgliedControllerTests {
 		UserAccount.UserAccountIdentifier userId = UserAccount.UserAccountIdentifier.of("userId");
 		when(mitgliederManagement.findMitgliedByUserId(userId)).thenReturn(Optional.of(mitglied));
 		List<Role> roles = Arrays.asList(
-			MitgliederManagement.MITGLIED_Role,
-			MitgliederManagement.ADMIN_Role,
-			MitgliederManagement.SHOP_Role,
-			MitgliederManagement.VERLEIHMANAGER_Role,
-			MitgliederManagement.EHRENAMT_Role,
-			MitgliederManagement.GESCHAEFTSFUEHRUNG_Role,
-			MitgliederManagement.GRUPPEN_Role,
-			MitgliederManagement.POST_Role
-		);
+				MitgliederManagement.MITGLIED_Role,
+				MitgliederManagement.ADMIN_Role,
+				MitgliederManagement.SHOP_Role,
+				MitgliederManagement.VERLEIHMANAGER_Role,
+				MitgliederManagement.EHRENAMT_Role,
+				MitgliederManagement.GESCHAEFTSFUEHRUNG_Role,
+				MitgliederManagement.GRUPPEN_Role,
+				MitgliederManagement.POST_Role);
 
 		String result = mitgliedController.showRoleEditModal(userId, model);
 		assertEquals("mitglieder :: #changeRolleModal", result);
-
 
 	}
 
@@ -105,7 +104,7 @@ public class MitgliedControllerTests {
 	void assignRoleTest() {
 		String roleName = "role";
 		UserAccount.UserAccountIdentifier userId = UserAccount.UserAccountIdentifier.of("userId");
-		String result = mitgliedController.assignRole(userId,roleName);
+		String result = mitgliedController.assignRole(userId, roleName);
 		assertEquals("redirect:/admin/staff", result);
 	}
 
@@ -119,13 +118,12 @@ public class MitgliedControllerTests {
 
 	@Test
 	void initializeChangeTestForLoggedInUser() {
-		PasswortFormular passwortFormular = new PasswortFormular("password","matchingPassword");
+		PasswortFormular passwortFormular = new PasswortFormular("password", "matchingPassword");
 		Optional<UserAccount> user = Optional.of(userAccount);
 		when(mitgliederManagement.findMitgliedByUserId(userAccount.getId())).thenReturn(Optional.of(mitglied));
 		String result = mitgliedController.initializeChange(model, user);
 		assertEquals("changePassword", result);
 	}
-
 
 	@Test
 	void initializeChangeTestNotForLoggedInUser() {
@@ -134,16 +132,18 @@ public class MitgliedControllerTests {
 		String result = mitgliedController.initializeChange(model, user);
 		assertEquals("redirect:/", result);
 	}
+
 	@Test
 	void finalizeChangeTest() {
-		PasswortFormular passwortFormular = new PasswortFormular("password","matchingPassword");
+		PasswortFormular passwortFormular = new PasswortFormular("password", "matchingPassword");
 		BindingResult result = mock(BindingResult.class);
 		when(result.hasErrors()).thenReturn(false);
 		when(mitgliederManagement.findMitgliedByUserId(userAccount.getId())).thenReturn(Optional.of(mitglied));
 		String finalizeDone = mitgliedController.finalizeChange(passwortFormular, result, userAccount, model);
-		assertEquals("mitglied_passwordChangeSuccess",finalizeDone);
+		assertEquals("mitglied_passwordChangeSuccess", finalizeDone);
 
 	}
+
 	@Test
 	void loeschenBeantragenForLoggedInUser() {
 		when(mitgliederManagement.findMitgliedByUserId(any())).thenReturn(Optional.of(mitglied));
@@ -178,33 +178,33 @@ public class MitgliedControllerTests {
 	void showMyProfileForLoggedInUser() {
 		when(mitgliederManagement.findMitgliedByUserId(any())).thenReturn(Optional.of(mitglied));
 		String result = mitgliedController.showMyProfile(userAccount, model);
-		assertEquals("mitglied_profile_self",result);
+		assertEquals("mitglied_profile_self", result);
 	}
 
 	@Test
 	void showMyProfileForNotLoggedInUser() {
 		when(mitgliederManagement.findMitgliedByUserId(any())).thenReturn(Optional.empty());
 		String result = mitgliedController.showMyProfile(userAccount, model);
-		assertEquals("redirect:/",result);
+		assertEquals("redirect:/", result);
 	}
 
 	@Test
 	void beantrageLoeschenForLoggedInUser() {
 		when(mitgliederManagement.findMitgliedByUserId(any())).thenReturn(Optional.of(mitglied));
 		String result = mitgliedController.beantrageLoeschen(userAccount);
-		assertEquals("redirect:/",result);
+		assertEquals("redirect:/", result);
 	}
 
 	@Test
 	void zuLoeschendeMitgliederAnzeigenTest() {
 		String result = mitgliedController.zuLoeschendeMitgliederAnzeigen(model);
-		assertEquals("zuLoeschendeMitglieder",result);
+		assertEquals("zuLoeschendeMitglieder", result);
 	}
 
 	@Test
 	void neueMitgliederAnzeigenTest() {
 		String result = mitgliedController.neueMitgliederAnzeigen(model);
-		assertEquals("mitglieder_neu",result);
+		assertEquals("mitglieder_neu", result);
 	}
 
 	@Test
@@ -214,10 +214,8 @@ public class MitgliedControllerTests {
 		String newIban = "newIban";
 		when(mitgliederManagement.findMitgliedByUserId(any())).thenReturn(Optional.of(mitglied));
 
-		String result = mitgliedController.editProfile(newUserId,newAdress,newIban);
+		String result = mitgliedController.editProfile(newUserId, newAdress, newIban);
 		assertEquals("redirect:/profile", result);
 	}
 
-
 }
-

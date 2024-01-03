@@ -16,8 +16,6 @@ import org.springframework.web.bind.annotation.*;
 import java.util.*;
 import java.util.stream.Collectors;
 
-
-
 @Controller
 public class MitgliedController {
 
@@ -27,8 +25,6 @@ public class MitgliedController {
 	public MitgliedController(MitgliederManagement mitgliederManagement) {
 		this.mitgliederManagement = mitgliederManagement;
 	}
-
-
 
 	@GetMapping("/register")
 	public String showRegistrationForm(Model model, RegistrationForm registrationForm) {
@@ -68,13 +64,12 @@ public class MitgliedController {
 		model.addAttribute("roles", roles);
 		return "mitglieder :: #changeRolleModal";
 	}
+
 	@GetMapping("/admin/members")
 	public String showMembers(Model model) {
 		model.addAttribute("mitglieder", mitgliederManagement.findAll());
 		return "member-list";
 	}
-
-
 
 	@PostMapping("/admin/deleteMitglied")
 	public String deleteMitglied(@RequestParam("username") String username) {
@@ -101,8 +96,8 @@ public class MitgliedController {
 	public String showManagement(Model model) {
 		List<Mitglied> personalMembers = mitgliederManagement.findMitgliederByRoleNotMitglied();
 		List<Mitglied> restlicheMembers = mitgliederManagement.findAll().stream()
-			.filter(member -> !personalMembers.contains(member))
-			.collect(Collectors.toList());
+				.filter(member -> !personalMembers.contains(member))
+				.collect(Collectors.toList());
 
 		model.addAttribute("personalMembers", personalMembers);
 		model.addAttribute("restlicheMembers", restlicheMembers);
@@ -125,9 +120,9 @@ public class MitgliedController {
 
 	@PreAuthorize("isAuthenticated()")
 	@GetMapping("/profile")
-	String showMyProfile(@LoggedIn UserAccount useraccount, Model model){
+	String showMyProfile(@LoggedIn UserAccount useraccount, Model model) {
 		Optional<Mitglied> optMitglied = mitgliederManagement.findMitgliedByUserId(useraccount.getId());
-		if(optMitglied.isPresent()){
+		if (optMitglied.isPresent()) {
 			model.addAttribute("mitglied", optMitglied.get());
 			return "mitglied_profile_self";
 		}
@@ -136,8 +131,8 @@ public class MitgliedController {
 
 	@PreAuthorize("isAuthenticated()")
 	@GetMapping("/loeschenBeantragen")
-	String beantrageLoeschen(@LoggedIn UserAccount user){
-		if(user != null){
+	String beantrageLoeschen(@LoggedIn UserAccount user) {
+		if (user != null) {
 			mitgliederManagement.beantrageLoeschung(user.getId());
 		}
 		return returnToIndex;
@@ -151,7 +146,6 @@ public class MitgliedController {
 
 		Optional<Mitglied> optMitglied = mitgliederManagement.findMitgliedByUserId(useraccount.get().getId());
 
-
 		if (optMitglied.isPresent()) {
 
 			model.addAttribute("mitglied", optMitglied.get());
@@ -159,26 +153,24 @@ public class MitgliedController {
 			return "changePassword";
 		}
 
-
-		return  "redirect:/";
+		return "redirect:/";
 	}
+
 	@PostMapping("/changePassword")
 	String finalizeChange(@ModelAttribute("passwortFormular") @Valid PasswortFormular passwortFormular,
-						  BindingResult result, @LoggedIn UserAccount useraccount, Model model) {
+			BindingResult result, @LoggedIn UserAccount useraccount, Model model) {
 
 		if (result.hasErrors()) {
 			model.addAttribute("mitglied", mitgliederManagement.findMitgliedByUserId(useraccount.getId()).orElse(null));
 			return "changePassword";
 		}
 
-
 		Mitglied mitglied = mitgliederManagement.findMitgliedByUserId(useraccount.getId()).orElse(null);
 		if (mitglied != null) {
 			mitgliederManagement.aenderePasswort(useraccount, passwortFormular);
 		}
 
-
-		 return "mitglied_passwordChangeSuccess";
+		return "mitglied_passwordChangeSuccess";
 	}
 
 	@GetMapping("/admin/mitglieder/loeschen")
@@ -209,12 +201,10 @@ public class MitgliedController {
 		return "loeschenAntragSuccess";
 	}
 
-
-
 	@PostMapping("/editMitglied")
 	public String editMitglied(@RequestParam("userId") UserAccount.UserAccountIdentifier userId,
-							   @RequestParam("newAddress") String newAddress,
-							   @RequestParam("newIban") String newIban) {
+			@RequestParam("newAddress") String newAddress,
+			@RequestParam("newIban") String newIban) {
 
 		Optional<Mitglied> optMitglied = mitgliederManagement.findMitgliedByUserId(userId);
 
@@ -230,8 +220,8 @@ public class MitgliedController {
 
 	@PostMapping("/editProfile")
 	public String editProfile(@RequestParam("userId") UserAccount.UserAccountIdentifier userId,
-							  @RequestParam("newAddress") String newAddress,
-							  @RequestParam("newIban") String newIban) {
+			@RequestParam("newAddress") String newAddress,
+			@RequestParam("newIban") String newIban) {
 
 		Optional<Mitglied> optMitglied = mitgliederManagement.findMitgliedByUserId(userId);
 
@@ -244,6 +234,5 @@ public class MitgliedController {
 
 		return "redirect:/profile";
 	}
-
 
 }

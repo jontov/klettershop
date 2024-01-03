@@ -1,6 +1,5 @@
 package kletterverein.mitglieder;
 
-
 import java.time.LocalDate;
 
 import org.salespointframework.core.DataInitializer;
@@ -27,12 +26,9 @@ import org.springframework.util.Assert;
 @Order(10)
 class MitgliederInitialisierer implements DataInitializer {
 
-
 	private final UserAccountManagement userAccountManagement;
 	private final MitgliederManagement mitgliederManagement;
 	private static final Logger LOG = LoggerFactory.getLogger(MitgliederInitialisierer.class);
-
-
 
 	/**
 	 * Creates a new {@link MitgliederInitialisierer} with the given
@@ -40,7 +36,7 @@ class MitgliederInitialisierer implements DataInitializer {
 	 * {@link MitgliederRepository}.
 	 *
 	 * @param userAccountManagement must not be {@literal null}.
-	 * @param mitgliederManagement must not be {@literal null}.
+	 * @param mitgliederManagement  must not be {@literal null}.
 	 */
 	MitgliederInitialisierer(UserAccountManagement userAccountManagement, MitgliederManagement mitgliederManagement) {
 		Assert.notNull(userAccountManagement, "UserAccountManagement must not be null!");
@@ -63,31 +59,38 @@ class MitgliederInitialisierer implements DataInitializer {
 			return;
 		}
 
-            LOG.info("Erzeuge dummy-Mitglieder");
-            UnencryptedPassword password = UnencryptedPassword.of("123");
+		LOG.info("Erzeuge dummy-Mitglieder");
+		UnencryptedPassword password = UnencryptedPassword.of("123");
 
-            userAccountManagement.create("admin", password, MitgliederManagement.ADMIN_Role, MitgliederManagement.MITGLIED_Role);
-            userAccountManagement.create("shop", password, MitgliederManagement.SHOP_Role, MitgliederManagement.MITGLIED_Role);
-            userAccountManagement.create("verleih", password, MitgliederManagement.VERLEIHMANAGER_Role, MitgliederManagement.MITGLIED_Role);
-            userAccountManagement.create("gruppen", password, MitgliederManagement.GRUPPEN_Role, MitgliederManagement.MITGLIED_Role);
-            userAccountManagement.create("post", password, MitgliederManagement.POST_Role, MitgliederManagement.MITGLIED_Role);
-            userAccountManagement.create("ehrenamt", password, MitgliederManagement.EHRENAMT_Role, MitgliederManagement.MITGLIED_Role);
+		userAccountManagement.create("admin", password, MitgliederManagement.ADMIN_Role,
+				MitgliederManagement.MITGLIED_Role);
+		userAccountManagement.create("shop", password, MitgliederManagement.SHOP_Role,
+				MitgliederManagement.MITGLIED_Role);
+		userAccountManagement.create("verleih", password, MitgliederManagement.VERLEIHMANAGER_Role,
+				MitgliederManagement.MITGLIED_Role);
+		userAccountManagement.create("gruppen", password, MitgliederManagement.GRUPPEN_Role,
+				MitgliederManagement.MITGLIED_Role);
+		userAccountManagement.create("post", password, MitgliederManagement.POST_Role,
+				MitgliederManagement.MITGLIED_Role);
+		userAccountManagement.create("ehrenamt", password, MitgliederManagement.EHRENAMT_Role,
+				MitgliederManagement.MITGLIED_Role);
 
 		mitgliederManagement.createMitglied(new RegistrationForm("Hans", "Meier", "Musterstrasse 1 01111 Dresden",
-                  LocalDate.of(2000, 1, 1), "muster@mail.com", "DE933445334453"));
-            mitgliederManagement.createMitglied(new RegistrationForm("Malte", "Malteson", "Musterstrasse 2 01111 Dresden",
-                  LocalDate.of(2000, 4, 5), "muster3@mail.com", "DE933443434453"));
-            mitgliederManagement.createMitglied(new RegistrationForm("Jochen", "Jürgeson", "Musterstrasse 3 01111 Dresden",
-                  LocalDate.of(2000, 11, 23), "muster34@mail.com", "123"));
-            mitgliederManagement.createMitglied(new RegistrationForm("Ulrike", "Mehr", "Musterstrasse 4 01111 Dresden",
-                  LocalDate.of(2000, 10, 10), "muster43@mail.com", "123"));
-            mitgliederManagement.createMitglied(new RegistrationForm("Hands", "Merier", "Musterstrasse 1 01111 Dresden",
-                  LocalDate.of(2000, 1, 1), "musteddr@mail.com", "DE933445334453"));
-            mitgliederManagement.createMitglied(new RegistrationForm("Madlte", "Maltreson", "Musterstrasse 2 01111 Dresden",
-                  LocalDate.of(2000, 4, 5), "mustser3@mail.com", "DE933443434453"));
-            mitgliederManagement.createMitglied(new RegistrationForm("Jocdhen", "Jürgreson", "Musterstrasse 3 01111 Dresden",
-                  LocalDate.of(2000, 11, 23), "musdter34@mail.com", "123"));
-            mitgliederManagement.createMitglied(new RegistrationForm("Ulrdike", "Merhr", "Musterstrasse 4 01111 Dresden",
-                  LocalDate.of(2000, 10, 10), "musdter43@mail.com", "123"));
-      }
+				LocalDate.of(2000, 1, 1), "muster@mail.com", "DE933445334453"));
+		mitgliederManagement.createMitglied(new RegistrationForm("Malte", "Malteson", "Musterstrasse 2 01111 Dresden",
+				LocalDate.of(2000, 4, 5), "muster3@mail.com", "DE933443434453"));
+		mitgliederManagement.createMitglied(new RegistrationForm("Jochen", "Jürgeson", "Musterstrasse 3 01111 Dresden",
+				LocalDate.of(2000, 11, 23), "muster34@mail.com", "123"));
+		mitgliederManagement.createMitglied(new RegistrationForm("Ulrike", "Mehr", "Musterstrasse 4 01111 Dresden",
+				LocalDate.of(2000, 10, 10), "muster43@mail.com", "123"));
+		mitgliederManagement.createMitglied(new RegistrationForm("Hands", "Merier", "Musterstrasse 1 01111 Dresden",
+				LocalDate.of(2000, 1, 1), "musteddr@mail.com", "DE933445334453"));
+		mitgliederManagement.createMitglied(new RegistrationForm("Madlte", "Maltreson", "Musterstrasse 2 01111 Dresden",
+				LocalDate.of(2000, 4, 5), "mustser3@mail.com", "DE933443434453"));
+		mitgliederManagement
+				.createMitglied(new RegistrationForm("Jocdhen", "Jürgreson", "Musterstrasse 3 01111 Dresden",
+						LocalDate.of(2000, 11, 23), "musdter34@mail.com", "123"));
+		mitgliederManagement.createMitglied(new RegistrationForm("Ulrdike", "Merhr", "Musterstrasse 4 01111 Dresden",
+				LocalDate.of(2000, 10, 10), "musdter43@mail.com", "123"));
+	}
 }

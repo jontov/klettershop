@@ -16,13 +16,12 @@ public class Mitglied extends AbstractAggregateRoot<Mitglied.MitgliedIdentifier>
 
 	@EmbeddedId
 	private MitgliedIdentifier mitgliedIdentifier;
-      @OneToOne
+	@OneToOne
 	private UserAccount userAccount;
 	private String address;
 	private String iban;
-      private LocalDate dateOfBirth;
-      private Mitgliedsstatus mitgliedsstatus = Mitgliedsstatus.UNBESTAETIGT;
-	
+	private LocalDate dateOfBirth;
+	private Mitgliedsstatus mitgliedsstatus = Mitgliedsstatus.UNBESTAETIGT;
 
 	public Mitglied(UserAccount userAccount, LocalDate dateOfBirth, String address, String iban) {
 		if (userAccount == null) {
@@ -31,16 +30,16 @@ public class Mitglied extends AbstractAggregateRoot<Mitglied.MitgliedIdentifier>
 
 		this.userAccount = userAccount;
 		this.address = address;
-            if(iban != null){
-                  this.iban = iban;
-            }
-            this.mitgliedIdentifier = new MitgliedIdentifier();
-            this.dateOfBirth = dateOfBirth;
+		if (iban != null) {
+			this.iban = iban;
+		}
+		this.mitgliedIdentifier = new MitgliedIdentifier();
+		this.dateOfBirth = dateOfBirth;
 	}
 
-      public Mitglied(UserAccount userAccount, LocalDate dateOfBirth, String address){
-            this(userAccount, dateOfBirth, address, null);
-      }
+	public Mitglied(UserAccount userAccount, LocalDate dateOfBirth, String address) {
+		this(userAccount, dateOfBirth, address, null);
+	}
 
 	public Mitglied() {
 	}
@@ -50,11 +49,11 @@ public class Mitglied extends AbstractAggregateRoot<Mitglied.MitgliedIdentifier>
 		return mitgliedIdentifier;
 	}
 
-      public UserAccount getUserAccount() {
-	      return userAccount;
-      }
+	public UserAccount getUserAccount() {
+		return userAccount;
+	}
 
-      public String getIban() {
+	public String getIban() {
 		return iban;
 	}
 
@@ -70,31 +69,29 @@ public class Mitglied extends AbstractAggregateRoot<Mitglied.MitgliedIdentifier>
 		this.address = address;
 	}
 
-      public Mitgliedsstatus getMitgliedsstatus(){
-            return mitgliedsstatus;
-      }
+	public Mitgliedsstatus getMitgliedsstatus() {
+		return mitgliedsstatus;
+	}
 
-      public void setMitgliedsstatus(Mitgliedsstatus mitgliedsstatus){
-            this.mitgliedsstatus = mitgliedsstatus;
-      }
-      
-      public LocalDate getDateOfBirth() {
-            return dateOfBirth;
-      }
+	public void setMitgliedsstatus(Mitgliedsstatus mitgliedsstatus) {
+		this.mitgliedsstatus = mitgliedsstatus;
+	}
 
-      public void setDateOfBirth(LocalDate dateOfBirth) {
-            this.dateOfBirth = dateOfBirth;
-      }
+	public LocalDate getDateOfBirth() {
+		return dateOfBirth;
+	}
 
+	public void setDateOfBirth(LocalDate dateOfBirth) {
+		this.dateOfBirth = dateOfBirth;
+	}
 
+	public String getUsername() {
+		return userAccount.getUsername();
+	}
 
-      public String getUsername(){
-            return userAccount.getUsername();
-      }
-
-      public String getFullName(){
-            return userAccount.getFirstname()+" "+userAccount.getLastname();
-      }
+	public String getFullName() {
+		return userAccount.getFirstname() + " " + userAccount.getLastname();
+	}
 
 	@Embeddable
 	public static final class MitgliedIdentifier implements Identifier, Serializable {
