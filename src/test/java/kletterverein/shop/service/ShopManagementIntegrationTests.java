@@ -5,17 +5,23 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.fail;
 import static org.salespointframework.core.Currencies.EURO;
 
-import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Optional;
 import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.salespointframework.catalog.Product;
-import org.salespointframework.catalog.Product.ProductIdentifier;
+import org.salespointframework.order.Cart;
+import org.salespointframework.payment.DebitCard;
 import org.salespointframework.quantity.Quantity;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import kletterverein.AbstractIntegrationTests;
+import kletterverein.mitglieder.Mitglied;
+import kletterverein.mitglieder.MitgliederManagement;
+import kletterverein.mitglieder.RegistrationForm;
 import kletterverein.shop.Produkt;
 import kletterverein.shop.ShopFormular;
 import kletterverein.shop.ShopInventar;
@@ -30,15 +36,47 @@ class ShopManagementIntegrationTests extends AbstractIntegrationTests{
       @Autowired
       private ShopInventar shopInventar;
       @Autowired
+      private MitgliederManagement mitgliederManagement;
+      @Autowired
       private ShopManagement shopManagement;
+      private Produkt produkt;
+      private UniqueShopInventarItem item;
+      private Mitglied mitglied;
 
       @BeforeAll
       void setUp(){
-            Produkt produkt = shopKatalog.save(new Produkt(Money.of(10, EURO), "einTitel", "eineBeschreibung", "einBild"));
+            Produkt produkt = shopKatalog.save(new Produkt(Money.of(10, EURO), "10", "10", "10"));
             shopInventar.save(new UniqueShopInventarItem(produkt, Quantity.of(10)));
             
-            Produkt produkt2 = shopKatalog.save(new Produkt(Money.of(20, EURO), "einZweiTitel", "zweiBeschreibungen", "einZweiBilder"));
+            Produkt produkt2 = shopKatalog.save(new Produkt(Money.of(20, EURO), "20", "20", "20"));
             shopInventar.save(new UniqueShopInventarItem(produkt2, Quantity.of(20)));
+
+            Produkt produkt3 = shopKatalog.save(new Produkt(Money.of(30, EURO), "30", "30", "30"));
+            shopInventar.save(new UniqueShopInventarItem(produkt3, Quantity.of(30)));
+            
+            Produkt produkt4 = shopKatalog.save(new Produkt(Money.of(40, EURO), "40", "40", "40"));
+            shopInventar.save(new UniqueShopInventarItem(produkt4, Quantity.of(40)));
+
+            mitgliederManagement.createMitglied(new RegistrationForm("firstName", "lastName", "addresse", LocalDate.of(2000, 2, 2), "email", "iban"));
+            mitgliederManagement.findAll().forEach(member ->{
+                  if(member.getFullName().equals("firstName lastName")){
+                        mitglied = member;
+                  }
+            });
+      }
+
+      @BeforeEach
+      void getAvailableVariables(){
+            produkt = shopKatalog.findAll().iterator().next();
+            Optional<UniqueShopInventarItem> optItem = shopInventar.findByProduct(produkt);
+            if(optItem.isPresent()){
+                  item = optItem.get();
+            } else{
+                  throw new IllegalStateException();
+            }
+            if(mitglied == null || mitgliederManagement.findById(mitglied.getId()).isEmpty()){
+                 mitglied = mitgliederManagement.findAll().iterator().next();
+            }
       }
 
       @Test
@@ -67,12 +105,11 @@ class ShopManagementIntegrationTests extends AbstractIntegrationTests{
       void deleteProduktTest(){
             long sizeInventarBefore = shopInventar.count();
             long sizeKatalogBefore = shopKatalog.count();
-            Produkt toDelete = shopKatalog.findAll().iterator().next();
 
-            shopManagement.deleteProdukt(toDelete.getId());
+            shopManagement.deleteProdukt(produkt.getId());
 
-            assertFalse(shopKatalog.findById(toDelete.getId()).isPresent());
-            assertFalse(shopInventar.findByProduct(toDelete).isPresent());
+            assertFalse(shopKatalog.findById(produkt.getId()).isPresent());
+            assertFalse(shopInventar.findByProduct(produkt).isPresent());
             assertEquals(sizeInventarBefore-1, shopInventar.count());
             assertEquals(sizeKatalogBefore-1, shopKatalog.count());
       }
@@ -82,19 +119,15 @@ class ShopManagementIntegrationTests extends AbstractIntegrationTests{
             ShopFormular shopFormular = new ShopFormular("titel2", "beschreibung2", "bild2", 2, 2);
             long sizeInventarBefore = shopInventar.count();
             long sizeKatalogBefore = shopKatalog.count();
-            ProductIdentifier toChangeId = shopKatalog.findAll().iterator().next().getId();
 
-            shopManagement.changeProdukt(toChangeId, shopFormular);
-            Optional<Produkt> optProdukt = shopKatalog.findById(toChangeId);
-            if (!(optProdukt.isPresent())) {
-                  fail("optProdukt ist empty");
-            }
-            Produkt toChange = optProdukt.get();
+            shopManagement.changeProdukt(produkt.getId(), shopFormular);
 
-            assertEquals(shopFormular.getTitel(), toChange.getName());
-            assertEquals(shopFormular.getBeschreibung(), toChange.getBeschreibung());
-            assertEquals(shopFormular.getBild(), toChange.getBild());
-            assertEquals(shopFormular.getPreis().doubleValue(), toChange.getPrice().getNumber().doubleValue());
+            produkt = shopKatalog.findById(produkt.getId()).get();
+
+            assertEquals(shopFormular.getTitel(), produkt.getName());
+            assertEquals(shopFormular.getBeschreibung(), produkt.getBeschreibung());
+            assertEquals(shopFormular.getBild(), produkt.getBild());
+            assertEquals(shopFormular.getPreis().doubleValue(), produkt.getPrice().getNumber().doubleValue());
             assertEquals(sizeInventarBefore, shopInventar.count());
             assertEquals(sizeKatalogBefore, shopKatalog.count());
       }
@@ -107,10 +140,9 @@ class ShopManagementIntegrationTests extends AbstractIntegrationTests{
 
       @Test
       void findProduktAusKatalogTest(){
-            Produkt toFind = shopKatalog.findAll().iterator().next();
-            Optional<Produkt> optProdukt = shopManagement.findProduktAusKatalog(toFind.getId());
+            Optional<Produkt> optProdukt = shopManagement.findProduktAusKatalog(produkt.getId());
             if(optProdukt.isPresent()){
-                  assertEquals(toFind, optProdukt.get());
+                  assertEquals(produkt, optProdukt.get());
             } else{
                   fail("das Produkt wurde nicht gefunden");
             }
@@ -118,10 +150,9 @@ class ShopManagementIntegrationTests extends AbstractIntegrationTests{
 
       @Test
       void findItemAusInventarTest(){
-            UniqueShopInventarItem toFind = shopInventar.findAll().iterator().next();
-            UniqueShopInventarItem item = shopManagement.findItemAusInventar(toFind.getProduct().getId());
-            if(item != null){
-                  assertEquals(toFind, item);
+            UniqueShopInventarItem found = shopManagement.findItemAusInventar(item.getProduct().getId());
+            if(found != null){
+                  assertEquals(item, found);
             } else{
                   fail("das Produkt wurde nicht gefunden");
             }
@@ -134,16 +165,14 @@ class ShopManagementIntegrationTests extends AbstractIntegrationTests{
 
       @Test
       void increaseQuantityTest(){
-            UniqueShopInventarItem toIncrease = shopInventar.findAll().iterator().next();
-            Quantity quantityBefore = toIncrease.getQuantity();
+            Quantity quantityBefore = item.getQuantity();
 
-            shopManagement.increaseQuantity(toIncrease, 3);
-            assertEquals(quantityBefore.add(Quantity.of(3)), toIncrease.getQuantity());
+            shopManagement.increaseQuantity(item, 3);
+            assertEquals(quantityBefore.add(Quantity.of(3)), item.getQuantity());
       }
 
       @Test
       void getQuantityTest(){
-            UniqueShopInventarItem item = shopInventar.findAll().iterator().next();
             assertEquals(item.getQuantity().getAmount().intValue(), shopManagement.getQuantity(item.getProduct()));
             assertEquals(0, shopManagement.getQuantity(new Product("newName", Money.of(41, EURO))));
       }
@@ -170,6 +199,9 @@ class ShopManagementIntegrationTests extends AbstractIntegrationTests{
 
       @Test
       void generateBestellungenTest(){
-            
+            Cart cart = new Cart();
+            DebitCard debitCard = new DebitCard("Test Bank", "iban", "nameOfOwner", "adressOfOwner", LocalDateTime.now().minusMinutes(1), LocalDateTime.now().plusMinutes(1), "verification", Money.parse("EUR 10000000"));
+            Produkt toAdd = shopKatalog.findAll().iterator().next();
+            cart.addOrUpdateItem(toAdd, 1);      
       }
 }
