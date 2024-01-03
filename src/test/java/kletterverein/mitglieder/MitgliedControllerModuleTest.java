@@ -30,6 +30,5 @@ public class MitgliedControllerModuleTest {
 	@InjectMocks
 	private MitgliedController mitgliedController;
 
-
 	// Additional tests for other controller methods can be added here
 }
