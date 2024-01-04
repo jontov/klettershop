@@ -55,7 +55,7 @@ public class ItemManagement {
         return false;
     }
 
-    public boolean returnItem(Long ausleiheId, UserAccount userAccount) {
+    public boolean returnItem(Long ausleiheId) {
         Optional<Ausleihe> ausleiheOptional = ausleihenRepository.findById(ausleiheId);
         if (ausleiheOptional.isPresent()) {
             Ausleihe ausleihe = ausleiheOptional.get();

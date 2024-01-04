@@ -8,9 +8,11 @@
     <link th:href="@{/webjars/font-awesome/css/all.css}" rel="stylesheet" type="text/css" />
     <link th:href="@{/webjars/Semantic-UI/semantic.min.css}" rel="stylesheet"
           href="http://cdn.jsdelivr.net/semantic-ui/2.2.10/semantic.min.css" type="text/css" />
+          <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
     <title>Meine Ausleihen</title>
 </head>
 <body>
+    <nav th:insert="~{navigation :: navigation}"></nav>
     <h1>Ausgeliehene Artikel</h1>
 
     <div th:if="${ausleihen.isEmpty()}">
@@ -55,7 +57,7 @@
         </table>
     </div>
 
-    <a href="/verleih">Weitere Artikel ausleihen</a>
+    <a href="/verleih">Zurück zum Katalog</a>
 </body>
 </html>
 

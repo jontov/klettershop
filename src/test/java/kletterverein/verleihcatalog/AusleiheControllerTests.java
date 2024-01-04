@@ -90,7 +90,7 @@ public class AusleiheControllerTests {
 	@WithMockUser(roles = {"VERLEIHMANAGER","ADMIN"})
 	void returnItemWhenUserIsNotLoggedIn() {
 		Long ausleiheId = 1L;
-		when(itemManagement.returnItem(ausleiheId, userAccount.get())).thenReturn(true);
+		when(itemManagement.returnItem(ausleiheId)).thenReturn(true);
 
 		String result = controller.returnItem(ausleiheId, Optional.empty(), redirectAttributes);
 		assertEquals("redirect:/ausgeliehene-artikel", result);
@@ -100,7 +100,7 @@ public class AusleiheControllerTests {
 	@WithMockUser(roles = {"VERLEIHMANAGER","ADMIN"})
 	void returnItemSuccessTest() {
 		Long ausleiheId = 1L;
-		when(itemManagement.returnItem(ausleiheId, userAccount.get())).thenReturn(true);
+		when(itemManagement.returnItem(ausleiheId)).thenReturn(true);
 
 		String result = controller.returnItem(ausleiheId, userAccount, redirectAttributes);
 		assertEquals("redirect:/ausgeliehene-artikel?success", result);

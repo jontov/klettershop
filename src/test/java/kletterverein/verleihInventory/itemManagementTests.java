@@ -161,7 +161,7 @@ public class itemManagementTests {
 		when(mockVerleihInventory.findByProduct(sampleItem))
 				.thenReturn(Optional.of(new UniqueInventoryItem(sampleItem, Quantity.of(5))));
 
-		boolean result = itemManagement.returnItem(ausleiheId, mockUserAccount);
+		boolean result = itemManagement.returnItem(ausleiheId);
 
 		assertTrue(result);
 		verify(mockAusleihenRepository).save(ausleihe);

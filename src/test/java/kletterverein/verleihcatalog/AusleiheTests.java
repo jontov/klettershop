@@ -39,6 +39,14 @@ public class AusleiheTests {
     }
 
     @Test
+    void itemNullTest() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new Ausleihe(LocalDateTime.of(2023, 1, 1, 1, 0, 0), LocalDateTime.of(2023, 1, 1, 1, 1, 0), null,
+                        1),
+                "item cannot be null");
+    }
+
+    @Test
     void getItemTest() {
         Ausleihe sampleAusleihe = new Ausleihe(LocalDateTime.of(2023, 1, 1, 1, 0, 0),
                 LocalDateTime.of(2023, 1, 1, 1, 1, 0), sampleItem, 2);

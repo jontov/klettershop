@@ -32,12 +32,10 @@ public class InventarController {
 
     @GetMapping("/verleihstock")
     @PreAuthorize("hasRole('VERLEIHMANAGER') || hasRole('ADMIN')")
-
     public String stock(Model model) {
         List<UniqueInventoryItem> verleihItems = inventory.findAll().stream()
-                .filter(inventoryItem -> inventoryItem.getProduct() instanceof Item
-                        && ((Item) inventoryItem.getProduct()).isVerleihItem())
-                .collect(Collectors.toList());
+        .filter(inventoryItem -> inventoryItem.getProduct() instanceof Item)
+        .collect(Collectors.toList());
 
         model.addAttribute("verleihstock", verleihItems);
         return "verleihstock";

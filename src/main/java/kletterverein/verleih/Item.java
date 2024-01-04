@@ -33,7 +33,6 @@ public class Item extends Product {
         this.description = description;
         this.image = image;
         this.availableQuantity = availableQuantity;
-        this.isVerleihItem = true;
     }
 
     public String getDescription() {
@@ -64,7 +63,4 @@ public class Item extends Product {
         return isVerleihItem;
     }
 
-    public void setVerleihItem(boolean isVerleihItem) {
-        this.isVerleihItem = isVerleihItem;
-    }
 }

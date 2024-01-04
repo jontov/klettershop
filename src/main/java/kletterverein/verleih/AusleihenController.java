@@ -54,7 +54,7 @@ public class AusleihenController {
     public String returnItem(@PathVariable Long ausleiheId, @LoggedIn Optional<UserAccount> userAccount,
             RedirectAttributes redirectAttributes) {
 
-        if (!userAccount.isPresent() || !itemManagement.returnItem(ausleiheId, userAccount.get())) {
+        if (!userAccount.isPresent() || !itemManagement.returnItem(ausleiheId)) {
             redirectAttributes.addFlashAttribute("error", "Cannot return item.");
             return "redirect:/ausgeliehene-artikel";
         }

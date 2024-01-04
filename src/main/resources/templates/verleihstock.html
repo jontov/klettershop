@@ -15,6 +15,7 @@
       href="http://cdn.jsdelivr.net/semantic-ui/2.2.10/semantic.min.css"
       type="text/css"
     />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
 
     <style>
       table {
@@ -54,7 +55,7 @@
   <body>
     <nav th:insert="~{navigation :: navigation}"></nav>
 
-    <h1 class="mt-4">Verleihinventar</h1>
+    <h1>Verleihinventar</h1>
 
     <button
       class="btn btn-primary add-button"
@@ -75,7 +76,8 @@
       <tbody>
         <tr th:each="item : ${verleihstock}">
           <td th:text="${item.product.name}">Product Name</td>
-          <td th:text="${item.product.description}">Product Description</td>
+         
+          <td th:text="${item.product.description}">Description</td>
           <td th:text="'Im Inventar: ' + ${item.quantity}">Quantity</td>
           <td>
             <a
@@ -99,6 +101,8 @@
         </tr>
       </tbody>
     </table>
+
+    
 
     <a href="/verleih" class="details-button">Zurück zum Katalog</a>
   </body>
