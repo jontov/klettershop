@@ -10,7 +10,6 @@ public class Item extends Product {
     private String description;
     private String image;
     private int availableQuantity;
-    private boolean isVerleihItem;
 
     @SuppressWarnings({ "unused", "deprecation" })
     public Item() {
@@ -57,10 +56,6 @@ public class Item extends Product {
 
     public void setImage(String image) {
         this.image = image;
-    }
-
-    public boolean isVerleihItem() {
-        return isVerleihItem;
     }
 
 }
