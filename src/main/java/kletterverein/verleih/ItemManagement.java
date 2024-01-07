@@ -26,7 +26,7 @@ public class ItemManagement {
         this.ausleihenRepository = ausleihenRepository;
     }
 
-    public boolean borrowItem(ProductIdentifier itemId, int quantity, UserAccount userAccount) {
+    public boolean borrowItem(ProductIdentifier itemId, int quantity, UserAccount userAccount, int ausleihdauer) {
         if (!canBorrowMoreItems(userAccount)) {
             return false;
         }
@@ -46,7 +46,7 @@ public class ItemManagement {
                 item.setAvailableQuantity(item.getAvailableQuantity() - quantity);
                 verleihKatalog.save(item);
 
-                Ausleihe ausleihe = new Ausleihe(LocalDateTime.now(), null, item, quantity);
+                Ausleihe ausleihe = new Ausleihe(LocalDateTime.now(), null, item, quantity, ausleihdauer);
                 ausleihe.setUserAccount(userAccount);
                 ausleihenRepository.save(ausleihe);
                 return true;

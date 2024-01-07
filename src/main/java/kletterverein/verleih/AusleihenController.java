@@ -30,6 +30,7 @@ public class AusleihenController {
     public String borrowItem(@PathVariable ProductIdentifier itemId,
             @RequestParam("quantity") int quantity,
             @LoggedIn Optional<UserAccount> userAccount,
+            @RequestParam("ausleihDauer") int ausleihDauer,
             RedirectAttributes redirectAttributes) {
 
         if (!userAccount.isPresent()) {
@@ -41,7 +42,7 @@ public class AusleihenController {
             return "redirect:/verleih";
         }
 
-        if (!itemManagement.borrowItem(itemId, quantity, userAccount.get())) {
+        if (!itemManagement.borrowItem(itemId, quantity, userAccount.get(), ausleihDauer)) {
             redirectAttributes.addFlashAttribute("error", "Cannot borrow item.");
             return "redirect:/verleih";
         }

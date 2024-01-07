@@ -2,7 +2,7 @@ package kletterverein.verleihcatalog;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
-
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 import org.springframework.boot.test.context.SpringBootTest;
 
@@ -48,11 +48,12 @@ public class AusleiheControllerTests {
 	void borrowItemSuccessTest() {
 		ProductIdentifier itemId = mock(ProductIdentifier.class);
 		int quantity = 1;
+		int ausleihdauer = 14;
 
 		when(itemManagement.canBorrowMoreItems(any())).thenReturn(true);
-		when(itemManagement.borrowItem(itemId, quantity, userAccount.get())).thenReturn(true);
+		when(itemManagement.borrowItem(itemId, quantity, userAccount.get(), ausleihdauer)).thenReturn(true);
 
-		String result = controller.borrowItem(itemId, quantity, userAccount, redirectAttributes);
+		String result = controller.borrowItem(itemId, quantity, userAccount, ausleihdauer, redirectAttributes);
 		assertEquals("redirect:/ausgeliehene-artikel?success", result);
 	}
 
@@ -61,7 +62,7 @@ public class AusleiheControllerTests {
 		ProductIdentifier itemId = mock(ProductIdentifier.class);
 
 		when(itemManagement.canBorrowMoreItems(any())).thenReturn(true);
-		String result = controller.borrowItem(itemId,1,Optional.empty(),redirectAttributes);
+		String result = controller.borrowItem(itemId,1,Optional.empty(),14,redirectAttributes);
 
 		assertEquals("redirect:/login", result);
 	}
@@ -71,20 +72,26 @@ public class AusleiheControllerTests {
 		ProductIdentifier itemId = mock(ProductIdentifier.class);
 
 		when(itemManagement.canBorrowMoreItems(any())).thenReturn(false);
-		String result = controller.borrowItem(itemId,1,userAccount,redirectAttributes);
+		String result = controller.borrowItem(itemId,1,userAccount,14,redirectAttributes);
 
 		assertEquals("redirect:/verleih",result);
 	}
 
 	@Test
-	void borrowItemFail() {
-		ProductIdentifier itemId = mock(ProductIdentifier.class);
+void borrowItemFail() {
+    ProductIdentifier itemId = mock(ProductIdentifier.class);
+    int quantity = 1;
+    int ausleihDauer = 14; // Beispielhafte Ausleihdauer in Tagen
 
-		when(itemManagement.borrowItem(any(),anyInt(),any())).thenReturn(false);
-		String result = controller.borrowItem(itemId,1,userAccount,redirectAttributes);
+    // Mock des Verhaltens, wenn das Ausleihen fehlschlägt
+    when(itemManagement.borrowItem(eq(itemId), eq(quantity), any(UserAccount.class), eq(ausleihDauer))).thenReturn(false);
 
-		assertEquals("redirect:/verleih", result);
-	}
+    // Aufruf der Methode mit den aktualisierten Parametern
+    String result = controller.borrowItem(itemId, quantity, userAccount,ausleihDauer, redirectAttributes);
+
+    // Überprüfung des erwarteten Ergebnisses
+    assertEquals("redirect:/verleih", result);
+}
 
 	@Test
 	@WithMockUser(roles = {"VERLEIHMANAGER","ADMIN"})

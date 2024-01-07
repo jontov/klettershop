@@ -138,13 +138,14 @@ public class itemManagementTests {
 	void borrowItemWhenItemIsAvailable() {
 		ProductIdentifier itemId = mock(ProductIdentifier.class);
 		int quantity = 5;
+		int ausleihdauer = 14;
 
 		when(mockVerleihKatalog.findById(itemId)).thenReturn(Optional.of(sampleItem));
 		when(mockVerleihInventory.findByProduct(sampleItem))
 				.thenReturn(Optional.of(new UniqueInventoryItem(sampleItem, Quantity.of(10))));
 		when(mockAusleihenRepository.findByUserAccount(mockUserAccount)).thenReturn(List.of());
 
-		boolean result = itemManagement.borrowItem(itemId, quantity, mockUserAccount);
+		boolean result = itemManagement.borrowItem(itemId, quantity, mockUserAccount, ausleihdauer);
 
 		assertTrue(result);
 		verify(mockVerleihInventory).save(any(UniqueInventoryItem.class));
@@ -154,7 +155,8 @@ public class itemManagementTests {
 	@Test
 	void returnItemSuccessfully() {
 		Long ausleiheId = 1L;
-		Ausleihe ausleihe = new Ausleihe(LocalDateTime.now(), null, sampleItem, 5);
+		int ausleihDauer = 14;
+		Ausleihe ausleihe = new Ausleihe(LocalDateTime.now(), null, sampleItem, 5, ausleihDauer);
 		ausleihe.setUserAccount(mockUserAccount);
 
 		when(mockAusleihenRepository.findById(ausleiheId)).thenReturn(Optional.of(ausleihe));
@@ -171,7 +173,7 @@ public class itemManagementTests {
 	@Test
 	void canBorrowMoreItemsCheck() {
 		when(mockAusleihenRepository.findByUserAccount(mockUserAccount)).thenReturn(List.of(
-				new Ausleihe(LocalDateTime.now(), null, sampleItem, 1)));
+				new Ausleihe(LocalDateTime.now(), null, sampleItem, 1, 14)));
 
 		boolean canBorrow = itemManagement.canBorrowMoreItems(mockUserAccount);
 
@@ -181,8 +183,8 @@ public class itemManagementTests {
 	@Test
 	void cannotBorrowMoreItemsCheck() {
 		List<Ausleihe> activeLoans = List.of(
-				new Ausleihe(LocalDateTime.now(), null, new Item("item1", "description1", "image1", 5), 1),
-				new Ausleihe(LocalDateTime.now(), null, new Item("item2", "description2", "image2", 5), 1));
+				new Ausleihe(LocalDateTime.now(), null, new Item("item1", "description1", "image1", 5), 1,14),
+				new Ausleihe(LocalDateTime.now(), null, new Item("item2", "description2", "image2", 5), 1,14));
 		when(mockAusleihenRepository.findByUserAccount(mockUserAccount)).thenReturn(activeLoans);
 		boolean canBorrow = itemManagement.canBorrowMoreItems(mockUserAccount);
 
