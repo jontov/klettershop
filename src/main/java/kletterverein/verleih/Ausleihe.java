@@ -20,6 +20,7 @@ public class Ausleihe {
     private LocalDateTime rueckgabeDatum;
     private LocalDateTime ausleihDatum;
     private int quantity; // quantity of borrowed item
+    private LocalDateTime spaetestesRueckgabeDatum;
     @ManyToOne
     private UserAccount userAccount;
     @ManyToOne
@@ -28,7 +29,8 @@ public class Ausleihe {
     public Ausleihe() {
     }
 
-    public Ausleihe(LocalDateTime ausleihDatum, LocalDateTime rueckgabeDatum, Item item, int quantity) {
+    public Ausleihe(LocalDateTime ausleihDatum, LocalDateTime rueckgabeDatum, Item item, int quantity,
+            int ausleihDauerInTagen) {
         if (quantity < 0) {
             throw new IllegalArgumentException("Quantity cannot be negative");
         }
@@ -42,6 +44,7 @@ public class Ausleihe {
         this.rueckgabeDatum = rueckgabeDatum;
         this.item = item;
         this.quantity = quantity;
+        this.spaetestesRueckgabeDatum = ausleihDatum.plusDays(ausleihDauerInTagen);
     }
 
     public Long getId() {
@@ -91,4 +94,9 @@ public class Ausleihe {
     public void setQuantity(int quantity) {
         this.quantity = quantity;
     }
+
+    public LocalDateTime getSpaetestesRueckgabeDatum() {
+        return spaetestesRueckgabeDatum;
+    }
+
 }

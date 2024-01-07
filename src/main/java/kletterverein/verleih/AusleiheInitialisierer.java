@@ -18,9 +18,9 @@ public class AusleiheInitialisierer implements DataInitializer {
     private final UserAccountManagement userAccountManagement;
     private final VerleihKatalog verleihKatalog;
 
-    public AusleiheInitialisierer(AusleihenRepository ausleihenRepository, 
-                                  UserAccountManagement userAccountManagement,
-                                  VerleihKatalog verleihKatalog) {
+    public AusleiheInitialisierer(AusleihenRepository ausleihenRepository,
+            UserAccountManagement userAccountManagement,
+            VerleihKatalog verleihKatalog) {
         Assert.notNull(ausleihenRepository, "AusleihenRepository darf nicht null sein!");
         Assert.notNull(userAccountManagement, "UserAccountManagement darf nicht null sein!");
         Assert.notNull(verleihKatalog, "VerleihKatalog darf nicht null sein!");
@@ -34,20 +34,19 @@ public class AusleiheInitialisierer implements DataInitializer {
     public void initialize() {
         Optional<UserAccount> ehrenamt1 = userAccountManagement.findByUsername("ehrenamt");
         if (ehrenamt1.isEmpty()) {
-            return; 
+            return;
         }
         UserAccount ehrenamtAccount1 = ehrenamt1.get();
 
         Optional<UserAccount> ehrenamt2 = userAccountManagement.findByUsername("ehrenamt");
         if (ehrenamt2.isEmpty()) {
-            return; 
+            return;
         }
         UserAccount ehrenamtAccount2 = ehrenamt2.get();
 
-        
         Optional<Item> kletterseil40m = verleihKatalog.findByName("Kletterseil 40m").get().findFirst();
         if (kletterseil40m.isPresent()) {
-            Ausleihe ausleihe = new Ausleihe(LocalDateTime.now(), null, kletterseil40m.get(), 1);
+            Ausleihe ausleihe = new Ausleihe(LocalDateTime.now(), null, kletterseil40m.get(), 1, 14);
             ausleihe.setUserAccount(ehrenamtAccount1);
             ausleihenRepository.save(ausleihe);
         } else {
@@ -55,7 +54,7 @@ public class AusleiheInitialisierer implements DataInitializer {
         }
         Optional<Item> kletterseil60m = verleihKatalog.findByName("Kletterseil 60m").get().findFirst();
         if (kletterseil60m.isPresent()) {
-            Ausleihe ausleihe2 = new Ausleihe(LocalDateTime.now(), null, kletterseil60m.get(), 3);
+            Ausleihe ausleihe2 = new Ausleihe(LocalDateTime.now(), null, kletterseil60m.get(), 3, 14);
             ausleihe2.setUserAccount(ehrenamtAccount2);
             ausleihenRepository.save(ausleihe2);
         } else {
