@@ -19,6 +19,7 @@ import org.salespointframework.inventory.UniqueInventoryItem;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import java.time.LocalDateTime;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -94,11 +95,11 @@ public class itemManagementTests {
 
 	@Test
 	void deleteItemProductNotFound() {
-    ProductIdentifier nonExistingProductId = mock(ProductIdentifier.class);
-    when(mockVerleihKatalog.findById(eq(nonExistingProductId))).thenReturn(Optional.empty());
-    assertThrows(IllegalStateException.class, () -> {
-        itemManagement.deleteItem(nonExistingProductId);
-	    });
+		ProductIdentifier nonExistingProductId = mock(ProductIdentifier.class);
+		when(mockVerleihKatalog.findById(eq(nonExistingProductId))).thenReturn(Optional.empty());
+		assertThrows(IllegalStateException.class, () -> {
+			itemManagement.deleteItem(nonExistingProductId);
+		});
 	}
 
 	@Test
@@ -183,12 +184,53 @@ public class itemManagementTests {
 	@Test
 	void cannotBorrowMoreItemsCheck() {
 		List<Ausleihe> activeLoans = List.of(
-				new Ausleihe(LocalDateTime.now(), null, new Item("item1", "description1", "image1", 5), 1,14),
-				new Ausleihe(LocalDateTime.now(), null, new Item("item2", "description2", "image2", 5), 1,14));
+				new Ausleihe(LocalDateTime.now(), null, new Item("item1", "description1", "image1", 5), 1, 14),
+				new Ausleihe(LocalDateTime.now(), null, new Item("item2", "description2", "image2", 5), 1, 14));
 		when(mockAusleihenRepository.findByUserAccount(mockUserAccount)).thenReturn(activeLoans);
 		boolean canBorrow = itemManagement.canBorrowMoreItems(mockUserAccount);
 
 		assertFalse(canBorrow, "Benutzer sollte keine weiteren Artikel ausleihen können, da das Limit erreicht ist");
+	}
+
+	@Test
+	void borrowItemWhenBorrowLimitReached() {
+		ProductIdentifier itemId = mock(ProductIdentifier.class);
+		int quantity = 1;
+		int ausleihdauer = 14;
+
+		List<Ausleihe> existingLoans = Arrays.asList(new Ausleihe(), new Ausleihe()); 
+		when(mockAusleihenRepository.findByUserAccount(mockUserAccount)).thenReturn(existingLoans);
+
+		boolean result = itemManagement.borrowItem(itemId, quantity, mockUserAccount, ausleihdauer);
+		assertFalse(result, "Sollte false zurückgeben, wenn das Ausleihlimit erreicht ist");
+	}
+
+	@Test
+	void borrowItemWithNegativeOrZeroQuantity() {
+		ProductIdentifier itemId = mock(ProductIdentifier.class);
+		int ausleihdauer = 14;
+
+		assertThrows(IllegalArgumentException.class, () -> {
+			itemManagement.borrowItem(itemId, -1, mockUserAccount, ausleihdauer);
+		}, "Sollte IllegalArgumentException werfen, wenn die Anzahl negativ ist");
+
+		assertThrows(IllegalArgumentException.class, () -> {
+			itemManagement.borrowItem(itemId, 0, mockUserAccount, ausleihdauer);
+		}, "Sollte IllegalArgumentException werfen, wenn die Anzahl null ist");
+	}
+
+	@Test
+	void borrowItemWhenNoInventoryItemPresent() {
+		ProductIdentifier itemId = mock(ProductIdentifier.class);
+		int quantity = 1;
+		int ausleihdauer = 14;
+
+		when(mockVerleihKatalog.findById(itemId)).thenReturn(Optional.of(sampleItem));
+		when(mockVerleihInventory.findByProduct(sampleItem)).thenReturn(Optional.empty());
+
+		boolean result = itemManagement.borrowItem(itemId, quantity, mockUserAccount, ausleihdauer);
+
+		assertFalse(result, "Sollte false zurückgeben, wenn kein InventoryItem vorhanden ist");
 	}
 
 }
