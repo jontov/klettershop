@@ -45,8 +45,7 @@ class ShopManagementUnitTests {
       private ShopInventar shopInventar;
       @Mock
       private MitgliederManagement mitgliederManagement;
-      @Mock
-      private UserAccount userAccount;
+      private UserAccount userAccount = Mockito.mock(UserAccount.class);
 
       @InjectMocks
       private ShopManagement management;
