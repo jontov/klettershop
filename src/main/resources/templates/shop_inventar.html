@@ -10,17 +10,17 @@
     <body>
       <nav th:insert="~{navigation :: navigation}"></nav>
 
-      <a href="/shopNewProdukt">neues Produkt erstellen</a>
+      <a th:text="#{shop.inventory.new}" href="/shopNewProdukt">Create new product</a>
       <br>
 
       <section layout:fragment="content">
             <table class="ui celled table">
                 <thead>
                 <tr>
-                    <th>Titel</th>
-                    <th>ID</th>
-                    <th>Anzahl</th>
-                    <th th:text="bearbeiten">bearbeiten</th>
+                    <th th:text="#{shop.title}">Title</th>
+                    <th th:text="#{shop.inventory.id}">ID</th>
+                    <th th:text="#{shop.amount}">Amount</th>
+                    <th th:text="#{shop.inventory.edit}">Edit</th>
                 </tr>
                 </thead>
                 <tbody th:remove="all-but-first">
@@ -28,8 +28,11 @@
                     <td th:text="${item.product.name}">Item-Name</td>
                     <td th:text="${item.product.id}">Item-ID</td>
                     <td th:text="${item.quantity}">Item-Anzahl</td>
-                    <td><a th:href="@{/changeProdukt/{id}(id=${item.product.id})}">Produkt bearbeiten</a>
-                  <a th:href="@{/nachbestellen/{id}(id=${item.product.id})}">Nachbestellen</a></td>
+                    <td>
+                        <a th:text="#{shop.inventory.editP}" th:href="@{/changeProdukt/{id}(id=${item.product.id})}">Edit product</a>
+                        <p style="display:inline" th:text="#{shop.inventory.decisions}">or</p>
+                        <a th:text="#{shop.inventory.restock}" th:href="@{/nachbestellen/{id}(id=${item.product.id})}">Restock</a>
+                    </td>
                 </tr>
                 </tbody>
             </table>

@@ -59,23 +59,20 @@
 
 </head>
 <body>
-    <header>
-        <h1>Detailseite</h1>
-    </header>
 
     <nav th:insert="~{navigation :: navigation}"></nav>
 
     <div class="detailkarte">
 
         <div class="inhalt">
-            <h1 th:text="${produkt.name}">Produkt</h1>
-            <h2 th:text="${produkt.getBeschreibung()}">Beschreibung</h2>
+            <h1 th:text="${produkt.name}">Product</h1>
+            <h2 th:text="${produkt.getBeschreibung()}">Description</h2>
             <!-- if orderable? -->
             <form method="post" th:action="@{/warenkorb}">
                 <input type="hidden" name="produktID" value="0" th:value="${produkt.id}">
                 <input type="number" name="anzahl" min="0" th:max=${obergrenze} step="1">
                 <button type="submit">
-                     <i class="add to cart icon"></i><span> Hinzufügen</span>
+                     <i class="add to cart icon"></i><span th:text="#{shop.detail.add}"> Add to Cart</span>
                 </button>
             </form>
 

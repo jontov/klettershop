@@ -12,32 +12,32 @@
             <form class="ui form" role="form" th:action="@{/changeProdukt/{id}(id=${id})}" th:object="${shopFormular}" method="post">
 
                   <div class="form-group">
-                        <label th:text="Titel" for="input_titel">Titel</label>
+                        <label th:text="#{shop.title}" for="input_titel">Title</label>
                         <input type="text" th:field="*{titel}" required="required" id="input_titel"/> <br/>
                   </div>
 
                   <div class="form-group">
-                        <label th:text="Beschreibung" for="input_beschreibung">Beschreibung</label>
+                        <label th:text="#{shop.description}" for="input_beschreibung">Description</label>
                         <textarea type="text" th:field="*{beschreibung}" required="required" id="input_beschreibung"></textarea> <br/>
                   </div>
 
                   <div class="form-group">
-                        <label th:text="Bild" for="input_bild">Bild</label>
+                        <label th:text="#{shop.image}" for="input_bild">Image</label>
                         <input type="text" th:field="*{bild}" required="required" id="input_bild"/> <br/>
                   </div>
 
                   <div class="form-group">
-                        <label th:text="Preis" for="input_preis">Preis</label>
+                        <label th:text="#{shop.price}" for="input_preis">Price</label>
                         <input type="number" step="0.01" min="0.01" th:field="*{preis}" required="required" id="input_preis"/> <br/>
                   </div>
 
                   <div class="form-group">
-                        <label th:text="Menge" for="input_menge">Menge</label>
+                        <label th:text="#{shop.amount}" for="input_menge">Amount</label>
                         <input type="number" disabled th:field="*{quantity}" id="input_menge"/> <br/>
                   </div>
 
-                <button type="submit" th:text="Ändern" class="ui button">Ändern</button>
-                <a th:href="@{/deleteProdukt/{id}(id=${id})}"><p>löschen</p></a>
+                <button type="submit" th:text="#{shop.change}" class="ui button">Change details</button>
+                <a th:href="@{/deleteProdukt/{id}(id=${id})}"><p th:text="#{shop.delete}">Delete</p></a>
               </form>
             </form>
         </section>
