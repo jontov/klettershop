@@ -53,10 +53,25 @@
 
         <div class="ui horizontal statistic">
             <div class="label">INSGESAMT   </div>
-            <div class="value"><span th:text="${{cart.price}}">???</span></div>
+            <div class="value"><span th:text="${{cart.price}}">Preis</span></div>
         </div>
 
-        <form class="ui form" role="form" th:action="@{/kaufen}" method="post">
+        <form class="ui form" role="form" th:action="@{/kaufen}" method="post" th:object="${shopIban}">
+
+            <div class="form-group">
+                  <p>Bitte wählen Sie eine Bezahlmöglichkeit aus</p>
+                  <label for="warenkorb.bar">Bar vor Ort</label>
+                  <input type="radio" name="payMethod" value="bar" id="warenkorb.bar" required>
+
+                  <label for="warenkorb.online">Online</label>
+                  <input type="radio" name="payMethod" value="online" id="warenkorb.online" required>
+            </div>
+            
+            <div class="form-group">
+                  <label for="warenkorb.iban">zuletzt gespeicherte Iban: </label>
+                  <input type="text" name="iban" id="warenkorb.iban" th:field="*{iban}">
+            </div>
+
             <div class="form-group">
                   <button type="submit" th:text="Kaufen" class="ui button">Kaufen</button>     
             </div>

@@ -2,23 +2,24 @@ package kletterverein.shop;
 
 import static org.salespointframework.core.Currencies.EURO;
 
+import java.time.LocalDateTime;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
-
 import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
 import org.salespointframework.catalog.Product.ProductIdentifier;
 import org.salespointframework.order.Cart;
 import org.salespointframework.order.CartItem;
+import org.salespointframework.order.Order;
+import org.salespointframework.payment.DebitCard;
 import org.salespointframework.quantity.Quantity;
 import org.salespointframework.useraccount.UserAccount;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.Assert;
-
 import kletterverein.mitglieder.Mitglied;
 import kletterverein.mitglieder.MitgliederManagement;
 
@@ -38,10 +39,10 @@ public class ShopManagement {
             this.mitglieder = mitglieder;
       }
 
-      public void createProdukt(ShopFormular shopFormular){
+      public UniqueShopInventarItem createProdukt(ShopFormular shopFormular){
             Produkt newProdukt = shopKatalog.save(new Produkt(Money.of(shopFormular.getPreis(), EURO),//
                   shopFormular.getTitel(), shopFormular.getBeschreibung(), shopFormular.getBild()));
-            shopInventar.save(new UniqueShopInventarItem(newProdukt, Quantity.of(shopFormular.getQuantity())));
+            return shopInventar.save(new UniqueShopInventarItem(newProdukt, Quantity.of(shopFormular.getQuantity())));
       }
 
       public void deleteProdukt(ProductIdentifier productId){
@@ -93,7 +94,7 @@ public class ShopManagement {
 
       public List<String> validateAndGenerateString(Cart cart){
             Assert.notNull(cart, "cart darf nicht null sein");
-            List<String> result = new LinkedList<>(); 
+            List<String> result = new LinkedList<>();
             Iterator<CartItem> iter = cart.iterator();
             while(iter.hasNext()){
                   CartItem cartItem = iter.next();
@@ -143,5 +144,29 @@ public class ShopManagement {
             if(optMitglied.isPresent()){
                   optMitglied.get().setIban(iban);
             }
+      }
+
+      public DebitCard createDebitCardFromUser(UserAccount userAccount){
+            Optional<Mitglied> optMitglied = mitglieder.findMitgliedByUserId(userAccount.getId());
+            if(optMitglied.isPresent()){
+                  Mitglied mitglied = optMitglied.get();
+                  if(mitglied.getIban() != null && !mitglied.getIban().isBlank()){
+                        return new DebitCard("Deutsche Bank", mitglied.getIban(), mitglied.getFullName(),//
+                              mitglied.getAddress(), LocalDateTime.now().minusMinutes(1),//
+                              LocalDateTime.now().plusMinutes(1), "aaaaaaaa",Money.of(Integer.MAX_VALUE, EURO));
+                  }
+            }
+            return null;
+      }
+
+      public List<Bestellung> generateBestellungen(Streamable<Order> orders){
+            List<Bestellung> result = new LinkedList<>();
+            orders.forEach(order->{
+                  Optional<Mitglied> optMitglied = mitglieder.findMitgliedByUserId(order.getUserAccountIdentifier());
+                  if(optMitglied.isPresent()){
+                        result.add(new Bestellung(order, optMitglied.get().getFullName()));
+                  }
+            });
+            return result;
       }
 }

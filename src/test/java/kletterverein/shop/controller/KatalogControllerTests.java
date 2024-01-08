@@ -1,8 +1,7 @@
-package kletterverein.shop;
+package kletterverein.shop.controller;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.fail;
 
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,13 +9,14 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.util.Streamable;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestInstance;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.ui.ExtendedModelMap;
 import org.springframework.ui.Model;
-import org.springframework.util.Assert;
-
 import kletterverein.AbstractIntegrationTests;
+import kletterverein.shop.KatalogController;
+import kletterverein.shop.Produkt;
+import kletterverein.shop.ShopKatalog;
+import kletterverein.shop.ShopManagement;
 
 @SpringBootTest
 @WithMockUser(roles = "MITGLIED")

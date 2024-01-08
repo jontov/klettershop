@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.RequestParam;
 
-
 @PreAuthorize("hasAnyRole('ADMIN', 'SHOPMANAGER')")
 @Controller
 public class ShopInventarController {
@@ -20,24 +19,24 @@ public class ShopInventarController {
       private static String returnToIndex = "redirect:/";
       private final ShopManagement shopManagement;
       
-      ShopInventarController(ShopManagement shopManagement){
+      public ShopInventarController(ShopManagement shopManagement){
             this.shopManagement = shopManagement;
       }
 
       @GetMapping("/shopInventar")
-	public String lager(Model model){
+	  public String lager(Model model){
             model.addAttribute("inventar", shopManagement.findInInventorySortedByMenge(true));
 
             return "shop_inventar";
       }
 
       @GetMapping("/shopNewProdukt")
-      String neuesProdukt(Model model, ShopFormular formular){
+      public String neuesProdukt(Model model, ShopFormular formular){
             return "shop_neu";
       }
 
       @PostMapping("/shopNewProdukt")
-      String neuesProduktErstellen(@Valid ShopFormular formular, Errors result){
+      public String neuesProduktErstellen(@Valid ShopFormular formular, Errors result){
             if(result.hasErrors()){
                   return "shop_neu";
             }
@@ -46,7 +45,7 @@ public class ShopInventarController {
       }
 
       @GetMapping("/deleteProdukt/{id}")
-      String entferneProdukt(@PathVariable Optional<ProductIdentifier> id){
+      public String entferneProdukt(@PathVariable Optional<ProductIdentifier> id){
             if(id.isPresent()){
                   shopManagement.deleteProdukt(id.get());
             }
@@ -54,7 +53,7 @@ public class ShopInventarController {
       }
 
       @GetMapping("/changeProdukt/{id}")
-      String aendereProdukt(@PathVariable Optional<ProductIdentifier> id, Model model){
+      public String aendereProdukt(@PathVariable Optional<ProductIdentifier> id, Model model){
             if(id.isPresent()){
                   Optional<Produkt> ergebnisInKatalog = shopManagement.findProduktAusKatalog(id.get());
                   UniqueShopInventarItem ergebnisInInventar = shopManagement.findItemAusInventar(id.get());

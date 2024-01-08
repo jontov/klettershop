@@ -1,6 +1,8 @@
-package kletterverein.shop;
+package kletterverein.shop.controller;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.util.Optional;
 
 import javax.money.MonetaryAmount;
 import org.junit.jupiter.api.Test;
@@ -12,16 +14,23 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.ui.ExtendedModelMap;
 import org.springframework.ui.Model;
 import org.springframework.validation.Errors;
+import kletterverein.mitglieder.MitgliederManagement;
+import kletterverein.shop.CartController;
+import kletterverein.shop.Produkt;
+import kletterverein.shop.ShopKatalog;
 
 @SpringBootTest
 @WithMockUser(roles = "MITGLIED")
 class CartControllerUnitTests {
       @Autowired CartController controller;
       @Autowired ShopKatalog katalog;
+      @Autowired MitgliederManagement management;
+      private Model model;
 
       @Test
       void showCartTest(){
-            String returnedView = controller.showCart();
+            model = new ExtendedModelMap();
+            String returnedView = controller.showCart(Optional.of(management.findAll().iterator().next().getUserAccount()), model);
             // muss man Cart testen? ist ja aus Salespoint
             assertEquals("shop_warenkorb", returnedView);
       }

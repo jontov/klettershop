@@ -1,7 +1,6 @@
 package kletterverein.shop;
 
 import java.util.Optional;
-
 import org.salespointframework.catalog.Product.ProductIdentifier;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
@@ -9,7 +8,6 @@ import org.springframework.ui.Model;
 import org.springframework.util.Assert;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
