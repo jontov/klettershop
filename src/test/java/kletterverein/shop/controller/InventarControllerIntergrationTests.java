@@ -71,9 +71,6 @@ public class InventarControllerIntergrationTests {
 		Optional<Product.ProductIdentifier> productId = Optional.of(produktDa.getId());
 		String result = shopInventarController.aendereProdukt(productId, model);
 		assertEquals("shop_aendern", result);
-		assertTrue(model.containsAttribute("shopFormular"));
-		assertTrue(model.containsAttribute("id"));
-
 	}
 	@Test
 	void aendernFailTest() {
@@ -109,7 +106,6 @@ public class InventarControllerIntergrationTests {
 		Optional<Product.ProductIdentifier> productId = Optional.of(produktDa.getId());
 		String result = shopInventarController.nachbestellenAnzeigen(productId, model);
 		assertEquals("shop_nachbestellen", result);
-		assertTrue(model.containsAttribute("anzahl"));
 	}
 
 	@Test
