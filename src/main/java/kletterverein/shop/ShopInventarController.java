@@ -71,7 +71,7 @@ public class ShopInventarController {
       }
 
       @PostMapping("/changeProdukt/{id}")
-      String aendereProduktInDatenbanken(@PathVariable Optional<ProductIdentifier> id, ShopFormular formular){
+      public String aendereProduktInDatenbanken(@PathVariable Optional<ProductIdentifier> id, ShopFormular formular){
             if(id.isPresent()){
                   shopManagement.changeProdukt(id.get(), formular);
             }
