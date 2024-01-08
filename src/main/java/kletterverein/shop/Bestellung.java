@@ -62,32 +62,12 @@ public class Bestellung {
       public boolean equals(Object obj) {
             if (this == obj)
                   return true;
-            if (obj == null)
-                  return false;
-            if (getClass() != obj.getClass())
-                  return false;
-            Bestellung other = (Bestellung) obj;
-            if (localDateTime == null) {
-                  if (other.localDateTime != null)
-                        return false;
-            } else if (!localDateTime.equals(other.localDateTime))
-                  return false;
-            if (userName == null) {
-                  if (other.userName != null)
-                        return false;
-            } else if (!userName.equals(other.userName))
-                  return false;
-            if (amount == null) {
-                  if (other.amount != null)
-                        return false;
-            } else if (!amount.equals(other.amount))
-                  return false;
-            if (payMethod == null) {
-                  if (other.payMethod != null)
-                        return false;
-            } else if (!payMethod.equals(other.payMethod))
-                  return false;
-            return true;
+            if(obj instanceof Bestellung){
+                  Bestellung other = (Bestellung) obj;
+                  return localDateTime.equals(other.getLocalDateTime()) && userName.equals(other.getUserName()) &&//
+                        payMethod.equals(other.getPayMethod()) && amount.equals(other.getAmount());
+            }
+            return false;
       }
 
 }
