@@ -40,7 +40,7 @@ Welche Aufgabe/Problemstellung löst die Anwendung.
 
 • In Warenkorb kann Anzahl der Artikel nicht geändert werden
 • Bestellungen werden für Seller nicht angezeigt
-• Gast kann Mitgliedvervaltung einsehen, wenn er einen zufälligen Link eingibt z.B. localhost:8080/a
+• Gast kann Mitgliedverwaltung einsehen, wenn er einen zufälligen Link eingibt z.B. localhost:8080/a
 • Negative Größen/leere Felder Eingabe möglich bei Produkterstellung
 
 == Sonstiges
