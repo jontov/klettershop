@@ -1,8 +1,15 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{admin-layout.html}">
-<head> </head>
+<head>
+    <style>
+        body {
+            overflow: auto;
+        }
+    </style>
+</head>
 <body>
+
 <div layout:fragment="content">
 
     <a th:href="@{/admin/members}" class="btn btn-primary">Alle Mitglieder</a>
