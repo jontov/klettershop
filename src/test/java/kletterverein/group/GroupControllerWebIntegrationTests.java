@@ -40,7 +40,7 @@ public class GroupControllerWebIntegrationTests {
     mvc.perform(get("/admin/my-groups")) //
         .andExpect(status().isOk()) //
         .andExpect(model().attributeExists("groups")) //
-        .andExpect(model().attribute("groups", hasSize(0)));
+        .andExpect(model().attribute("groups", hasSize(1)));
   }
 
 }

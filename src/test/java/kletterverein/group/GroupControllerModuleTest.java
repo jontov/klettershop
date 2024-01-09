@@ -233,6 +233,6 @@ public class GroupControllerModuleTest {
 		Mockito.verify(model, Mockito.times(1)).addAttribute("groups",
 			groups.findAll());
 	}
-	
+
 
 }
