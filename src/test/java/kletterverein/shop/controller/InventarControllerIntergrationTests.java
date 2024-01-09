@@ -25,7 +25,8 @@ import org.springframework.ui.Model;
 public class InventarControllerIntergrationTests {
 	private ShopManagement shopManagement;
 	private ShopInventarController shopInventarController;
-	private Model model;
+
+	public Model model;
 	private ShopFormular shopFormular;
 	Produkt produktNichtDa = new Produkt(Money.of(10, EURO),"name1","description1","image2");
 	Produkt produktDa = new Produkt(Money.of(20, EURO),"name2","description2","image2");
@@ -124,5 +125,46 @@ public class InventarControllerIntergrationTests {
 		assertFalse(model.containsAttribute("anzahl"));
 	
 	}
+
+	@Test
+	void nachbestellenAktualisierenSuccessTest() {
+		Optional<Product.ProductIdentifier> productId = Optional.of(produktDa.getId());
+		String result = shopInventarController.nachbestellenAktualisieren(1, model, productId);
+		assertEquals("shop_nachbestellen", result);
+	}
+	@Test
+	void nachbestellenAktualisierenFailTest() {
+		//Optional leer:
+		Optional<Product.ProductIdentifier> productId = Optional.empty();
+		String result = shopInventarController.nachbestellenAktualisieren(1, model, productId);
+		assertEquals("redirect:/", result);
+		assertFalse(model.containsAttribute("price"));
+
+		//Produkt nicht im Inventar und Inventar
+		productId = Optional.of(produktNichtDa.getId());
+		result = shopInventarController.nachbestellenAktualisieren(1, model, productId);
+		assertEquals("redirect:/", result);
+		assertFalse(model.containsAttribute("price"));
+	}
+
+	@Test
+	void nachbestellenAbschliessenSuccessTest(){
+		Optional<Product.ProductIdentifier> productId = Optional.of(produktDa.getId());
+		String result = shopInventarController.nachbestellenAbschliessen(1,  productId);
+		assertEquals("redirect:/shopInventar", result);
+	}
+	@Test
+	void nachbestellenAbschliessenFailTest(){
+		//Optional leer:
+		Optional<Product.ProductIdentifier> productId = Optional.empty();
+		String result = shopInventarController.nachbestellenAbschliessen(1, productId);
+		assertEquals("redirect:/", result);
+
+		//Produkt nicht im Inventar und Inventar
+		productId = Optional.of(produktNichtDa.getId());
+		result = shopInventarController.nachbestellenAbschliessen(1, productId);
+		assertEquals("redirect:/shopKatalog", result);
+	}
+
 }
 
