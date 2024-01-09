@@ -199,38 +199,40 @@ public class GroupControllerModuleTest {
 	}
 
 	// testet, ob model.addAttribute abgefragt wird
-	// @Disabled
-	// @Test
-	// public void testCreateGroupAddAttribute() {
-	// String groupName = "Test Group";
-	// List<GroupMember> members = new ArrayList<>();
-	// Group group = new Group(groupName, members);
 
-	// Mockito.when(form.getName()).thenReturn(groupName);
-	// Mockito.when(form.getMembers()).thenReturn(Streamable.of(members));
-	// Mockito.when(groups.save(any(Group.class))).thenReturn(group);
+	 @Test
+	 public void testCreateGroupAddAttribute() {
+	 String groupName = "Test Group";
+	 List<GroupMember> members = new ArrayList<>();
+	 Group group = new Group(groupName, members);
 
-	// SessionStatus sessionStatus = Mockito.mock(SessionStatus.class);
+	 Mockito.when(form.getName()).thenReturn(groupName);
+	 Mockito.when(form.getMembers()).thenReturn(Streamable.of(members));
+	 Mockito.when(groups.save(any(Group.class))).thenReturn(group);
 
-	// controller.createGroup(sessionStatus, form, model);
+	 SessionStatus sessionStatus = Mockito.mock(SessionStatus.class);
 
-	// Mockito.verify(model, times(1)).addAttribute("group", group);
-	// Mockito.verify(model, times(1)).addAttribute("index", 0L);
-	// }
+	 controller.createGroup(sessionStatus, form, model);
 
-	// @Disabled
-	// // testet, ob model.addAttribute abgefragt wird
-	// @Test
-	// public void testAllGroupsAddAttribute() {
-	// SessionStatus sessionStatus = Mockito.mock(SessionStatus.class);
+	 Mockito.verify(model, times(1)).addAttribute("group", group);
+	 Mockito.verify(model, times(1)).addAttribute("index", 0L);
+	 }
 
-	// Group group = new Group("test3", new ArrayList<>());
-	// List<Group> list = new ArrayList<Group>();
-	// list.add(group);
-	// Mockito.when(groups.findAll()).thenReturn(list);
-	// controller.allGroups(sessionStatus, model);
-	// Mockito.verify(model, Mockito.times(1)).addAttribute("groups",
-	// groups.findAll());
-	// }
+
+	// testet, ob model.addAttribute abgefragt wird
+
+	@Test
+	public void testAllGroupsAddAttribute() {
+		SessionStatus sessionStatus = Mockito.mock(SessionStatus.class);
+
+		Group group = new Group("test3", new ArrayList<>());
+		List<Group> list = new ArrayList<Group>();
+		list.add(group);
+		Mockito.when(groups.findAll()).thenReturn(list);
+		controller.allGroups(sessionStatus, model);
+		Mockito.verify(model, Mockito.times(1)).addAttribute("groups",
+			groups.findAll());
+	}
+	
 
 }
