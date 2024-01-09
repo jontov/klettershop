@@ -278,4 +278,35 @@ public class MitgliederManagement {
 			return password;
 		}
 	}
+
+      void createCustomUser(RegistrationForm registrationForm, String userName, UnencryptedPassword password, Role... roles){
+            Assert.notNull(registrationForm, "RegistrationForm must not be null");
+
+		String firstName = registrationForm.getFirstName();
+		String lastName = registrationForm.getLastName();
+		String iban = registrationForm.getIban();
+		LocalDate dateOfBirth = registrationForm.getDateOfBirth();
+
+		UserAccount userAccount = userAccounts.create(userName, password, roles);
+		userAccount.setFirstname(firstName);
+		userAccount.setLastname(lastName);
+		userAccount.setEmail(registrationForm.getEmail());
+		userAccounts.save(userAccount);
+
+		// Create Mitglied
+		Mitglied mitglied = new Mitglied(userAccount, dateOfBirth, registrationForm.getAdresse());
+
+		if (iban != null) {
+			mitglied.setIban(iban);
+		}
+
+		// Save Mitglied
+		mitglieder.save(mitglied);
+
+            idDatabase.put(userAccount.getId(), mitglied.getId());
+
+		// muss später aktiviert werden, damit nicht jedes neue Mitglied sich sofort
+		// anmelden kann
+            bestaetigeMitglied(userAccount.getId());
+      }
 }
