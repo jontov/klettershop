@@ -62,19 +62,27 @@ class MitgliederInitialisierer implements DataInitializer {
 		LOG.info("Erzeuge dummy-Mitglieder");
 		UnencryptedPassword password = UnencryptedPassword.of("123");
 
-		userAccountManagement.create("admin", password, MitgliederManagement.ADMIN_Role,
-				MitgliederManagement.MITGLIED_Role);
-		userAccountManagement.create("shop", password, MitgliederManagement.SHOP_Role,
-				MitgliederManagement.MITGLIED_Role);
-		userAccountManagement.create("verleih", password, MitgliederManagement.VERLEIHMANAGER_Role,
-				MitgliederManagement.MITGLIED_Role);
-		userAccountManagement.create("gruppen", password, MitgliederManagement.GRUPPEN_Role,
-				MitgliederManagement.MITGLIED_Role);
-		userAccountManagement.create("post", password, MitgliederManagement.POST_Role,
-				MitgliederManagement.MITGLIED_Role);
-		userAccountManagement.create("ehrenamt", password, MitgliederManagement.EHRENAMT_Role,
-				MitgliederManagement.MITGLIED_Role);
+            //Dadurch können Admin etc. auf Profil und Warenkorb zugreifen
+		mitgliederManagement.createCustomUser(new RegistrationForm("admin", "user", "adresse",//
+                  LocalDate.of(2000, 1, 1), "admin@kletterverein.de", null), "admin", password,//
+                  MitgliederManagement.ADMIN_Role, MitgliederManagement.MITGLIED_Role);
+            mitgliederManagement.createCustomUser(new RegistrationForm("shop", "user", "adresse",//
+                  LocalDate.of(2000, 1, 1), "shop@kletterverein.de", null), "shop", password,//
+                  MitgliederManagement.SHOP_Role, MitgliederManagement.MITGLIED_Role);
+            mitgliederManagement.createCustomUser(new RegistrationForm("gruppen", "user", "adresse",//
+                  LocalDate.of(2000, 1, 1), "gruppen@kletterverein.de", null), "gruppen", password,//
+                  MitgliederManagement.GRUPPEN_Role, MitgliederManagement.MITGLIED_Role);
+            mitgliederManagement.createCustomUser(new RegistrationForm("verleih", "user", "adresse",//
+                  LocalDate.of(2000, 1, 1), "verleih@kletterverein.de", null), "verleih", password,//
+                  MitgliederManagement.VERLEIHMANAGER_Role, MitgliederManagement.MITGLIED_Role);
+            mitgliederManagement.createCustomUser(new RegistrationForm("post", "user", "adresse",//
+                  LocalDate.of(2000, 1, 1), "post@kletterverein.de", null), "post", password,//
+                  MitgliederManagement.POST_Role, MitgliederManagement.MITGLIED_Role);
+            mitgliederManagement.createCustomUser(new RegistrationForm("ehrenamt", "user", "adresse",//
+                  LocalDate.of(2000, 1, 1), "ehrenamt@kletterverein.de", null), "ehrenamt", password,//
+                  MitgliederManagement.EHRENAMT_Role, MitgliederManagement.MITGLIED_Role);
 
+            //hier werden ein paar Dummy-Mitglieder erstellt
 		mitgliederManagement.createMitglied(new RegistrationForm("Hans", "Meier", "Musterstrasse 1 01111 Dresden",
 				LocalDate.of(2000, 1, 1), "muster@mail.com", "DE933445334453"));
 		mitgliederManagement.createMitglied(new RegistrationForm("Malte", "Malteson", "Musterstrasse 2 01111 Dresden",
@@ -87,8 +95,7 @@ class MitgliederInitialisierer implements DataInitializer {
 				LocalDate.of(2000, 1, 1), "musteddr@mail.com", "DE933445334453"));
 		mitgliederManagement.createMitglied(new RegistrationForm("Madlte", "Maltreson", "Musterstrasse 2 01111 Dresden",
 				LocalDate.of(2000, 4, 5), "mustser3@mail.com", "DE933443434453"));
-		mitgliederManagement
-				.createMitglied(new RegistrationForm("Jocdhen", "Jürgreson", "Musterstrasse 3 01111 Dresden",
+		mitgliederManagement.createMitglied(new RegistrationForm("Jocdhen", "Jürgreson", "Musterstrasse 3 01111 Dresden",
 						LocalDate.of(2000, 11, 23), "musdter34@mail.com", "123"));
 		mitgliederManagement.createMitglied(new RegistrationForm("Ulrdike", "Merhr", "Musterstrasse 4 01111 Dresden",
 				LocalDate.of(2000, 10, 10), "musdter43@mail.com", "123"));
