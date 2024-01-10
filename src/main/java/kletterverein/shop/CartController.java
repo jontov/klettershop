@@ -85,32 +85,32 @@ public class CartController {
 	}
 
       @PostMapping("/kaufen")
-      String kaufen(@ModelAttribute Cart cart, Model model, @Valid ShopIban shopIban, Errors result, @RequestParam("payMethod") String method, @LoggedIn UserAccount userAccount){
-            if(!cart.isEmpty()){
-                  List<String> message = shopManagement.validateAndGenerateString(cart);
-                  if(message.isEmpty()){
-                        Order order = cart.createOrderFor(userAccount.getId());
-                        if(method.equals("bar")){
-                              order.setPaymentMethod(Cash.CASH);
-                        }else if (method.equals("online")){
-                              if(result.hasErrors()){
-                                    return returnToWarenkorb;
-                              }
-                              shopManagement.setIban(userAccount, shopIban.getIban());
-                              order.setPaymentMethod(shopManagement.createDebitCardFromUser(userAccount));
-                        }else{
-                              return returnToIndex;
-                        }
-                        orderManagement.payOrder(order);
-                        orderManagement.completeOrder(order);
-                        cart.clear();
-                        return returnToIndex;            
-                  } else{
-                        model.addAttribute("messages", message);
-                        return "shop_error_kaufen";
-                  } 
+      String kaufen(@ModelAttribute Cart cart, Model model, @Valid ShopIban shopIban, Errors result,//
+            @RequestParam("payMethod") String method, @LoggedIn UserAccount userAccount){
+            if(cart.isEmpty()){
+                  return returnToWarenkorb; 
             }
-            return returnToWarenkorb; 
+            List<String> message = shopManagement.validateAndGenerateString(cart);
+            if(!message.isEmpty()){
+                  model.addAttribute("messages", message);
+                  return "shop_error_kaufen";
+            }
+            Order order = cart.createOrderFor(userAccount.getId());
+            if(method.equals("bar")){
+                  order.setPaymentMethod(Cash.CASH);
+            }else if (method.equals("online")){
+                  if(result.hasErrors()){
+                        return returnToWarenkorb;
+                  }
+                  shopManagement.setIban(userAccount, shopIban.getIban());
+                  order.setPaymentMethod(shopManagement.createDebitCardFromUser(userAccount));
+            }else{
+                  return returnToIndex;
+            }
+            orderManagement.payOrder(order);
+            orderManagement.completeOrder(order);
+            cart.clear();
+            return returnToIndex;            
       }
 
       @PreAuthorize("hasAnyRole('ADMIN', 'CEO', 'SHOPMANAGER')")
