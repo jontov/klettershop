@@ -1,0 +1,53 @@
+= Protokoll Gruppe 11
+
+Treffen am 13.12.2023
+
+Ort:      SLUB 0.47 +
+Beginn:   11:10 Uhr +
+Ende:     12:20 Uhr
+
+__Schriftführer:__Stanislav Stehniy
+
+*Nächstes Treffen:* +
+18.12.2023, 18:30 Uhr, APB Foyer
+
+__Teilnehmer:__
+//Tabellarisch oder Aufzählung, Kennzeichnung von Teilnehmern mit besonderer Rolle (z.B. Kunde)
+
+- Wagner, Arndt-Christian (Kunde und Betreuer)
+- Wickramasinghe, Benasha Tharanga
+- Stehniy, Stanislav
+- Göpel, Noah
+- Viehweger, Lukas
+- Kochs, Florentin
+- Kraikruan, Orawee
+- Vorderbrügge, Jona
+
+== Bemerkungen
+Letztes Treffen vor der Zwischenpräsentation.
+
+== Retrospektive des letzten Sprints
+*Issue referenziert die Issue ID von GitHub*
+// Wie ist der Status der im letzten Sprint erstellten Issues/veteilten Aufgaben?
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Aufgabe |Status |Bemerkung
+|    | Funktionserweiterungen    | Weitere Funktionen für die Applikation programmieren und testen          |alle                |in Bearbeitung
+|===
+
+
+== Aktueller Stand
+Weitere Fixes und Funktionen wurden implementiert. Die Abdeckung mit Tests ist noch nicht ausreichend. Die meisten Funktionen sind implementiert, es fehlen noch einige Features, wie kompletter User Management.
+
+== Planung des nächsten Sprints
+*Issue referenziert die Issue ID von GitHub*
+
+// See http://asciidoctor.org/docs/user-manual/=tables
+[option="headers"]
+|===
+|Issue |Titel |Beschreibung |Verantwortlicher |Status
+|…     |Funktionserweiterungen   |Fehlende Funktionen bis zur Zwischenpräsentation implementieren           |alle                |in Bearbeitung
+|…     |Tests   |Funktionen testen, Ziel mind. 60% Abdeckung           |alle                |in Bearbeitung
+|===
