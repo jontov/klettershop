@@ -65,8 +65,9 @@ public class Bestellung {
 
       @Override
       public boolean equals(Object obj) {
-            if (this == obj)
+            if (this == obj){
                   return true;
+            }
             if(obj instanceof Bestellung){
                   Bestellung other = (Bestellung) obj;
                   return localDateTime.equals(other.getLocalDateTime()) && userName.equals(other.getUserName()) &&//
