@@ -86,27 +86,41 @@ public class CartController {
 
       @PostMapping("/kaufen")
       String kaufen(@ModelAttribute Cart cart, Model model, @Valid ShopIban shopIban, Errors result,//
-            @RequestParam("payMethod") String method, @LoggedIn UserAccount userAccount){
+                  @RequestParam("payMethod") String method, @LoggedIn UserAccount userAccount){
+            /**
+             * durch returnValue kann man speichern, ob es zu Fehlern kam und muss nur einmal returnen
+             */
+            String returnValue = "";
             if(cart.isEmpty()){
-                  return returnToWarenkorb; 
+                  returnValue = returnToWarenkorb; 
             }
-            List<String> message = shopManagement.validateAndGenerateString(cart);
-            if(!message.isEmpty()){
-                  model.addAttribute("messages", message);
-                  return "shop_error_kaufen";
+            if(!returnValue.isEmpty()){
+                  List<String> message = shopManagement.validateAndGenerateString(cart);
+                  if(!message.isEmpty()){
+                        model.addAttribute("messages", message);
+                        returnValue = "shop_error_kaufen";
+                  }
             }
+            // hier muss geprüft werden, ob vorher ein Fehler entstand,
+            // oder ob method nicht dem gewünschten Format entspricht, damit es nicht zu verschachtelt wird
+            if(!returnValue.isEmpty() || !(method.equals("bar") || method.equals("online"))){
+                  if(returnValue.isEmpty()){
+                        returnValue = returnToIndex;
+                  }
+                  return returnValue;
+            }
+            // hier weiss man: cart ist nicht empty, kein Fehler in cart, und method ist entweder "bar" oder "online"
             Order order = cart.createOrderFor(userAccount.getId());
             if(method.equals("bar")){
                   order.setPaymentMethod(Cash.CASH);
-            }else if (method.equals("online")){
+            }else{
                   if(result.hasErrors()){
                         return returnToWarenkorb;
                   }
                   shopManagement.setIban(userAccount, shopIban.getIban());
                   order.setPaymentMethod(shopManagement.createDebitCardFromUser(userAccount));
-            }else{
-                  return returnToIndex;
             }
+            // payOrder muss man machen, egal ob bar oder online
             orderManagement.payOrder(order);
             orderManagement.completeOrder(order);
             cart.clear();
