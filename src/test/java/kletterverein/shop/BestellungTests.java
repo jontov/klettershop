@@ -13,6 +13,7 @@ import org.salespointframework.order.Order;
 import org.salespointframework.payment.Cash;
 import org.salespointframework.payment.CreditCard;
 import org.salespointframework.payment.DebitCard;
+import org.salespointframework.quantity.Quantity;
 import org.salespointframework.useraccount.UserAccount.UserAccountIdentifier;
 
 class BestellungTests {
@@ -88,12 +89,18 @@ class BestellungTests {
             Bestellung bestellung2 = new Bestellung(order2, "otherUser");
             Bestellung bestellung3 = new Bestellung(order1, "user");
             Bestellung bestellung4 = new Bestellung(order1, "notUser");
+            order2.setPaymentMethod(Cash.CASH);
+            Bestellung bestellung5 = new Bestellung(order2, "otherUser");
+            order2.addOrderLine(new Produkt(Money.of(1, EURO), "tit", 	"besch", "bild"), Quantity.of(3));
+            Bestellung bestellung6 = new Bestellung(order2, "otherUser");
 
             assertNotEquals(bestellung1, new Object());
             assertEquals(bestellung1, bestellung1);
             assertEquals(bestellung1, bestellung3, "produkt1 und produkt3 sind gleich");
             assertNotEquals(bestellung1, bestellung2, "produkt1 und produkt2 sind nicht gleich");
             assertNotEquals(bestellung3, bestellung4);
+            assertNotEquals(bestellung2, bestellung5);
+            assertNotEquals(bestellung5, bestellung6);
       }
 
       @Test
