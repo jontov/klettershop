@@ -65,8 +65,4 @@ public class ShopFormular {
       public void setPreis(Number preis) {
             this.preis = preis;
       }
-
-      public void setQuantity(Integer quantity) {
-            this.quantity = quantity;
-      } 
 }
