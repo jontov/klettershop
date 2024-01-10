@@ -55,12 +55,6 @@ public class CartController {
                   @ModelAttribute Cart cart, Errors result, Model model){
             int mengeInCart = cart.getQuantity(produkt).getAmount().intValue();
             int anzahlNeu = anzahl <= 0 || anzahl+mengeInCart > shopManagement.getQuantity(produkt) ? 0 : anzahl;
-            // if(anzahl+mengeInCart <= shopManagement.getQuantity(produkt)){
-                  // result.reject("mengeZuHoch");
-                  // model.addAttribute("moeglicheMenge", shopManagement.getQuantity(produkt)-mengeInCart);
-                  // return "shop_detail";
-                  // anzahlNeu = 0
-            // }
             cart.addOrUpdateItem(produkt, Quantity.of(anzahlNeu));
 		return returnToWarenkorb;
 	}
