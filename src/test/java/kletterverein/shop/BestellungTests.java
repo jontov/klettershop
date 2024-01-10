@@ -88,6 +88,7 @@ class BestellungTests {
             Bestellung bestellung2 = new Bestellung(order2, "otherUser");
             Bestellung bestellung3 = new Bestellung(order1, "user");
 
+            assertNotEquals(bestellung1, new Object());
             assertEquals(bestellung1, bestellung3, "produkt1 und produkt3 sind gleich");
             assertNotEquals(bestellung1, bestellung2, "produkt1 und produkt2 sind nicht gleich");
       }
