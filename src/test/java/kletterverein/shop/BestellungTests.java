@@ -87,10 +87,12 @@ class BestellungTests {
             Bestellung bestellung1 = new Bestellung(order1, "user");
             Bestellung bestellung2 = new Bestellung(order2, "otherUser");
             Bestellung bestellung3 = new Bestellung(order1, "user");
+            Bestellung bestellung4 = new Bestellung(order1, "notUser");
 
             assertNotEquals(bestellung1, new Object());
             assertEquals(bestellung1, bestellung3, "produkt1 und produkt3 sind gleich");
             assertNotEquals(bestellung1, bestellung2, "produkt1 und produkt2 sind nicht gleich");
+            assertNotEquals(bestellung3, bestellung4);
       }
 
       @Test
@@ -102,8 +104,10 @@ class BestellungTests {
             Bestellung bestellung1 = new Bestellung(order1, "user");
             Bestellung bestellung2 = new Bestellung(order2, "otherUser");
             Bestellung bestellung3 = new Bestellung(order1, "user");
+            Bestellung bestellung4 = new Bestellung(order2, "user");
 
             assertEquals(bestellung1.hashCode(), bestellung3.hashCode(), "hashCodes müssen gleich sein");
             assertNotEquals(bestellung1.hashCode(), bestellung2.hashCode(), "hashCodes müssen unterschiedlich sein");
+            assertNotEquals(bestellung3.hashCode(), bestellung4.hashCode());
       }
 }
