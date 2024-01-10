@@ -101,14 +101,12 @@ public class CartController {
                         returnValue = "shop_error_kaufen";
                   }
             }
-            // hier muss geprüft werden, ob method nicht dem gewünschten Format entspricht,
-            // damit es nachher nicht zu verschachtelt wird
-            if(!(method.equals("bar") || method.equals("online"))){
-                  returnValue = returnToIndex;
-            }
-            // hier kann nun geprüft werden, ob returnValue noch leer ist
-            // falls nicht, dann ist eine der obigen Vorbedingungen fehlgeschlagen
-            if(!returnValue.isEmpty()){
+            // hier muss geprüft werden, ob vorher ein Fehler entstand, oder ob method nicht
+            // dem gewünschten Format entspricht, damit es nachhier nicht zu verschachtelt wird
+            if(!returnValue.isEmpty() || !(method.equals("bar") || method.equals("online"))){
+                  if(returnValue.isEmpty()){
+                        returnValue = returnToIndex;
+                  }
                   return returnValue;
             }
             // hier weiss man: cart ist nicht empty, kein Fehler in cart, und method ist entweder "bar" oder "online"
