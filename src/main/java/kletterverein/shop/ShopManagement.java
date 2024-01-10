@@ -39,7 +39,7 @@ public class ShopManagement {
        */
       private final MitgliederManagement mitglieder;
       
-      public ShopManagement(ShopKatalog shopKatalog, ShopInventar shopInventar, MitgliederManagement mitglieder) {
+      public ShopManagement(ShopKatalog shopKatalog, ShopInventar shopInventar, MitgliederManagement mitglieder){
             Assert.notNull(shopKatalog, "ShopKatalog must not be null!");
             Assert.notNull(shopInventar, "ShopInventar must not be null!");
             Assert.notNull(mitglieder, "MitgliederManagement darf nicht null sein!");
@@ -62,7 +62,8 @@ public class ShopManagement {
             if(ergebnisInventar.isPresent() ^ shopKatalog.findById(productId).isPresent()){
                   throw new IllegalStateException("Das Inventar und der Katalog sind nicht synchron");
             }
-            // anhand von ergebnisInventar.isPresent() kann ermittelt werden, ob produkt in beiden vorhanden ist oder ganicht
+            // anhand von ergebnisInventar.isPresent() kann ermittelt werden,
+            // ob produkt in beiden vorhanden ist oder ganicht
             if(ergebnisInventar.isPresent()){ 
                   shopInventar.delete(ergebnisInventar.get());
                   shopKatalog.deleteById(productId);
