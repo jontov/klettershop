@@ -56,10 +56,10 @@ public class Bestellung {
       public int hashCode() {
             final int prime = 31;
             int result = 1;
-            result = prime * result + ((localDateTime == null) ? 0 : localDateTime.hashCode());
-            result = prime * result + ((userName == null) ? 0 : userName.hashCode());
-            result = prime * result + ((amount == null) ? 0 : amount.hashCode());
-            result = prime * result + ((payMethod == null) ? 0 : payMethod.hashCode());
+            result = prime * result + localDateTime.hashCode();
+            result = prime * result + userName.hashCode();
+            result = prime * result + amount.hashCode();
+            result = prime * result + payMethod.hashCode();
             return result;
       }
 
