@@ -65,7 +65,7 @@ public class CartController {
 		return returnToWarenkorb;
 	}
 
-	@PostMapping("/warenkorbplus")
+	@PostMapping("/warenkorbAnzahlAendern")
 	public String addFromCart(@RequestParam("produktID") Produkt produkt, @RequestParam("anzahl") int anzahl,
                   @ModelAttribute Cart cart){
             // wenn anzahl gleich -1, dann kann man immer cart.adOrUpdateItem() ausführen,
@@ -81,6 +81,12 @@ public class CartController {
 	@PostMapping("/warenkorbloeschen")
 	public String deleteCartItem(@RequestParam("produktID") String produkt, @ModelAttribute Cart cart) {
 		cart.removeItem(produkt);
+		return returnToWarenkorb;
+	}
+
+	@GetMapping("/warenkorbleeren")
+	public String deleteAllItemsInCart(@ModelAttribute Cart cart) {
+		cart.clear();
 		return returnToWarenkorb;
 	}
 

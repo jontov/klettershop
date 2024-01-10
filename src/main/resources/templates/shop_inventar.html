@@ -10,8 +10,9 @@
     <body>
       <nav th:insert="~{navigation :: navigation}"></nav>
 
-      <a th:text="#{shop.inventory.new}" href="/shopNewProdukt">Create new product</a>
-      <br>
+      <a href="/shopNewProdukt">
+          <button class="ui button" th:text="#{shop.inventory.new}">Create new Product</button>
+      </a>
 
       <section layout:fragment="content">
             <table class="ui celled table">

@@ -5,12 +5,18 @@
     <title>Warenkorb</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
     <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+
 </head>
 <body>
     <header>
         <h1>Warenkorb</h1>
     </header>
     <nav th:insert="~{navigation :: navigation}"></nav>
+
+    <a href="/warenkorbleeren">
+        <button class="ui button" th:text="#{shop.cart.empty}"></button>
+    </a>
+
         <table class="ui celled table">
             <thead>
                 <tr>
@@ -28,12 +34,12 @@
                         <!-- <p  th:if="${#fields.hasErrors()}"> -->
                               <!-- invalid Menge</p> -->
                         <div>
-                            <form th:action="@{/warenkorbplus}" method="post" >
+                            <form th:action="@{/warenkorbAnzahlAendern}" method="post" >
                                 <input type="hidden" name="produktID" th:value="${item.product.id}">
                                 <input type="hidden" name="anzahl" value="1">
                                 <button type="submit">+</button>
                             </form>
-                            <form th:action="@{/warenkorbplus}" method="post" >
+                            <form th:action="@{/warenkorbAnzahlAendern}" method="post" >
                                 <input type="hidden" name="produktID" th:value="${item.product.id}">
                                 <input type="hidden" name="anzahl" value="-1">
                                 <button type="submit">-</button>
