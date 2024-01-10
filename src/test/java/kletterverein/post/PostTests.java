@@ -102,10 +102,16 @@ class PostTests{
             Post post1 = new Post("titel1", "inhalt1", "bild1", LocalDate.of(2001, 1, 1));
             Post post2 = new Post("titel2", "inhalt2", "bild2", LocalDate.of(2002, 1, 1));
             Post post3 = new Post("titel1", "inhalt1", "bild1", LocalDate.of(2001, 1, 1));
+            Post post4 = new Post("titel1", "inhalt1", "bild1", LocalDate.of(2000, 1, 1));
+            Post post5 = new Post("titel1", "inhalt1", "bild3", LocalDate.of(2000, 1, 1));
+            Post post6 = new Post("titel1", "inhalt3", "bild3", LocalDate.of(2000, 1, 1));
 
-            assertFalse(post1.equals("object"));
-            assertTrue(post1.equals(post3), "post1 und post3 sind gleich");
-            assertFalse(post1.equals(post2), "post1 und post2 sind nicht gleich");
+            assertNotEquals(post1, new Object());
+            assertEquals(post1,post3, "post1 und post3 sind gleich");
+            assertNotEquals(post1, post2, "post1 und post2 sind nicht gleich");
+            assertNotEquals(post3, post4);
+            assertNotEquals(post4, post5);
+            assertNotEquals(post5, post6);
       }
 
       @Test
