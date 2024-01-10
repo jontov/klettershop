@@ -5,23 +5,14 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import java.time.LocalDate;
 import java.util.Set;
-
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import jakarta.validation.Validator;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
-import jakarta.validation.ValidatorFactory;
 
 class PostFormularTests {
-      private static Validator validator;
+      private static Validator validator = Validation.buildDefaultValidatorFactory().getValidator();
       private PostFormular postFormular;
-
-      @BeforeAll
-      static void setUp(){
-            ValidatorFactory factory = Validation.buildDefaultValidatorFactory();
-            validator = factory.getValidator();
-      }
 
       @Test
       void KonstruktorTest(){
