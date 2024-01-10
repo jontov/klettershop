@@ -313,6 +313,13 @@ class ShopManagementUnitTests {
       }
 
       @Test
+      void createDebitCardFromUserReturnsNullWhenIbanIsBlank(){
+            mitglied = new Mitglied(userAccount, LocalDate.of(2000, 1, 1), "address", "     ");
+            when(mitgliederManagement.findMitgliedByUserId(userAccount.getId())).thenReturn(Optional.of(mitglied));
+            assertEquals(null, management.createDebitCardFromUser(userAccount));
+      }
+
+      @Test
       void generateBestellungenReturnsCorrectList(){
             mitglied = new Mitglied(userAccount, LocalDate.of(2000, 1, 1), "address", "iban");
             UserAccountIdentifier id = Mockito.mock(UserAccountIdentifier.class);
