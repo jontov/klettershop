@@ -25,10 +25,12 @@ class UniqueShopInventarItemTests {
             UniqueShopInventarItem item1 = new UniqueShopInventarItem(produkt1, Quantity.of(1));
             UniqueShopInventarItem item2 = new UniqueShopInventarItem(produkt2, Quantity.of(2));
             UniqueShopInventarItem item3 = new UniqueShopInventarItem(produkt1, Quantity.of(1));
+            UniqueShopInventarItem item4 = new UniqueShopInventarItem(produkt1, Quantity.of(2));
 
             assertNotEquals(item2, new Object());
             assertEquals(item1, item3);
             assertNotEquals(item1, item2);
+            assertNotEquals(item3, item4);
       }
 
       @Test
