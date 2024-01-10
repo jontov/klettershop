@@ -1,16 +1,11 @@
 
 package kletterverein.shop.controller;
 
-import kletterverein.mitglieder.MitgliederManagement;
 import kletterverein.shop.*;
-import kletterverein.verleih.InventarController;
-import kletterverein.verleih.ItemManagement;
-import kletterverein.verleih.VerleihKatalog;
 import org.javamoney.moneta.Money;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.salespointframework.catalog.Product;
-import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.quantity.Quantity;
 
 import static org.junit.jupiter.api.Assertions.*;

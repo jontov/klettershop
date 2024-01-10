@@ -11,8 +11,6 @@ import org.salespointframework.catalog.Product.ProductIdentifier;
 
 import kletterverein.mitglieder.MitgliederManagement;
 
-import java.time.LocalDateTime;
-import java.util.List;
 import java.util.Optional;
 
 @Controller
