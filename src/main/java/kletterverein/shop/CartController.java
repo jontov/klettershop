@@ -116,7 +116,8 @@ public class CartController {
       @PreAuthorize("hasAnyRole('ADMIN', 'CEO', 'SHOPMANAGER')")
       @GetMapping("/bestellungen")
       String bestellung(Model model){
-            model.addAttribute("bestellungen", shopManagement.generateBestellungen(orderManagement.findBy(OrderStatus.COMPLETED)));
+            model.addAttribute("bestellungen",//
+                  shopManagement.generateBestellungen(orderManagement.findBy(OrderStatus.COMPLETED)));
             return "shop_bestellungen";
       }
 }
