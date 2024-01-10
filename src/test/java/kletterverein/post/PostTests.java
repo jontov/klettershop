@@ -103,6 +103,7 @@ class PostTests{
             Post post2 = new Post("titel2", "inhalt2", "bild2", LocalDate.of(2002, 1, 1));
             Post post3 = new Post("titel1", "inhalt1", "bild1", LocalDate.of(2001, 1, 1));
 
+            assertFalse(post1.equals("object"));
             assertTrue(post1.equals(post3), "post1 und post3 sind gleich");
             assertFalse(post1.equals(post2), "post1 und post2 sind nicht gleich");
       }
