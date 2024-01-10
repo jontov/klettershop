@@ -6,6 +6,11 @@ import org.salespointframework.inventory.UniqueInventoryItem;
 import org.salespointframework.quantity.Quantity;
 import jakarta.persistence.Entity;
 
+/**
+ * ist ein UniqueInventoryItem in einer neuen Klasse
+ * wird genutzt, damit die Inventare von Shop und Verleih sich nicht mehr vermischen
+ * @since 1.4
+ */
 @Entity
 public class UniqueShopInventarItem extends UniqueInventoryItem {
 
@@ -17,6 +22,9 @@ public class UniqueShopInventarItem extends UniqueInventoryItem {
             super(produkt, quantity);
       }
 
+      /**
+       * wurde angepasst, damit nicht mehr aufgrund eines Identifiers zwischen Produkten unterschieden wird
+       */
       @Override
       public boolean equals(Object obj) {
             if(obj == this){
@@ -35,5 +43,5 @@ public class UniqueShopInventarItem extends UniqueInventoryItem {
             int result = getProduct().hashCode();
             result = prime * result + getQuantity().getAmount().intValue();
             return result;
-      }      
+      }
 }

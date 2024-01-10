@@ -8,6 +8,11 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.util.Assert;
 
+/**
+ * Initialisiert Produkte und zugehörige UniqueShopInventarItems, indem es die Funktion createProduct() aus
+ * @link ShopManagement aufruft
+ * @since 1.3
+ */
 @Component
 @Order(20)
 public class ShopInitialisierer implements DataInitializer {

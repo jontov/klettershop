@@ -5,6 +5,11 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 
+/**
+ * Formular, womit ein neues UniqueShopInventarItem und zugehöriges Produkt erstellt werden kann.
+ * Es findet ebenfalls Anwendung in der Option "Bearbeiten" eines Produktes.
+ * @since 1.3
+ */
 public class ShopFormular {
       @NotEmpty
       private String titel;

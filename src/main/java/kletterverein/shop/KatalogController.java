@@ -12,6 +12,11 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+/**
+ * regelt die Anfragen zum Katalog (Anzeige Katalog und Detailseite)
+ * @since 1.0
+ */
+
 @Controller
 @PreAuthorize("isAuthenticated()")
 public class KatalogController {

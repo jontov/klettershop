@@ -12,6 +12,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.RequestParam;
 
+/**
+ * regelt alle Anfragen zum ShopInventar, wie Anzeige desselbigen, Bearbeitung von Produkten etc.
+ * @since 1.0
+ */
 @PreAuthorize("hasAnyRole('ADMIN', 'SHOPMANAGER')")
 @Controller
 public class ShopInventarController {

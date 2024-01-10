@@ -8,6 +8,11 @@ import org.salespointframework.payment.DebitCard;
 import org.salespointframework.payment.PaymentMethod;
 import org.springframework.util.Assert;
 
+/**
+ * dient zur Anzeige der Daten, die auf der Seite "Bestellungen" zu sehen sind
+ * @since 2.0
+ */
+
 public class Bestellung {
       private final LocalDateTime localDateTime;
       private final String userName;

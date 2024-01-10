@@ -23,11 +23,20 @@ import org.springframework.util.Assert;
 import kletterverein.mitglieder.Mitglied;
 import kletterverein.mitglieder.MitgliederManagement;
 
+/**
+ * regelt alle Anfragen an ShopKatalog und ShopInventar,
+ * damit es zu keiner Inkonsistenz kommt.
+ * @since 1.3
+ * @version 2.0
+ */
 @Service
 @Transactional
 public class ShopManagement {
       private final ShopKatalog shopKatalog;
       private final ShopInventar shopInventar;
+      /**
+       * wird benötigt, damit im Warenkorb die Iban des Mitglieds angezeigt werden kann
+       */
       private final MitgliederManagement mitglieder;
       
       public ShopManagement(ShopKatalog shopKatalog, ShopInventar shopInventar, MitgliederManagement mitglieder) {
@@ -76,6 +85,11 @@ public class ShopManagement {
             }
       }
 
+      /**
+       * ruft die Funktion ShopKatalog.findSortedByMenge auf
+       * @param descending falls true, dann wird das Produkt mit größter verfügbarer Menge zuerst angezeigt,
+       * falls false, dann kommt das Produkt mit der geringsten Menge zuerst
+       */
       public Streamable<UniqueShopInventarItem> findInInventorySortedByMenge(boolean descending){
             return shopInventar.findSortedByMenge(descending);
       }
@@ -84,6 +98,11 @@ public class ShopManagement {
             return shopKatalog.findById(id);
       }
 
+      /**
+       * 
+       * @param id ProdctIdentifier des gesuchten UniqueShopInventarItem
+       * @return null, falls kein Item gefunden, sonst das UniqueShopInventarItem selber
+       */
       public UniqueShopInventarItem findItemAusInventar(ProductIdentifier id){
             Optional<UniqueShopInventarItem> opt = shopInventar.findByProductIdentifier(id);
             if(opt.isPresent()){
@@ -92,6 +111,14 @@ public class ShopManagement {
             return null;
       }
 
+      /**
+       * überprüft, ob die Menge im Inventar ausreicht, um den Inhalt des Cart abzudecken
+       * @param cart SalesPoint.Cart des Mitgliedes
+       * @return empty List<String>, falls keine Probleme und genügend Menge vorhanden;
+       * sonst einen String für jedes CartItem, wo die Menge nicht vom Inventar abgedeckt ist.
+       * der String hat folgenden Aufbau: Name: (Menge in Cart) -> (Menge in Inventar)
+       * somit darf die Menge des CartItems hoechstens so hoch sein, die die zweite Zahl
+       */
       public List<String> validateAndGenerateString(Cart cart){
             Assert.notNull(cart, "cart darf nicht null sein");
             List<String> result = new LinkedList<>();
@@ -146,6 +173,11 @@ public class ShopManagement {
             }
       }
 
+      /**
+       * generiert eine DebitCard mit den Infos eines Benutzers
+       * @param userAccount userAccount, zu dem eine DebitCard erstellt werden soll
+       * @return null, falls Iban des Nutzers leer; sonst eine DebitCard mit Iban als cardNumber
+       */
       public DebitCard createDebitCardFromUser(UserAccount userAccount){
             Optional<Mitglied> optMitglied = mitglieder.findMitgliedByUserId(userAccount.getId());
             if(optMitglied.isPresent()){
@@ -159,6 +191,12 @@ public class ShopManagement {
             return null;
       }
 
+      /**
+       * generiert aus SalesPoint Order eine Liste an
+       * @link Bestellung
+       * @param orders Orders, zu denen man eine Bestellung erhalten will
+       * @return Liste von Bestellungen, dienen zur einfacheren Anzeige der Bestellungen im Shop
+       */
       public List<Bestellung> generateBestellungen(Streamable<Order> orders){
             List<Bestellung> result = new LinkedList<>();
             orders.forEach(order->{

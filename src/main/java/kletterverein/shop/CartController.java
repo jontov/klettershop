@@ -15,6 +15,11 @@ import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
 
+/**
+ * regelt alle Webanfragen bezüglich Warenkorb, kaufen und Anzeige von Bestellungen
+ * @since 1.0
+ */
+
 @Controller
 @PreAuthorize("isAuthenticated()")
 @SessionAttributes("cart")

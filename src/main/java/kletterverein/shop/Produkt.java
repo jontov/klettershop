@@ -8,6 +8,10 @@ import org.javamoney.moneta.Money;
 import org.salespointframework.catalog.Product;
 import org.springframework.util.Assert;
 
+/**
+ * Entität, die Informationen zu einem Produkt des Katalogs speichert
+ * @since 1.0
+ */
 @Entity
 public class Produkt extends Product {
 
