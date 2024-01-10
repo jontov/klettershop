@@ -64,8 +64,9 @@ public class ShopInventarController {
                   if(ergebnisInKatalog.isPresent() && ergebnisInInventar != null){
                         Produkt tmpProdukt = ergebnisInKatalog.get();
                         UniqueShopInventarItem tmpItem = ergebnisInInventar;
-                        ShopFormular formular = new ShopFormular(tmpProdukt.getTitel(), tmpProdukt.getBeschreibung(),tmpProdukt//
-                              .getBild(), tmpProdukt.getPrice().getNumber(), tmpItem.getQuantity().getAmount().intValue());
+                        ShopFormular formular = new ShopFormular(tmpProdukt.getTitel(), tmpProdukt.getBeschreibung(),//
+                              tmpProdukt.getBild(), tmpProdukt.getPrice().getNumber(),//
+                              tmpItem.getQuantity().getAmount().intValue());
                         model.addAttribute("shopFormular", formular);
                         model.addAttribute("id", tmpProdukt.getId());
                         return "shop_aendern";
@@ -97,7 +98,8 @@ public class ShopInventarController {
       }
 
       @PostMapping("/nachbestellen/{optId}")
-      public String nachbestellenAktualisieren(@RequestParam Integer anzahl, Model model, @PathVariable Optional<ProductIdentifier> optId) {
+      public String nachbestellenAktualisieren(@RequestParam Integer anzahl, Model model,//
+            @PathVariable Optional<ProductIdentifier> optId) {
             if(optId.isPresent()){
                   ProductIdentifier productIdentifier = optId.get();
                   Optional<Produkt> optProdukt = shopManagement.findProduktAusKatalog(productIdentifier);
@@ -112,13 +114,14 @@ public class ShopInventarController {
       }
 
       @GetMapping("/nachbestellenCheckout/{optId}/{anzahl}")
-      public String nachbestellenAbschliessen(@PathVariable Integer anzahl, @PathVariable Optional<ProductIdentifier> optId){
+      public String nachbestellenAbschliessen(@PathVariable Integer anzahl,//
+                  @PathVariable Optional<ProductIdentifier> optId){
             if(optId.isPresent()){
                   ProductIdentifier id = optId.get();
                   UniqueShopInventarItem item = shopManagement.findItemAusInventar(id);
                   if(item != null){
                         shopManagement.increaseQuantity(item, anzahl);
-                        /* vorher stand hier: shopManagement.findItemAusInventar(id).increaseQuantity(Quantity.of(anzahl));
+                        /* vorher stand: shopManagement.findItemAusInventar(id).increaseQuantity(Quantity.of(anzahl));
                          * dann musste der Befehl: shopManagement.findItemAusInventar(id); kommen,
                          * sonst ging die Erweiterung des Inventars nicht
                          * nach der Auslagerung auf ShopManagement, geht es aber auch ohne den Befehl
