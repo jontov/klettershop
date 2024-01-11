@@ -33,31 +33,31 @@ public class ShopInitialisierer implements DataInitializer {
 
                   List.of(//
                         new ShopFormular("Klettergürtelschnalle", "Eine gute Klettergürtelschnalle aus Titan",//
-                              "imagetag", 15.99, 15),
+                              "Shop_Produkt_Icon.png", 15.99, 15),
                         new ShopFormular("Klettergürtelschnalle", "Eine gute Klettergürtelschnalle aus Glas",//
-                              "imagetag", 16.99, 17),
+                              "Shop_Produkt_Icon.png", 16.99, 17),
                         new ShopFormular("Klettergürtelschnallenersatzteil", "Eine sehr kleines"+//
-                              " Klettergürtelschnallenersatzteil aus der Türkei", "imagetag", 6.99, 40),
+                              " Klettergürtelschnallenersatzteil aus der Türkei", "Shop_Produkt_Icon.png", 6.99, 40),
                         new ShopFormular("Klettergürtelschnalle", "Eine gute Klettergürtelschnalle aus Titan",//
-                              "imagetag", 9.99, 101),
+                              "Shop_Produkt_Icon.png", 9.99, 101),
                         new ShopFormular("Klettergürtelschnalle", "Eine gute Klettergürtelschnalle aus Glas",//
-                              "imagetag", 7.69, 30),
+                              "Shop_Produkt_Icon.png", 7.69, 30),
                         new ShopFormular("Klettergürtelschnallenersatzteil", "Eine sehr kleines Klettergürtel"+//
-                              "schnallenersatzteil aus der Türkei", "imagetag", 4.99, 50),
+                              "schnallenersatzteil aus der Türkei", "Shop_Produkt_Icon.png", 4.99, 50),
                         new ShopFormular("Klettergürtelschnalle", "Eine gute Klettergürtelschnalle aus Titan",//
-                              "imagetag", 10.99, 30),
+                              "Shop_Produkt_Icon.png", 10.99, 30),
                         new ShopFormular("Klettergürtelschnalle", "Eine geile Klettergürtelschnalle aus Glas",//
-                              "imagetag", 2.99, 100),
+                              "Shop_Produkt_Icon.png", 2.99, 100),
                         new ShopFormular("Klettergürtelschnallenersatzteil", "Eine sehr kleines Klettergürtel"+//
-                              "schnallenersatzteil aus der Türkei", "imagetag", 5.99, 30),
+                              "schnallenersatzteil aus der Türkei", "Shop_Produkt_Icon.png", 5.99, 30),
                         new ShopFormular("Klettergürtelschnalle", "Eine gute Klettergürtelschnalle aus Titan",//
-                              "imagetag", 7.99, 10),
+                              "Shop_Produkt_Icon.png", 7.99, 10),
                         new ShopFormular("Klettergürtelschnalle", "Eine gute Klettergürtelschnalle aus Glas",//
-                              "imagetag", 4.99, 40),
+                              "Shop_Produkt_Icon.png", 4.99, 40),
                         new ShopFormular("Klettergürtelschnallenersatzteil", "Eine sehr kleines Klettergürtel"+//
-                              "schnallenersatzteil aus der Türkei", "imagetag", 4.99, 20),
+                              "schnallenersatzteil aus der Türkei", "Shop_Produkt_Icon.png", 4.99, 20),
                         new ShopFormular("Klettergürtelschnalle", "Eine gute Klettergürtelschnalle aus Titan",//
-                              "imagetag", 8.99, 46)//
+                              "Shop_Produkt_Icon.png", 8.99, 46)//
                   ).forEach(shopManagement::createProdukt);
             }
       }
