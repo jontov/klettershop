@@ -20,4 +20,6 @@ public interface BilderRepository {
       Resource loadAsResource(String fileName);
 
       void deleteAll();
+
+      boolean delete(String fileName);
 }

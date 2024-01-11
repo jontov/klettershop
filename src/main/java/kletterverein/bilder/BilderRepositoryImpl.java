@@ -78,7 +78,7 @@ public class BilderRepositoryImpl implements BilderRepository{
             // });
             return loadAll().map(path -> 
                   new BildMitInformationen(MvcUriComponentsBuilder.fromMethodName(BilderController.class, //
-                  "bildAnzeigen", path.getFileName().toString()).build().toUri().toString()))
+                  "bildAnzeigen", path.getFileName().toString()).build().toUri().toString(), path.getFileName().toString()))
                   .collect(Collectors.toList());
             // .map(
             //       path -> MvcUriComponentsBuilder.fromMethodName(BilderController.class, "bildAnzeigen",//
@@ -109,6 +109,16 @@ public class BilderRepositoryImpl implements BilderRepository{
       @Override
       public void deleteAll() {
             FileSystemUtils.deleteRecursively(rootLocation.toFile());
+      }
+
+      @Override
+      public boolean delete(String fileName) {
+            try{
+                  FileSystemUtils.deleteRecursively(load(fileName));
+                  return true;
+            } catch(IOException e){
+                  return false;
+            }
       }
       
 }

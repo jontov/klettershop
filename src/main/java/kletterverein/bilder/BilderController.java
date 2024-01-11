@@ -1,5 +1,6 @@
 package kletterverein.bilder;
 
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 import org.springframework.core.io.Resource;
 import org.springframework.http.HttpHeaders;
@@ -41,10 +42,22 @@ public class BilderController {
       @PostMapping("/bilder")
       public String dateiHochladen(@RequestParam("file") MultipartFile file, RedirectAttributes redirectAttributes){
             bilderRepository.store(file);
+            try {
+                  TimeUnit.SECONDS.sleep(1);
+            } catch (InterruptedException ie) {
+                  Thread.currentThread().interrupt();
+            }
             redirectAttributes.addFlashAttribute("message", "Die Datei "+file.getOriginalFilename()+" wurde erfolgreich hochgeladen!");
             return "redirect:/bilder";
       }
-      
-      
+
+      @GetMapping("/deleteBild/{filename:.+}")
+      public String deleteBild(@PathVariable String filename, RedirectAttributes redirectAttributes) {
+            if(bilderRepository.delete(filename)){
+                  redirectAttributes.addFlashAttribute("message", "Die Datei "+filename+" wurde erfolgreich gelöscht!");
+                  return "redirect:/bilder";
+            }
+            return "redirect:/";
+      }
       
 }
