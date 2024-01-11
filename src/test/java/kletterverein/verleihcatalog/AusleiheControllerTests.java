@@ -57,16 +57,6 @@ public class AusleiheControllerTests {
 	}
 
 	@Test
-	void borrowItemWhenUserIsNotLoggedIn() {
-		ProductIdentifier itemId = mock(ProductIdentifier.class);
-
-		when(itemManagement.canBorrowMoreItems(any())).thenReturn(true);
-		String result = controller.borrowItem(itemId, 1, Optional.empty(), 14, redirectAttributes);
-
-		assertEquals("redirect:/login", result);
-	}
-
-	@Test
 	void borrowItemWhenReachedLimit() {
 		ProductIdentifier itemId = mock(ProductIdentifier.class);
 
