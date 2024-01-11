@@ -19,6 +19,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.ui.Model;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.salespointframework.catalog.Product.ProductIdentifier;
 
 import java.util.Optional;
@@ -45,6 +46,7 @@ public class VerleihCatalogControllerModuleTests {
 	}
 
 	@Test
+	@WithMockUser(username = "admin", roles = "ADMIN")
 	void showCatalogTest () {
 		Pageable pageable = Pageable.unpaged();
 		when(catalog.findAll(pageable)).thenReturn(page);

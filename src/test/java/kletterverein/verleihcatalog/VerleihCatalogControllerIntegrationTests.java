@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.ui.ExtendedModelMap;
 import org.springframework.ui.Model;
 
@@ -18,6 +19,7 @@ public class VerleihCatalogControllerIntegrationTests extends AbstractIntegratio
     VerleihKatalogController controller;
 
     @Test
+    @WithMockUser(username = "admin", roles = "ADMIN")
     public void ControllerIntegrationTests() {
         Model model = new ExtendedModelMap();
         Pageable pageable = of(0, 10); 
