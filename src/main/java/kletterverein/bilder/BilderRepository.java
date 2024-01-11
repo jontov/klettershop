@@ -1,6 +1,7 @@
 package kletterverein.bilder;
 
 import java.nio.file.Path;
+import java.util.List;
 import java.util.stream.Stream;
 import org.springframework.core.io.Resource;
 import org.springframework.web.multipart.MultipartFile;
@@ -11,6 +12,8 @@ public interface BilderRepository {
       void store(MultipartFile file);
 
       Stream<Path> loadAll();
+
+      List<BildMitInformationen> loadAllPicturesWithExtras();
 
       Path load(String fileName);
 

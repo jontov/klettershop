@@ -7,12 +7,16 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;
 import org.springframework.stereotype.Service;
 import org.springframework.util.FileSystemUtils;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.mvc.method.annotation.MvcUriComponentsBuilder;
 
 @Service
 public class BilderRepositoryImpl implements BilderRepository{
@@ -61,8 +65,25 @@ public class BilderRepositoryImpl implements BilderRepository{
                         .filter(path -> !path.equals(this.rootLocation))
                         .map(this.rootLocation::relativize);
             } catch (IOException e) {
-                  throw new StorageException("DAtei konnte nicht gelesen werden", e);
+                  throw new StorageException("Datei konnte nicht gelesen werden", e);
             }
+      }
+
+      @Override
+      public List<BildMitInformationen> loadAllPicturesWithExtras(){
+            // List<BildMitInformationen> result = new LinkedList<>();
+            // loadAll().forEach(path ->{
+            //       result.add(new BildMitInformationen(MvcUriComponentsBuilder.fromMethodName(BilderController.class, "bildAnzeigen",//
+            //       path.getFileName().toString()).build().toUri().toString()));
+            // });
+            return loadAll().map(path -> 
+                  new BildMitInformationen(MvcUriComponentsBuilder.fromMethodName(BilderController.class, //
+                  "bildAnzeigen", path.getFileName().toString()).build().toUri().toString()))
+                  .collect(Collectors.toList());
+            // .map(
+            //       path -> MvcUriComponentsBuilder.fromMethodName(BilderController.class, "bildAnzeigen",//
+            //       path.getFileName().toString()).build().toUri().toString())
+            //       .collect(Collectors.toList()));
       }
 
       @Override

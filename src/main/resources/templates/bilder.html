@@ -3,7 +3,6 @@
             <div th:if="${message}">
                   <h2 th:text="${message}">evtl. Überschrift</h2>
             </div>
-            <img th:src="@{/resources/img/Shop_Produkt_Icon.png}" alt="hier soll ein Bild stehen">
 
             <div>
                   <form method="post" enctype="multipart/form-data" action="/bilder">
@@ -20,11 +19,20 @@
                   </form>
             </div>
             <div>
-                  <ul>
-                        <li th:each="file:${files}">
-                              <a th:href="${file}" th:text="${file}"><img src="${file}" alt=""></a>
-                        </li>
-                  </ul>
+                  <table>
+                        <thead>
+                              <tr>
+                                    <th>Dateiname mit Download-Link</th>
+                                    <th>Vorschaubild</th>
+                              </tr>
+                        </thead>
+                        <tbody>
+                              <tr th:each="file:${files}">
+                                    <td><a th:href="${file.locationZumDownload}" th:text="${file.dateiName}"></a></td>
+                                    <td><a th:href="${file.locationZumAnzeigen}"><img th:src="${file.locationZumAnzeigen}" alt="Bild" width="200"></a></td>
+                              </tr>
+                        </tbody>
+                  </table>
             </div>
       </body>
 </html>
