@@ -10,6 +10,8 @@ import java.nio.file.StandardCopyOption;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;
 import org.springframework.stereotype.Service;
@@ -21,8 +23,7 @@ import org.springframework.web.servlet.mvc.method.annotation.MvcUriComponentsBui
 public class BilderRepositoryImpl implements BilderRepository{
       private final Path rootLocation;
 
-      public BilderRepositoryImpl(){
-            SpeicherEigenschaften eigenschaften = new SpeicherEigenschaften();
+      public BilderRepositoryImpl(SpeicherEigenschaften eigenschaften){
             if(eigenschaften.getLocation().isBlank()){
                   throw new IllegalArgumentException("Upload-Location darf nicht leer sein");
             }
