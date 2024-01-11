@@ -24,6 +24,7 @@ public class AusleihenController {
         this.ausleihenRepository = ausleihenRepository;
     }
 
+    @PreAuthorize("hasRole('EHRENAMT') or hasRole('VERLEIHMANAGER') or hasRole('ADMIN')")
     @PostMapping("/borrow/{itemId}")
     public String borrowItem(@PathVariable ProductIdentifier itemId,
             @RequestParam("quantity") int quantity,
@@ -31,9 +32,6 @@ public class AusleihenController {
             @RequestParam("ausleihDauer") int ausleihDauer,
             RedirectAttributes redirectAttributes) {
 
-        if (!userAccount.isPresent()) {
-            return "redirect:/login";
-        }
 
         if (!itemManagement.canBorrowMoreItems(userAccount.get())) {
             redirectAttributes.addFlashAttribute("borrowLimitReached", true);

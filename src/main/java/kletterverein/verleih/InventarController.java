@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.ui.Model;
 
+@PreAuthorize("hasRole('VERLEIHMANAGER') || hasRole('ADMIN')")
 @Controller
 public class InventarController {
     private final UniqueInventory<UniqueInventoryItem> inventory;
@@ -31,7 +32,6 @@ public class InventarController {
     }
 
     @GetMapping("/verleihstock")
-    @PreAuthorize("hasRole('VERLEIHMANAGER') || hasRole('ADMIN')")
     public String stock(Model model) {
         List<UniqueInventoryItem> verleihItems = inventory.findAll().stream()
         .filter(inventoryItem -> inventoryItem.getProduct() instanceof Item)
@@ -42,7 +42,6 @@ public class InventarController {
     }
 
     @GetMapping("/add-item-form")
-    @PreAuthorize("hasRole('VERLEIHMANAGER') || hasRole('ADMIN')")
     public String showAddItemForm() {
         return "verleihformular";
     }
