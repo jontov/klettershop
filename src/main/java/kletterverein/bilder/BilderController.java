@@ -32,7 +32,7 @@ public class BilderController {
 
       @GetMapping("/bilder/{filename:.+}")
       @ResponseBody
-      public ResponseEntity<Resource> bildAnzeigen(@PathVariable String filename) {
+      public ResponseEntity<Resource> bildDownloaden(@PathVariable String filename) {
             Resource file = bilderRepository.loadAsResource(filename);
             if(file == null){
                   return ResponseEntity.notFound().build();
