@@ -65,7 +65,7 @@ public class Application {
       @Bean
       CommandLineRunner init(BilderRepository bilderRepository){
             return args -> {
-                  bilderRepository.deleteAll();
+                  // bilderRepository.deleteAll();
                   bilderRepository.init();
             };
       }
