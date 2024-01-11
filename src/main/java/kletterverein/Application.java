@@ -16,6 +16,7 @@
 package kletterverein;
 
 import org.salespointframework.EnableSalespoint;
+import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -24,6 +25,8 @@ import org.springframework.security.config.annotation.web.configurers.HeadersCon
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+import kletterverein.bilder.BilderRepository;
 
 /**
  * The main application class.
@@ -58,6 +61,14 @@ public class Application {
 			registry.addViewController("/").setViewName("index");
 		}
 	}
+
+      @Bean
+      CommandLineRunner init(BilderRepository bilderRepository){
+            return args -> {
+                  bilderRepository.deleteAll();
+                  bilderRepository.init();
+            };
+      }
 
 
 	@Configuration

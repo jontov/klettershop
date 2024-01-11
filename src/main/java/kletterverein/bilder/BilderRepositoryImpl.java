@@ -2,20 +2,24 @@ package kletterverein.bilder;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.MalformedURLException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.stream.Stream;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.Resource;
+import org.springframework.core.io.UrlResource;
+import org.springframework.stereotype.Service;
+import org.springframework.util.FileSystemUtils;
 import org.springframework.web.multipart.MultipartFile;
 
+@Service
 public class BilderRepositoryImpl implements BilderRepository{
       private final Path rootLocation;
 
-      @Autowired
-      public BilderRepositoryImpl(SpeicherEigenschaften eigenschaften){
+      public BilderRepositoryImpl(){
+            SpeicherEigenschaften eigenschaften = new SpeicherEigenschaften();
             if(eigenschaften.getLocation().isBlank()){
                   throw new IllegalArgumentException("Upload-Location darf nicht leer sein");
             }
@@ -24,8 +28,11 @@ public class BilderRepositoryImpl implements BilderRepository{
 
       @Override
       public void init() {
-            // TODO Auto-generated method stub
-            throw new UnsupportedOperationException("Unimplemented method 'init'");
+            try {
+                  Files.createDirectories(rootLocation);
+            } catch (IOException e) {
+                  throw new StorageException("Datenbank konnte nicht initialisiert werden");
+            }
       }
 
       @Override
@@ -37,13 +44,13 @@ public class BilderRepositoryImpl implements BilderRepository{
                   Path destinationFile = this.rootLocation.resolve(
                         Paths.get(file.getOriginalFilename())).normalize().toAbsolutePath();
                   if(!destinationFile.getParent().equals(this.rootLocation.toAbsolutePath())){
-                        throw new RuntimeException("Datei kann nicht außerhalb des aktuellen Verzeichnisses gespeichert werden");
+                        throw new StorageException("Datei kann nicht außerhalb des aktuellen Verzeichnisses gespeichert werden");
                   }
                   try(InputStream inputStream = file.getInputStream()){
                         Files.copy(inputStream, destinationFile, StandardCopyOption.REPLACE_EXISTING);
                   }
             } catch (IOException e) {
-                  throw new RuntimeException("Datei nicht gespeichert", e);
+                  throw new StorageException("Datei nicht gespeichert", e);
             }
       }
 
@@ -54,26 +61,33 @@ public class BilderRepositoryImpl implements BilderRepository{
                         .filter(path -> !path.equals(this.rootLocation))
                         .map(this.rootLocation::relativize);
             } catch (IOException e) {
-                  throw new RuntimeException("DAtei konnte nicht gelesen werden", e);
+                  throw new StorageException("DAtei konnte nicht gelesen werden", e);
             }
       }
 
       @Override
       public Path load(String fileName) {
-            // TODO Auto-generated method stub
-            throw new UnsupportedOperationException("Unimplemented method 'load'");
+            return rootLocation.resolve(fileName);
       }
 
       @Override
       public Resource loadAsResource(String fileName) {
-            // TODO Auto-generated method stub
-            throw new UnsupportedOperationException("Unimplemented method 'loadAsResource'");
+            try{
+                  Path file = load(fileName);
+                  Resource resource = new UrlResource(file.toUri());
+                  if(resource.exists() || resource.isReadable()){
+                        return resource;
+                  } else{
+                        throw new StorageException("Datei konnte nicht gelesen");
+                  }
+            } catch (MalformedURLException e){
+                  throw new StorageException("Datei konnte nicht gelesen werden", e);
+            }
       }
 
       @Override
       public void deleteAll() {
-            // TODO Auto-generated method stub
-            throw new UnsupportedOperationException("Unimplemented method 'deleteAll'");
+            FileSystemUtils.deleteRecursively(rootLocation.toFile());
       }
       
 }
