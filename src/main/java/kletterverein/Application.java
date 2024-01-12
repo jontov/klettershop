@@ -16,7 +16,9 @@
 package kletterverein;
 
 import org.salespointframework.EnableSalespoint;
+import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -25,10 +27,14 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
+import kletterverein.bilder.BilderRepository;
+import kletterverein.bilder.SpeicherEigenschaften;
+
 /**
  * The main application class.
  */
 @EnableSalespoint
+@EnableConfigurationProperties(SpeicherEigenschaften.class)
 public class Application {
 
       private static final String LOGIN_ROUTE = "/login";
@@ -58,6 +64,14 @@ public class Application {
 			registry.addViewController("/").setViewName("index");
 		}
 	}
+
+      @Bean
+      CommandLineRunner init(BilderRepository bilderRepository){
+            return args -> {
+                  // bilderRepository.deleteAll();
+                  bilderRepository.init();
+            };
+      }
 
 
 	@Configuration

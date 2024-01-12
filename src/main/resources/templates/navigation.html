@@ -30,6 +30,8 @@
                         sec:authorize="hasAnyRole('ADMIN', 'BOSS')">Mitarbeiter</a>
                   <a class="item" href="member-list.html" th:href="@{/admin/members}"
                         sec:authorize="hasAnyRole('ADMIN', 'BOSS')">Mitglieder</a>
+                  <a class="item" href="/bilder.html" th:href="@{/bilder}"
+                        sec:authorize="hasAnyRole('ADMIN', 'SHOP', 'VERLEIHMANAGER', 'CEO')">Bilder</a>
 
                   <div class="right menu">
                         <a class="item" th:href="@{/register}" sec:authorize="!isAuthenticated()">Registrieren</a>
