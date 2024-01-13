@@ -22,4 +22,25 @@ public class BildMitInformationen {
       public String getDateiName() {
             return dateiName;
       }
+
+      @Override
+      public int hashCode() {
+            final int prime = 31;
+            int result = 1;
+            result = prime * result + locationZumDownload.hashCode();
+            result = prime * result + dateiName.hashCode();
+            return result;
+      }
+
+      @Override
+      public boolean equals(Object obj) {
+            if (this == obj){
+                  return true;
+            }
+            if(obj instanceof BildMitInformationen){
+                  BildMitInformationen other = (BildMitInformationen) obj;
+                  return dateiName.equals(other.getDateiName()) && locationZumDownload.equals(other.getLocationZumDownload());
+            }
+            return false;
+      }
 }
