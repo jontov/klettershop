@@ -46,7 +46,8 @@ public class BilderRepositoryImpl implements BilderRepository{
                   Path destinationFile = this.rootLocation.resolve(
                         Paths.get(file.getOriginalFilename())).normalize().toAbsolutePath();
                   if(!destinationFile.getParent().equals(this.rootLocation.toAbsolutePath())){
-                        throw new StorageException("Datei kann nicht außerhalb des aktuellen Verzeichnisses gespeichert werden");
+                        throw new StorageException("Datei kann nicht außerhalb des aktuellen"+//
+                              " Verzeichnisses gespeichert werden");
                   }
                   try(InputStream inputStream = file.getInputStream()){
                         Files.copy(inputStream, destinationFile, StandardCopyOption.REPLACE_EXISTING);
@@ -69,19 +70,10 @@ public class BilderRepositoryImpl implements BilderRepository{
 
       @Override
       public List<BildMitInformationen> loadAllPicturesWithExtras(){
-            // List<BildMitInformationen> result = new LinkedList<>();
-            // loadAll().forEach(path ->{
-            //       result.add(new BildMitInformationen(MvcUriComponentsBuilder.fromMethodName(BilderController.class, "bildAnzeigen",//
-            //       path.getFileName().toString()).build().toUri().toString()));
-            // });
             return loadAll().map(path -> 
                   new BildMitInformationen(MvcUriComponentsBuilder.fromMethodName(BilderController.class, //
-                  "bildDownloaden", path.getFileName().toString()).build().toUri().toString(), path.getFileName().toString()))
-                  .collect(Collectors.toList());
-            // .map(
-            //       path -> MvcUriComponentsBuilder.fromMethodName(BilderController.class, "bildAnzeigen",//
-            //       path.getFileName().toString()).build().toUri().toString())
-            //       .collect(Collectors.toList()));
+                  "bildDownloaden", path.getFileName().toString()).build().toUri().toString(),//
+                  path.getFileName().toString())).collect(Collectors.toList());
       }
 
       @Override

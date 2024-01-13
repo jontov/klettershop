@@ -37,7 +37,8 @@ public class BilderController {
             if(file == null){
                   return ResponseEntity.notFound().build();
             }
-            return ResponseEntity.ok().header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\""+file.getFilename()+"\"").body(file);
+            return ResponseEntity.ok().header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\""+//
+                  file.getFilename()+"\"").body(file);
       }
 
       @PostMapping("/bilder")
@@ -48,14 +49,16 @@ public class BilderController {
             } catch (InterruptedException ie) {
                   Thread.currentThread().interrupt();
             }
-            redirectAttributes.addFlashAttribute("message", "Die Datei "+file.getOriginalFilename()+" wurde erfolgreich hochgeladen!");
+            redirectAttributes.addFlashAttribute("message", "Die Datei "+file.getOriginalFilename()+//
+                  " wurde erfolgreich hochgeladen!");
             return "redirect:/bilder";
       }
 
       @GetMapping("/deleteBild/{filename:.+}")
       public String deleteBild(@PathVariable String filename, RedirectAttributes redirectAttributes) {
             if(bilderRepository.delete(filename)){
-                  redirectAttributes.addFlashAttribute("message", "Die Datei "+filename+" wurde erfolgreich gelöscht!");
+                  redirectAttributes.addFlashAttribute("message", "Die Datei "+filename+//
+                        " wurde erfolgreich gelöscht!");
                   return "redirect:/bilder";
             }
             return "redirect:/";
