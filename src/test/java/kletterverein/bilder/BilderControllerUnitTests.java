@@ -1,6 +1,8 @@
 package kletterverein.bilder;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.fail;
 import static org.mockito.Mockito.when;
 
 import java.util.LinkedList;
@@ -59,5 +61,16 @@ class BilderControllerUnitTests {
             when(bilderRepository.delete("fileName")).thenReturn(false);
             RedirectAttributes attributes = new RedirectAttributesModelMap();
             assertEquals("redirect:/", bilderController.deleteBild("fileName", attributes));
+      }
+
+      @Test
+      void bildDownloadenThrowsException(){
+            when(bilderRepository.loadAsResource("test.txt")).thenThrow(StorageException.class);
+            try{
+                  bilderController.bildDownloaden("test.txt");
+                  fail("bilderRepository hat eine StorageException geworfen");
+            } catch(StorageException e){
+                  assertNull(e.getMessage());
+            }
       }
 }

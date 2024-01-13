@@ -3,6 +3,7 @@ package kletterverein.bilder;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
@@ -10,6 +11,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.List;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.AfterAll;
@@ -17,6 +19,8 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
+import org.mockito.MockedStatic;
+import org.mockito.Mockito;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.util.FileSystemUtils;
 
@@ -72,6 +76,16 @@ class BilderRepositoryImplTests {
       }
 
       @Test
+      void initThrowsExceptionTest(){
+            try(MockedStatic<Files> files = Mockito.mockStatic(Files.class)){
+                  files.when(() -> Files.createDirectories(rootLocation)).thenThrow(StorageException.class);
+                  bilderRepository.init();
+            } catch (StorageException e) {
+                  assertNotNull(e);
+            }
+      }
+
+      @Test
       void storeThrowsExceptionWhenFileIsEmpty(){
             try{
                   bilderRepository.store(new MockMultipartFile("i", "", "text/plain", "".getBytes()));
@@ -88,6 +102,17 @@ class BilderRepositoryImplTests {
 				"text/plain", "Spring Framework".getBytes()));
             } catch(StorageException e){
                   assertEquals("Datei kann nicht außerhalb des aktuellen Verzeichnisses gespeichert werden", e.getMessage());
+            }
+      }
+
+      @Test
+      void storeThrowsExceptionWhenFilesThrowsException(){
+            try(MockedStatic<Files> files = Mockito.mockStatic(Files.class)){
+                  MockMultipartFile file = new MockMultipartFile("name", "file.txt", "text_plain", "SpringBoot".getBytes());
+                  files.when(() -> Files.copy(file.getInputStream(), rootLocation.resolve(Paths.get(file.getOriginalFilename())), StandardCopyOption.REPLACE_EXISTING)).thenThrow(IOException.class);
+                  bilderRepository.store(file);
+            } catch (StorageException e) {
+                  assertEquals("Datei nicht gespeichert", e.getMessage());
             }
       }
 
@@ -113,6 +138,16 @@ class BilderRepositoryImplTests {
             assertEquals(2, resultList.size());
             assertEquals(Path.of("test1.txt"), resultList.get(0));
             assertEquals(Path.of("test2.txt"), resultList.get(1));
+      }
+
+      @Test
+      void loadAllThrowsException(){
+            try(MockedStatic<Files> files = Mockito.mockStatic(Files.class)){
+                  files.when(() -> Files.walk(rootLocation, 1)).thenThrow(IOException.class);
+                  bilderRepository.loadAll();
+            } catch (StorageException e) {
+                  assertEquals("Datei konnte nicht gelesen werden", e.getMessage());
+            }
       }
 
       @Disabled("benötigt einen Webcontext")
@@ -151,5 +186,13 @@ class BilderRepositoryImplTests {
             bilderRepository.store(file1);
             assertTrue(bilderRepository.delete("test1.txt"));
             assertFalse(Files.exists(rootLocation.resolve("test1.txt")));
+      }
+
+      @Test
+      void deleteReturnsFalseWhenException(){
+            try(MockedStatic<FileSystemUtils> fileSystemUtils = Mockito.mockStatic(FileSystemUtils.class)){
+                  fileSystemUtils.when(() -> FileSystemUtils.deleteRecursively(rootLocation.resolve("fileName"))).thenThrow(IOException.class);
+                  assertFalse(bilderRepository.delete("fileName")); 
+            }
       }
 }
