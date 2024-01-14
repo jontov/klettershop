@@ -16,19 +16,19 @@ import jakarta.validation.Valid;
 class PostController {
       private final PostKatalog postKatalog;
 
-      PostController(PostKatalog postKatalog){
+      public PostController(PostKatalog postKatalog){
             this.postKatalog = postKatalog;
       }
       
       @GetMapping("/index")
-      String startseite(Model model){
+      public String startseite(Model model){
             model.addAttribute("posts", postKatalog.findSortedByDatum(true));
             return "welcome";
       }
 
       @PreAuthorize("hasAnyRole('ADMIN', 'POSTMANAGER')")
       @PostMapping("/deletePost/{id}")
-      String loeschePost(@PathVariable Optional<ProductIdentifier> id){
+      public String loeschePost(@PathVariable Optional<ProductIdentifier> id){
             if(id.isPresent()){
                   postKatalog.deleteById(id.get());
             }

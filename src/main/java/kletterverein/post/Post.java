@@ -17,7 +17,7 @@ public class Post extends Product {
       @SuppressWarnings({ "unused", "deprecation" })
 	private Post() {}
 
-      Post(String titel, String inhalt, String bild, LocalDate datum){
+      public Post(String titel, String inhalt, String bild, LocalDate datum){
             super(titel, Money.of(0.0, "EUR"));
             Assert.hasText(inhalt, "Inhalt darf nicht null oder leer sein");
             Assert.hasText(bild, "Bild darf nicht null oder leer sein");

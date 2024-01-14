@@ -29,7 +29,7 @@ public class CartController {
       private static String returnToWarenkorb = "redirect:/warenkorb";
       private static String returnToIndex = "redirect:/";
 
-	CartController(ShopManagement shopManagement, OrderManagement<Order> orderManagement){
+	public CartController(ShopManagement shopManagement, OrderManagement<Order> orderManagement){
             Assert.notNull(shopManagement, "ShopManagement darf nicht null sein!");
             Assert.notNull(orderManagement, "OrderManagement darf nicht null sein!");
             this.shopManagement = shopManagement;
@@ -85,7 +85,7 @@ public class CartController {
 	}
 
       @PostMapping("/kaufen")
-      String kaufen(@ModelAttribute Cart cart, Model model, @Valid ShopIban shopIban, Errors result,//
+      public String kaufen(@ModelAttribute Cart cart, Model model, @Valid ShopIban shopIban, Errors result,//
                   @RequestParam("payMethod") String method, @LoggedIn UserAccount userAccount){
             /**
              * durch returnValue kann man speichern, ob es zu Fehlern kam und muss nur einmal returnen
@@ -129,7 +129,7 @@ public class CartController {
 
       @PreAuthorize("hasAnyRole('ADMIN', 'CEO', 'SHOPMANAGER')")
       @GetMapping("/bestellungen")
-      String bestellung(Model model){
+      public String bestellung(Model model){
             model.addAttribute("bestellungen",//
                   shopManagement.generateBestellungen(orderManagement.findBy(OrderStatus.COMPLETED)));
             return "shop_bestellungen";
