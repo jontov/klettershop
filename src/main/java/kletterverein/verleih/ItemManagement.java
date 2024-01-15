@@ -104,20 +104,22 @@ public class ItemManagement {
     }
 
     public void deleteItem(ProductIdentifier productId) {
-        Optional<Item> product = verleihKatalog.findById(productId);
-
-        if (product.isPresent()) {
-
-            Optional<UniqueInventoryItem> inventoryItem = inventory.findByProduct(product.get());
-
-            if (inventoryItem.isPresent()) {
-                inventory.delete(inventoryItem.get());
-            }
-
-            verleihKatalog.deleteById(productId);
-        } else {
+        Optional<Item> productOpt = verleihKatalog.findById(productId);
+        if (!productOpt.isPresent()) {
             throw new IllegalStateException("Product with ID " + productId + " was not found.");
         }
+
+        Item product = productOpt.get();
+
+        // Check for active borrowings
+        List<Ausleihe> activeBorrowings = ausleihenRepository.findByItemAndRueckgabeDatumIsNull(product);
+        if (!activeBorrowings.isEmpty()) {
+            throw new IllegalStateException("Cannot delete item, it is currently borrowed.");
+        }
+
+        // Proceed with deletion from inventory and catalog
+        inventory.findByProduct(product).ifPresent(inventory::delete);
+        verleihKatalog.deleteById(productId);
     }
 
     public void updateItem(ProductIdentifier productId, String name, String description, String image,
