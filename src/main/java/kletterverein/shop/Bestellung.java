@@ -18,7 +18,6 @@ public class Bestellung {
       private final String userName;
       private final MonetaryAmount amount;
       private final String payMethod;
-  
 
       public Bestellung(Order order, String userName){
             Assert.notNull(order, "Order darf nicht null sein!");

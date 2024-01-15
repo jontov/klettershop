@@ -38,7 +38,7 @@ public class ShopManagement {
        * wird benötigt, damit im Warenkorb die Iban des Mitglieds angezeigt werden kann
        */
       private final MitgliederManagement mitglieder;
-
+      
       public ShopManagement(ShopKatalog shopKatalog, ShopInventar shopInventar, MitgliederManagement mitglieder){
             Assert.notNull(shopKatalog, "ShopKatalog must not be null!");
             Assert.notNull(shopInventar, "ShopInventar must not be null!");
