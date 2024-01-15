@@ -329,7 +329,7 @@ class ShopManagementUnitTests {
       void generateBestellungenReturnsCorrectList() {
             BusinessTime mockBusinessTime = Mockito.mock(BusinessTime.class);
             LocalDateTime testTime = LocalDateTime.of(2022, 1, 1, 0, 0);
-            when(mockBusinessTime.getTime()).thenReturn(testTime);
+            // when(mockBusinessTime.getTime()).thenReturn(testTime);
             ReflectionTestUtils.setField(management, "businessTime", mockBusinessTime);
             mitglied = new Mitglied(userAccount, LocalDate.of(2000, 1, 1), "address", "iban");
             UserAccountIdentifier id = Mockito.mock(UserAccountIdentifier.class);
@@ -351,7 +351,7 @@ class ShopManagementUnitTests {
        
             List<Bestellung> result = management.generateBestellungen(Streamable.of(order));
             assertEquals(1, result.size());
-            Bestellung bestellung = new Bestellung(order, mitglied.getFullName(), mockBusinessTime);
+            Bestellung bestellung = new Bestellung(order, mitglied.getFullName());
 
             assertEquals(bestellung, result.get(0));
       }

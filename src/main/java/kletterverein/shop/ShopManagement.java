@@ -207,7 +207,7 @@ public class ShopManagement {
             orders.forEach(order->{
                   Optional<Mitglied> optMitglied = mitglieder.findMitgliedByUserId(order.getUserAccountIdentifier());
                   if(optMitglied.isPresent()){
-                        result.add(new Bestellung(order, optMitglied.get().getFullName(), businessTime));
+                        result.add(new Bestellung(order, optMitglied.get().getFullName()));
                   }
             });
             return result;

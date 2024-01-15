@@ -21,15 +21,13 @@ public class Bestellung {
       private final String userName;
       private final MonetaryAmount amount;
       private final String payMethod;
-      @Autowired
-      private BusinessTime businessTime;
   
 
-      public Bestellung(Order order, String userName, BusinessTime businessTime){
+      public Bestellung(Order order, String userName){
             Assert.notNull(order, "Order darf nicht null sein!");
             Assert.hasText(userName, "UserName darf nicht null oder leer sein!");
             localDateTime = order.getDateCreated();
-            LocalDateTime localDateTime = businessTime.getTime();
+            // LocalDateTime localDateTime = businessTime.getTime();
             this.userName = userName;
             amount = order.getTotal();
             PaymentMethod method = order.getPaymentMethod();

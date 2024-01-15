@@ -70,7 +70,7 @@
             <!-- if orderable? -->
             <form method="post" th:action="@{/warenkorb}">
                 <input type="hidden" name="produktID" value="0" th:value="${produkt.id}">
-                <input type="number" name="anzahl" min="0" th:max=${obergrenze} step="1">
+                <input type="number" name="anzahl" min="0" th:max=${obergrenze} step="1" required>
                 <button type="submit">
                      <i class="add to cart icon"></i><span th:text="#{shop.detail.add}"> Add to Cart</span>
                 </button>

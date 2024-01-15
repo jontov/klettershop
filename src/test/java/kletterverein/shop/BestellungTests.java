@@ -24,7 +24,7 @@ class BestellungTests {
       void KonstruktorTest() {
             BusinessTime mockBusinessTime = mock(BusinessTime.class);
             Order order = new Order(Mockito.mock(UserAccountIdentifier.class), Cash.CASH);
-            Bestellung bestellung = new Bestellung(order, "userName", mockBusinessTime);
+            Bestellung bestellung = new Bestellung(order, "userName");
             assertEquals(order.getDateCreated(), bestellung.getLocalDateTime());
             assertEquals("userName", bestellung.getUserName());
             assertEquals(order.getTotal(), bestellung.getAmount());
@@ -36,18 +36,18 @@ class BestellungTests {
             // Test für Cash
             BusinessTime mockBusinessTime = mock(BusinessTime.class);
             Order order = new Order(Mockito.mock(UserAccountIdentifier.class), Cash.CASH);
-            Bestellung bestellung = new Bestellung(order, "user", mockBusinessTime);
+            Bestellung bestellung = new Bestellung(order, "user");
             assertEquals("Bar", bestellung.getPayMethod());
             // Test für DebitCard
             order.setPaymentMethod(new DebitCard("Sparkasse", "cardNumber", "nameOnCard", "billingAddress", //
                         LocalDateTime.now(), LocalDateTime.now(), "aaaaa", Money.of(Integer.MAX_VALUE, EURO)));
-            bestellung = new Bestellung(order, "user", mockBusinessTime);
+            bestellung = new Bestellung(order, "user");
             assertEquals("IBAN: cardNumber - nameOnCard", bestellung.getPayMethod());
             // Test für anderes
             CreditCard creditCard = new CreditCard("asso", "number", "name", "address", LocalDateTime.now(), //
                         LocalDateTime.now(), "code", Money.of(1, EURO), Money.of(1, EURO));
             order.setPaymentMethod(creditCard);
-            bestellung = new Bestellung(order, "user", mockBusinessTime);
+            bestellung = new Bestellung(order, "user");
       }
 
       @Test
@@ -55,7 +55,7 @@ class BestellungTests {
             Order order = new Order(Mockito.mock(UserAccountIdentifier.class), Cash.CASH);
             // Test für null
             try{
-                  new Bestellung(order, null, null);
+                  new Bestellung(order, null);
                   fail("UserName darf nicht null sein");
             }
             catch (IllegalArgumentException e){
@@ -63,7 +63,7 @@ class BestellungTests {
             }
             // Test für leer
             try{
-                  new Bestellung(order, "", null);
+                  new Bestellung(order, "");
                   fail("UserName darf nicht leer sein");
             }
             catch (IllegalArgumentException e){
@@ -74,7 +74,7 @@ class BestellungTests {
       @Test
       void orderDarfNichtNullSein() {
             try{
-                  new Bestellung(null, "userName", null);
+                  new Bestellung(null, "userName");
                   fail("order darf nicht null sein");
             }
             catch (IllegalArgumentException e){
@@ -89,14 +89,14 @@ class BestellungTests {
             Order order2 = new Order(Mockito.mock(UserAccountIdentifier.class), new DebitCard("asso", "num", "name",//
                         "add", LocalDateTime.now(), LocalDateTime.now(), "code", Money.of(1, EURO)));
 
-            Bestellung bestellung1 = new Bestellung(order1, "user", mockBusinessTime);
-            Bestellung bestellung2 = new Bestellung(order2, "otherUser", mockBusinessTime);
-            Bestellung bestellung3 = new Bestellung(order1, "user", mockBusinessTime);
-            Bestellung bestellung4 = new Bestellung(order1, "notUser", mockBusinessTime);
+            Bestellung bestellung1 = new Bestellung(order1, "user");
+            Bestellung bestellung2 = new Bestellung(order2, "otherUser");
+            Bestellung bestellung3 = new Bestellung(order1, "user");
+            Bestellung bestellung4 = new Bestellung(order1, "notUser");
             order2.setPaymentMethod(Cash.CASH);
-            Bestellung bestellung5 = new Bestellung(order2, "otherUser", mockBusinessTime);
+            Bestellung bestellung5 = new Bestellung(order2, "otherUser");
             order2.addOrderLine(new Produkt(Money.of(1, EURO), "tit", "besch", "bild"), Quantity.of(3));
-            Bestellung bestellung6 = new Bestellung(order2, "otherUser", mockBusinessTime);
+            Bestellung bestellung6 = new Bestellung(order2, "otherUser");
 
             assertNotEquals(bestellung1, new Object());
             assertEquals(bestellung1, bestellung1);
@@ -114,10 +114,10 @@ class BestellungTests {
             Order order2 = new Order(Mockito.mock(UserAccountIdentifier.class), new DebitCard("asso", "num", "name", //
                         "add", LocalDateTime.now(), LocalDateTime.now(), "code", Money.of(1, EURO)));
 
-            Bestellung bestellung1 = new Bestellung(order1, "user", mockBusinessTime);
-            Bestellung bestellung2 = new Bestellung(order2, "otherUser", mockBusinessTime);
-            Bestellung bestellung3 = new Bestellung(order1, "user", mockBusinessTime);
-            Bestellung bestellung4 = new Bestellung(order2, "user", mockBusinessTime);
+            Bestellung bestellung1 = new Bestellung(order1, "user");
+            Bestellung bestellung2 = new Bestellung(order2, "otherUser");
+            Bestellung bestellung3 = new Bestellung(order1, "user");
+            Bestellung bestellung4 = new Bestellung(order2, "user");
 
             assertEquals(bestellung1.hashCode(), bestellung3.hashCode(), "hashCodes müssen gleich sein");
             assertNotEquals(bestellung1.hashCode(), bestellung2.hashCode(), "hashCodes müssen unterschiedlich sein");
