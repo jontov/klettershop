@@ -39,7 +39,8 @@ public class BildMitInformationen {
             }
             if(obj instanceof BildMitInformationen){
                   BildMitInformationen other = (BildMitInformationen) obj;
-                  return dateiName.equals(other.getDateiName()) && locationZumDownload.equals(other.getLocationZumDownload());
+                  return dateiName.equals(other.getDateiName()) &&//
+                        locationZumDownload.equals(other.getLocationZumDownload());
             }
             return false;
       }
