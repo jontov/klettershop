@@ -9,12 +9,14 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.salespointframework.catalog.Product.ProductIdentifier;
 import org.springframework.data.util.Streamable;
 import org.springframework.ui.ExtendedModelMap;
 import org.springframework.validation.Errors;
 import org.springframework.validation.BeanPropertyBindingResult;
+import org.springframework.validation.BindException;
 
 @ExtendWith(MockitoExtension.class)
 class PostControllerUnitTests {
@@ -58,5 +60,13 @@ class PostControllerUnitTests {
             Errors errors = new BeanPropertyBindingResult(new Object(), "platzhalter");
             when(postKatalog.save(post)).thenReturn(post);
             assertEquals("redirect:/index", postController.neuenPostErstellen(postFormular, errors));
+      }
+
+      @Test
+      void neuenPostErstellenReturnToPostNeuWhenError(){
+            Errors errors = Mockito.mock(Errors.class);
+            when(errors.hasErrors()).thenReturn(true);
+            PostFormular postFormular = new PostFormular("titel", "inhalt", "bild", LocalDate.of(2000, 1, 1));
+            assertEquals("post_neu", postController.neuenPostErstellen(postFormular, errors));
       }
 }
