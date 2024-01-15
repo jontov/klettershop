@@ -2,13 +2,10 @@ package kletterverein.shop;
 
 import java.time.LocalDateTime;
 import javax.money.MonetaryAmount;
-import org.salespointframework.time.BusinessTime;
-
 import org.salespointframework.order.Order;
 import org.salespointframework.payment.Cash;
 import org.salespointframework.payment.DebitCard;
 import org.salespointframework.payment.PaymentMethod;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.Assert;
 
 /**
@@ -27,7 +24,6 @@ public class Bestellung {
             Assert.notNull(order, "Order darf nicht null sein!");
             Assert.hasText(userName, "UserName darf nicht null oder leer sein!");
             localDateTime = order.getDateCreated();
-            // LocalDateTime localDateTime = businessTime.getTime();
             this.userName = userName;
             amount = order.getTotal();
             PaymentMethod method = order.getPaymentMethod();

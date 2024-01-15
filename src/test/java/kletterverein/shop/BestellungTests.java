@@ -3,7 +3,6 @@ package kletterverein.shop;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.fail;
-import static org.mockito.Mockito.mock;
 import static org.salespointframework.core.Currencies.EURO;
 
 import java.time.LocalDateTime;
@@ -15,14 +14,12 @@ import org.salespointframework.payment.Cash;
 import org.salespointframework.payment.CreditCard;
 import org.salespointframework.payment.DebitCard;
 import org.salespointframework.quantity.Quantity;
-import org.salespointframework.time.BusinessTime;
 import org.salespointframework.useraccount.UserAccount.UserAccountIdentifier;
 
 class BestellungTests {
 
       @Test
       void KonstruktorTest() {
-            BusinessTime mockBusinessTime = mock(BusinessTime.class);
             Order order = new Order(Mockito.mock(UserAccountIdentifier.class), Cash.CASH);
             Bestellung bestellung = new Bestellung(order, "userName");
             assertEquals(order.getDateCreated(), bestellung.getLocalDateTime());
@@ -34,7 +31,6 @@ class BestellungTests {
       @Test
       void getPaymentMethodTest() {
             // Test für Cash
-            BusinessTime mockBusinessTime = mock(BusinessTime.class);
             Order order = new Order(Mockito.mock(UserAccountIdentifier.class), Cash.CASH);
             Bestellung bestellung = new Bestellung(order, "user");
             assertEquals("Bar", bestellung.getPayMethod());
@@ -84,7 +80,6 @@ class BestellungTests {
 
       @Test
       void equalsTest() {
-            BusinessTime mockBusinessTime = mock(BusinessTime.class);
             Order order1 = new Order(Mockito.mock(UserAccountIdentifier.class), Cash.CASH);
             Order order2 = new Order(Mockito.mock(UserAccountIdentifier.class), new DebitCard("asso", "num", "name",//
                         "add", LocalDateTime.now(), LocalDateTime.now(), "code", Money.of(1, EURO)));
@@ -109,7 +104,6 @@ class BestellungTests {
 
       @Test
       void hashCodeTest() {
-            BusinessTime mockBusinessTime = mock(BusinessTime.class);
             Order order1 = new Order(Mockito.mock(UserAccountIdentifier.class), Cash.CASH);
             Order order2 = new Order(Mockito.mock(UserAccountIdentifier.class), new DebitCard("asso", "num", "name", //
                         "add", LocalDateTime.now(), LocalDateTime.now(), "code", Money.of(1, EURO)));

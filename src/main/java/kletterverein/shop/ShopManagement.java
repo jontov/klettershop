@@ -15,9 +15,7 @@ import org.salespointframework.order.CartItem;
 import org.salespointframework.order.Order;
 import org.salespointframework.payment.DebitCard;
 import org.salespointframework.quantity.Quantity;
-import org.salespointframework.time.BusinessTime;
 import org.salespointframework.useraccount.UserAccount;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -40,8 +38,6 @@ public class ShopManagement {
        * wird benötigt, damit im Warenkorb die Iban des Mitglieds angezeigt werden kann
        */
       private final MitgliederManagement mitglieder;
-      @Autowired
-      BusinessTime businessTime;
 
       public ShopManagement(ShopKatalog shopKatalog, ShopInventar shopInventar, MitgliederManagement mitglieder){
             Assert.notNull(shopKatalog, "ShopKatalog must not be null!");

@@ -25,7 +25,6 @@ import org.salespointframework.order.Cart;
 import org.salespointframework.order.Order;
 import org.salespointframework.payment.DebitCard;
 import org.salespointframework.quantity.Quantity;
-import org.salespointframework.time.BusinessTime;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.UserAccount.UserAccountIdentifier;
 import org.springframework.data.util.Streamable;
@@ -49,9 +48,6 @@ class ShopManagementUnitTests {
       @Mock
       private MitgliederManagement mitgliederManagement;
       private UserAccount userAccount = Mockito.mock(UserAccount.class);
-      @Mock
-      private BusinessTime mockBusinessTime;
-
       @InjectMocks
       private ShopManagement management;
 
@@ -327,10 +323,7 @@ class ShopManagementUnitTests {
 
       @Test
       void generateBestellungenReturnsCorrectList() {
-            BusinessTime mockBusinessTime = Mockito.mock(BusinessTime.class);
             LocalDateTime testTime = LocalDateTime.of(2022, 1, 1, 0, 0);
-            // when(mockBusinessTime.getTime()).thenReturn(testTime);
-            ReflectionTestUtils.setField(management, "businessTime", mockBusinessTime);
             mitglied = new Mitglied(userAccount, LocalDate.of(2000, 1, 1), "address", "iban");
             UserAccountIdentifier id = Mockito.mock(UserAccountIdentifier.class);
             when(userAccount.getId()).thenReturn(id);
