@@ -17,13 +17,10 @@
 
     <nav th:replace="~{navigation :: navigation}"></nav>
 
-    <div layout:fragment="content">
+    <section layout:fragment="content" class="container pt-3">
 
         <h2>Neue Mitglieder</h2>
-
-        <br>
-
-        <table class="table table-bordered" id="mitgliederTable">
+        <table class="table" id="mitgliederTable">
             <thead>
                 <tr>
                     <th>Mitglied Name</th>
@@ -48,7 +45,7 @@
             </tbody>
         </table>
 
-    </div>
+        </s>
 
 </body>
 

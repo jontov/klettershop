@@ -15,13 +15,13 @@
 
 <body>
     <nav th:replace="~{navigation :: navigation}"></nav>
-    <div class="container pt-4">
+    <div class="container pt-3">
         <button class="btn btn-primary mb-3 float-end" th:text="#{shop.inventory.new}"><a href="/shopNewProdukt">
                 Create new Product
             </a></button>
 
 
-        <section layout:fragment=" content">
+        <section layout:fragment="content">
             <table class="table table-bordered">
                 <thead>
                     <tr>

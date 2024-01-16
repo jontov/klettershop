@@ -12,20 +12,19 @@
 </head>
 
 <body>
-    <br>
-
-    <div layout:fragment="content" class="mb-5">
+    <nav th:replace="~{navigation :: navigation}"></nav>
+    <div layout:fragment="content" class="mb-5 container pt-3">
         <h2>Mitglieder Verwalten</h2>
 
-        <br>
 
-        <form th:action="@{/admin/mitglieder/neu}" method="get">
-            <button class="btn btn-success" type="submit">Neue Mitglieder Bestätigen</button>
-        </form>
-        <br>
-        <form th:action="@{/admin/mitglieder/loeschen}" method="get">
-            <button class="btn btn-danger" type="submit">Löschen Aufträge Bestätigen</button>
-        </form>
+        <div class="d-flex pt-2" style="gap: 10px">
+            <form th:action="@{/admin/mitglieder/neu}" method="get">
+                <button class=" btn btn-success" type="submit">Neue Mitglieder Bestätigen</button>
+            </form>
+            <form th:action="@{/admin/mitglieder/loeschen}" method="get">
+                <button class="btn btn-danger" type="submit">Löschen Aufträge Bestätigen</button>
+            </form>
+        </div>
         <br>
 
         <table class="table table-bordered" id="mitgliederTable">
@@ -45,7 +44,7 @@
                     <td th:text="${member.getFullName()}"></td>
                     <td th:text="${member.getAddress()}"></td>
                     <td th:text="${member.getIban()}"></td>
-                    <td>
+                    <td class="d-flex justify-content-end" style="gap: 10px">
                         <a th:href="@{/admin/profile/{id}(id = ${member.userAccount.id})}"
                             class="btn btn-secondary">Profil Ansehen</a>
                         <button type="button" class="btn btn-danger" data-bs-toggle="modal"

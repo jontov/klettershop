@@ -18,7 +18,12 @@ body {
 	font-family: Arial, sans-serif;
 	background-color: #b093b9;
 	color: #333;
+	background-color: #f4f4f4;
+}
 
+
+table>tbody {
+	vertical-align: middle !important;
 }
 
 /* Deine lokale CSS-Datei */

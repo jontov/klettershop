@@ -30,7 +30,7 @@
                   <span th:text="${s.getFormattedEnd()}"></span>
                 </div>
 
-                <form>
+                <form style="flex: 1" class="d-flex justify-content-end">
                   <input type="hidden" id="groupId" name="groupId" th:name="groupId" th:value="${form.getGroupId()}" />
                   <input type="hidden" id="sessionId" name="sessionId" th:name="sessionId" th:value="${s.getId()}" />
                   <button class="btn btn-sm btn-danger" hx-delete="/remove-session" hx-target="#time-tracking-modal"

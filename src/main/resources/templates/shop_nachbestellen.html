@@ -10,22 +10,25 @@
 
 <body>
       <nav th:replace="~{navigation :: navigation}"></nav>
-      <header>
-            <h1 th:text="#{shop.restock.header}">Restock</h1>
-      </header>
+      <section layout:fragment="content" class="container pt-3">
+            <header>
+                  <h1 th:text="#{shop.restock.header}">Restock</h1>
+            </header>
 
-      <form class="ui form" role="form" name="nachbestellen" method="post" th:action="@{/nachbestellen/{id}(id=${id})}">
+            <form class="ui form" role="form" name="nachbestellen" method="post"
+                  th:action="@{/nachbestellen/{id}(id=${id})}">
 
-            <input type="number" name="anzahl" id="nachbestellen_anzahl" min="0" step="1" th:value="${anzahl}"
-                  th:onchange="@{/nachbestellen/{id}(id=${id})}" />
+                  <input type="number" name="anzahl" id="nachbestellen_anzahl" min="0" step="1" th:value="${anzahl}"
+                        th:onchange="@{/nachbestellen/{id}(id=${id})}" />
 
-            <div class="ui horizontal statistic">
-                  <div th:text="#{shop.restock.total}" class="label">TOTAL </div>
-                  <div class="value"><span th:text="${{price}}+' EUR'">???</span></div>
-            </div>
-      </form>
-      <button name="checkout" th:text="#{shop.order}" class="ui button"
-            th:onclick="|window.location.href='@{/nachbestellenCheckout/{id}/{anzahl}(id=${id}, anzahl=${anzahl})}'|">Restock</button>
+                  <div class="ui horizontal statistic">
+                        <div th:text="#{shop.restock.total}" class="label">TOTAL </div>
+                        <div class="value"><span th:text="${{price}}+' EUR'">???</span></div>
+                  </div>
+            </form>
+            <button name="checkout" th:text="#{shop.order}" class="ui button"
+                  th:onclick="|window.location.href='@{/nachbestellenCheckout/{id}/{anzahl}(id=${id}, anzahl=${anzahl})}'|">Restock</button>
+      </section>
 </body>
 
 </html>

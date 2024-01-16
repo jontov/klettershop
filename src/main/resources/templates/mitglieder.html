@@ -1,167 +1,174 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{admin-layout.html}">
+    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{admin-layout.html}">
+
 <head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
     <style>
         body {
             overflow: auto;
         }
     </style>
 </head>
+
 <body>
 
-<div layout:fragment="content">
+    <div layout:fragment="content">
 
-    <a th:href="@{/admin/members}" class="btn btn-primary">Alle Mitglieder</a>
-    <br>
-    <h2>Personal Verwalten</h2>
-
-
-    <h3>Personal</h3>
-    <table class="table table-bordered" id="personalTable">
-        <thead>
-        <tr>
-            <th>Username</th>
-            <th>Mitglied Name</th>
-            <th>Rolle</th>
-            <th>Action</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="mitglied : ${personalMembers}" >
-            <td th:text="${mitglied.getUsername()}"></td>
-            <td th:text="${mitglied.getFullName()}"></td>
-            <td>
-                <div th:each="role : ${mitglied.getUserAccount().getRoles()}">
-                    <span th:text="${role}"></span>
-                    <button type="button" class="btn btn-sm btn-danger"
-                            th:if="${role != 'MITGLIED'}"
-                            th:attr="onclick=|removeRole('${mitglied.getUserAccount().getId()}', '${role}')|">
-                        Rolle löschen
-                    </button>
-                    <br>
-                </div>
-            </td>
-            <td>
-                <form th:action="@{/assign-role}" method="post">
-                    <input type="hidden" name="userId" th:value="${mitglied.getUserAccount().getId()}" />
-                    <select name="role">
-                        <option value="MITGLIED">Mitglied</option>
-                        <option value="ADMIN">Admin</option>
-                        <option value="SHOPMANAGER">Shop Manager</option>
-                        <option value="VERLEIHMANAGER">Verleih Manager</option>
-                        <option value="EHRENAMT">Ehrenamt</option>
-                        <option value="GESCHAEFTSFUEHRUNG">Geschäftsführung</option>
-                        <option value="GRUPPENMANAGER">Gruppen Manager</option>
-                        <option value="POSTMANAGER">Post Manager</option>
-
-                    </select>
-                    <button type="submit">Rolle zuweisen</button>
-                </form>
-            </td>
-        </tr>
-        </tbody>
-    </table>
+        <a th:href="@{/admin/members}" class="btn btn-primary">Alle Mitglieder</a>
+        <br>
+        <h2>Personal Verwalten</h2>
 
 
-    <h3>Restliche Mitglieder</h3>
-    <table class="table table-bordered" id="mitgliederTable">
-        <thead>
-        <tr>
-            <th>Username</th>
-            <th>Mitglied Name</th>
-            <th>Rolle</th>
-            <th>Action</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="mitglied : ${restlicheMembers}" >
-            <td th:text="${mitglied.getUsername()}"></td>
-            <td th:text="${mitglied.getFullName()}"></td>
-            <td>
-                <div th:each="role : ${mitglied.getUserAccount().getRoles()}">
-                    <span th:text="${role}"></span>
-                    <button type="button" class="btn btn-sm btn-danger"
-                            th:if="${role != 'MITGLIED'}"
-                            th:attr="onclick=|removeRole('${mitglied.getUserAccount().getId()}', '${role}')|">
-                        Rolle löschen
-                    </button>
-                    <br>
-                </div>
-            </td>
+        <h3>Personal</h3>
+        <table class="table table-bordered" id="personalTable">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Mitglied Name</th>
+                    <th>Rolle</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="mitglied : ${personalMembers}">
+                    <td th:text="${mitglied.getUsername()}"></td>
+                    <td th:text="${mitglied.getFullName()}"></td>
+                    <td>
+                        <div th:each="role : ${mitglied.getUserAccount().getRoles()}"
+                            class="d-flex justify-content-between mb-2">
+                            <span th:text="${role}"></span>
+                            <button type="button" class="btn btn-sm btn-danger" th:if="${role != 'MITGLIED'}"
+                                th:attr="onclick=|removeRole('${mitglied.getUserAccount().getId()}', '${role}')|">
+                                Rolle löschen
+                            </button>
 
-            <td>
-                <form th:action="@{/assign-role}" method="post">
-                    <input type="hidden" name="userId" th:value="${mitglied.getUserAccount().getId()}" />
-                    <select name="role">
-                        <option value="MITGLIED">Mitglied</option>
-                        <option value="ADMIN">Admin</option>
-                        <option value="SHOPMANAGER">Shop Manager</option>
-                        <option value="VERLEIHMANAGER">Verleih Manager</option>
-                        <option value="EHRENAMT">Ehrenamt</option>
-                        <option value="GESCHAEFTSFUEHRUNG">Geschäftsführung</option>
-                        <option value="GRUPPENMANAGER">Gruppen Manager</option>
-                        <option value="POSTMANAGER">Post Manager</option>
+                        </div>
+                    </td>
+                    <td>
+                        <form th:action="@{/assign-role}" method="post" class="d-flex" style="gap: 10px;">
+                            <input type="hidden" name="userId" th:value="${mitglied.getUserAccount().getId()}" />
+                            <select name="role" class="form-select" style="height: 40px">
+                                <option value="MITGLIED">Mitglied</option>
+                                <option value="ADMIN">Admin</option>
+                                <option value="SHOPMANAGER">Shop Manager</option>
+                                <option value="VERLEIHMANAGER">Verleih Manager</option>
+                                <option value="EHRENAMT">Ehrenamt</option>
+                                <option value="GESCHAEFTSFUEHRUNG">Geschäftsführung</option>
+                                <option value="GRUPPENMANAGER">Gruppen Manager</option>
+                                <option value="POSTMANAGER">Post Manager</option>
 
-                    </select>
-                    <button type="submit">Rolle zuweisen</button>
-                </form>
-            </td>
-        </tr>
-        </tbody>
-    </table>
+                            </select>
+                            <button type="submit" class="btn btn-outline-primary">zuweisen</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
 
 
-    <div class="modal fade" id="deleteMitgliedModal" tabindex="-1" role="dialog" aria-labelledby="deleteMitgliedModalLabel"
-         aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="deleteMitgliedModalLabel">Mitglied löschen</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <p>Are you sure you want to delete this Mitglied?</p>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
-                    <form id="deleteMitgliedForm" th:action="@{/admin/deleteMitglied}" method="post">
-                        <input type="hidden" name="username" id="usernameToDelete" />
-                        <button type="submit" class="btn btn-danger">Löschen</button>
-                    </form>
+        <h3>Restliche Mitglieder</h3>
+        <table class="table table-bordered" id="mitgliederTable">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Mitglied Name</th>
+                    <th>Rolle</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="mitglied : ${restlicheMembers}">
+                    <td th:text="${mitglied.getUsername()}"></td>
+                    <td th:text="${mitglied.getFullName()}"></td>
+                    <td>
+                        <div th:each="role : ${mitglied.getUserAccount().getRoles()}"
+                            class="d-flex justify-content-between mb-2">
+                            <span th:text="${role}"></span>
+                            <button type="button" class="btn btn-sm btn-danger" th:if="${role != 'MITGLIED'}"
+                                th:attr="onclick=|removeRole('${mitglied.getUserAccount().getId()}', '${role}')|">
+                                Rolle löschen
+                            </button>
+                        </div>
+                    </td>
+
+                    <td>
+                        <form th:action="@{/assign-role}" method="post" class="d-flex" style="gap: 10px">
+                            <input type="hidden" name="userId" th:value="${mitglied.getUserAccount().getId()}" />
+                            <select name="role" class="form-select">
+                                <option value="MITGLIED">Mitglied</option>
+                                <option value="ADMIN">Admin</option>
+                                <option value="SHOPMANAGER">Shop Manager</option>
+                                <option value="VERLEIHMANAGER">Verleih Manager</option>
+                                <option value="EHRENAMT">Ehrenamt</option>
+                                <option value="GESCHAEFTSFUEHRUNG">Geschäftsführung</option>
+                                <option value="GRUPPENMANAGER">Gruppen Manager</option>
+                                <option value="POSTMANAGER">Post Manager</option>
+
+                            </select>
+                            <button type="submit" class="btn btn-outline-primary">zuweisen</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+        <div class="modal fade" id="deleteMitgliedModal" tabindex="-1" role="dialog"
+            aria-labelledby="deleteMitgliedModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="deleteMitgliedModalLabel">Mitglied löschen</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Are you sure you want to delete this Mitglied?</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+                        <form id="deleteMitgliedForm" th:action="@{/admin/deleteMitglied}" method="post">
+                            <input type="hidden" name="username" id="usernameToDelete" />
+                            <button type="submit" class="btn btn-danger">Löschen</button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <script th:inline="javascript">
-        function prepareModalForDelete(username) {
-            document.getElementById('usernameToDelete').value = username;
-        }
-    </script>
+        <script th:inline="javascript">
+            function prepareModalForDelete(username) {
+                document.getElementById('usernameToDelete').value = username;
+            }
+        </script>
 
-    <script th:inline="javascript">
-        function removeRole(userId, role) {
-            fetch('/remove-role', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: 'userId=' + userId + '&role=' + encodeURIComponent(role)
-            })
-                .then(response => {
-                    if(response.ok) {
-                        window.location.reload(); // Reload the page to update the roles
-                    } else {
-                        alert('Fehler beim Entfernen der Rolle');
-                    }
+        <script th:inline="javascript">
+            function removeRole(userId, role) {
+                fetch('/remove-role', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: 'userId=' + userId + '&role=' + encodeURIComponent(role)
                 })
-                .catch(error => {
-                    console.error('Fehler beim Senden der Anfrage', error);
-                });
-        }
-    </script>
+                    .then(response => {
+                        if (response.ok) {
+                            window.location.reload(); // Reload the page to update the roles
+                        } else {
+                            alert('Fehler beim Entfernen der Rolle');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Fehler beim Senden der Anfrage', error);
+                    });
+            }
+        </script>
 
-</div>
+    </div>
 </body>
+
 </html>
