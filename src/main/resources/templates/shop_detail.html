@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <style>
-
         .nav-div {
             background-color: #232f3e;
             height: 60px;
@@ -37,6 +37,7 @@
 
 
         }
+
         .bildertable {
             margin-right: 0px;
             margin-left: auto;
@@ -48,8 +49,6 @@
             flex-direction: column;
             margin-left: 20px;
         }
-
-
     </style>
     <meta charset="UTF-8">
     <title th:text="${produkt.name}">???</title>
@@ -58,9 +57,10 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
 
 </head>
+
 <body>
 
-    <nav th:insert="~{navigation :: navigation}"></nav>
+    <nav th:replace="~{navigation :: navigation}"></nav>
 
     <div class="detailkarte">
 
@@ -72,7 +72,7 @@
                 <input type="hidden" name="produktID" value="0" th:value="${produkt.id}">
                 <input type="number" name="anzahl" min="0" th:max=${obergrenze} step="1">
                 <button type="submit">
-                     <i class="add to cart icon"></i><span th:text="#{shop.detail.add}"> Add to Cart</span>
+                    <i class="add to cart icon"></i><span th:text="#{shop.detail.add}"> Add to Cart</span>
                 </button>
             </form>
 
@@ -83,18 +83,18 @@
             <table class="bildertable">
                 <tr>
                     <td>
-                        <img  src="https://gidsha.com/assets/uploads/product2.png" alt="Produktbild">
+                        <img src="https://gidsha.com/assets/uploads/product2.png" alt="Produktbild">
                     </td>
                     <td>
-                        <img  src="https://gidsha.com/assets/uploads/product2.png" alt="Produktbild">
+                        <img src="https://gidsha.com/assets/uploads/product2.png" alt="Produktbild">
                     </td>
                 </tr>
                 <tr>
                     <td>
-                        <img  src="https://gidsha.com/assets/uploads/product2.png" alt="Produktbild">
+                        <img src="https://gidsha.com/assets/uploads/product2.png" alt="Produktbild">
                     </td>
                     <td>
-                        <img  src="https://gidsha.com/assets/uploads/product2.png" alt="Produktbild">
+                        <img src="https://gidsha.com/assets/uploads/product2.png" alt="Produktbild">
                     </td>
                 </tr>
             </table>
@@ -102,4 +102,5 @@
 
     </div>
 </body>
+
 </html>

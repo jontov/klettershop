@@ -1,47 +1,52 @@
 <!DOCTYPE html>
 <html lang="de">
-      <head>
-            <title>Bilderverwaltung</title>
-            <meta charset="UTF-8">
-            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
-            <link rel="stylesheet" th:href="@{/resources/css/style.css}">
-      </head>
-      <body>
-            <nav th:insert="~{navigation :: navigation}"></nav>
 
-            <div th:if="${message}">
-                  <h2 th:text="${message}">evtl. Nachricht</h2>
-            </div>
-            <br>
-            <br>
-            <div>
-                  <form method="post" enctype="multipart/form-data" action="/bilder">
-                        <div class="form-data">
-                              <label for="file">Datei für Upload auswählen</label>
-                              <input type="file" name="file" required/>
-                        </div>
-                        <br>
-                        <br>
-                              <input type="submit" value="Upload"></td>
-                  </form>
-            </div>
-            <div>
-                  <table class="ui celled table">
-                        <thead>
-                              <tr>
-                                    <th>Dateiname mit Download-Link</th>
-                                    <th>Vorschaubild</th>
-                                    <th>Bild löschen</th>
-                              </tr>
-                        </thead>
-                        <tbody>
-                              <tr th:each="file:${files}">
-                                    <td><a th:href="${file.locationZumDownload}" th:text="${file.dateiName}"></a></td>
-                                    <td><a th:href="${file.locationZumAnzeigen}" target="_blank"><img th:src="${file.locationZumAnzeigen}" alt="Bild" width="200"></a></td>
-                                    <td><a th:href="@{/deleteBild/{file}(file = ${file.dateiName})}"><button class="ui button">Bild löschen</button></a></td>
-                              </tr>
-                        </tbody>
-                  </table>
-            </div>
-      </body>
+<head>
+      <title>Bilderverwaltung</title>
+      <meta charset="UTF-8">
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
+      <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+</head>
+
+<body>
+      <nav th:replace="~{navigation :: navigation}"></nav>
+
+      <div th:if="${message}">
+            <h2 th:text="${message}">evtl. Nachricht</h2>
+      </div>
+      <br>
+      <br>
+      <div>
+            <form method="post" enctype="multipart/form-data" action="/bilder">
+                  <div class="form-data">
+                        <label for="file">Datei für Upload auswählen</label>
+                        <input type="file" name="file" required />
+                  </div>
+                  <br>
+                  <br>
+                  <input type="submit" value="Upload"></td>
+            </form>
+      </div>
+      <div>
+            <table class="ui celled table">
+                  <thead>
+                        <tr>
+                              <th>Dateiname mit Download-Link</th>
+                              <th>Vorschaubild</th>
+                              <th>Bild löschen</th>
+                        </tr>
+                  </thead>
+                  <tbody>
+                        <tr th:each="file:${files}">
+                              <td><a th:href="${file.locationZumDownload}" th:text="${file.dateiName}"></a></td>
+                              <td><a th:href="${file.locationZumAnzeigen}" target="_blank"><img
+                                                th:src="${file.locationZumAnzeigen}" alt="Bild" width="200"></a></td>
+                              <td><a th:href="@{/deleteBild/{file}(file = ${file.dateiName})}"><button
+                                                class="ui button">Bild löschen</button></a></td>
+                        </tr>
+                  </tbody>
+            </table>
+      </div>
+</body>
+
 </html>

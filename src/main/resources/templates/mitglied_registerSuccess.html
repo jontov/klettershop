@@ -1,25 +1,29 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
     <meta charset="UTF-8">
     <title></title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
     <link rel="stylesheet" th:href="@{/resources/css/style.css}">
 </head>
+
 <body>
-    <nav th:insert="~{navigation :: navigation}"></nav>
+    <nav th:replace="~{navigation :: navigation}"></nav>
     <header>
-      <h1>Registrierung erfolgreich!</h1>
-  </header>
-      <p>Du wurdest erfolgreich registriert, sobald dich ein Mitarbeiter freigeschaltet hat, kannst du dich anmelden.</p>
-      <p>Bitte schreibe dir die folgenden Daten auf, sonst kannst du dich nicht einloggen. Gehen Sie nach der Anmeldung zu Ihrem Profil und ändern Sie das Passwort</p>
-      <br>
-            <p th:text="'Dein Nutzername lautet: '+${username}">Nutzername</p>
-            <p th:text="'Dein Startpasswort lautet: '+${password}">Startpasswort </p>
+        <h1>Registrierung erfolgreich!</h1>
+    </header>
+    <p>Du wurdest erfolgreich registriert, sobald dich ein Mitarbeiter freigeschaltet hat, kannst du dich anmelden.</p>
+    <p>Bitte schreibe dir die folgenden Daten auf, sonst kannst du dich nicht einloggen. Gehen Sie nach der Anmeldung zu
+        Ihrem Profil und ändern Sie das Passwort</p>
+    <br>
+    <p th:text="'Dein Nutzername lautet: '+${username}">Nutzername</p>
+    <p th:text="'Dein Startpasswort lautet: '+${password}">Startpasswort </p>
 
 
 
 
     </div>
 </body>
+
 </html>

@@ -17,9 +17,9 @@
 
     h1 {
       font-size: 30px;
-        color: black;
-        text-decoration: none;
-        text-align: center;
+      color: black;
+      text-decoration: none;
+      text-align: center;
     }
 
     table {
@@ -91,6 +91,7 @@
       border: 1px solid #ccc;
       font-size: 16px;
     }
+
     .search-button {
       background-color: #007bff;
       color: white;
@@ -109,7 +110,7 @@
 
 <body>
 
-  <nav th:insert="~{navigation :: navigation}"></nav>
+  <nav th:replace="~{navigation :: navigation}"></nav>
   <h1>Verleih</h1>
 
   <!-- Search form for finding articles -->
@@ -118,7 +119,7 @@
     <button type="submit" class="search-button">Suchen</button>
   </form>
 
- <div th:if="${borrowLimitReached}">
+  <div th:if="${borrowLimitReached}">
     <p>Sie haben die maximale Anzahl von ausleihbaren Artikeln erreicht.</p>
   </div>
 

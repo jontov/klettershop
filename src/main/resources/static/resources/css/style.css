@@ -1,4 +1,3 @@
-
 /* CSS RESET */
 
 /* body { 
@@ -11,16 +10,15 @@
 h1 {
 	font-size: 3em;
 	line-height: 3.2em;
-	text-align:center;
+	text-align: center;
 }
 
 /* Allgemeine Styles für den gesamten Seiteninhalt */
 body {
-font-family: Arial, sans-serif;
-background-color: #b093b9;
-color: #333;
-margin: 10px;
-padding: 30px;
+	font-family: Arial, sans-serif;
+	background-color: #b093b9;
+	color: #333;
+
 }
 
 /* Deine lokale CSS-Datei */
@@ -29,10 +27,10 @@ padding: 30px;
 
 /* Verwende die geänderte Variable in deinen Stilen */
 .ui.button {
-  background-color: #c320f4;
+	background-color: #c320f4;
 }
 
 .ui.form {
-      max-width: 90%;
-      margin: 10px;
+	max-width: 90%;
+	margin: 10px;
 }

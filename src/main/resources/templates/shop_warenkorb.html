@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>Warenkorb</title>
@@ -7,80 +8,83 @@
     <link rel="stylesheet" th:href="@{/resources/css/style.css}">
 
 </head>
+
 <body>
     <header>
         <h1>Warenkorb</h1>
     </header>
-    <nav th:insert="~{navigation :: navigation}"></nav>
+    <nav th:replace="~{navigation :: navigation}"></nav>
 
     <a href="/warenkorbleeren">
         <button class="ui button" th:text="#{shop.cart.empty}"></button>
     </a>
 
-        <table class="ui celled table">
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Anzahl</th>
-                    <th>Preis</th>
-                    <th></th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr th:each="item : ${cart}">
-                    <td> <a th:href="@{/produktseite/{id}(id=${item.product.id})}" th:text="${item.productName}">Produktname</a> </td>
-                    <td>
-                        <p th:text="${item.quantity}">10</p>
-                        <!-- <p  th:if="${#fields.hasErrors()}"> -->
-                              <!-- invalid Menge</p> -->
-                        <div>
-                            <form th:action="@{/warenkorbAnzahlAendern}" method="post" >
-                                <input type="hidden" name="produktID" th:value="${item.product.id}">
-                                <input type="hidden" name="anzahl" value="1">
-                                <button type="submit">+</button>
-                            </form>
-                            <form th:action="@{/warenkorbAnzahlAendern}" method="post" >
-                                <input type="hidden" name="produktID" th:value="${item.product.id}">
-                                <input type="hidden" name="anzahl" value="-1">
-                                <button type="submit">-</button>
-                            </form>
-                        </div>
-                    </td>
-                    <td th:text="${item.price}"></td>
-                    <td>
-                        <form th:action="@{/warenkorbloeschen}" method="post" >
-                            <input type="hidden" name="produktID" th:value="${item.getId()}">
-                            <button type="submit">Löschen</button>
+    <table class="ui celled table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Anzahl</th>
+                <th>Preis</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="item : ${cart}">
+                <td> <a th:href="@{/produktseite/{id}(id=${item.product.id})}"
+                        th:text="${item.productName}">Produktname</a> </td>
+                <td>
+                    <p th:text="${item.quantity}">10</p>
+                    <!-- <p  th:if="${#fields.hasErrors()}"> -->
+                    <!-- invalid Menge</p> -->
+                    <div>
+                        <form th:action="@{/warenkorbAnzahlAendern}" method="post">
+                            <input type="hidden" name="produktID" th:value="${item.product.id}">
+                            <input type="hidden" name="anzahl" value="1">
+                            <button type="submit">+</button>
                         </form>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+                        <form th:action="@{/warenkorbAnzahlAendern}" method="post">
+                            <input type="hidden" name="produktID" th:value="${item.product.id}">
+                            <input type="hidden" name="anzahl" value="-1">
+                            <button type="submit">-</button>
+                        </form>
+                    </div>
+                </td>
+                <td th:text="${item.price}"></td>
+                <td>
+                    <form th:action="@{/warenkorbloeschen}" method="post">
+                        <input type="hidden" name="produktID" th:value="${item.getId()}">
+                        <button type="submit">Löschen</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
 
-        <div class="ui horizontal statistic">
-            <div class="label">INSGESAMT   </div>
-            <div class="value"><span th:text="${{cart.price}}">Preis</span></div>
+    <div class="ui horizontal statistic">
+        <div class="label">INSGESAMT </div>
+        <div class="value"><span th:text="${{cart.price}}">Preis</span></div>
+    </div>
+
+    <form class="ui form" role="form" th:action="@{/kaufen}" method="post" th:object="${shopIban}">
+
+        <div class="form-group">
+            <p>Bitte wählen Sie eine Bezahlmöglichkeit aus</p>
+            <label for="warenkorb.bar">Bar vor Ort</label>
+            <input type="radio" name="payMethod" value="bar" id="warenkorb.bar" required>
+
+            <label for="warenkorb.online">Online</label>
+            <input type="radio" name="payMethod" value="online" id="warenkorb.online" required>
         </div>
 
-        <form class="ui form" role="form" th:action="@{/kaufen}" method="post" th:object="${shopIban}">
+        <div class="form-group">
+            <label for="warenkorb.iban">zuletzt gespeicherte Iban: </label>
+            <input type="text" name="iban" id="warenkorb.iban" th:field="*{iban}">
+        </div>
 
-            <div class="form-group">
-                  <p>Bitte wählen Sie eine Bezahlmöglichkeit aus</p>
-                  <label for="warenkorb.bar">Bar vor Ort</label>
-                  <input type="radio" name="payMethod" value="bar" id="warenkorb.bar" required>
-
-                  <label for="warenkorb.online">Online</label>
-                  <input type="radio" name="payMethod" value="online" id="warenkorb.online" required>
-            </div>
-            
-            <div class="form-group">
-                  <label for="warenkorb.iban">zuletzt gespeicherte Iban: </label>
-                  <input type="text" name="iban" id="warenkorb.iban" th:field="*{iban}">
-            </div>
-
-            <div class="form-group">
-                  <button type="submit" th:text="Kaufen" class="ui button">Kaufen</button>     
-            </div>
-        </form>
+        <div class="form-group">
+            <button type="submit" th:text="Kaufen" class="ui button">Kaufen</button>
+        </div>
+    </form>
 </body>
+
 </html>

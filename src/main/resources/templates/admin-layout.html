@@ -12,11 +12,9 @@
     integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
     crossorigin="anonymous"></script>
   <script th:src="@{/webjars/jquery/jquery.min.js}" src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
-  <script th:src="@{/webjars/Semantic-UI/semantic.min.js}"
-    src="http://cdn.jsdelivr.net/semantic-ui/2.2.10/semantic.min.js"></script>
-  <link th:href="@{/webjars/Semantic-UI/semantic.min.css}" rel="stylesheet"
-    href="http://cdn.jsdelivr.net/semantic-ui/2.2.10/semantic.min.css" type="text/css" />
   <link th:href="@{/resources/css/admin.css}" rel="stylesheet" href="../static/resources/css/style.css"
+    type="text/css" />
+  <link th:href="@{/resources/css/style.css}" rel="stylesheet" href="../static/resources/css/style.css"
     type="text/css" />
   <script th:src="@{/webjars/htmx.org/dist/htmx.min.js}"></script>
   <script th:src="@{/webjars/hyperscript.org/dist/_hyperscript.min.js}"></script>
@@ -28,7 +26,7 @@
 </head>
 
 <body>
-  <nav class="admin-nav" th:include="admin-navigation :: navigation"></nav>
+  <nav th:replace="~{navigation :: navigation}"></nav>
   <section class="admin-content-wrapper">
     <div class="container w-100 h-100 pt-5" layout:fragment="content">
 
