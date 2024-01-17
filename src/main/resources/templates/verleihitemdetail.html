@@ -50,7 +50,6 @@
 <body>
     <nav th:replace="~{navigation :: navigation}"></nav>
     <section layout:fragment="content" class="container pt-3">
-        <h1>Artikeldetails</h1>
 
 
         <div class="details-container">
@@ -58,7 +57,12 @@
             <h2 th:text="${item.name}">Item Name</h2>
             <p><strong>Beschreibung:</strong> <span th:text="${item.description}">Item Description</span></p>
             <p><strong>Verfügbarkeit:</strong> <span th:text="${item.availableQuantity}">Available Quantity</span></p>
-            <p><img th:src="${item.image}" alt="Bild des Artikels" /></p>
+            <p>
+                <a th:href="@{'/verleih/' + ${item.id}}">
+                    <img th:src="@{/resources/img/{bild}(bild = ${item.image})}" alt="Bild des Artikels" class="img-fluid"/>
+                </a>
+            </p>
+            
 
         </div>
 

@@ -23,22 +23,22 @@ public class VerleihKatalogInitialisierer implements DataInitializer {
         if (!verleihKatalog.findAll().iterator().hasNext()) {
             LOG.info("Creating default catalog entries.");
 
-            verleihKatalog.save(new Item("Kletterseil 40m", "Kletterseil", "imagetag", 10));
-            verleihKatalog.save(new Item("Kletterseil 30m", "Kletterseil", "imagetag", 10));
-            verleihKatalog.save(new Item("Kletterseil 20m", "Kletterseil", "imagetag", 10));
-            verleihKatalog.save(new Item("Kletterseil 100m", "Kletterseil", "imagetag", 10));
-            verleihKatalog.save(new Item("Kletterseil 50m", "Kletterseil", "imagetag", 10));
-            verleihKatalog.save(new Item("Kletterseil 90m", "Kletterseil", "imagetag", 10));
-            verleihKatalog.save(new Item("Kletterseil 80m", "Kletterseil", "imagetag", 10));
-            verleihKatalog.save(new Item("Kletterseil 70m", "Kletterseil", "imagetag", 10));
-            verleihKatalog.save(new Item("Kletterseil 60m", "Kletterseil", "imagetag", 10));
-            verleihKatalog.save(new Item("Klettergütelschnalle", "Klettergütelschnalle", "imagetag", 10));
-            verleihKatalog.save(new Item("Kletterseil 55m", "Kletterseil", "imagetag", 10));
-            verleihKatalog.save(new Item("Kletterseil 45m", "Kletterseil", "imagetag", 10));
-            verleihKatalog.save(new Item("Kletterseil 35m", "Kletterseil", "imagetag", 10));
-            verleihKatalog.save(new Item("Kletterseil 25m", "Kletterseil", "imagetag", 10));
-            verleihKatalog.save(new Item("Kletterseil 15m", "Kletterseil", "imagetag", 10));
-            verleihKatalog.save(new Item("Kletterseil 75m", "Kletterseil", "imagetag", 10));
+            verleihKatalog.save(new Item("Kletterseil 40m", "Kletterseil", "Shop_Produkt_Icon.png", 10));
+            verleihKatalog.save(new Item("Kletterseil 30m", "Kletterseil", "Shop_Produkt_Icon.png", 10));
+            verleihKatalog.save(new Item("Kletterseil 20m", "Kletterseil", "Shop_Produkt_Icon.png", 10));
+            verleihKatalog.save(new Item("Kletterseil 100m", "Kletterseil", "Shop_Produkt_Icon.png", 10));
+            verleihKatalog.save(new Item("Kletterseil 50m", "Kletterseil", "Shop_Produkt_Icon.png", 10));
+            verleihKatalog.save(new Item("Kletterseil 90m", "Kletterseil", "Shop_Produkt_Icon.png", 10));
+            verleihKatalog.save(new Item("Kletterseil 80m", "Kletterseil", "Shop_Produkt_Icon.png", 10));
+            verleihKatalog.save(new Item("Kletterseil 70m", "Kletterseil", "Shop_Produkt_Icon.png", 10));
+            verleihKatalog.save(new Item("Kletterseil 60m", "Kletterseil", "Shop_Produkt_Icon.png", 10));
+            verleihKatalog.save(new Item("Klettergütelschnalle", "Klettergütelschnalle", "Shop_Produkt_Icon.png", 10));
+            verleihKatalog.save(new Item("Kletterseil 55m", "Kletterseil", "Shop_Produkt_Icon.png", 10));
+            verleihKatalog.save(new Item("Kletterseil 45m", "Kletterseil", "Shop_Produkt_Icon.png", 10));
+            verleihKatalog.save(new Item("Kletterseil 35m", "Kletterseil", "Shop_Produkt_Icon.png", 10));
+            verleihKatalog.save(new Item("Kletterseil 25m", "Kletterseil", "Shop_Produkt_Icon.png", 10));
+            verleihKatalog.save(new Item("Kletterseil 15m", "Kletterseil", "Shop_Produkt_Icon.png", 10));
+            verleihKatalog.save(new Item("Kletterseil 75m", "Kletterseil", "Shop_Produkt_Icon.png", 10));
 
         }
     }
