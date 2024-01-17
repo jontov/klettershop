@@ -24,6 +24,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -40,6 +41,7 @@ import io.github.wimdeblauwe.htmx.spring.boot.mvc.HtmxResponse;
 import io.github.wimdeblauwe.htmx.spring.boot.mvc.HxRequest;
 
 import org.hsqldb.persist.Log;
+import org.salespointframework.time.BusinessTime;
 import org.salespointframework.time.Interval;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
@@ -54,6 +56,8 @@ class GroupController {
   private final GroupTrainingSessionInvoiceRepository groupTrainingSessionInvoiceRepository;
   private final MitgliederManagement customerManagement;
   private final Logger LOG = LoggerFactory.getLogger(GroupController.class);
+  @Autowired
+  private BusinessTime businessTime;
 
   @ModelAttribute("form")
   public GroupCreateEditForm initForm() {
@@ -560,7 +564,8 @@ class GroupController {
       return "redirect:/admin/invoices?groupId=all";
     }
 
-    GroupTrainingSessionInvoice invoice = new GroupTrainingSessionInvoice(group, sessionsThatWereNotYetAccounted);
+
+    GroupTrainingSessionInvoice invoice = new GroupTrainingSessionInvoice(businessTime, group, sessionsThatWereNotYetAccounted);
     groupTrainingSessionInvoiceRepository.save(invoice);
     return "redirect:/admin/invoices?groupId=all";
   }
@@ -594,7 +599,9 @@ class GroupController {
         }
       }
 
-      GroupTrainingSessionInvoice invoice = new GroupTrainingSessionInvoice(group, sessionsThatWereNotYetAccounted);
+ 
+
+      GroupTrainingSessionInvoice invoice = new GroupTrainingSessionInvoice(businessTime, group, sessionsThatWereNotYetAccounted);
       if (invoice.getTotalTrainingMinutesToPay() > 0) {
         groupTrainingSessionInvoiceRepository.save(invoice);
       }

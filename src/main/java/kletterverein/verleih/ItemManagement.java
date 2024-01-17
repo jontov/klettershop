@@ -1,5 +1,7 @@
 package kletterverein.verleih;
 
+import org.salespointframework.time.BusinessTime;
+
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -8,6 +10,7 @@ import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
 import org.salespointframework.quantity.Quantity;
 import org.salespointframework.useraccount.UserAccount;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.util.Streamable;
 import org.springframework.stereotype.Service;
 
@@ -17,13 +20,16 @@ public class ItemManagement {
     private final VerleihKatalog verleihKatalog;
     private final UniqueInventory<UniqueInventoryItem> inventory;
     private final AusleihenRepository ausleihenRepository;
+    @Autowired
+    private BusinessTime businessTime;
 
     public ItemManagement(VerleihKatalog verleihKatalog,
             UniqueInventory<UniqueInventoryItem> inventory,
-            AusleihenRepository ausleihenRepository) {
+            AusleihenRepository ausleihenRepository, BusinessTime businessTime) {
         this.verleihKatalog = verleihKatalog;
         this.inventory = inventory;
         this.ausleihenRepository = ausleihenRepository;
+        this.businessTime = businessTime;
     }
 
     public boolean borrowItem(ProductIdentifier itemId, int quantity, UserAccount userAccount, int ausleihdauer) {
@@ -46,7 +52,9 @@ public class ItemManagement {
                 item.setAvailableQuantity(item.getAvailableQuantity() - quantity);
                 verleihKatalog.save(item);
 
-                Ausleihe ausleihe = new Ausleihe(LocalDateTime.now(), null, item, quantity, ausleihdauer);
+                LocalDateTime currentTime = businessTime.getTime();
+                Ausleihe ausleihe = new Ausleihe(currentTime, null, item, quantity, ausleihdauer);
+
                 ausleihe.setUserAccount(userAccount);
                 ausleihenRepository.save(ausleihe);
                 return true;
@@ -62,6 +70,7 @@ public class ItemManagement {
             if (ausleihe.getRueckgabeDatum() == null) {
                 Item item = ausleihe.getItem();
                 int quantity = ausleihe.getQuantity();
+               
 
                 Optional<UniqueInventoryItem> inventoryItem = inventory.findByProduct(item);
                 if (inventoryItem.isPresent()) {
@@ -70,8 +79,8 @@ public class ItemManagement {
 
                     item.setAvailableQuantity(item.getAvailableQuantity() + quantity);
                     verleihKatalog.save(item);
-
-                    ausleihe.setRueckgabeDatum(LocalDateTime.now());
+                    LocalDateTime currentTime = businessTime.getTime();
+                    ausleihe.setRueckgabeDatum(currentTime);
                     ausleihenRepository.save(ausleihe);
                     return true;
                 }
@@ -104,20 +113,20 @@ public class ItemManagement {
     }
 
     public void deleteItem(ProductIdentifier productId) {
-        Optional<Item> product = verleihKatalog.findById(productId);
-
-        if (product.isPresent()) {
-
-            Optional<UniqueInventoryItem> inventoryItem = inventory.findByProduct(product.get());
-
-            if (inventoryItem.isPresent()) {
-                inventory.delete(inventoryItem.get());
-            }
-
-            verleihKatalog.deleteById(productId);
-        } else {
+        Optional<Item> productOpt = verleihKatalog.findById(productId);
+        if (!productOpt.isPresent()) {
             throw new IllegalStateException("Product with ID " + productId + " was not found.");
         }
+
+        Item product = productOpt.get();
+
+        List<Ausleihe> activeBorrowings = ausleihenRepository.findByItemAndRueckgabeDatumIsNull(product);
+        if (!activeBorrowings.isEmpty()) {
+            throw new IllegalStateException("Cannot delete item, it is currently borrowed.");
+        }
+
+        inventory.findByProduct(product).ifPresent(inventory::delete);
+        verleihKatalog.deleteById(productId);
     }
 
     public void updateItem(ProductIdentifier productId, String name, String description, String image,

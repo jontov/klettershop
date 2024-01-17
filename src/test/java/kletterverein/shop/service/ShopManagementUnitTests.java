@@ -38,7 +38,7 @@ import kletterverein.shop.ShopInventar;
 
 @ExtendWith(MockitoExtension.class)
 class ShopManagementUnitTests {
-      
+
       @Mock
       private ShopKatalog shopKatalog;
       @Mock
@@ -46,7 +46,6 @@ class ShopManagementUnitTests {
       @Mock
       private MitgliederManagement mitgliederManagement;
       private UserAccount userAccount = Mockito.mock(UserAccount.class);
-
       @InjectMocks
       private ShopManagement management;
 
@@ -58,9 +57,10 @@ class ShopManagementUnitTests {
       private Mitglied mitglied = new Mitglied(userAccount, LocalDate.of(2000, 1, 1), "address");
 
       @Test
-      void canCreateProdukt(){
+      void canCreateProdukt() {
             // da die Repositories gemockt wurden, muss man so die Anfragen abfangen
-            // vorher ging es nicht, weil item und das im ShopManagement erzeugte Produkt in .equals() == false waren
+            // vorher ging es nicht, weil item und das im ShopManagement erzeugte Produkt in
+            // .equals() == false waren
             when(shopKatalog.save(produkt)).thenReturn(produkt);
             when(shopInventar.save(item)).thenReturn(item);
             // Aufruf an ShopManagement
@@ -70,63 +70,63 @@ class ShopManagementUnitTests {
       }
 
       @Test
-      void deleteProduktThrowsErrorWhenIdIsNull(){
-            try{
+      void deleteProduktThrowsErrorWhenIdIsNull() {
+            try {
                   management.deleteProdukt(null);
                   fail("productId darf nicht null sein");
-            } catch(IllegalArgumentException e){
+            } catch (IllegalArgumentException e) {
                   assertEquals("die ID des zu löschenden Produktes darf nicht Null sein", e.getMessage());
             }
       }
 
       @Test
-      void deleteProduktThrowsExceptionWhenInventarAndKatalogAreIllegalState(){
+      void deleteProduktThrowsExceptionWhenInventarAndKatalogAreIllegalState() {
             when(shopInventar.findByProductIdentifier(produkt.getId())).thenReturn(Optional.of(item));
             when(shopKatalog.findById(produkt.getId())).thenReturn(Optional.empty());
-            try{
+            try {
                   management.deleteProdukt(produkt.getId());
-                  fail("Inventar besitzt ein Item, welches kein Gegenstück in Katalog hat");    
-            } catch(IllegalStateException e){
+                  fail("Inventar besitzt ein Item, welches kein Gegenstück in Katalog hat");
+            } catch (IllegalStateException e) {
                   assertEquals("Das Inventar und der Katalog sind nicht synchron", e.getMessage());
             }
       }
 
       @Test
-      void deleteProduktCanDelete(){
+      void deleteProduktCanDelete() {
             when(shopInventar.findByProductIdentifier(produkt.getId())).thenReturn(Optional.of(item));
             when(shopKatalog.findById(produkt.getId())).thenReturn(Optional.of(produkt));
             assertAll(() -> management.deleteProdukt(produkt.getId()));
       }
 
       @Test
-      void deleteProduktDoesntThrowsExceptionWhenItemDoesntExists(){
+      void deleteProduktDoesntThrowsExceptionWhenItemDoesntExists() {
             when(shopInventar.findByProductIdentifier(produkt.getId())).thenReturn(Optional.empty());
             when(shopKatalog.findById(produkt.getId())).thenReturn(Optional.empty());
             assertAll(() -> management.deleteProdukt(produkt.getId()));
       }
 
       @Test
-      void changeProduktThrowsExceptionWhenIdIsNull(){
-            try{
+      void changeProduktThrowsExceptionWhenIdIsNull() {
+            try {
                   management.changeProdukt(null, formular);
                   fail("productId darf nicht null sein");
-            } catch(IllegalArgumentException e){
+            } catch (IllegalArgumentException e) {
                   assertEquals("die ID des zu ändernden Produktes darf nicht Null sein", e.getMessage());
             }
       }
 
       @Test
-      void changeProduktThrowsExceptionWhenFormularIsNull(){
-            try{
+      void changeProduktThrowsExceptionWhenFormularIsNull() {
+            try {
                   management.changeProdukt(produkt.getId(), null);
                   fail("shopFormular darf nicht null sein");
-            } catch(IllegalArgumentException e){
+            } catch (IllegalArgumentException e) {
                   assertEquals("das ShopFormular darf nicht Null sein", e.getMessage());
             }
       }
-      
+
       @Test
-      void changeProduktCanActuallyChange(){
+      void changeProduktCanActuallyChange() {
             ShopFormular newFormular = new ShopFormular("titel2", "beschreibung2", "bild2", 2, 2);
             when(shopKatalog.findById(produkt.getId())).thenReturn(Optional.of(produkt));
             management.changeProdukt(produkt.getId(), newFormular);
@@ -137,48 +137,48 @@ class ShopManagementUnitTests {
       }
 
       @Test
-      void changeProduktDontThrowExceptionWhenProduktDoesntExists(){
+      void changeProduktDontThrowExceptionWhenProduktDoesntExists() {
             when(shopKatalog.findById(produkt.getId())).thenReturn(Optional.empty());
             assertAll(() -> management.changeProdukt(produkt.getId(), formular));
       }
 
       @Test
-      void findInInventorySortedByMengeGivesCorrectOrder(){
+      void findInInventorySortedByMengeGivesCorrectOrder() {
             Streamable<UniqueShopInventarItem> result = Streamable.of(item3, item);
             when(shopInventar.findSortedByMenge(true)).thenReturn(result);
             assertEquals(result, management.findInInventorySortedByMenge(true));
       }
 
       @Test
-      void findProduktAusKatalogGivesCorrectProdukt(){
+      void findProduktAusKatalogGivesCorrectProdukt() {
             when(shopKatalog.findById(produkt.getId())).thenReturn(Optional.of(produkt));
             assertEquals(Optional.of(produkt), management.findProduktAusKatalog(produkt.getId()));
       }
 
       @Test
-      void findItemAusInventarGivesCorrectItem(){
+      void findItemAusInventarGivesCorrectItem() {
             when(shopInventar.findByProductIdentifier(produkt.getId())).thenReturn(Optional.of(item));
             assertEquals(item, management.findItemAusInventar(produkt.getId()));
       }
 
       @Test
-      void findItemAusInventarGivesNullWhenItemDoesntExists(){
+      void findItemAusInventarGivesNullWhenItemDoesntExists() {
             when(shopInventar.findByProductIdentifier(produkt.getId())).thenReturn(Optional.empty());
             assertEquals(null, management.findItemAusInventar(produkt.getId()));
       }
 
       @Test
-      void validateAndGenerateStringThrowsExceptionWhenCartIsNull(){
-            try{
+      void validateAndGenerateStringThrowsExceptionWhenCartIsNull() {
+            try {
                   management.validateAndGenerateString(null);
                   fail("Cart darf nicht null sein");
-            } catch (IllegalArgumentException e){
+            } catch (IllegalArgumentException e) {
                   assertEquals("cart darf nicht null sein", e.getMessage());
             }
       }
 
       @Test
-      void validateAndGenerateStringGivesEmptyListWhenItemDoesntExists(){
+      void validateAndGenerateStringGivesEmptyListWhenItemDoesntExists() {
             Cart cart = new Cart();
             cart.addOrUpdateItem(produkt, 1);
             when(shopInventar.findByProduct(produkt)).thenReturn(Optional.empty());
@@ -186,7 +186,7 @@ class ShopManagementUnitTests {
       }
 
       @Test
-      void validateAndGenerateStringGivesEmptyListWhenAllIsFine(){
+      void validateAndGenerateStringGivesEmptyListWhenAllIsFine() {
             Cart cart = new Cart();
             cart.addOrUpdateItem(produkt, 1);
             when(shopInventar.findByProduct(produkt)).thenReturn(Optional.of(item));
@@ -194,7 +194,7 @@ class ShopManagementUnitTests {
       }
 
       @Test
-      void validateAndGenerateStringGivesCorrectList(){
+      void validateAndGenerateStringGivesCorrectList() {
             Cart cart = new Cart();
             cart.addOrUpdateItem(produkt, 1);
             cart.addOrUpdateItem(produkt3, 4);
@@ -206,101 +206,101 @@ class ShopManagementUnitTests {
       }
 
       @Test
-      void increaseQuantityTest(){
+      void increaseQuantityTest() {
             int quantityBefore = item.getQuantity().getAmount().intValue();
             management.increaseQuantity(item, 1);
-            assertEquals(quantityBefore+1, item.getQuantity().getAmount().intValue());
+            assertEquals(quantityBefore + 1, item.getQuantity().getAmount().intValue());
       }
 
       @Test
-      void getQuantityThrowsExceptionWhenProduktIsNull(){
-            try{
+      void getQuantityThrowsExceptionWhenProduktIsNull() {
+            try {
                   management.getQuantity(null);
                   fail("Product darf nicht null sein");
-            } catch (IllegalArgumentException e){
+            } catch (IllegalArgumentException e) {
                   assertEquals("Product darf nicht null sein", e.getMessage());
             }
       }
 
       @Test
-      void getQuantityGivesCorrectQuantity(){
+      void getQuantityGivesCorrectQuantity() {
             when(shopInventar.findByProduct(produkt)).thenReturn(Optional.of(item));
             assertEquals(item.getQuantity().getAmount().intValue(), management.getQuantity(produkt));
       }
 
       @Test
-      void getQuantityReturnsZeroWhenItemDoesntExists(){
+      void getQuantityReturnsZeroWhenItemDoesntExists() {
             when(shopInventar.findByProduct(produkt)).thenReturn(Optional.empty());
             assertEquals(0, management.getQuantity(produkt));
       }
 
       @Test
-      void findAllInKatalogTest(){
+      void findAllInKatalogTest() {
             Streamable<Produkt> result = Streamable.of(produkt, produkt3);
             when(shopKatalog.findAll()).thenReturn(result);
             assertEquals(result, management.findAllInKatalog());
       }
 
       @Test
-      void getIbanThrowsExceptionWhenUserAccountIsNull(){
-            try{
+      void getIbanThrowsExceptionWhenUserAccountIsNull() {
+            try {
                   management.getIban(null);
                   fail("UserAccount darf nicht null sein");
-            } catch (IllegalArgumentException e){
+            } catch (IllegalArgumentException e) {
                   assertEquals("UserAccount darf nicht null sein!", e.getMessage());
             }
       }
 
       @Test
-      void getIbanReturnsNullWhenMitgliedDoesntExists(){
+      void getIbanReturnsNullWhenMitgliedDoesntExists() {
             when(mitgliederManagement.findMitgliedByUserId(userAccount.getId())).thenReturn(Optional.empty());
             assertEquals(null, management.getIban(userAccount));
       }
 
       @Test
-      void getIbanReturnsEmptyStringIfUserHasNoIban(){
+      void getIbanReturnsEmptyStringIfUserHasNoIban() {
             when(mitgliederManagement.findMitgliedByUserId(userAccount.getId())).thenReturn(Optional.of(mitglied));
             assertEquals("", management.getIban(userAccount));
       }
 
       @Test
-      void getIbanReturnsCorrectIban(){
+      void getIbanReturnsCorrectIban() {
             mitglied.setIban("iban");
             when(mitgliederManagement.findMitgliedByUserId(userAccount.getId())).thenReturn(Optional.of(mitglied));
             assertEquals("iban", management.getIban(userAccount));
       }
 
       @Test
-      void setIbanThrowsExceptionIfIbanIsEmpty(){
-            try{
+      void setIbanThrowsExceptionIfIbanIsEmpty() {
+            try {
                   management.setIban(userAccount, "");
                   fail("Iban darf nicht leer sein");
-            } catch (IllegalArgumentException e){
+            } catch (IllegalArgumentException e) {
                   assertEquals("Iban darf nicht null oder leer sein!", e.getMessage());
             }
       }
 
       @Test
-      void seIbanDoesntThrowsExceptionWhenMitgliedDoesntExists(){
+      void seIbanDoesntThrowsExceptionWhenMitgliedDoesntExists() {
             when(mitgliederManagement.findMitgliedByUserId(userAccount.getId())).thenReturn(Optional.empty());
             assertAll(() -> management.getIban(userAccount));
       }
 
       @Test
-      void setIbanActuallyChangesIban(){
+      void setIbanActuallyChangesIban() {
             when(mitgliederManagement.findMitgliedByUserId(userAccount.getId())).thenReturn(Optional.of(mitglied));
             management.setIban(userAccount, "newIban");
             assertEquals("newIban", mitglied.getIban());
       }
 
       @Test
-      void createDebitCardFromUserReturnsNullWhenMitgliedDoesntExists(){
+      void createDebitCardFromUserReturnsNullWhenMitgliedDoesntExists() {
             when(mitgliederManagement.findMitgliedByUserId(userAccount.getId())).thenReturn(Optional.empty());
             assertEquals(null, management.createDebitCardFromUser(userAccount));
       }
 
       @Test
-      void createDebitCardFromUserReturnsCorrectDebitCard(){
+      void createDebitCardFromUserReturnsCorrectDebitCard() {
             mitglied = new Mitglied(userAccount, LocalDate.of(2000, 1, 1), "address", "iban");
             when(userAccount.getFirstname()).thenReturn("firstName");
             when(userAccount.getLastname()).thenReturn("lastName");
@@ -313,30 +313,33 @@ class ShopManagementUnitTests {
       }
 
       @Test
-      void createDebitCardFromUserReturnsNullWhenIbanIsBlank(){
+      void createDebitCardFromUserReturnsNullWhenIbanIsBlank() {
             mitglied = new Mitglied(userAccount, LocalDate.of(2000, 1, 1), "address", "     ");
             when(mitgliederManagement.findMitgliedByUserId(userAccount.getId())).thenReturn(Optional.of(mitglied));
             assertEquals(null, management.createDebitCardFromUser(userAccount));
       }
 
       @Test
-      void generateBestellungenReturnsCorrectList(){
+      void generateBestellungenReturnsCorrectList() {
+            LocalDateTime testTime = LocalDateTime.of(2022, 1, 1, 0, 0);
             mitglied = new Mitglied(userAccount, LocalDate.of(2000, 1, 1), "address", "iban");
             UserAccountIdentifier id = Mockito.mock(UserAccountIdentifier.class);
             when(userAccount.getId()).thenReturn(id);
             when(userAccount.getFirstname()).thenReturn("firstName");
             when(userAccount.getLastname()).thenReturn("lastName");
 
-            DebitCard payment = new DebitCard("Deutsche Bank", mitglied.getIban(), mitglied.getFullName(), mitglied.getAddress(),//
-                  LocalDateTime.now().minusMinutes(1),LocalDateTime.now().plusMinutes(1), "aaaaaaaa",//
-                  Money.of(Integer.MAX_VALUE, EURO));
-            
+            DebitCard payment = new DebitCard("Deutsche Bank", mitglied.getIban(), mitglied.getFullName(),
+                        mitglied.getAddress(), //
+                        LocalDateTime.now().minusMinutes(1), LocalDateTime.now().plusMinutes(1), "aaaaaaaa", //
+                        Money.of(Integer.MAX_VALUE, EURO));
+
             Cart cart = new Cart();
             cart.addOrUpdateItem(produkt, 1);
             Order order = cart.createOrderFor(userAccount.getId());
             order.setPaymentMethod(payment);
             when(mitgliederManagement.findMitgliedByUserId(userAccount.getId())).thenReturn(Optional.of(mitglied));
- 
+
+       
             List<Bestellung> result = management.generateBestellungen(Streamable.of(order));
             assertEquals(1, result.size());
             Bestellung bestellung = new Bestellung(order, mitglied.getFullName());

@@ -19,4 +19,6 @@ public interface AusleihenRepository extends CrudRepository<Ausleihe, Long> {
 
     List<Ausleihe> findByUserAccountAndAusleihDatum(UserAccount userAccount, LocalDateTime ausleihDatum);
 
+    List<Ausleihe> findByItemAndRueckgabeDatumIsNull(Item item);
+
 }
