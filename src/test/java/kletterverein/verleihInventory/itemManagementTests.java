@@ -97,9 +97,10 @@ public class itemManagementTests {
 	void deleteItemProductNotFound() {
 		ProductIdentifier nonExistingProductId = mock(ProductIdentifier.class);
 		when(mockVerleihKatalog.findById(eq(nonExistingProductId))).thenReturn(Optional.empty());
-		assertThrows(IllegalStateException.class, () -> {
-			itemManagement.deleteItem(nonExistingProductId);
-		});
+
+		String result = itemManagement.deleteItem(nonExistingProductId);
+
+		assertEquals("Product not found.", result);
 	}
 
 	@Test
@@ -198,7 +199,7 @@ public class itemManagementTests {
 		int quantity = 1;
 		int ausleihdauer = 14;
 
-		List<Ausleihe> existingLoans = Arrays.asList(new Ausleihe(), new Ausleihe()); 
+		List<Ausleihe> existingLoans = Arrays.asList(new Ausleihe(), new Ausleihe());
 		when(mockAusleihenRepository.findByUserAccount(mockUserAccount)).thenReturn(existingLoans);
 
 		boolean result = itemManagement.borrowItem(itemId, quantity, mockUserAccount, ausleihdauer);
