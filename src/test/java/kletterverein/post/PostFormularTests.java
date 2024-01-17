@@ -16,21 +16,20 @@ class PostFormularTests {
 
       @Test
       void KonstruktorTest(){
-            PostFormular postFormular = new PostFormular("titel", "inhalt", "bild", LocalDate.of(2000, 1, 1));
+            PostFormular postFormular = new PostFormular("titel", "inhalt", LocalDate.of(2000, 1, 1));
             assertEquals("titel", postFormular.getTitel());
             assertEquals("inhalt", postFormular.getInhalt());
-            assertEquals("bild", postFormular.getBild());
             assertEquals(LocalDate.of(2000, 1, 1), postFormular.getDatum());
       }
 
       @Test
       void titelDarfNichtNullOderLeerSein(){
             // Test für null
-            postFormular = new PostFormular(null, "inhalt", "bild", LocalDate.now());
+            postFormular = new PostFormular(null, "inhalt", LocalDate.now());
             Set<ConstraintViolation<PostFormular>> violations = validator.validate(postFormular);
             assertFalse(violations.isEmpty());
             // Test für leer
-            postFormular = new PostFormular("", "inhalt", "bild", LocalDate.now());
+            postFormular = new PostFormular("", "inhalt", LocalDate.now());
             violations = validator.validate(postFormular);
             assertFalse(violations.isEmpty());
       }

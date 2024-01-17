@@ -17,8 +17,7 @@ class PostInitialisiererTest {
       @Test
       void initializeDoesNothingWhenKatalogNotEmpty(){
             PostInitialisierer postInitialisierer = new PostInitialisierer(postKatalog);
-            when(postKatalog.findAll()).thenReturn(Streamable.of(new Post("titel", "inhalt", "bild",//
-                  	LocalDate.now())));
+            when(postKatalog.findAll()).thenReturn(Streamable.of(new Post("titel", "inhalt", LocalDate.now())));
             assertAll(() -> postInitialisierer.initialize());
       }
 }

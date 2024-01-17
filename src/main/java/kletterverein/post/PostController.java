@@ -48,7 +48,7 @@ class PostController {
                   return "post_neu";
             }
             postKatalog.save(new Post(postFormular.getTitel(), postFormular.getInhalt(),//
-                  postFormular.getBild(), postFormular.getDatum()));
+                  postFormular.getDatum()));
             return "redirect:/index";
       }
       

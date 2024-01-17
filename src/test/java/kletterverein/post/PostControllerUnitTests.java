@@ -25,8 +25,8 @@ class PostControllerUnitTests {
       @InjectMocks
       private PostController postController;
       private ExtendedModelMap model = new ExtendedModelMap();
-      private Post post1 = new Post("titel1", "inhalt1", "bild1", LocalDate.of(2000, 1, 1));
-      private Post post2 = new Post("titel2", "inhalt2", "bild2", LocalDate.of(1999, 1, 1));
+      private Post post1 = new Post("titel1", "inhalt1", LocalDate.of(2000, 1, 1));
+      private Post post2 = new Post("titel2", "inhalt2", LocalDate.of(1999, 1, 1));
 
 
       @Test
@@ -50,13 +50,13 @@ class PostControllerUnitTests {
 
       @Test
       void neuerPostTest(){
-            assertEquals("post_neu", postController.neuerPost(model, new PostFormular(null, null, null, null)));
+            assertEquals("post_neu", postController.neuerPost(model, new PostFormular(null, null, null)));
       }
 
       @Test
       void neuenPostErstellenTest(){
-            PostFormular postFormular = new PostFormular("titel", "inhalt", "bild", LocalDate.of(2000, 1, 1));
-            Post post = new Post("titel", "inhalt", "bild", postFormular.getDatum());
+            PostFormular postFormular = new PostFormular("titel", "inhalt", LocalDate.of(2000, 1, 1));
+            Post post = new Post("titel", "inhalt", postFormular.getDatum());
             Errors errors = new BeanPropertyBindingResult(new Object(), "platzhalter");
             when(postKatalog.save(post)).thenReturn(post);
             assertEquals("redirect:/index", postController.neuenPostErstellen(postFormular, errors));
@@ -66,7 +66,7 @@ class PostControllerUnitTests {
       void neuenPostErstellenReturnToPostNeuWhenError(){
             Errors errors = Mockito.mock(Errors.class);
             when(errors.hasErrors()).thenReturn(true);
-            PostFormular postFormular = new PostFormular("titel", "inhalt", "bild", LocalDate.of(2000, 1, 1));
+            PostFormular postFormular = new PostFormular("titel", "inhalt", LocalDate.of(2000, 1, 1));
             assertEquals("post_neu", postController.neuenPostErstellen(postFormular, errors));
       }
 }
