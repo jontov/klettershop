@@ -51,6 +51,7 @@ public class MitgliederManagement {
 	public static final Role GESCHAEFTSFUEHRUNG_Role = Role.of("GESCHAEFTSFUEHRUNG");
 	public static final Role GRUPPEN_Role = Role.of("GRUPPENMANAGER");
 	public static final Role POST_Role = Role.of("POSTMANAGER");
+	public static final Role MITGLIEDERMANAGER_Role = Role.of("MITGLIEDERMANAGER");
 
 	private double nextFreeId = 23000000001.0;
 	private SortedSet<Double> listOfHoles = new TreeSet<>();

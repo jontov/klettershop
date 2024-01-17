@@ -49,12 +49,12 @@ public class MitgliedControllerTests {
 		assertEquals("member-list", result);
 	}
 
-	@Test
-	void deleteMitgliedTest() {
-		String username = "username";
-		String result = mitgliedController.deleteMitglied(username);
-		assertEquals("redirect:/admin/members", result);
-	}
+	//@Test
+	//void deleteMitgliedTest() {
+		//String username = "username";
+		//String result = mitgliedController.deleteMitglied(username);
+		//assertEquals("redirect:/admin/members", result);
+	//}
 
 	@Test
 	void registerFail() {

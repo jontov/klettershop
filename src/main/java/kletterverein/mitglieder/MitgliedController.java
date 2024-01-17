@@ -53,10 +53,11 @@ public class MitgliedController {
 				MitgliederManagement.ADMIN_Role,
 				MitgliederManagement.SHOP_Role,
 				MitgliederManagement.VERLEIHMANAGER_Role,
+			    MitgliederManagement.POST_Role,
 				MitgliederManagement.EHRENAMT_Role,
 				MitgliederManagement.GESCHAEFTSFUEHRUNG_Role,
 				MitgliederManagement.GRUPPEN_Role,
-				MitgliederManagement.POST_Role
+			MitgliederManagement.MITGLIEDERMANAGER_Role
 		// Fügen Sie hier weitere Rollen hinzu, die Sie haben
 		);
 
@@ -97,6 +98,7 @@ public class MitgliedController {
 		mitgliederManagement.deleteMitgliedByUsername(username);
 		return "redirect:/admin/members";
 	}
+
 
 	@PostMapping("/assign-role")
 	public String assignRole(
