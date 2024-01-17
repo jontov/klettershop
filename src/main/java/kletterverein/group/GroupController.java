@@ -76,21 +76,25 @@ class GroupController {
     this.groupTrainingSessionInvoiceRepository = groupTrainingSessionInvoiceRepository;
   }
 
+  private List<Group> getUserGroups(UserAccount me) {
+    Iterable<Group> allGroups = groups.findAll();
+    List<Group> userGroups = new ArrayList<>();
+    for (Group group : allGroups) {
+      for (GroupMember member : group.getAttendees()) {
+        if (member.getUserAccount().getId().equals(me.getId())) {
+          userGroups.add(group);
+        }
+      }
+    }
+    return userGroups;
+  }
+
   @PreAuthorize("hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER', 'EHRENAMT')")
   @GetMapping("/admin/my-groups")
   String myGroups(SessionStatus status, @LoggedIn UserAccount me, Model model) {
     status.setComplete();
 
-    Iterable<Group> allGroups = groups.findAll();
-    List<Group> myGroups = new ArrayList<>();
-    for (Group group : allGroups) {
-      for (GroupMember member : group.getAttendees()) {
-        if (member.getUserAccount().getId().equals(me.getId())) {
-          myGroups.add(group);
-        }
-      }
-    }
-    model.addAttribute("groups", myGroups);
+    model.addAttribute("groups", getUserGroups(me));
     return "my-groups";
   }
 
@@ -108,16 +112,7 @@ class GroupController {
   @GetMapping(path = "/refresh-my-groups")
   HtmxResponse refreshMyGroups(SessionStatus status, @LoggedIn UserAccount me, Model model) {
 
-    Iterable<Group> allGroups = groups.findAll();
-    List<Group> myGroups = new ArrayList<>();
-    for (Group group : allGroups) {
-      for (GroupMember member : group.getAttendees()) {
-        if (member.getUserAccount().getId().equals(me.getId())) {
-          myGroups.add(group);
-        }
-      }
-    }
-    model.addAttribute("groups", myGroups);
+    model.addAttribute("groups", getUserGroups(me));
     return new HtmxResponse.Builder().view("my-groups :: groups-list").build();
   }
 
