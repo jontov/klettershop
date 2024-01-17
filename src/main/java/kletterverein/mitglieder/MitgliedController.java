@@ -67,9 +67,30 @@ public class MitgliedController {
 
 	@GetMapping("/admin/members")
 	public String showMembers(Model model) {
-		model.addAttribute("mitglieder", mitgliederManagement.findAll());
+		String mitgliedRole = "MITGLIED";
+		Mitgliedsstatus bestaetigtStatus = Mitgliedsstatus.BESTAETIGT;
+
+
+		List<Mitglied> membersWithOtherRoles = mitgliederManagement.findMitgliederByRoleNotMitglied();
+
+
+		List<Mitglied> membersWithMitgliedRole = mitgliederManagement.findMitgliederByRole(mitgliedRole);
+
+		List<Mitglied> mitgliederWithMitgliedRole = membersWithMitgliedRole.stream()
+			.filter(member -> !membersWithOtherRoles.contains(member))
+			.collect(Collectors.toList());
+
+
+		List<Mitglied> mitglieder = mitgliederWithMitgliedRole.stream()
+			.filter(member -> member.getMitgliedsstatus() == bestaetigtStatus)
+			.collect(Collectors.toList());
+
+		model.addAttribute("mitglieder", mitglieder);
 		return "member-list";
 	}
+
+
+
 
 	@PostMapping("/admin/deleteMitglied")
 	public String deleteMitglied(@RequestParam("username") String username) {
@@ -94,13 +115,19 @@ public class MitgliedController {
 
 	@GetMapping("/admin/staff")
 	public String showManagement(Model model) {
+		Mitgliedsstatus bestaetigtStatus = Mitgliedsstatus.BESTAETIGT;
 		List<Mitglied> personalMembers = mitgliederManagement.findMitgliederByRoleNotMitglied();
-		List<Mitglied> restlicheMembers = mitgliederManagement.findAll().stream()
+
+		List<Mitglied> restlicheMembersalle = mitgliederManagement.findAll().stream()
 				.filter(member -> !personalMembers.contains(member))
 				.collect(Collectors.toList());
 
+		List<Mitglied> restlicheMembersBestaetigt = restlicheMembersalle.stream()
+			.filter(member -> member.getMitgliedsstatus() == bestaetigtStatus)
+			.collect(Collectors.toList());
+
 		model.addAttribute("personalMembers", personalMembers);
-		model.addAttribute("restlicheMembers", restlicheMembers);
+		model.addAttribute("restlicheMembers", restlicheMembersBestaetigt);
 
 		return "mitglieder";
 	}
