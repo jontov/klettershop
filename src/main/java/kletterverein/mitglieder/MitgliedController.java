@@ -94,8 +94,8 @@ public class MitgliedController {
 
 
 	@PostMapping("/admin/deleteMitglied")
-	public String deleteMitglied(@RequestParam("username") String username) {
-		mitgliederManagement.deleteMitgliedByUsername(username);
+	public String deleteMitglied(@RequestParam("userId") UserAccount.UserAccountIdentifier userId) {
+		mitgliederManagement.deleteUser(userId);
 		return "redirect:/admin/members";
 	}
 
