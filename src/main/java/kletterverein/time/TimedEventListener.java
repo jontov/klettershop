@@ -16,6 +16,6 @@ public class TimedEventListener {
     }
 
     public void advanceTimeByMonths(int months) {
-        businessTime.forward(Duration.ofDays(months * 30));
+        businessTime.forward(Duration.ofDays((long)months * 30));
     }
 }
