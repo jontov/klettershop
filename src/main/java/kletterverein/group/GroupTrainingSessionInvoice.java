@@ -14,6 +14,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
+import org.salespointframework.time.BusinessTime;
 
 @Entity
 public class GroupTrainingSessionInvoice {
@@ -44,11 +45,11 @@ public class GroupTrainingSessionInvoice {
     this.sessionIds = null;
   }
 
-  public GroupTrainingSessionInvoice(
+  public GroupTrainingSessionInvoice(BusinessTime businessTime,
       Group group, Iterable<GroupTrainingSession> sessions) {
     this.group = group;
     this.groupLeaderToTimeOfCreation = group.getGroupLeader();
-    this.invoiceDate = LocalDateTime.now();
+    this.invoiceDate = businessTime.getTime();
     this.invoiceStartDate = TrainingSessionUtils.getEarliestStartDate(sessions);
     this.invoiceEndDate = TrainingSessionUtils.getLatestEndDate(sessions);
     this.totalTrainingMinutesToPay = TrainingSessionUtils.calculateTotalTrainingMinutesToPay(sessions);

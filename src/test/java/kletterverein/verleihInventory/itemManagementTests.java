@@ -13,6 +13,7 @@ import org.salespointframework.catalog.Product.ProductIdentifier;
 import org.salespointframework.quantity.Quantity;
 import org.salespointframework.useraccount.UserAccount;
 import org.springframework.data.util.Streamable;
+import org.salespointframework.time.BusinessTime;
 
 import org.salespointframework.inventory.UniqueInventory;
 import org.salespointframework.inventory.UniqueInventoryItem;
@@ -24,6 +25,7 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
@@ -36,6 +38,7 @@ public class itemManagementTests {
 	private UniqueInventory<UniqueInventoryItem> mockVerleihInventory;
 	private AusleihenRepository mockAusleihenRepository;
 	private ItemManagement itemManagement;
+	private BusinessTime mockBusinessTime;
 	private Item sampleItem = new Item("name", "description", "image", 10);
 	private UserAccount mockUserAccount;
 
@@ -45,7 +48,9 @@ public class itemManagementTests {
 		mockAusleihenRepository = mock(AusleihenRepository.class);
 		mockVerleihInventory = mock(UniqueInventory.class);
 		mockUserAccount = mock(UserAccount.class);
-		itemManagement = new ItemManagement(mockVerleihKatalog, mockVerleihInventory, mockAusleihenRepository);
+		mockBusinessTime = mock(BusinessTime.class);
+		when(mockBusinessTime.getTime()).thenReturn(LocalDateTime.of(2022, 1, 1, 0, 0));
+		itemManagement = new ItemManagement(mockVerleihKatalog, mockVerleihInventory, mockAusleihenRepository, mockBusinessTime);
 	}
 
 	@Test
@@ -141,6 +146,7 @@ public class itemManagementTests {
 		int quantity = 5;
 		int ausleihdauer = 14;
 
+		LocalDateTime expectedTime = mockBusinessTime.getTime();
 		when(mockVerleihKatalog.findById(itemId)).thenReturn(Optional.of(sampleItem));
 		when(mockVerleihInventory.findByProduct(sampleItem))
 				.thenReturn(Optional.of(new UniqueInventoryItem(sampleItem, Quantity.of(10))));
@@ -150,14 +156,20 @@ public class itemManagementTests {
 
 		assertTrue(result);
 		verify(mockVerleihInventory).save(any(UniqueInventoryItem.class));
-		verify(mockAusleihenRepository).save(any(Ausleihe.class));
+		// Hier überprüfen Sie, ob die Ausleihe mit der erwarteten Zeit erstellt wurde
+		verify(mockAusleihenRepository).save(argThat(ausleihe -> ausleihe.getAusleihDatum().equals(expectedTime) &&
+				ausleihe.getRueckgabeDatum() == null &&
+				ausleihe.getItem().equals(sampleItem) &&
+				ausleihe.getQuantity() == quantity));
 	}
 
 	@Test
 	void returnItemSuccessfully() {
 		Long ausleiheId = 1L;
 		int ausleihDauer = 14;
-		Ausleihe ausleihe = new Ausleihe(LocalDateTime.now(), null, sampleItem, 5, ausleihDauer);
+
+		LocalDateTime ausleihZeit = mockBusinessTime.getTime();
+		Ausleihe ausleihe = new Ausleihe(ausleihZeit, null, sampleItem, 5, ausleihDauer);
 		ausleihe.setUserAccount(mockUserAccount);
 
 		when(mockAusleihenRepository.findById(ausleiheId)).thenReturn(Optional.of(ausleihe));
@@ -167,7 +179,9 @@ public class itemManagementTests {
 		boolean result = itemManagement.returnItem(ausleiheId);
 
 		assertTrue(result);
-		verify(mockAusleihenRepository).save(ausleihe);
+		// Überprüfen Sie, ob die Rückgabedatum korrekt gesetzt wurde
+		verify(mockAusleihenRepository).save(argThat(ausleiheReturned -> ausleiheReturned.getRueckgabeDatum() != null &&
+				ausleiheReturned.getRueckgabeDatum().equals(mockBusinessTime.getTime())));
 		verify(mockVerleihInventory).save(any(UniqueInventoryItem.class));
 	}
 
@@ -198,7 +212,7 @@ public class itemManagementTests {
 		int quantity = 1;
 		int ausleihdauer = 14;
 
-		List<Ausleihe> existingLoans = Arrays.asList(new Ausleihe(), new Ausleihe()); 
+		List<Ausleihe> existingLoans = Arrays.asList(new Ausleihe(), new Ausleihe());
 		when(mockAusleihenRepository.findByUserAccount(mockUserAccount)).thenReturn(existingLoans);
 
 		boolean result = itemManagement.borrowItem(itemId, quantity, mockUserAccount, ausleihdauer);
