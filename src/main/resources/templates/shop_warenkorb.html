@@ -38,24 +38,25 @@
                         <p th:text="${item.quantity}">10</p>
                         <!-- <p  th:if="${#fields.hasErrors()}"> -->
                         <!-- invalid Menge</p> -->
-                        <div>
-                            <form th:action="@{/warenkorbAnzahlAendern}" method="post">
-                                <input type="hidden" name="produktID" th:value="${item.product.id}">
-                                <input type="hidden" name="anzahl" value="1">
-                                <button type="submit">+</button>
-                            </form>
+                        <div class="d-flex" style="gap: 10px">
                             <form th:action="@{/warenkorbAnzahlAendern}" method="post">
                                 <input type="hidden" name="produktID" th:value="${item.product.id}">
                                 <input type="hidden" name="anzahl" value="-1">
-                                <button type="submit">-</button>
+                                <button type="submit" class="btn btn-sm btn-outline-primary">-</button>
                             </form>
+                            <form th:action="@{/warenkorbAnzahlAendern}" method="post">
+                                <input type="hidden" name="produktID" th:value="${item.product.id}">
+                                <input type="hidden" name="anzahl" value="1">
+                                <button type="submit" class="btn btn-sm btn-outline-primary px-2">+</button>
+                            </form>
+
                         </div>
                     </td>
                     <td th:text="${item.price}"></td>
                     <td>
                         <form th:action="@{/warenkorbloeschen}" method="post">
                             <input type="hidden" name="produktID" th:value="${item.getId()}">
-                            <button type="submit">Löschen</button>
+                            <button type="submit" class="btn btn-outline-danger">Löschen</button>
                         </form>
                     </td>
                 </tr>
