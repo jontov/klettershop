@@ -564,8 +564,8 @@ class GroupController {
       return "redirect:/admin/invoices?groupId=all";
     }
 
-
-    GroupTrainingSessionInvoice invoice = new GroupTrainingSessionInvoice(businessTime, group, sessionsThatWereNotYetAccounted);
+    GroupTrainingSessionInvoice invoice = new GroupTrainingSessionInvoice(businessTime, group,
+        sessionsThatWereNotYetAccounted);
     groupTrainingSessionInvoiceRepository.save(invoice);
     return "redirect:/admin/invoices?groupId=all";
   }
@@ -599,9 +599,8 @@ class GroupController {
         }
       }
 
- 
-
-      GroupTrainingSessionInvoice invoice = new GroupTrainingSessionInvoice(businessTime, group, sessionsThatWereNotYetAccounted);
+      GroupTrainingSessionInvoice invoice = new GroupTrainingSessionInvoice(businessTime, group,
+          sessionsThatWereNotYetAccounted);
       if (invoice.getTotalTrainingMinutesToPay() > 0) {
         groupTrainingSessionInvoiceRepository.save(invoice);
       }
