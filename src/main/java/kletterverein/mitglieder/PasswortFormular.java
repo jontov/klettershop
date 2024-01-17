@@ -7,7 +7,10 @@ import org.springframework.validation.Errors;
 class PasswortFormular {
 
 	@NotEmpty
-	@Pattern(regexp = "(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[^A-Za-z0-9]).{8,}", message = "Das Passwort muss min. 8 Zeichen lang sein, ein Sonderzeichen, eine Zahl, einen Klein- und einen Großbuchstaben besitzen")
+	@Pattern(regexp = "(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[^A-Za-z0-9]).{8,}", 
+	message = "Das Passwort muss min. 8 Zeichen lang sein, ein Sonderzeichen, "
+			+ "eine Zahl, einen Klein- und einen Großbuchstaben besitzen")
+
 	private final String password;
 	private final @NotEmpty String matchingPassword;
 

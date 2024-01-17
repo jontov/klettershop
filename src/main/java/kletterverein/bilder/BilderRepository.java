@@ -6,6 +6,10 @@ import java.util.stream.Stream;
 import org.springframework.core.io.Resource;
 import org.springframework.web.multipart.MultipartFile;
 
+/**
+ * Repository, welches Bilder verwaltet
+ * @since 3.0
+ */
 public interface BilderRepository {
       void init();
 

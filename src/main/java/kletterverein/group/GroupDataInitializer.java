@@ -19,8 +19,10 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import org.salespointframework.time.BusinessTime;
 
 import org.salespointframework.core.DataInitializer;
+import org.salespointframework.time.BusinessTime;
 import org.salespointframework.time.Interval;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -49,15 +51,17 @@ class GroupDataInitializer implements DataInitializer {
   private final GroupRepository groupRepository;
   private final MitgliederManagement customerManagement;
   private final GroupTrainingSessionInvoiceRepository groupTrainingSessionInvoiceRepository;
+  private final BusinessTime businessTime;
 
   GroupDataInitializer(GroupRepository groupRepository, MitgliederManagement customerManagement,
-      GroupTrainingSessionInvoiceRepository groupTrainingSessionInvoiceRepository) {
+      GroupTrainingSessionInvoiceRepository groupTrainingSessionInvoiceRepository, BusinessTime businessTime) {
 
     Assert.notNull(groupRepository, "groupRepository must not be null!");
 
     this.groupRepository = groupRepository;
     this.customerManagement = customerManagement;
     this.groupTrainingSessionInvoiceRepository = groupTrainingSessionInvoiceRepository;
+    this.businessTime = businessTime;
 
   }
 
@@ -100,7 +104,7 @@ class GroupDataInitializer implements DataInitializer {
   
 
     groupRepository.save(group1);
-    GroupTrainingSessionInvoice invoice1 = new GroupTrainingSessionInvoice(group1, group1.getSessions());
+    GroupTrainingSessionInvoice invoice1 = new GroupTrainingSessionInvoice(businessTime, group1, group1.getSessions());
     groupTrainingSessionInvoiceRepository.save(invoice1);
     LOG.info("Created default catalog entries.");
   }

@@ -1,20 +1,26 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
     <meta charset="UTF-8">
     <title>Fehler</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
     <link rel="stylesheet" th:href="@{/resources/css/style.css}">
 </head>
+
 <body>
-    <nav th:insert="~{navigation :: navigation}"></nav>
-    <header>
-      <h1>Fehler bei Kauf</h1>
-  </header>
-      <p>Einige Artikel in deinem Warenkorb sind nicht in der benötigten Menge verfügbar,
+    <nav th:replace="~{navigation :: navigation}"></nav>
+    <section layout:fragment="content" class="container pt-3">
+        <header>
+            <h1>Fehler bei Kauf</h1>
+        </header>
+        <p>Einige Artikel in deinem Warenkorb sind nicht in der benötigten Menge verfügbar,
             bitte nimm folgende Änderungen vor</p>
-    <div th:each="msg : ${messages}">
+        <div th:each="msg : ${messages}">
             <p th:text="${msg}">Fehler Meldung</p>
-    </div>
+        </div>
+    </section>
+
 </body>
+
 </html>

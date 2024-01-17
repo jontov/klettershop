@@ -1,42 +1,58 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
-    <head>
-      <meta charset="UTF-8">
-      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
-      <link rel="stylesheet" th:href="@{/resources/css/style.css}">
-    </head>
-    <body>
-      <nav th:insert="~{navigation :: navigation}"></nav>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 
-      <a href="/shopNewProdukt">
-          <button class="ui button" th:text="#{shop.inventory.new}">Create new Product</button>
-      </a>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
 
-      <section layout:fragment="content">
-            <table class="ui celled table">
+</head>
+
+<body>
+    <nav th:replace="~{navigation :: navigation}"></nav>
+    <div class="container pt-3">
+        <a href="/shopNewProdukt">
+            <button class="btn btn-primary mb-3 float-end" th:text="#{shop.inventory.new}">
+                Create new Product
+            </button>
+        </a>
+
+
+        <section layout:fragment="content">
+            <table class="table table-bordered">
                 <thead>
-                <tr>
-                    <th th:text="#{shop.title}">Title</th>
-                    <th th:text="#{shop.inventory.id}">ID</th>
-                    <th th:text="#{shop.amount}">Amount</th>
-                    <th th:text="#{shop.inventory.edit}">Edit</th>
-                </tr>
+                    <tr>
+                        <th th:text="#{shop.title}">Title</th>
+                        <th th:text="#{shop.inventory.id}">ID</th>
+                        <th th:text="#{shop.amount}">Amount</th>
+                        <th th:text="#{shop.inventory.edit}">Edit</th>
+                    </tr>
                 </thead>
                 <tbody th:remove="all-but-first">
-                <tr th:each="item : ${inventar}">
-                    <td th:text="${item.product.name}">Item-Name</td>
-                    <td th:text="${item.product.id}">Item-ID</td>
-                    <td th:text="${item.quantity}">Item-Anzahl</td>
-                    <td>
-                        <a th:text="#{shop.inventory.editP}" th:href="@{/changeProdukt/{id}(id=${item.product.id})}">Edit product</a>
-                        <p style="display:inline" th:text="#{shop.inventory.decisions}">or</p>
-                        <a th:text="#{shop.inventory.restock}" th:href="@{/nachbestellen/{id}(id=${item.product.id})}">Restock</a>
-                    </td>
-                </tr>
+                    <tr th:each="item : ${inventar}">
+                        <td th:text="${item.product.name}">Item-Name</td>
+                        <td th:text="${item.product.id}">Item-ID</td>
+                        <td th:text="${item.quantity}">Item-Anzahl</td>
+                        <td>
+                            <a th:text="#{shop.inventory.editP}"
+                                th:href="@{/changeProdukt/{id}(id=${item.product.id})}">Edit
+                                product</a>
+                            <span th:text="#{shop.inventory.decisions}">or</span>
+                            <a th:text="#{shop.inventory.restock}"
+                                th:href="@{/nachbestellen/{id}(id=${item.product.id})}">Restock</a>
+                        </td>
+                    </tr>
                 </tbody>
             </table>
-      </section>
-    </body>
+
+        </section>
+    </div>
+
+</body>
+
 </html>

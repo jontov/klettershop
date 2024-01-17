@@ -279,8 +279,9 @@ public class MitgliederManagement {
 		}
 	}
 
-      void createCustomUser(RegistrationForm registrationForm, String userName, UnencryptedPassword password, Role... roles){
-            Assert.notNull(registrationForm, "RegistrationForm must not be null");
+	void createCustomUser(RegistrationForm registrationForm, String userName, UnencryptedPassword password,
+			Role... roles) {
+		Assert.notNull(registrationForm, "RegistrationForm must not be null");
 
 		String firstName = registrationForm.getFirstName();
 		String lastName = registrationForm.getLastName();
@@ -303,10 +304,10 @@ public class MitgliederManagement {
 		// Save Mitglied
 		mitglieder.save(mitglied);
 
-            idDatabase.put(userAccount.getId(), mitglied.getId());
+		idDatabase.put(userAccount.getId(), mitglied.getId());
 
 		// muss später aktiviert werden, damit nicht jedes neue Mitglied sich sofort
 		// anmelden kann
-            bestaetigeMitglied(userAccount.getId());
-      }
+		bestaetigeMitglied(userAccount.getId());
+	}
 }
