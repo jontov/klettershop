@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.ui.Model;
 
 @PreAuthorize("hasRole('VERLEIHMANAGER') || hasRole('ADMIN')")
@@ -34,8 +35,8 @@ public class InventarController {
     @GetMapping("/verleihstock")
     public String stock(Model model) {
         List<UniqueInventoryItem> verleihItems = inventory.findAll().stream()
-        .filter(inventoryItem -> inventoryItem.getProduct() instanceof Item)
-        .collect(Collectors.toList());
+                .filter(inventoryItem -> inventoryItem.getProduct() instanceof Item)
+                .collect(Collectors.toList());
 
         model.addAttribute("verleihstock", verleihItems);
         return "verleihstock";
@@ -55,8 +56,17 @@ public class InventarController {
     }
 
     @PostMapping("/deleteitem")
-    public String deleteItem(@RequestParam("productId") ProductIdentifier productId) {
-        itemManagement.deleteItem(productId);
+    public String deleteItem(@RequestParam("productId") ProductIdentifier productId,
+            RedirectAttributes redirectAttributes) {
+        String result = itemManagement.deleteItem(productId);
+
+        if (result.equals(
+                "Item kann nicht gelöscht werden, da es aktuell noch ausgeliehen oder in der Verleihhistorie ist.")) {
+            redirectAttributes.addFlashAttribute("deleteError", result);
+        } else {
+            redirectAttributes.addFlashAttribute("deleteSuccess", result);
+        }
+
         return "redirect:/verleihstock";
     }
 
