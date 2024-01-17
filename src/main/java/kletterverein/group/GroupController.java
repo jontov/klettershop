@@ -23,6 +23,8 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -572,40 +574,36 @@ class GroupController {
 
   @PreAuthorize("hasAnyRole('BOSS', 'ADMIN', 'GRUPPENMANAGER')")
   @PostMapping(path = "/generate-all-invoices")
-  String generateAllInvoices(
-      Model model) {
+  String generateAllInvoices(Model model) {
     LOG.info("generateInvoice");
     Iterable<Group> allGroups = groups.findAll();
-    for (Group group : allGroups) {
-      Iterable<GroupTrainingSessionInvoice> allInvoices = groupTrainingSessionInvoiceRepository.findAll();
-      ArrayList<GroupTrainingSessionInvoice> invoicesForGroup = new ArrayList<>();
-      for (GroupTrainingSessionInvoice invoice : allInvoices) {
-        if (invoice.getGroup().getId() == group.getId()) {
-          invoicesForGroup.add(invoice);
-        }
-      }
 
-      Iterable<GroupTrainingSession> allSessions = group.getSessions();
-      ArrayList<GroupTrainingSession> sessionsThatWereNotYetAccounted = new ArrayList<>();
-      for (GroupTrainingSession session : allSessions) {
-        boolean sessionWasAccounted = false;
-        for (GroupTrainingSessionInvoice invoice : invoicesForGroup) {
-          if (invoice.isSessionIdContained(session.getId())) {
-            sessionWasAccounted = true;
-          }
-        }
-        if (!sessionWasAccounted) {
-          sessionsThatWereNotYetAccounted.add(session);
-        }
-      }
+    allGroups.forEach(group -> {
+      List<GroupTrainingSessionInvoice> invoicesForGroup = getInvoicesForGroup(group);
+      List<GroupTrainingSession> sessionsNotAccounted = getSessionsNotAccounted(group, invoicesForGroup);
 
       GroupTrainingSessionInvoice invoice = new GroupTrainingSessionInvoice(businessTime, group,
-          sessionsThatWereNotYetAccounted);
+          sessionsNotAccounted);
       if (invoice.getTotalTrainingMinutesToPay() > 0) {
         groupTrainingSessionInvoiceRepository.save(invoice);
       }
-    }
+    });
+
     return "redirect:/admin/invoices?groupId=all";
+  }
+
+  private List<GroupTrainingSessionInvoice> getInvoicesForGroup(Group group) {
+    return StreamSupport.stream(groupTrainingSessionInvoiceRepository.findAll().spliterator(), false)
+        .filter(invoice -> invoice.getGroup().getId() == group.getId())
+        .collect(Collectors.toList());
+  }
+
+  private List<GroupTrainingSession> getSessionsNotAccounted(Group group,
+      List<GroupTrainingSessionInvoice> invoicesForGroup) {
+    return StreamSupport.stream(group.getSessions().spliterator(), false)
+        .filter(
+            session -> invoicesForGroup.stream().noneMatch(invoice -> invoice.isSessionIdContained(session.getId())))
+        .collect(Collectors.toList());
   }
 
 }
