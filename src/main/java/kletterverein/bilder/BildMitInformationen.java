@@ -1,5 +1,9 @@
 package kletterverein.bilder;
 
+/**
+ * speichert die Informationen eines Bildes,
+ * wird verwendet, um die Informationen eines Bildes auf der Website anzuzeigen
+ */
 public class BildMitInformationen {
       private final String locationZumDownload;
       private final String locationZumAnzeigen;

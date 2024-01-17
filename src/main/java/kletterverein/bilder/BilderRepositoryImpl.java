@@ -17,6 +17,11 @@ import org.springframework.util.FileSystemUtils;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.method.annotation.MvcUriComponentsBuilder;
 
+/**
+ * Implementation des Bilder-Repositories
+ * @link BilderRepository.java
+ * @since 3.0
+ */
 @Service
 public class BilderRepositoryImpl implements BilderRepository{
       private final Path rootLocation;

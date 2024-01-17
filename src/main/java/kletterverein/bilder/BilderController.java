@@ -15,6 +15,11 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
 
+
+/**
+ * regelt Anfragen, die mit der Bilder-Verwaltung zu tun haben
+ * @since 3.0
+ */
 @PreAuthorize("hasAnyRole('ADMIN', 'SHOP', 'VERLEIHMANAGER', 'CEO')")
 @Controller
 public class BilderController {
