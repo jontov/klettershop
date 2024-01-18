@@ -134,11 +134,6 @@ public class MitgliederManagement {
 	// // For now, returning MITGLIED_Role as the default.
 	// return MITGLIED_Role;
 
-	public void deleteMitgliedByUsername(String username) {
-		Optional<Mitglied> mitglied = mitglieder.findByUserAccountUsername(username);
-		mitglied.ifPresent(mitglieder::delete);
-	}
-
 	public void assignRole(UserAccount.UserAccountIdentifier userId, String roleName) {
 		Optional<Mitglied> optMitglied = mitglieder.findById(idDatabase.get(userId));
 		if (optMitglied.isPresent()) {
@@ -165,15 +160,14 @@ public class MitgliederManagement {
 	public void deleteUser(UserAccount.UserAccountIdentifier userId) {
 		MitgliedIdentifier mitgliedId = idDatabase.get(userId);
 		if (mitgliedId == null) {
-			// später darf das nicht mehr auftreten, aber jetzt haben Admin, ... ein
-			// Useraccount, aber kein Mitgliedsaccount
-			return;
+			throw new IllegalStateException("zu einer UserAccountID muss es immer ein Mitglied geben");
 		}
 		Optional<Mitglied> optMitglied = mitglieder.findById(mitgliedId);
 		if (optMitglied.isPresent()) {
 			String username = optMitglied.get().getUserAccount().getUsername();
 			double tmpDouble = Double.parseDouble(username);
 			mitglieder.deleteById(mitgliedId);
+                  userAccounts.delete(optMitglied.get().getUserAccount());
 			listOfHoles.add(tmpDouble);
 			idDatabase.remove(userId);
 		} // else {
