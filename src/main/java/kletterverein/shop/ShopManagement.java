@@ -83,6 +83,7 @@ public class ShopManagement {
                   produkt.setPrice(Money.of(formular.getPreis(), EURO));
                   produkt.setBeschreibung(formular.getBeschreibung());
                   produkt.setBild(formular.getBild());
+				  if(shopInventar.findByProduct(produkt).isPresent())
 				  shopInventar.
 					  findByProduct(produkt).get().
 					  decreaseQuantity(shopInventar.
