@@ -1,6 +1,7 @@
 package kletterverein.mitglieder;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -61,6 +62,7 @@ public class MitgliederManagementTests {
 
     // teste deletMitgliedbyUsername
 
+    @Disabled("geprüfte Funktion ex. nicht mehr")
     @Test
     void deleteMitgliedbyUsernameTest() {
         String username = "username";
@@ -69,7 +71,7 @@ public class MitgliederManagementTests {
         when(mockUserAccount.getUsername()).thenReturn(username);
         when(mitgliederRepository.findByUserAccountUsername(username)).thenReturn(Optional.of(mockMitglied));
 
-        mitgliederManagement.deleteMitgliedByUsername(username);
+      //   mitgliederManagement.deleteMitgliedByUsername(username);
 
         verify(mitgliederRepository).findByUserAccountUsername(username);
         verify(mitgliederRepository).delete(mockMitglied);
