@@ -1,0 +1,42 @@
+= Persönliches Feedback eines Teammitgliedes des Softwarepraktikums 2021/22
+// Auch wenn der Bogen nicht anonymisiert ist, dürfen Sie gern Ihre Meinung offen kundtun.
+// Sowohl positive als auch negative Anmerkungen werden gern gesehen und zur stetigen Verbesserung genutzt.
+// Versuchen Sie in dieser Auswertung also stets sowohl Positives wie auch Negatives zu erwähnen.
+
+**Von:**
+Noah Göpel
+
+**Gruppe:**
+11
+
+== Was habe ich gelernt / was habe ich nicht gelernt?
+* Arbeiten im Team mit sehr viel Kommunikation verbunden
+* Java-Doc hätte die Zusammenarbeit einfacher gemacht, wurde aber nur im Ansatz verwendet
+* Unit-Tests für große Java-Projekte wichtig
+* Mocking für Unit-Tests sind ein Segen, auch wenn dadurch mehr Zeilen Code entstehen
+* Web-Integration-Tests schreiben
+* Verwendung von Github-Issues, um Fortschritt zu dokumentieren, war aber noch ausbaufähig
+* nicht gelernt: Java-Tests mithilfe von Selenium, somit auch kein ID-Feld in HTML-Tags unbedingt nötig
+
+== Welche Erfahrungen habe ich mit der Zusammenarbeit im Team gemacht?
+* falls einer etwas nicht verstand/ schaffte, konnten ihm andere in 90% der Fällen helfen
+* manche waren motivierter als andere, haben mehr Zusatzarbeiten erledigt (Protokolle, etc.)
+* verzögerte Anworten einzelner Mitglieder machen Koordination extra schwierig
+
+== Welche Erfahrungen habe ich bei der Wiederverwendung von Bibliotheken/Frameworks (insbesondere SalesPoint) gemacht?
+* JPA-Repositories cool, aber manchmal Probleme, die bei normalen nicht aufgetreten wären (Verbindung von 2 unterschiedlichen Repositories zu einem)
+* Implementierung von Query-Methoden durch Definition in Interface oft sehr entgegenkommend, aber individuellere Query-Methoden sehr schwer zu implementieren
+* am Ende viele Hinweise wegen @NotNull Annotation, konnte nicht behoben werden
+
+== Welche Vorschläge zur weiteren Verbesserung des Softwarepraktikums gibt es?
+Am Ende: Sehr wenige Akzeptanztestfälle mit Selenium prüfen, somit würde man noch diesen Aspekt des Testen kennenlernen
+und die Wichtigkeit von IDs in HTML-Tags verstehen, da diese das Testen ungemein erleichtern.
+Allerdings wäre dadurch der Zeitplan vielleicht etwas zu voll.
+
+== Feedback für den Tutor
+* war sehr entspannt
+* verzieh uns einige Fehltritte
+* erklärt geduldig und ausführlich die Sachen, die noch nicht verstanden wurden
+
+== Sonstiges und Anmerkungen
+// Welche Aspekte fanden in den oben genannten Punkten keine Erwähnung?
