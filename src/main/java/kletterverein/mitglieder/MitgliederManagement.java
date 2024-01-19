@@ -1,18 +1,3 @@
-/*
- * Copyright 2017-2019 the original author or authors.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package kletterverein.mitglieder;
 
 import org.salespointframework.useraccount.Password.UnencryptedPassword;
@@ -32,12 +17,6 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
-
-/**
- * Implementation of business logic related to {@link Mitglied}s.
- *
- * @author Oliver Gierke
- */
 
 @Service
 @Transactional
@@ -61,7 +40,6 @@ public class MitgliederManagement {
 	@Autowired
 	private final UserAccountManagement userAccounts;
 
-	// @Autowired
 	public MitgliederManagement(MitgliederRepository mitglieder, UserAccountManagement userAccounts) {
 		Assert.notNull(mitglieder, "MitgliederRepository must not be null!");
 		Assert.notNull(userAccounts, "UserAccountManagement must not be null!");
@@ -76,19 +54,9 @@ public class MitgliederManagement {
 		String firstName = registrationForm.getFirstName();
 		String lastName = registrationForm.getLastName();
 		String iban = registrationForm.getIban();
-		// String adresse = registrationForm.getAdresse();
 		LocalDate dateOfBirth = registrationForm.getDateOfBirth();
-		// String email = registrationForm.getEmail();
-		// String iban = registrationForm.getIban();
-
-		// Assert.hasText(firstName, "First name must not be empty or null");
-		// Assert.hasText(lastName, "Last name must not be empty or null");
-		// Assert.hasText(username, "Username must not be empty or null");
-
 		String pwd = "Start" + lastName + firstName + dateOfBirth.format(DateTimeFormatter.ofPattern("yyyyMMdd"));
-		// String fullName = firstName + " " + lastName;
 		UnencryptedPassword password = UnencryptedPassword.of(pwd);
-		// Role role = MITGLIED_Role;
 
 		String username = getFirstFreeId();
 
@@ -109,8 +77,6 @@ public class MitgliederManagement {
 		// Save Mitglied
 		mitglieder.save(mitglied);
 
-		// muss später aktiviert werden, damit nicht jedes neue Mitglied sich sofort
-		// anmelden kann
 		userAccounts.disable(userAccount.getId());
 
 		idDatabase.put(userAccount.getId(), mitglied.getId());
@@ -126,12 +92,6 @@ public class MitgliederManagement {
 		Assert.notNull(id, "MitgliederIdentifier darf nicht null sein");
 		return mitglieder.findById(id);
 	}
-
-	// private Role determineDefaultRole(RegistrationForm registrationForm) {
-	// // You can implement custom logic to determine the default role based on
-	// conditions.
-	// // For now, returning MITGLIED_Role as the default.
-	// return MITGLIED_Role;
 
 	public void assignRole(UserAccount.UserAccountIdentifier userId, String roleName) {
 		Optional<Mitglied> optMitglied = mitglieder.findById(idDatabase.get(userId));
@@ -166,16 +126,12 @@ public class MitgliederManagement {
                   userAccounts.disable(userId);
 			idDatabase.remove(userId);
                   optMitglied.get().setMitgliedsstatus(Mitgliedsstatus.GELOESCHT);
-		} // else {
-			// throw new IllegalStateException("User with ID " + userId + " was not
-			// found.");
-			// }
+		}
 	}
 
 	private String getFirstFreeId() {
             nextFreeId += 1;
             return BigDecimal.valueOf(nextFreeId - 1).toString();
-		// return String.valueOf(firstFreeId).split("\\.")[0];
 	}
 
 	public void bestaetigeMitglied(UserAccount.UserAccountIdentifier userAccountIdentifier) {
@@ -183,7 +139,7 @@ public class MitgliederManagement {
 
 		if (optMitglied.isPresent()) {
 			Mitglied member = optMitglied.get();
-			member.setMitgliedsstatus(Mitgliedsstatus.BESTAETIGT);
+			member.setMitgliedsstatus(Mitgliedsstatus.STARTPASSWORT);
 			member.getUserAccount().setEnabled(true);
 		} else {
 			throw new IllegalArgumentException(
@@ -215,25 +171,25 @@ public class MitgliederManagement {
 		return result;
 	}
 
+      public List<Mitglied> findAllActiveMitglieder(){
+            return findMitgliederByStatus(Set.of(Mitgliedsstatus.BESTAETIGT, Mitgliedsstatus.WILLLOESCHEN,//
+                  Mitgliedsstatus.STARTPASSWORT));
+      }
+
 	public Optional<Mitglied> findMitgliedByUserId(UserAccountIdentifier id) {
 		Assert.notNull(id, "UserAccountIdentifier darf nicht null sein");
 		return mitglieder.findById(idDatabase.get(id));
 	}
 
-	public List<Mitglied> findMitgliederByRole(String roleName) {
-		Role role = Role.of(roleName);
-		return mitglieder.findAll()
-				.filter(m -> m.getUserAccount().hasRole(role))
-				.toList();
-	}
-
-	public List<Mitglied> findMitgliederByRoleNotMitglied() {
-		Role mitgliedRole = Role.of("MITGLIED");
-
-		return mitglieder.findAll()
-				.filter(m -> m.getUserAccount().getRoles().stream().anyMatch(role -> !role.equals(mitgliedRole)))
-				.toList();
-	}
+      public List<Mitglied> findPersonal(){
+            Set<Role> roleSet = Set.of(ADMIN_Role, SHOP_Role, GESCHAEFTSFUEHRUNG_Role, VERLEIHMANAGER_Role, GRUPPEN_Role, MITGLIEDERMANAGER_Role, POST_Role);
+            List<Mitglied> result = new LinkedList<>();
+            roleSet.forEach(role -> {
+                  result.addAll(mitglieder.findAll().filter(m -> m.getUserAccount().hasRole(role))
+                  .toList());
+            });
+            return result;
+      }
 
 	public void aenderePasswort(UserAccount userAccount, PasswortFormular passwortFormular) {
 		Optional<Mitglied> optMitglied = mitglieder.findById(idDatabase.get(userAccount.getId()));

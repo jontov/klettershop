@@ -1,20 +1,15 @@
 package kletterverein.mitglieder;
 
 import jakarta.validation.Valid;
-import kletterverein.mitglieder.Mitglied.MitgliedIdentifier;
-
 import org.salespointframework.useraccount.Role;
 import org.salespointframework.useraccount.UserAccount;
 import org.salespointframework.useraccount.web.LoggedIn;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.validation.Errors;
 import org.springframework.web.bind.annotation.*;
 import java.util.*;
-import java.util.stream.Collectors;
 
 @Controller
 public class MitgliedController {
@@ -70,25 +65,12 @@ public class MitgliedController {
       @PreAuthorize("hasAnyRole('ADMIN', 'GESCHAEFTSFUEHRUNG', 'MITGLIEDERMANAGER')")
 	@GetMapping("/admin/members")
 	public String showMembers(Model model) {
-		String mitgliedRole = "MITGLIED";
-		Mitgliedsstatus bestaetigtStatus = Mitgliedsstatus.BESTAETIGT;
+		List<Mitglied> membersWithOtherRoles = mitgliederManagement.findPersonal();
 
-
-		List<Mitglied> membersWithOtherRoles = mitgliederManagement.findMitgliederByRoleNotMitglied();
-
-
-		List<Mitglied> membersWithMitgliedRole = mitgliederManagement.findMitgliederByRole(mitgliedRole);
-
-		List<Mitglied> mitgliederWithMitgliedRole = membersWithMitgliedRole.stream()
-			.filter(member -> !membersWithOtherRoles.contains(member))
-			.collect(Collectors.toList());
-
-
-		List<Mitglied> mitglieder = mitgliederWithMitgliedRole.stream()
-			.filter(member -> member.getMitgliedsstatus() == bestaetigtStatus)
-			.collect(Collectors.toList());
-
-		model.addAttribute("mitglieder", mitglieder);
+            List<Mitglied>activeMembers = mitgliederManagement.findAllActiveMitglieder();
+            activeMembers.removeAll(membersWithOtherRoles);
+		
+		model.addAttribute("mitglieder", activeMembers);
 		return "member-list";
 	}
 
@@ -119,19 +101,12 @@ public class MitgliedController {
       @PreAuthorize("hasAnyRole('ADMIN', 'GESCHAEFTSFUEHRUNG', )")
 	@GetMapping("/admin/staff")
 	public String showManagement(Model model) {
-		Mitgliedsstatus bestaetigtStatus = Mitgliedsstatus.BESTAETIGT;
-		List<Mitglied> personalMembers = mitgliederManagement.findMitgliederByRoleNotMitglied();
+		List<Mitglied> personalMembers = mitgliederManagement.findPersonal();
 
-		List<Mitglied> restlicheMembersalle = mitgliederManagement.findAll().stream()
-				.filter(member -> !personalMembers.contains(member))
-				.collect(Collectors.toList());
-
-		List<Mitglied> restlicheMembersBestaetigt = restlicheMembersalle.stream()
-			.filter(member -> member.getMitgliedsstatus() == bestaetigtStatus)
-			.collect(Collectors.toList());
-
+            List<Mitglied> alleAktiven = mitgliederManagement.findAllActiveMitglieder();
+            alleAktiven.removeAll(personalMembers);
 		model.addAttribute("personalMembers", personalMembers);
-		model.addAttribute("restlicheMembers", restlicheMembersBestaetigt);
+		model.addAttribute("restlicheMembers", alleAktiven);
 
 		return "mitglieder";
 	}
@@ -140,13 +115,11 @@ public class MitgliedController {
 	@GetMapping("/admin/profile/{userId}")
 	public String showProfile(@PathVariable("userId") UserAccount.UserAccountIdentifier optId, Model model) {
 
-		// if(optId.isPresent()){
 		Optional<Mitglied> optMitglied = mitgliederManagement.findMitgliedByUserId(optId);
 		if (optMitglied.isPresent()) {
 			model.addAttribute("mitglied", optMitglied.get());
 			return "profile";
 		}
-		// }
 		return "redirect:/";
 	}
 
