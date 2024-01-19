@@ -183,12 +183,12 @@ public class MitgliederManagement {
 
       public List<Mitglied> findPersonal(){
             Set<Role> roleSet = Set.of(ADMIN_Role, SHOP_Role, GESCHAEFTSFUEHRUNG_Role, VERLEIHMANAGER_Role, GRUPPEN_Role, MITGLIEDERMANAGER_Role, POST_Role);
-            List<Mitglied> result = new LinkedList<>();
+            Set<Mitglied> result = new HashSet<>();
             roleSet.forEach(role -> {
                   result.addAll(findAllActiveMitglieder().stream().filter(m -> m.getUserAccount().hasRole(role))
                   .toList());
             });
-            return result;
+            return result.stream().toList();
       }
 
 	public void aenderePasswort(UserAccount userAccount, PasswortFormular passwortFormular) {
