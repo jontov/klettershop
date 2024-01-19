@@ -54,7 +54,6 @@ public class MitgliederManagement {
 	public static final Role MITGLIEDERMANAGER_Role = Role.of("MITGLIEDERMANAGER");
 
 	private double nextFreeId = 23000000001.0;
-	private SortedSet<Double> listOfHoles = new TreeSet<>();
 
 	private final Map<UserAccount.UserAccountIdentifier, Mitglied.MitgliedIdentifier> idDatabase = new HashMap<>();
 
@@ -98,7 +97,7 @@ public class MitgliederManagement {
 		userAccount.setFirstname(firstName);
 		userAccount.setLastname(lastName);
 		userAccount.setEmail(registrationForm.getEmail());
-		userAccounts.save(userAccount);
+		userAccount = userAccounts.save(userAccount);
 
 		// Create Mitglied
 		Mitglied mitglied = new Mitglied(userAccount, dateOfBirth, registrationForm.getAdresse());
@@ -164,12 +163,9 @@ public class MitgliederManagement {
 		}
 		Optional<Mitglied> optMitglied = mitglieder.findById(mitgliedId);
 		if (optMitglied.isPresent()) {
-			String username = optMitglied.get().getUserAccount().getUsername();
-			double tmpDouble = Double.parseDouble(username);
-			mitglieder.deleteById(mitgliedId);
-                  userAccounts.delete(optMitglied.get().getUserAccount());
-			listOfHoles.add(tmpDouble);
+                  userAccounts.disable(userId);
 			idDatabase.remove(userId);
+                  optMitglied.get().setMitgliedsstatus(Mitgliedsstatus.GELOESCHT);
 		} // else {
 			// throw new IllegalStateException("User with ID " + userId + " was not
 			// found.");
@@ -177,11 +173,8 @@ public class MitgliederManagement {
 	}
 
 	private String getFirstFreeId() {
-		if (listOfHoles.isEmpty()) {
-			nextFreeId += 1;
-			return BigDecimal.valueOf(nextFreeId - 1).toString();
-		}
-		return BigDecimal.valueOf(listOfHoles.first()).toString();
+            nextFreeId += 1;
+            return BigDecimal.valueOf(nextFreeId - 1).toString();
 		// return String.valueOf(firstFreeId).split("\\.")[0];
 	}
 
