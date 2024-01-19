@@ -4,5 +4,6 @@ public enum Mitgliedsstatus {
       UNBESTAETIGT,
       STARTPASSWORT,
       BESTAETIGT,
-      WILLLOESCHEN
+      WILLLOESCHEN,
+      GELOESCHT
 }
