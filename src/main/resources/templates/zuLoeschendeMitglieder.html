@@ -37,8 +37,8 @@
                         <a th:href="@{/admin/profile/{id}(id = ${member.userAccount.id})}"
                             class="btn btn-secondary">Profil Ansehen</a>
                         <button type="button" class="btn btn-danger" data-bs-toggle="modal"
-                            data-bs-target="#deleteMitgliedModal"
-                            th:attr="onclick=|prepareModalForDelete('${member.username}')|">
+                                data-bs-target="#deleteMitgliedModal"
+                                th:attr="onclick=|prepareModalForDelete('${member.userAccount.id}')|">
                             Mitglied löschen
                         </button>
                     </td>
@@ -61,7 +61,7 @@
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
                         <form id="deleteMitgliedForm" th:action="@{/admin/deleteMitglied}" method="post" class="d-flex"
                             style="gap: 10px;">
-                            <input class="form-control" type="hidden" name="username" id="usernameToDelete" />
+                            <input class="form-control" type="hidden" name="userId" id="userIdToDelete" />
                             <button type="submit" class="btn btn-danger">Löschen</button>
                         </form>
                     </div>
@@ -70,8 +70,8 @@
         </div>
 
         <script th:inline="javascript">
-            function prepareModalForDelete(username) {
-                document.getElementById('usernameToDelete').value = username;
+            function prepareModalForDelete(userId) {
+                document.getElementById('userIdToDelete').value = userId;
             }
         </script>
 
