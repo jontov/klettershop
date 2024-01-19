@@ -44,6 +44,7 @@ public class MitgliedController {
 		return "mitglied_registerSuccess";
 	}
 
+      @PreAuthorize("hasAnyRole('ADMIN', 'CEO', 'MITGLIEDERMANAGER')")
 	@GetMapping("/admin/staff/roles")
 	public String showRoleEditModal(@RequestParam("userId") UserAccount.UserAccountIdentifier userId, Model model) {
 		Optional<Mitglied> mitglied = mitgliederManagement.findMitgliedByUserId(userId);
@@ -66,6 +67,7 @@ public class MitgliedController {
 		return "mitglieder :: #changeRolleModal";
 	}
 
+      @PreAuthorize("hasAnyRole('ADMIN', 'CEO', 'MITGLIEDERMANAGER')")
 	@GetMapping("/admin/members")
 	public String showMembers(Model model) {
 		String mitgliedRole = "MITGLIED";
@@ -90,16 +92,14 @@ public class MitgliedController {
 		return "member-list";
 	}
 
-
-
-
+      @PreAuthorize("hasAnyRole('ADMIN', 'CEO', 'MITGLIEDERMANAGER')")
 	@PostMapping("/admin/deleteMitglied")
 	public String deleteMitglied(@RequestParam("userId") UserAccount.UserAccountIdentifier userId) {
 		mitgliederManagement.deleteUser(userId);
 		return "redirect:/admin/members";
 	}
 
-
+      @PreAuthorize("hasAnyRole('ADMIN', 'CEO', 'MITGLIEDERMANAGER')")
 	@PostMapping("/assign-role")
 	public String assignRole(
 			@RequestParam("userId") UserAccount.UserAccountIdentifier userId,
@@ -108,6 +108,7 @@ public class MitgliedController {
 		return "redirect:/admin/staff";
 	}
 
+      @PreAuthorize("hasAnyRole('ADMIN', 'CEO', 'MITGLIEDERMANAGER')")
 	@PostMapping("/remove-role")
 	public String removeRole(@RequestParam("userId") UserAccount.UserAccountIdentifier userId,
 			@RequestParam("role") String role) {
@@ -115,6 +116,7 @@ public class MitgliedController {
 		return "redirect:/admin/staff";
 	}
 
+      @PreAuthorize("hasAnyRole('ADMIN', 'CEO', 'MITGLIEDERMANAGER')")
 	@GetMapping("/admin/staff")
 	public String showManagement(Model model) {
 		Mitgliedsstatus bestaetigtStatus = Mitgliedsstatus.BESTAETIGT;
@@ -134,6 +136,7 @@ public class MitgliedController {
 		return "mitglieder";
 	}
 
+      @PreAuthorize("hasAnyRole('ADMIN', 'CEO', 'MITGLIEDERMANAGER')")
 	@GetMapping("/admin/profile/{userId}")
 	public String showProfile(@PathVariable("userId") UserAccount.UserAccountIdentifier optId, Model model) {
 
@@ -167,6 +170,7 @@ public class MitgliedController {
 		return returnToIndex;
 	}
 
+      @PreAuthorize("isAuthenticated()")
 	@GetMapping("/changePassword")
 	String initializeChange(Model model, @LoggedIn Optional<UserAccount> useraccount) {
 		if (useraccount.isEmpty()) {
@@ -185,6 +189,7 @@ public class MitgliedController {
 		return "redirect:/";
 	}
 
+	@PreAuthorize("isAuthenticated()")
 	@PostMapping("/changePassword")
 	String finalizeChange(@ModelAttribute("passwortFormular") @Valid PasswortFormular passwortFormular,
 			BindingResult result, @LoggedIn UserAccount useraccount, Model model) {
@@ -202,6 +207,7 @@ public class MitgliedController {
 		return "mitglied_passwordChangeSuccess";
 	}
 
+      @PreAuthorize("hasAnyRole('ADMIN', 'CEO', 'MITGLIEDERMANAGER')")
 	@GetMapping("/admin/mitglieder/loeschen")
 	public String zuLoeschendeMitgliederAnzeigen(Model model) {
 		Set<Mitgliedsstatus> set = new HashSet<>();
@@ -210,6 +216,7 @@ public class MitgliedController {
 		return "zuLoeschendeMitglieder";
 	}
 
+      @PreAuthorize("hasAnyRole('ADMIN', 'CEO', 'MITGLIEDERMANAGER')")
 	@GetMapping("/admin/mitglieder/neu")
 	public String neueMitgliederAnzeigen(Model model) {
 		Set<Mitgliedsstatus> set = new HashSet<>();
@@ -218,18 +225,21 @@ public class MitgliedController {
 		return "mitglieder_neu";
 	}
 
+      @PreAuthorize("hasAnyRole('ADMIN', 'CEO', 'MITGLIEDERMANAGER')")
 	@PostMapping("/admin/mitglieder/bestaetigen")
 	public String bestaetigeNeuesMitglied(@RequestParam("mitgliedId") UserAccount.UserAccountIdentifier userId) {
 		mitgliederManagement.bestaetigeMitglied(userId);
 		return "redirect:/admin/mitglieder/neu";
 	}
 
+	@PreAuthorize("isAuthenticated()")
 	@GetMapping("/willloeschen")
 	public String loeschenBeantragen(@LoggedIn UserAccount user) {
 		mitgliederManagement.beantrageLoeschung(user.getId());
 		return "loeschenAntragSuccess";
 	}
 
+      @PreAuthorize("hasAnyRole('ADMIN', 'CEO', 'MITGLIEDERMANAGER')")
 	@PostMapping("/editMitglied")
 	public String editMitglied(@RequestParam("userId") UserAccount.UserAccountIdentifier userId,
 			@RequestParam("newAddress") String newAddress,
@@ -247,6 +257,7 @@ public class MitgliedController {
 		return "redirect:/admin/members";
 	}
 
+      @PreAuthorize("hasAnyRole('ADMIN', 'CEO', 'MITGLIEDERMANAGER')")
 	@PostMapping("/editProfile")
 	public String editProfile(@RequestParam("userId") UserAccount.UserAccountIdentifier userId,
 			@RequestParam("newAddress") String newAddress,
