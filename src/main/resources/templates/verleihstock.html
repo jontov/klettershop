@@ -26,6 +26,15 @@
   <div class="container ">
     <h1 class="pt-3">Verleihinventar</h1>
 
+    <div th:if="${deleteError}" class="alert alert-danger" role="alert">
+      <span th:text="${deleteError}"></span>
+    </div>
+    
+    <div th:if="${deleteSuccess}" class="alert alert-success" role="alert">
+      <span th:text="${deleteSuccess}"></span>
+    </div>  
+
+
     <button class="btn btn-primary add-button" onclick="location.href='/add-item-form'">
       Artikel hinzufügen
     </button>
@@ -56,8 +65,6 @@
         </tr>
       </tbody>
     </table>
-
-
 
     <a href="/verleih" class="details-button">Zurück zum Katalog</a>
   </div>

@@ -18,4 +18,8 @@ public class TimedEventListener {
     public void advanceTimeByMonths(int months) {
         businessTime.forward(Duration.ofDays((long)months * 30));
     }
+
+    public void resetToCurrentDate() {
+        businessTime.reset();
+    }
 }

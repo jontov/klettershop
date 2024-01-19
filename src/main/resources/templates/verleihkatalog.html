@@ -66,6 +66,7 @@
       font-size: 16px;
     }
 
+
     .search-button {
       background-color: #007bff;
       color: white;
@@ -88,7 +89,6 @@
   <div class="container">
     <h1 class="pt-3">Verleih</h1>
 
-    <!-- Search form for finding articles -->
     <form th:action="@{/search}" method="get" class="search-form">
       <input type="text" name="query" placeholder="Suche nach Artikeln" class="search-input" />
       <button type="submit" class="search-button">Suchen</button>
@@ -102,8 +102,7 @@
       <tbody>
         <tr th:each="item : ${page.content}">
           <td class="text-start"><a th:href="@{'/verleih/' + ${item.id}}" th:text="${item.name}">Artikelname</a></td>
-          <td th:text="${item.description}"></td>
-          <td th:text="${item.availableQuantity}"></td>
+          <td>Verfügbar: <span th:text="${item.availableQuantity}"></span></td>
           <td>
             <a th:href="@{'/verleih/' + ${item.id}}">
                 <img th:src="@{/resources/img/{bild}(bild = ${item.image})}" alt="Bild des Artikels" class="img-fluid"/>

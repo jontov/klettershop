@@ -127,13 +127,15 @@ class ShopManagementUnitTests {
 
       @Test
       void changeProduktCanActuallyChange() {
-            ShopFormular newFormular = new ShopFormular("titel2", "beschreibung2", "bild2", 2, 2);
+            ShopFormular newFormular = new ShopFormular("titel2", "beschreibung2", "bild2", 2, 1);
             when(shopKatalog.findById(produkt.getId())).thenReturn(Optional.of(produkt));
+			when(shopInventar.findByProduct(produkt)).thenReturn(Optional.of(new UniqueShopInventarItem(produkt, Quantity.of(2))));
             management.changeProdukt(produkt.getId(), newFormular);
             assertEquals("titel2", produkt.getName());
             assertEquals("beschreibung2", produkt.getBeschreibung());
             assertEquals("bild2", produkt.getBild());
             assertEquals(Money.of(2, EURO), produkt.getPrice());
+			assertEquals(Quantity.of(1),shopInventar.findByProduct(produkt).get().getQuantity());
       }
 
       @Test

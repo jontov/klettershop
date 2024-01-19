@@ -3,7 +3,7 @@
 
 <head>
       <meta charset="UTF-8">
-      <title>Warenkorb</title>
+      <title>Nachbestellen</title>
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.4.2/dist/semantic.min.css">
       <link rel="stylesheet" th:href="@{/resources/css/style.css}">
 </head>
@@ -18,8 +18,8 @@
             <form class="ui form" role="form" name="nachbestellen" method="post"
                   th:action="@{/nachbestellen/{id}(id=${id})}">
 
-                  <input type="number" name="anzahl" id="nachbestellen_anzahl" min="0" step="1" th:value="${anzahl}"
-                        th:onchange="@{/nachbestellen/{id}(id=${id})}" />
+                  <input type="number" name="anzahl" id="nachbestellen_anzahl"  min="1" max="1000" step="1" th:value="${anzahl}"
+                         th:onchange="@{/nachbestellen/{id}(id=${id})}" required/>
 
                   <div class="ui horizontal statistic">
                         <div th:text="#{shop.restock.total}" class="label">TOTAL </div>

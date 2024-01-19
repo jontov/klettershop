@@ -45,8 +45,8 @@
                   </div>
 
                   <div class="mb-2">
-                        <label class="form-label" th:text="#{shop.amount}" for="input_menge">Amount</label>
-                        <input class="form-control" type="number" disabled th:field="*{quantity}" id="input_menge" />
+                        <label class="form-label" th:text="#{shop.amount}"  for="input_menge">Amount</label>
+                        <input class="form-control" type="number" th:max="*{quantity}" th:field="*{quantity}" id="input_menge" />
                         <br />
                   </div>
 

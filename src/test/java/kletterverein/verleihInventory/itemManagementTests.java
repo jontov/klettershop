@@ -102,9 +102,10 @@ public class itemManagementTests {
 	void deleteItemProductNotFound() {
 		ProductIdentifier nonExistingProductId = mock(ProductIdentifier.class);
 		when(mockVerleihKatalog.findById(eq(nonExistingProductId))).thenReturn(Optional.empty());
-		assertThrows(IllegalStateException.class, () -> {
-			itemManagement.deleteItem(nonExistingProductId);
-		});
+
+		String result = itemManagement.deleteItem(nonExistingProductId);
+
+		assertEquals("Product not found.", result);
 	}
 
 	@Test
