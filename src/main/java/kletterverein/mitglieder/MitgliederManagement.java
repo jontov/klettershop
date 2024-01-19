@@ -185,7 +185,7 @@ public class MitgliederManagement {
             Set<Role> roleSet = Set.of(ADMIN_Role, SHOP_Role, GESCHAEFTSFUEHRUNG_Role, VERLEIHMANAGER_Role, GRUPPEN_Role, MITGLIEDERMANAGER_Role, POST_Role);
             List<Mitglied> result = new LinkedList<>();
             roleSet.forEach(role -> {
-                  result.addAll(mitglieder.findAll().filter(m -> m.getUserAccount().hasRole(role))
+                  result.addAll(findAllActiveMitglieder().stream().filter(m -> m.getUserAccount().hasRole(role))
                   .toList());
             });
             return result;
