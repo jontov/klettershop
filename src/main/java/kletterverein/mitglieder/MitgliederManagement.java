@@ -182,7 +182,7 @@ public class MitgliederManagement {
 	}
 
       public List<Mitglied> findPersonal(){
-            Set<Role> roleSet = Set.of(ADMIN_Role, SHOP_Role, GESCHAEFTSFUEHRUNG_Role, VERLEIHMANAGER_Role, GRUPPEN_Role, MITGLIEDERMANAGER_Role, POST_Role);
+            Set<Role> roleSet = Set.of(ADMIN_Role,EHRENAMT_Role, SHOP_Role, GESCHAEFTSFUEHRUNG_Role, VERLEIHMANAGER_Role, GRUPPEN_Role, MITGLIEDERMANAGER_Role, POST_Role);
             Set<Mitglied> result = new HashSet<>();
             roleSet.forEach(role -> {
                   result.addAll(findAllActiveMitglieder().stream().filter(m -> m.getUserAccount().hasRole(role))
