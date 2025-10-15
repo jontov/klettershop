@@ -38,6 +38,7 @@ The repository follows the standard Maven project layout. Nearly all artifacts a
 
 * In the IDE: find `Application.java`, right-click project, select "Run As > Java Application"
 * From the command line: run `./mvnw spring-boot:run`
+* Open `http://localhost:8080` in Browser
 
 == How to package the application?
 
